@@ -1166,29 +1166,77 @@
       "courseId": "implant-dentistry-2026",
       "title": "Module 6",
       "date": "11-13 September 2026",
-      "topics": "Medico-legal Considerations, Prosthetic Principles in Implant Dentistry, Impressions and Temporisation in Implant Dentistry.",
+      "topics": "Force and Parafunction, TMD Examination, Diagnosis and Management, Occlusion, Prosthetic Principles, Impressions and Temporisation in Implant Dentistry.",
       "days": [
         {
-          "title": "Day 1",
-          "copy": "Medico-legal foundations day covering consent, records, complaints prevention and professional decision-making in implant dentistry.",
+          "title": "Day 1 · TMD, Force and Occlusion",
+          "copy": "Covers force and parafunction, examination and diagnosis of temporomandibular disorders (TMD), and management through patient advice, splints and occlusal assessment. Includes three lectures and their matching quizzes.",
           "lectures": [
             {
-              "title": "Lecture 1 · Medico-Legal Principles in Implant Care",
-              "copy": "Reviews duty of care, consent, scope of practice, record keeping and the common preventable causes of complaints."
+              "title": "Lecture 1 · Force, Parafunction and the Articulatory System",
+              "copy": "Explores force, bruxism and other oral behaviours, implant loading, and the joint and muscle anatomy that supports TMD assessment.",
+              "materials": [
+                {
+                  "type": "Lecture",
+                  "label": "Lecture 1: Force, Parafunction and the Articulatory System",
+                  "summary": "Covers force direction and duration, implant overload, parafunction history, signs of current activity, airway screening and the articulatory system.",
+                  "file": "materials/module6-day1/lecture-1-force-and-parafunction.html",
+                  "protectedPrefixes": []
+                },
+                {
+                  "type": "Quiz",
+                  "label": "Quiz 1: Force, Parafunction and the Articulatory System",
+                  "summary": "Tests force and implant-loading concepts, bruxism and other oral behaviours, risk screening, and joint and muscle anatomy.",
+                  "file": "materials/module6-day1/quiz-1-force-and-parafunction.html",
+                  "protectedPrefixes": []
+                }
+              ]
             },
             {
-              "title": "Lecture 2 · Documentation and Risk Communication",
-              "copy": "Focuses on writing records that show diagnosis, options, risks, consent and patient-specific decision-making."
+              "title": "Lecture 2 · Examining the Joint: Examination and Diagnosis",
+              "copy": "Builds a structured history and examination using palpation, joint sounds, movement and loading tests to distinguish muscle and joint disorders.",
+              "materials": [
+                {
+                  "type": "Lecture",
+                  "label": "Lecture 2: Examining the Joint: Examination and Diagnosis",
+                  "summary": "Covers pain history, joint and muscle palpation, clicks, opening range and path, myofascial pain, disc displacement and degenerative joint disease.",
+                  "file": "materials/module6-day1/lecture-2-examination-and-diagnosis.html",
+                  "protectedPrefixes": []
+                },
+                {
+                  "type": "Quiz",
+                  "label": "Quiz 2: Examining the Joint: Examination and Diagnosis",
+                  "summary": "Checks history-taking, palpation, movement measurements, joint sounds and clinical reasoning for common muscle and joint diagnoses.",
+                  "file": "materials/module6-day1/quiz-2-examination-and-diagnosis.html",
+                  "protectedPrefixes": []
+                }
+              ]
             },
             {
-              "title": "Lecture 3 · Managing Complaints and Complications",
-              "copy": "Explains how to communicate after complications, handle dissatisfaction and protect the patient relationship."
+              "title": "Lecture 3 · Managing Force: Management and Occlusion",
+              "copy": "Connects diagnosis to patient advice, splint selection, physiotherapy and referral, with practical occlusal assessment and restorative planning.",
+              "materials": [
+                {
+                  "type": "Lecture",
+                  "label": "Lecture 3: Managing Force: Management and Occlusion",
+                  "summary": "Reviews self-management advice, stabilisation and repositioning splints, monitoring, physiotherapy, referral, occlusal assessment and implant restoration design.",
+                  "file": "materials/module6-day1/lecture-3-management-and-occlusion.html",
+                  "protectedPrefixes": []
+                },
+                {
+                  "type": "Quiz",
+                  "label": "Quiz 3: Managing Force: Management and Occlusion",
+                  "summary": "Tests conservative management, appliance selection and review, treatment escalation, occlusal assessment and restorative risk management.",
+                  "file": "materials/module6-day1/quiz-3-management-and-occlusion.html",
+                  "protectedPrefixes": []
+                }
+              ]
             }
           ]
         },
         {
-          "title": "Day 2",
-          "copy": "Prosthetic principles day covering implant restoration design, component choice and the mechanics of long-term function.",
+          "title": "Day 2 · Prosthetic Principles and Implant Restorations",
+          "copy": "Covers restoration-led planning, emergence profiles and component selection, screw- and cement-retained restorations, prosthetic complications and long-term maintenance.",
           "lectures": [
             {
               "title": "Lecture 1 · Prosthetic Principles in Implant Dentistry",
@@ -1205,8 +1253,8 @@
           ]
         },
         {
-          "title": "Day 3",
-          "copy": "Impressions and temporisation day focused on capturing implant position accurately and protecting tissues during restorative phases.",
+          "title": "Day 3 · Implant Impressions and Temporisation",
+          "copy": "Covers open- and closed-tray implant impressions, verification, provisional restoration design and tissue shaping, followed by laboratory communication, try-in and delivery of the definitive restoration.",
           "lectures": [
             {
               "title": "Lecture 1 · Implant Impressions",

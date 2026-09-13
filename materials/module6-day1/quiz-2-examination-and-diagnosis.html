@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Examining the Joint — BAIRD Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E11;--panel:#131A20;--panel2:#182128;--line:#233039;--line2:#2E3E49;
+  --ink:#E6EDF2;--mute:#8DA2B0;--dim:#61717D;--acc:#57B6D6;
+  --good:#63C08A;--bad:#E0706E;--warn:#E0B050;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --ui:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1000px 560px at 82% -10%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 62%)}
+.wrap{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 22px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(10,14,17,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);margin:0 -22px 0;padding:13px 22px;display:flex;align-items:center;gap:13px}
+.brand{font-family:var(--display);font-size:18px}
+.brand span{color:var(--acc)}
+.grow{flex:1}
+.score{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
+.score b{color:var(--acc);font-weight:600}
+.tb{background:transparent;border:1px solid var(--line2);color:var(--mute);font-family:var(--ui);font-weight:600;
+  font-size:13px;border-radius:5px;padding:6px 11px;cursor:pointer}
+.tb:hover{color:var(--ink);border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pbar{height:2px;background:var(--line);margin:0 -22px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+
+h1{font-family:var(--display);font-weight:600;font-size:clamp(31px,5vw,50px);line-height:1.06;margin:46px 0 14px}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 26px}
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.12em;margin-bottom:10px}
+p{max-width:70ch}
+.rule{height:1px;background:linear-gradient(90deg,var(--acc),transparent);border:0;margin:24px 0}
+
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 26px 22px;margin:22px 0}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.topic{font-family:var(--mono);font-size:10.5px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:3px;padding:3px 8px}
+.qtext{font-size:19px;line-height:1.45;margin:0 0 18px;max-width:64ch}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--panel2);
+  border:1px solid var(--line);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.4;
+  padding:12px 15px;border-radius:8px;margin-bottom:9px;cursor:pointer;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt kbd{font-family:var(--mono);font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:4px;
+  padding:1px 6px;flex:none;margin-top:2px;background:transparent}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 13%,var(--panel2))}
+.opt.right kbd{color:var(--good);border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--panel2))}
+.opt.wrong kbd{color:var(--bad);border-color:var(--bad)}
+.opt.dim{opacity:.5}
+.expl{display:none;margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+.expl.show{display:block}
+.expl b.v{display:block;font-family:var(--ui);font-size:15px;margin-bottom:5px}
+.expl b.v.ok{color:var(--good)}
+.expl b.v.no{color:var(--bad)}
+.act{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--acc);border:1px solid var(--acc);color:#0A0E11;font-family:var(--ui);font-weight:700;
+  font-size:15px;padding:10px 20px;border-radius:8px;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--mute);border-color:var(--line2);font-weight:600}
+.btn.ghost:hover{color:var(--ink);border-color:var(--acc)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+.result{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:30px;margin:26px 0}
+.big{font-family:var(--mono);font-size:58px;color:var(--acc);line-height:1;font-weight:600}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:6px 0 3px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.trow{display:grid;grid-template-columns:1fr 62px;gap:12px;align-items:center;font-size:14.5px;margin-bottom:12px}
+.trow span{color:var(--mute)}
+.trow em{font-family:var(--mono);font-style:normal;color:var(--ink);font-size:13px;text-align:right}
+.rev{border-left:3px solid var(--bad);background:var(--panel2);border-radius:0 9px 9px 0;padding:14px 17px;margin-bottom:12px;font-size:15px}
+.rev .qq{color:var(--ink);font-weight:600;margin-bottom:6px}
+.rev .aa{color:var(--mute);font-size:14.5px}
+.rev .aa b{color:var(--good);font-weight:600}
+.hidden{display:none}
+@media(max-width:620px){.wrap{padding:0 16px 80px}.top{margin:0 -16px;padding:12px 16px}.pbar{margin:0 -16px}.qcard{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <div class="brand">BAIRD <span>Academy</span></div>
+  <div class="grow"></div>
+  <div class="score">Score <b id="sc">0</b> / <span id="st">0</span></div>
+  <button class="tb" id="restart">Restart</button>
+</div>
+<div class="pbar"><i id="pb"></i></div>
+
+<div id="intro">
+  <div class="eyebrow">Quiz 2 · matched to Lecture 2</div>
+  <h1>Examining the Joint</h1>
+  <p class="sub">Thirty questions on history, examination technique, measurement and the four working diagnoses.</p>
+  <hr class="rule">
+  <p style="color:var(--mute)">Thirty single-best-answer questions. You get the reasoning after each
+  answer, so treat a wrong one as the useful part. Answers are saved in this browser — close the tab
+  and you resume where you stopped.</p>
+  <div class="act">
+    <button class="btn" id="start">Start the quiz</button>
+    <button class="btn ghost" id="shuffle">Start shuffled</button>
+  </div>
+</div>
+
+<div id="run" class="hidden"></div>
+<div id="done" class="hidden"></div>
+
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="baird-tmd-quiz2";
+var Q=[{"t": "History", "q": "Which part of the pain history was described as the most useful discriminator between muscle and joint?", "o": ["Severity out of ten", "The timing — specifically what the day does to the pain", "Radiation to the neck", "Whether analgesics help"], "a": 1, "e": "Morning stiffness and headache easing through the day suggest nocturnal muscle activity. Pain worsening with chewing and through the day suggests joint loading or degenerative disease."}, {"t": "History", "q": "A patient sweeps several fingers over the cheek, temple and neck when describing their pain. What does this suggest?", "o": ["A localised joint symptom", "Diffuse muscular pain", "Trigeminal neuralgia", "A cracked tooth"], "a": 1, "e": "Body language is a clue, not a diagnosis. A patient pointing with one fingertip immediately anterior to the ear is more likely describing a local joint symptom."}, {"t": "History", "q": "Sharp pain when the posterior teeth meet firmly most likely indicates what?", "o": ["Compression of inflamed retrodiscal tissues", "Masseter trigger points", "An early closed lock", "Condylar hypermobility"], "a": 0, "e": "Firm posterior contact drives the condyle superiorly and posteriorly onto the richly innervated retrodiscal tissue. The disc itself is largely non-innervated."}, {"t": "History", "q": "When discussing trauma as a contributing factor, what did the course advise?", "o": ["State confidently that the trauma caused the TMD", "Explain trauma as one contributing factor rather than making a definite causal statement, particularly where medicolegal action may be contemplated", "Refuse to record any history of trauma", "Only record macrotrauma, never microtrauma"], "a": 1, "e": "Both macrotrauma — direct blows, whiplash — and microtrauma from sustained parafunction should be asked about, but causal statements in a multifactorial condition are hard to defend."}, {"t": "Examination technique", "q": "What are the three questions the examination should answer for every joint?", "o": ["Is it tender, does it make a sound, and is the range and path of movement normal", "Is it painful, is it swollen, and is it red", "Does it click, does it lock, and does it hurt at night", "Is there wear, is there fremitus, and is there mobility"], "a": 0, "e": "Record the findings separately for right and left. Everything else in the examination hangs off these three."}, {"t": "Examination technique", "q": "What palpation pressures were quoted for joint and muscle respectively?", "o": ["0.5 kg and 1 kg", "1 kg and 2 kg", "0.1 kg and 0.5 kg", "2 kg and 4 kg"], "a": 0, "e": "Approximately 0.5 kg for joint palpation and 1 kg for muscle palpation. Calibrate your finger against a scale, but still adapt to the patient — someone with acute tenderness may not tolerate the standard force."}, {"t": "Examination technique", "q": "Where should the finger sit when palpating the joint?", "o": ["Over the zygomatic arch", "Over the body of the masseter", "Just beneath the zygomatic buttress over the lateral pole of the condyle", "In the external auditory meatus as the routine first test"], "a": 2, "e": "Ask the patient to open and close to identify the moving condyle first. Intra-auricular palpation was described as an older supplementary technique, not the preferred routine test."}, {"t": "Examination technique", "q": "What single follow-up question converts a tender spot into a meaningful finding?", "o": ["How long has it been there?", "Is that the same pain you normally get?", "Does it hurt on the other side?", "Does it wake you at night?"], "a": 1, "e": "Tenderness on palpation is common and non-specific. Reproduction of the familiar pain is what makes the finding diagnostic."}, {"t": "Examination technique", "q": "In the loading test, a spatula pivot is placed on the right side. What happens?", "o": ["Both joints are loaded equally", "The right joint is unloaded and the left joint takes more load", "Both joints are unloaded", "The right joint takes more load and the left is unloaded"], "a": 1, "e": "The pivot separates or unloads the joint on the same side while increasing load on the opposite joint. Reduction of the familiar pain on one side with reproduction on the other supports an intracapsular source."}, {"t": "Disc displacement", "q": "Which of these is NOT one of the three broad indications for active treatment of a reducing disc displacement?", "o": ["Pain attributable to the displacement", "Frequent intermittent locking or a tendency towards closed lock", "Social embarrassment or meaningful effect on quality of life", "A painless click the patient had not noticed"], "a": 3, "e": "A painless click is a sign, not a disease. Explain, prevent and monitor; younger patients often adapt, particularly after a stressful period has passed."}, {"t": "Joint sounds", "q": "Which finding most suggests disc displacement with reduction?", "o": ["Coarse crepitation on opening", "Constant reciprocal clicking", "An intermittent single click", "Absence of any sound with restricted opening"], "a": 1, "e": "Constant reciprocal clicking — opening and closing — reflects recapture and re-displacement of the disc. Intermittent single clicking may reflect transient muscular pull instead."}, {"t": "Joint sounds", "q": "What does coarse grating or crepitation suggest?", "o": ["Degenerative joint disease", "Disc displacement with reduction", "Myofascial pain", "Condylar hypermobility"], "a": 0, "e": "Crepitation reflects loss or severe deformation of the disc with bone-to-bone loading, and is the sound of the destruction category."}, {"t": "Joint sounds", "q": "Which was NOT listed among the descriptors to record for a joint sound?", "o": ["Constant or intermittent", "Early, middle or late in the cycle", "The decibel level measured on a meter", "Painful or painless"], "a": 2, "e": "The descriptors were type, single or reciprocal, constant or intermittent, opening or closing or both, point in the cycle, side, painful or painless, and change in protrusion."}, {"t": "Disc displacement", "q": "A patient's reciprocal click stopped last week and they now open to about 22 mm with a hard end feel. What is the right timescale?", "o": ["Review in six weeks", "Urgent assessment and early referral within days, because a fresh closed lock has a better chance of conservative recapture", "Wait for the pain to settle before referring", "Immediate surgical referral"], "a": 1, "e": "Fresh cases can often be recaptured before the disc deforms. Weeks of continued loading reduce that chance. Untrained forceful manipulation should not be attempted."}, {"t": "Joint sounds", "q": "A patient tells you their long-standing click has stopped. Why is this not necessarily good news?", "o": ["It usually means the disc has healed", "Combined with restricted opening it suggests a closed lock, because the disc is no longer being recaptured", "It means the joint has become ankylosed", "It indicates successful adaptation in all cases"], "a": 1, "e": "Clicking joints are not locked, and locked joints do not click at that time. Patients should be told to report a sudden loss of clicking with restricted opening promptly."}, {"t": "Protrusive test", "q": "How is the protrusive test performed?", "o": ["The patient clenches on cotton rolls for thirty seconds", "The patient moves the incisors edge to edge, then opens and closes from that position", "The clinician applies passive overpressure at maximum opening", "The patient protrudes against resistance"], "a": 1, "e": "Protrusion brings the condyle forwards beneath the displaced disc, so subsequent movement occurs without recapture."}, {"t": "Protrusive test", "q": "The reciprocal click reliably disappears when opening from edge to edge. What does this support?", "o": ["Degenerative joint disease", "Anterior disc displacement with reduction", "A medial disc displacement", "Muscle guarding"], "a": 1, "e": "This is the signature finding. It is also the precondition for even considering an anterior repositioning appliance."}, {"t": "Protrusive test", "q": "The click persists or becomes louder in protrusion. What follows?", "o": ["The displacement may be medial, lateral or otherwise atypical, and an anterior repositioning appliance is unlikely to be appropriate", "The diagnosis is confirmed as anterior displacement", "The patient should be referred for immediate manipulation", "A stabilisation splint is contraindicated"], "a": 0, "e": "Building an appliance to a position that does not recapture the disc accepts all the risk with none of the mechanism."}, {"t": "Measurement", "q": "What lower reference ranges for maximum interincisal opening were quoted?", "o": ["Approximately 30 to 35 mm in women and 35 to 40 mm in men", "Approximately 20 mm in both sexes", "Approximately 45 to 50 mm in both sexes", "Approximately 40 to 45 mm in women and 50 mm in men"], "a": 0, "e": "Individual baseline and change over time matter more than the population figure. Record the number, not an impression."}, {"t": "Measurement", "q": "What change in maximum opening may be clinically meaningful when monitoring recovery?", "o": ["10 mm", "5 mm", "2 mm", "Only changes above 15 mm"], "a": 2, "e": "This is exactly why the measurement goes in the notes in millimetres rather than as 'seems better'."}, {"t": "Degenerative and hypermobility", "q": "When should a mouth prop be placed for a patient with a hypermobile condyle?", "o": ["A large prop after the patient has opened as wide as possible", "A suitably small prop inserted before the condyle reaches its extreme forward position", "Only if the patient reports pain", "Props should be avoided in hypermobility"], "a": 1, "e": "A large prop placed after excessive translation can trap the patient in an uncomfortable or unstable position. Size it small and place it early."}, {"t": "Measurement", "q": "What was quoted as a lower reference point for lateral excursion?", "o": ["2 mm", "8 mm", "15 mm", "20 mm"], "a": 1, "e": "Record right and left separately — asymmetry is informative in itself."}, {"t": "Measurement", "q": "Roughly what opening does an established closed lock typically permit?", "o": ["Below 10 mm", "Approximately 20 to 25 mm", "Approximately 35 mm", "Approximately 45 mm"], "a": 1, "e": "Rotation in the lower joint space is preserved, so the patient can open a limited distance, but the anteriorly displaced disc blocks normal translation."}, {"t": "Movement and end feel", "q": "Lasting deviation towards one side at maximum opening may accompany what?", "o": ["Unilateral disc displacement without reduction", "Bilateral myofascial pain", "Condylar hypermobility", "Normal function"], "a": 0, "e": "Transient deviation returns towards the midline as opening continues and is more typical of unilateral displacement with reduction. Bilateral disorders may produce little visible deviation."}, {"t": "Movement and end feel", "q": "A soft, resistant end feel that allows slightly more passive opening suggests what?", "o": ["A non-reducing disc", "Muscle guarding or spasm", "Ankylosis", "A condylar fracture"], "a": 1, "e": "A hard, blocked end feel with no additional passive movement suggests a physical obstruction such as a non-reducing disc."}, {"t": "Red flags", "q": "Which pattern should prompt urgent investigation rather than a TMD diagnosis?", "o": ["A long-standing painless reciprocal click", "Morning stiffness easing through the day", "Progressive unexplained trismus with cervical lymphadenopathy and no dental cause", "Bilateral masseter tenderness after a long appointment"], "a": 2, "e": "The course described a patient whose only initial symptom was progressive restriction below 20 mm; urgent referral identified a tumour arising in the maxillary sinus and extending into the pterygoid region."}, {"t": "Red flags", "q": "Trismus follows an inferior alveolar nerve block. What determines whether it remains benign?", "o": ["Whether the patient is under 40", "Whether it improves as expected — failure to improve changes the risk assessment", "Whether the block was on the left or right", "Whether a vasoconstrictor was used"], "a": 1, "e": "A straightforward muscular cause is common after a block or a prolonged procedure, but the expected trajectory is recovery. Persistence is what changes the picture."}, {"t": "Diagnoses", "q": "Which muscle refers pain to the anterior teeth and temple?", "o": ["Anterior temporalis", "Masseter", "Posterior belly of digastric", "Medial pterygoid"], "a": 0, "e": "Posterior temporalis refers to the posterior maxillary teeth and scalp; masseter refers to the posterior teeth, ear and infraorbital region; deeper muscles refer to the preauricular region or throat."}, {"t": "Diagnoses", "q": "A patient reports that all the upper back teeth hurt. What should this prompt?", "o": ["Immediate extraction of the most tender tooth", "Consideration of a non-odontogenic source, with pulpal and dental findings confirmed before irreversible treatment", "A course of antibiotics", "Occlusal equilibration"], "a": 1, "e": "Palpate the suspected muscle and ask whether that reproduces the familiar pain. Myofascial referral is a common reason for irreversible treatment on a healthy tooth."}, {"t": "Diagnoses", "q": "How does dislocation differ from disc displacement?", "o": ["Dislocation involves the condyle passing anterior to the articular eminence and being unable to return, leaving the patient unable to close", "Dislocation always involves crepitation", "Dislocation is a synonym for closed lock", "Dislocation refers to the disc leaving the joint space"], "a": 0, "e": "Disc displacement concerns the position of the disc relative to a condyle that remains within the joint. Reduction of a dislocation involves fatiguing the elevators with spatulas, then guiding the mandible downwards and backwards."}];
+var order=Q.map(function(_,i){return i}), idx=0, ans={}, started=false;
+
+try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");
+  if(s.ans){ans=s.ans} if(typeof s.idx==="number"){idx=s.idx}
+  if(s.order&&s.order.length===Q.length){order=s.order}
+  if(s.started){started=true}
+}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ans:ans,idx:idx,order:order,started:started}))}catch(e){}}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+document.getElementById("st").textContent=Q.length;
+
+function scored(){var n=0;for(var k in ans){if(ans[k]===Q[k].a)n++}return n}
+function paintTop(){
+  document.getElementById("sc").textContent=scored();
+  document.getElementById("pb").style.width=(Object.keys(ans).length/Q.length*100)+"%";
+}
+
+function render(){
+  paintTop();
+  if(idx>=Q.length){return finish()}
+  var qi=order[idx], q=Q[qi], picked=ans[qi];
+  var h='<div class="qcard"><div class="qmeta"><div class="qnum">Question '+(idx+1)+' of '+Q.length+'</div>'+
+        '<div class="topic">'+esc(q.t)+'</div></div>'+
+        '<div class="qtext">'+esc(q.q)+'</div>';
+  q.o.forEach(function(o,i){
+    var cls="opt", dis="";
+    if(picked!==undefined){
+      dis=" disabled";
+      if(i===q.a)cls+=" right";
+      else if(i===picked)cls+=" wrong";
+      else cls+=" dim";
+    }
+    h+='<button class="'+cls+'" data-i="'+i+'"'+dis+'><kbd>'+"ABCDE"[i]+'</kbd><span>'+esc(o)+'</span></button>';
+  });
+  var ok=picked===q.a;
+  h+='<div class="expl'+(picked!==undefined?" show":"")+'">'+
+     (picked!==undefined?'<b class="v '+(ok?"ok":"no")+'">'+(ok?"Correct.":"Not this one — the answer is "+"ABCDE"[q.a]+".")+'</b>':'')+
+     esc(q.e)+'</div>';
+  h+='<div class="act">'+
+     '<button class="btn ghost" id="bk"'+(idx===0?" disabled":"")+'>← Back</button>'+
+     '<button class="btn" id="fw"'+(picked===undefined?" disabled":"")+'>'+(idx===Q.length-1?"See results":"Next →")+'</button>'+
+     '</div></div>';
+  var run=document.getElementById("run");
+  run.innerHTML=h;
+  run.querySelectorAll(".opt").forEach(function(b){
+    b.onclick=function(){ans[qi]=+b.dataset.i;save();render()};
+  });
+  document.getElementById("bk").onclick=function(){if(idx>0){idx--;save();render()}};
+  document.getElementById("fw").onclick=function(){idx++;save();render()};
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function finish(){
+  document.getElementById("run").classList.add("hidden");
+  var d=document.getElementById("done"); d.classList.remove("hidden");
+  var n=scored(), pct=Math.round(n/Q.length*100);
+  var by={};
+  Q.forEach(function(q,i){
+    by[q.t]=by[q.t]||{n:0,c:0};
+    by[q.t].n++; if(ans[i]===q.a)by[q.t].c++;
+  });
+  var verdict = pct>=85?"Strong. You could sit this content in a viva.":
+                pct>=70?"Solid working knowledge — tidy up the misses below.":
+                pct>=50?"The framework is there; the detail needs another pass through the lecture.":
+                "Worth rewatching the lecture before the next attempt.";
+  var h='<h1 style="margin-top:40px">Results</h1>'+
+    '<div class="result"><div class="big">'+pct+'%</div>'+
+    '<p style="color:var(--mute);margin:8px 0 22px">'+n+' of '+Q.length+' correct. '+verdict+'</p>';
+  Object.keys(by).forEach(function(t){
+    var b=by[t], p=Math.round(b.c/b.n*100);
+    h+='<div class="trow"><div><span>'+esc(t)+'</span><div class="bar"><i style="width:'+p+'%"></i></div></div>'+
+       '<em>'+b.c+'/'+b.n+'</em></div>';
+  });
+  h+='</div>';
+  var wrong=Q.map(function(q,i){return {q:q,i:i}}).filter(function(x){return ans[x.i]!==x.q.a});
+  if(wrong.length){
+    h+='<h1 style="font-size:30px;margin:36px 0 6px">What to revisit</h1><p class="sub">'+wrong.length+' question'+(wrong.length>1?"s":"")+' to look at again.</p>';
+    wrong.forEach(function(x){
+      h+='<div class="rev"><div class="qq">'+esc(x.q.q)+'</div>'+
+         '<div class="aa">Correct answer: <b>'+esc(x.q.o[x.q.a])+'</b><br>'+esc(x.q.e)+'</div></div>';
+    });
+  }
+  h+='<div class="act" style="margin:28px 0 0">'+
+     '<button class="btn" id="again">Retake from the start</button>'+
+     (wrong.length?'<button class="btn ghost" id="justwrong">Retry only the '+wrong.length+' I missed</button>':'')+
+     '<button class="btn ghost" id="review">Step back through answers</button></div>';
+  d.innerHTML=h;
+  document.getElementById("again").onclick=function(){reset(false)};
+  document.getElementById("review").onclick=function(){idx=0;d.classList.add("hidden");document.getElementById("run").classList.remove("hidden");render()};
+  var jw=document.getElementById("justwrong");
+  if(jw)jw.onclick=function(){
+    order=wrong.map(function(x){return x.i});
+    wrong.forEach(function(x){delete ans[x.i]});
+    // temporarily run only the missed set
+    var full=Q.length;
+    idx=0; save();
+    d.classList.add("hidden"); document.getElementById("run").classList.remove("hidden");
+    renderSubset(order, full);
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+  paintTop(); save();
+}
+
+/* subset runner for "retry only missed" */
+function renderSubset(sub,total){
+  var pos=0;
+  function draw(){
+    if(pos>=sub.length){order=Q.map(function(_,i){return i});idx=Q.length;save();
+      document.getElementById("run").classList.add("hidden");finish();return}
+    var qi=sub[pos], q=Q[qi], picked=ans[qi];
+    var h='<div class="qcard"><div class="qmeta"><div class="qnum">Retry '+(pos+1)+' of '+sub.length+'</div>'+
+          '<div class="topic">'+esc(q.t)+'</div></div><div class="qtext">'+esc(q.q)+'</div>';
+    q.o.forEach(function(o,i){
+      var cls="opt",dis="";
+      if(picked!==undefined){dis=" disabled";if(i===q.a)cls+=" right";else if(i===picked)cls+=" wrong";else cls+=" dim"}
+      h+='<button class="'+cls+'" data-i="'+i+'"'+dis+'><kbd>'+"ABCDE"[i]+'</kbd><span>'+esc(o)+'</span></button>';
+    });
+    var ok=picked===q.a;
+    h+='<div class="expl'+(picked!==undefined?" show":"")+'">'+
+       (picked!==undefined?'<b class="v '+(ok?"ok":"no")+'">'+(ok?"Correct.":"Still not it — the answer is "+"ABCDE"[q.a]+".")+'</b>':'')+
+       esc(q.e)+'</div><div class="act"><button class="btn" id="fw2"'+(picked===undefined?" disabled":"")+'>'+
+       (pos===sub.length-1?"Finish retry":"Next →")+'</button></div></div>';
+    var run=document.getElementById("run"); run.innerHTML=h;
+    run.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ans[qi]=+b.dataset.i;save();paintTop();draw()}});
+    document.getElementById("fw2").onclick=function(){pos++;draw()};
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  draw();
+}
+
+function reset(shuf){
+  ans={};idx=0;started=true;
+  order=Q.map(function(_,i){return i});
+  if(shuf){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}
+  save();
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("done").classList.add("hidden");
+  document.getElementById("run").classList.remove("hidden");
+  render();
+}
+document.getElementById("start").onclick=function(){reset(false)};
+document.getElementById("shuffle").onclick=function(){reset(true)};
+document.getElementById("restart").onclick=function(){if(confirm("Clear your answers and start again?"))reset(false)};
+
+document.addEventListener("keydown",function(e){
+  if(document.getElementById("run").classList.contains("hidden"))return;
+  var k=e.key.toUpperCase(), i="ABCDE".indexOf(k);
+  if(i>-1){var b=document.querySelectorAll(".opt")[i]; if(b&&!b.disabled)b.click()}
+  if(e.key==="Enter"||e.key==="ArrowRight"){var f=document.getElementById("fw")||document.getElementById("fw2"); if(f&&!f.disabled)f.click()}
+  if(e.key==="ArrowLeft"){var bk=document.getElementById("bk"); if(bk&&!bk.disabled)bk.click()}
+});
+
+/* resume */
+if(started){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("run").classList.remove("hidden");
+  render();
+}else{paintTop()}
+})();
+</script>
+</body>
+</html>

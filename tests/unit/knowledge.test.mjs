@@ -21,8 +21,8 @@ test("discovers and validates every current lecture and quiz", async () => {
   const result = await buildKnowledgeRecords(root);
   assert.equal(result.courseCount, COURSE_MATERIAL_COUNT);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.records.filter((record) => record.type === "Lecture").length, 41);
-  assert.equal(result.records.filter((record) => record.type === "Quiz").length, 38);
+  assert.equal(result.records.filter((record) => record.type === "Lecture").length, 44);
+  assert.equal(result.records.filter((record) => record.type === "Quiz").length, 41);
 });
 
 test("extracts visible lectures, alternate quiz arrays, and iframe quiz banks", async () => {

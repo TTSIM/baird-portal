@@ -4,7 +4,7 @@ import path from "node:path";
 import { parse } from "acorn";
 import { load } from "cheerio";
 
-export const COURSE_MATERIAL_COUNT = 79;
+export const COURSE_MATERIAL_COUNT = 85;
 export const MANAGED_BY = "ask_dr_hassan";
 export const SUPPORTED_ADDITIONAL_EXTENSIONS = new Set([
   ".pdf", ".doc", ".docx", ".pptx", ".html", ".md", ".txt"

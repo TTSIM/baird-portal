@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Managing Force — BAIRD Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E11;--panel:#131A20;--panel2:#182128;--line:#233039;--line2:#2E3E49;
+  --ink:#E6EDF2;--mute:#8DA2B0;--dim:#61717D;--acc:#E08080;
+  --good:#63C08A;--bad:#E0706E;--warn:#E0B050;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --ui:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1000px 560px at 82% -10%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 62%)}
+.wrap{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:0 22px 90px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(10,14,17,.9);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);margin:0 -22px 0;padding:13px 22px;display:flex;align-items:center;gap:13px}
+.brand{font-family:var(--display);font-size:18px}
+.brand span{color:var(--acc)}
+.grow{flex:1}
+.score{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
+.score b{color:var(--acc);font-weight:600}
+.tb{background:transparent;border:1px solid var(--line2);color:var(--mute);font-family:var(--ui);font-weight:600;
+  font-size:13px;border-radius:5px;padding:6px 11px;cursor:pointer}
+.tb:hover{color:var(--ink);border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pbar{height:2px;background:var(--line);margin:0 -22px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+
+h1{font-family:var(--display);font-weight:600;font-size:clamp(31px,5vw,50px);line-height:1.06;margin:46px 0 14px}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 26px}
+.eyebrow{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.12em;margin-bottom:10px}
+p{max-width:70ch}
+.rule{height:1px;background:linear-gradient(90deg,var(--acc),transparent);border:0;margin:24px 0}
+
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 26px 22px;margin:22px 0}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.topic{font-family:var(--mono);font-size:10.5px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:3px;padding:3px 8px}
+.qtext{font-size:19px;line-height:1.45;margin:0 0 18px;max-width:64ch}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--panel2);
+  border:1px solid var(--line);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.4;
+  padding:12px 15px;border-radius:8px;margin-bottom:9px;cursor:pointer;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt kbd{font-family:var(--mono);font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:4px;
+  padding:1px 6px;flex:none;margin-top:2px;background:transparent}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 13%,var(--panel2))}
+.opt.right kbd{color:var(--good);border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--panel2))}
+.opt.wrong kbd{color:var(--bad);border-color:var(--bad)}
+.opt.dim{opacity:.5}
+.expl{display:none;margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+.expl.show{display:block}
+.expl b.v{display:block;font-family:var(--ui);font-size:15px;margin-bottom:5px}
+.expl b.v.ok{color:var(--good)}
+.expl b.v.no{color:var(--bad)}
+.act{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--acc);border:1px solid var(--acc);color:#0A0E11;font-family:var(--ui);font-weight:700;
+  font-size:15px;padding:10px 20px;border-radius:8px;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--mute);border-color:var(--line2);font-weight:600}
+.btn.ghost:hover{color:var(--ink);border-color:var(--acc)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+.result{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:30px;margin:26px 0}
+.big{font-family:var(--mono);font-size:58px;color:var(--acc);line-height:1;font-weight:600}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:6px 0 3px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.trow{display:grid;grid-template-columns:1fr 62px;gap:12px;align-items:center;font-size:14.5px;margin-bottom:12px}
+.trow span{color:var(--mute)}
+.trow em{font-family:var(--mono);font-style:normal;color:var(--ink);font-size:13px;text-align:right}
+.rev{border-left:3px solid var(--bad);background:var(--panel2);border-radius:0 9px 9px 0;padding:14px 17px;margin-bottom:12px;font-size:15px}
+.rev .qq{color:var(--ink);font-weight:600;margin-bottom:6px}
+.rev .aa{color:var(--mute);font-size:14.5px}
+.rev .aa b{color:var(--good);font-weight:600}
+.hidden{display:none}
+@media(max-width:620px){.wrap{padding:0 16px 80px}.top{margin:0 -16px;padding:12px 16px}.pbar{margin:0 -16px}.qcard{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <div class="brand">BAIRD <span>Academy</span></div>
+  <div class="grow"></div>
+  <div class="score">Score <b id="sc">0</b> / <span id="st">0</span></div>
+  <button class="tb" id="restart">Restart</button>
+</div>
+<div class="pbar"><i id="pb"></i></div>
+
+<div id="intro">
+  <div class="eyebrow">Quiz 3 · matched to Lecture 3</div>
+  <h1>Managing Force</h1>
+  <p class="sub">Thirty questions on self-management, splints, physiotherapy, implant occlusion and records.</p>
+  <hr class="rule">
+  <p style="color:var(--mute)">Thirty single-best-answer questions. You get the reasoning after each
+  answer, so treat a wrong one as the useful part. Answers are saved in this browser — close the tab
+  and you resume where you stopped.</p>
+  <div class="act">
+    <button class="btn" id="start">Start the quiz</button>
+    <button class="btn ghost" id="shuffle">Start shuffled</button>
+  </div>
+</div>
+
+<div id="run" class="hidden"></div>
+<div id="done" class="hidden"></div>
+
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="baird-tmd-quiz3";
+var Q=[{"t": "Conservative care", "q": "What are the three Ss of dietary advice?", "o": ["Soft, small pieces, slow chewing", "Sugar-free, salt-free, spice-free", "Soup, salad, smoothies", "Short meals, sitting upright, sipping water"], "a": 0, "e": "Examples included eggs, pasta, fish, mince and soup. The diet must remain nutritionally adequate and should not continue longer than needed — it is a treatment with a stop date."}, {"t": "Conservative care", "q": "What is the teaching phrase for the resting position of the jaw?", "o": ["Teeth together, lips apart", "Lips together, teeth apart", "Tongue back, jaw forward", "Jaw relaxed, teeth touching lightly"], "a": 1, "e": "The tongue can sit between the arches as a natural protective barrier when the mandible is at rest."}, {"t": "Conservative care", "q": "Why should patients not be told to copy jaw exercises found online?", "o": ["Online videos are always poor quality", "Exercises must be specific to the diagnosis; forceful jaw exercises can aggravate an acute internal derangement", "It breaches copyright", "Patients cannot follow video instructions"], "a": 1, "e": "The course recommended diagnosis-specific jaw-exercise videos produced by Newcastle University and associated TMD clinicians."}, {"t": "Conservative care", "q": "A patient with myofascial pain has a history of peptic ulcer disease. What follows?", "o": ["Prescribe ibuprofen with food", "Avoid ibuprofen unless medically advised otherwise, and consider topical preparations and non-pharmacological measures", "Prescribe a higher dose for a shorter period", "No analgesia is appropriate in TMD"], "a": 1, "e": "This is Case One from the weekend. Contraindications to systemic NSAIDs include peptic ulcer disease, asthma, renal disease and drug interactions — and taking the drug with food does not remove them."}, {"t": "Conservative care", "q": "What is the main function of diagnosis-specific written information?", "o": ["To satisfy insurers", "To reduce misunderstanding and to record that the advice was actually given", "To replace the consultation", "To advertise the practice"], "a": 1, "e": "Separate leaflets can cover myofascial pain, reducing disc displacement, closed lock and degenerative disease. The record function is the one that matters if something goes wrong later."}, {"t": "Splint principles", "q": "What can a splint realistically achieve?", "o": ["Cure centrally regulated bruxism", "Protect teeth and implants, redistribute load, reduce muscle activity, and provide a reversible test of an occlusal hypothesis", "Permanently reposition the disc in all cases", "Replace an airway assessment"], "a": 1, "e": "Splints do not cure a centrally regulated behaviour. Patient expectations must be managed explicitly: improvement is possible, cure cannot be promised."}, {"t": "Splint principles", "q": "Why were soft bite guards not recommended as the definitive appliance for an active bruxer?", "o": ["They are too expensive", "They may encourage chewing in a determined bruxer and can be rapidly perforated", "They cannot be made full coverage", "They cause allergic reactions"], "a": 1, "e": "They may still have limited indications, but not where implants or restorations are at risk."}, {"t": "Splint principles", "q": "Which feature is required of a stabilisation appliance?", "o": ["Partial coverage of the posterior teeth only", "Anterior guidance that promptly discludes the posterior teeth", "Heavy posterior contact in excursions", "A soft resilient occlusal surface"], "a": 1, "e": "The full specification: full-arch coverage, stable retention, even bilateral contacts in the chosen position, a smooth occlusal surface, prompt posterior disclusion, canine guidance where possible, and no working-side or non-working-side interference."}, {"t": "Occlusion and implants", "q": "Approximately how much relief between an implant-supported crown and an opposing natural tooth was quoted on the course?", "o": ["Approximately 3 microns", "Approximately 30 microns", "Approximately 300 microns", "No relief — the implant crown should contact firmly"], "a": 1, "e": "Roughly 30 microns, to account for physiological movement of the natural tooth under load. It was presented as a course principle rather than a universal number for every situation."}, {"t": "Splint principles", "q": "On an upper stabilisation appliance, what form does the anterior ramp take?", "o": ["Convex palatally", "Concave palatally", "Flat and parallel to the occlusal plane", "Stepped"], "a": 1, "e": "On a lower appliance the labial or incisal guidance surface follows a convex form. Inadequate technician instructions create a ramp that is difficult to balance."}, {"t": "Occlusion and implants", "q": "A finger is placed on the palatal surface of an upper central incisor while the patient taps the posterior teeth together. Palpable movement suggests what?", "o": ["Normal freedom in centric", "Fremitus or anterior loading — closure force is being deflected onto the anterior teeth", "A healthy periodontium", "Disc displacement with reduction"], "a": 1, "e": "Lack of freedom in centric directs closing force against the anterior teeth. Confirm and map the contacts with proper occlusal records before deciding anything."}, {"t": "Centric relation", "q": "How was centric relation described?", "o": ["The position of maximum intercuspation", "A reproducible jaw relationship independent of tooth contact", "The most retruded position the patient can achieve voluntarily", "The position of the mandible at rest"], "a": 1, "e": "It is useful when maximum intercuspation has been lost or deliberately changed — complete dentures, severe wear, full-mouth reorganisation, splint construction, and diagnostic mounting."}, {"t": "Centric relation", "q": "What analogy did the lecturer use for centric relation?", "o": ["A spare tyre — valuable when the original reference is unavailable, not automatically preferable", "A compass — always the true north of occlusion", "A safety net — used only when things go wrong", "A blueprint — the plan every occlusion should follow"], "a": 0, "e": "For a dentate patient, proprioception guides the mandible back to maximum intercuspation. Centric relation should not replace a stable, reproducible intercuspal position without an indication."}, {"t": "Centric relation", "q": "What was the minimum acceptable simplification where a clinician cannot yet record centric relation reliably?", "o": ["A soft vacuum-formed guard", "A hard full-coverage splint in the intercuspal position with properly adjusted anterior or canine guidance and posterior disclusion", "A partial-coverage anterior device", "No appliance at all"], "a": 1, "e": "The course nevertheless encouraged clinicians to learn the full technique. This is a floor, not a destination."}, {"t": "Splint as a test", "q": "A symptomatic patient has an interference on a sound tooth. What is the correct first step?", "o": ["Adjust the interference and review", "Manage the TMD conservatively, then use a reversible balanced splint if an occlusal contribution is still suspected", "Refer for arthrocentesis", "Take a CBCT of both condyles"], "a": 1, "e": "An interference can be a contributing factor, an incidental adapted feature, or the result of an altered condylar position. Grinding an effect may create permanent damage."}, {"t": "Splint as a test", "q": "After a therapeutic period on a stabilisation splint, the patient is weaned and improvement persists. What follows?", "o": ["Irreversible occlusal adjustment is unnecessary", "Proceed with equilibration to consolidate the result", "Provide a second splint immediately", "Refer for surgery"], "a": 0, "e": "If the familiar symptoms reliably recur only after returning to the original contacts, the occlusion may be contributing — and even then, any proposed adjustment is simulated on mounted casts first."}, {"t": "Splint as a test", "q": "What was the outcome of the disciplinary case described?", "o": ["A dentist irreversibly adjusted multiple sound teeth for myofascial symptoms; symptoms persisted and stable intercuspation was lost", "A dentist failed to provide a splint and the patient developed a closed lock", "A dentist injected corticosteroid without consent", "A dentist missed a maxillary sinus tumour"], "a": 0, "e": "The case was used to show why routine occlusal adjustment is not an accepted treatment for TMD."}, {"t": "Repositioning splints", "q": "An ARPS should only be considered when which finding is present?", "o": ["Crepitation on both sides", "The click reliably disappears in the proposed edge-to-edge position", "Opening below 20 mm", "A confirmed diagnosis of degenerative joint disease"], "a": 1, "e": "All four conditions must apply: a reducing anterior displacement, reliable disappearance of the click in the proposed position, a justification for active treatment, and a patient who understands the risks and can comply with close review."}, {"t": "Repositioning splints", "q": "How does an ARPS differ from a Michigan splint in occlusal surface design?", "o": ["It is smooth and functional", "It is indented, so every tooth is supported in the therapeutic position", "It has no occlusal coverage", "It has posterior contact only"], "a": 1, "e": "The bite is recorded in the minimum forward position that eliminates the click, often near edge to edge, and every erupted tooth that could move is covered."}, {"t": "Occlusion and implants", "q": "Which articulating paper thickness was recommended for precise occlusal mapping, and what does shimstock add?", "o": ["About 200 microns; shimstock shows the direction of contact", "About 40 microns or less; shimstock confirms whether a contact holds but not its direction", "About 100 microns; shimstock replaces the paper entirely", "Thickness does not matter"], "a": 1, "e": "Thick paper marks teeth that are not really in contact. Shimstock at about 8 microns gives an objective hold-or-not-hold per tooth, but says nothing about direction."}, {"t": "Repositioning splints", "q": "Which is a recognised risk of anterior repositioning therapy?", "o": ["Posterior open bite", "Pulpal necrosis", "Caries of the covered teeth only", "Permanent condylar dislocation"], "a": 0, "e": "The listed risks were unwanted tooth movement, over-eruption, posterior open bite and condylar remodelling — which is why shimstock charting and two-weekly review exist."}, {"t": "Repositioning splints", "q": "Approximately how thick is shimstock foil?", "o": ["8 microns", "40 microns", "100 microns", "2 microns"], "a": 0, "e": "Shimstock confirms whether a contact holds, but does not show its direction. Thin articulating paper of about 40 microns or less was recommended for mapping contacts."}, {"t": "Imaging and records", "q": "Which of these belongs in a useful referral for a myogenous TMD?", "o": ["The phrase 'TMJ problem — grateful for your opinion'", "The working diagnosis and the exact tender sites, such as right masseter origin and anterior temporalis fibres, plus measured opening and what has already been tried", "A request for a panoramic radiograph", "Only the patient's own description"], "a": 1, "e": "A referral should state the provisional diagnosis, onset and trajectory, measured opening and excursions, sounds and locking, tenderness sites, relevant history, conservative measures tried, and what is being requested. Muscle goes to a TMD-trained physiotherapist, not a surgeon."}, {"t": "Physiotherapy", "q": "How was physiotherapy positioned in the management of myogenous TMD?", "o": ["As a last resort after splint therapy fails", "As a principal treatment, and an early conservative option for a fresh closed lock", "As useful only for neck pain", "As equivalent to botulinum toxin"], "a": 1, "e": "The physiotherapist or chiropractor should have specific experience in TMD and orofacial muscles — general musculoskeletal experience is not the same thing."}, {"t": "Physiotherapy", "q": "Why should patients be warned that physiotherapy may initially increase soreness?", "o": ["To lower expectations generally", "Because manual therapy and physical modalities increase local circulation and load previously guarded tissue, and patients otherwise assume treatment has failed", "Because the physiotherapist may be inexperienced", "Because it indicates the wrong diagnosis"], "a": 1, "e": "Without the warning, patients stop after the second session. Early treatment, before symptoms become chronic at around three months, was said to give a better prognosis."}, {"t": "Physiotherapy", "q": "In a markedly guarded myofascial patient, what should precede splint construction?", "o": ["Occlusal equilibration", "Physiotherapy or short-term deprogramming, because obtaining centric relation may otherwise be difficult", "Arthrocentesis", "A CBCT"], "a": 1, "e": "Once the muscles settle, a stabilisation appliance can maintain the improvement and protect the dentition."}, {"t": "Adjuncts", "q": "What was the course position on botulinum toxin for bruxism?", "o": ["First-line treatment for all bruxers", "Not routine first-line management; potential selected indications include dystonia and severe hypertrophic masseter", "Contraindicated in all circumstances", "Equivalent to a stabilisation splint"], "a": 1, "e": "Concerns raised were limited evidence of durable benefit for centrally driven bruxism, transient facial weakness, the need for repeat treatment, animal evidence of possible changes in adjacent bone, and the difficulty of justifying it before reversible alternatives."}, {"t": "Adjuncts", "q": "What does arthrocentesis involve, and what limits its durability?", "o": ["Lavage of the upper joint space; symptoms can recur because the underlying mechanical loading remains", "Open surgical removal of the disc; it is usually definitive", "Injection of corticosteroid as first-line care", "Replacement of the condyle"], "a": 0, "e": "Sodium hyaluronate may be added for lubrication. Load management or a splint may still be required afterwards because the lavage treats the inflammation, not the reason for it."}, {"t": "Imaging and records", "q": "Which imaging shows the position of the articular disc?", "o": ["Panoramic radiography", "CBCT", "MRI, with closed- and open-mouth images", "Periapical radiography"], "a": 2, "e": "Panoramic radiography and CBCT do not demonstrate the disc. They may be justified where bony degenerative change, osteophytes, fracture or another osseous abnormality is suspected — and the indication must be documented."}, {"t": "Imaging and records", "q": "Which item belongs in the baseline record before implant or complex restorative treatment?", "o": ["The reason for previous tooth loss or restoration failure", "The patient's blood group", "The shade of the opposing teeth only", "The brand of the previous toothpaste"], "a": 0, "e": "The full record includes awareness of clenching and grinding, objective parafunctional signs, joint and muscle tenderness, joint sounds, opening and excursions, pre-existing contacts and interferences, fremitus, mobility and wear, sleep apnoea screening where a splint is contemplated, and the preventive advice and consent discussion."}];
+var order=Q.map(function(_,i){return i}), idx=0, ans={}, started=false;
+
+try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");
+  if(s.ans){ans=s.ans} if(typeof s.idx==="number"){idx=s.idx}
+  if(s.order&&s.order.length===Q.length){order=s.order}
+  if(s.started){started=true}
+}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ans:ans,idx:idx,order:order,started:started}))}catch(e){}}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+document.getElementById("st").textContent=Q.length;
+
+function scored(){var n=0;for(var k in ans){if(ans[k]===Q[k].a)n++}return n}
+function paintTop(){
+  document.getElementById("sc").textContent=scored();
+  document.getElementById("pb").style.width=(Object.keys(ans).length/Q.length*100)+"%";
+}
+
+function render(){
+  paintTop();
+  if(idx>=Q.length){return finish()}
+  var qi=order[idx], q=Q[qi], picked=ans[qi];
+  var h='<div class="qcard"><div class="qmeta"><div class="qnum">Question '+(idx+1)+' of '+Q.length+'</div>'+
+        '<div class="topic">'+esc(q.t)+'</div></div>'+
+        '<div class="qtext">'+esc(q.q)+'</div>';
+  q.o.forEach(function(o,i){
+    var cls="opt", dis="";
+    if(picked!==undefined){
+      dis=" disabled";
+      if(i===q.a)cls+=" right";
+      else if(i===picked)cls+=" wrong";
+      else cls+=" dim";
+    }
+    h+='<button class="'+cls+'" data-i="'+i+'"'+dis+'><kbd>'+"ABCDE"[i]+'</kbd><span>'+esc(o)+'</span></button>';
+  });
+  var ok=picked===q.a;
+  h+='<div class="expl'+(picked!==undefined?" show":"")+'">'+
+     (picked!==undefined?'<b class="v '+(ok?"ok":"no")+'">'+(ok?"Correct.":"Not this one — the answer is "+"ABCDE"[q.a]+".")+'</b>':'')+
+     esc(q.e)+'</div>';
+  h+='<div class="act">'+
+     '<button class="btn ghost" id="bk"'+(idx===0?" disabled":"")+'>← Back</button>'+
+     '<button class="btn" id="fw"'+(picked===undefined?" disabled":"")+'>'+(idx===Q.length-1?"See results":"Next →")+'</button>'+
+     '</div></div>';
+  var run=document.getElementById("run");
+  run.innerHTML=h;
+  run.querySelectorAll(".opt").forEach(function(b){
+    b.onclick=function(){ans[qi]=+b.dataset.i;save();render()};
+  });
+  document.getElementById("bk").onclick=function(){if(idx>0){idx--;save();render()}};
+  document.getElementById("fw").onclick=function(){idx++;save();render()};
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function finish(){
+  document.getElementById("run").classList.add("hidden");
+  var d=document.getElementById("done"); d.classList.remove("hidden");
+  var n=scored(), pct=Math.round(n/Q.length*100);
+  var by={};
+  Q.forEach(function(q,i){
+    by[q.t]=by[q.t]||{n:0,c:0};
+    by[q.t].n++; if(ans[i]===q.a)by[q.t].c++;
+  });
+  var verdict = pct>=85?"Strong. You could sit this content in a viva.":
+                pct>=70?"Solid working knowledge — tidy up the misses below.":
+                pct>=50?"The framework is there; the detail needs another pass through the lecture.":
+                "Worth rewatching the lecture before the next attempt.";
+  var h='<h1 style="margin-top:40px">Results</h1>'+
+    '<div class="result"><div class="big">'+pct+'%</div>'+
+    '<p style="color:var(--mute);margin:8px 0 22px">'+n+' of '+Q.length+' correct. '+verdict+'</p>';
+  Object.keys(by).forEach(function(t){
+    var b=by[t], p=Math.round(b.c/b.n*100);
+    h+='<div class="trow"><div><span>'+esc(t)+'</span><div class="bar"><i style="width:'+p+'%"></i></div></div>'+
+       '<em>'+b.c+'/'+b.n+'</em></div>';
+  });
+  h+='</div>';
+  var wrong=Q.map(function(q,i){return {q:q,i:i}}).filter(function(x){return ans[x.i]!==x.q.a});
+  if(wrong.length){
+    h+='<h1 style="font-size:30px;margin:36px 0 6px">What to revisit</h1><p class="sub">'+wrong.length+' question'+(wrong.length>1?"s":"")+' to look at again.</p>';
+    wrong.forEach(function(x){
+      h+='<div class="rev"><div class="qq">'+esc(x.q.q)+'</div>'+
+         '<div class="aa">Correct answer: <b>'+esc(x.q.o[x.q.a])+'</b><br>'+esc(x.q.e)+'</div></div>';
+    });
+  }
+  h+='<div class="act" style="margin:28px 0 0">'+
+     '<button class="btn" id="again">Retake from the start</button>'+
+     (wrong.length?'<button class="btn ghost" id="justwrong">Retry only the '+wrong.length+' I missed</button>':'')+
+     '<button class="btn ghost" id="review">Step back through answers</button></div>';
+  d.innerHTML=h;
+  document.getElementById("again").onclick=function(){reset(false)};
+  document.getElementById("review").onclick=function(){idx=0;d.classList.add("hidden");document.getElementById("run").classList.remove("hidden");render()};
+  var jw=document.getElementById("justwrong");
+  if(jw)jw.onclick=function(){
+    order=wrong.map(function(x){return x.i});
+    wrong.forEach(function(x){delete ans[x.i]});
+    // temporarily run only the missed set
+    var full=Q.length;
+    idx=0; save();
+    d.classList.add("hidden"); document.getElementById("run").classList.remove("hidden");
+    renderSubset(order, full);
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+  paintTop(); save();
+}
+
+/* subset runner for "retry only missed" */
+function renderSubset(sub,total){
+  var pos=0;
+  function draw(){
+    if(pos>=sub.length){order=Q.map(function(_,i){return i});idx=Q.length;save();
+      document.getElementById("run").classList.add("hidden");finish();return}
+    var qi=sub[pos], q=Q[qi], picked=ans[qi];
+    var h='<div class="qcard"><div class="qmeta"><div class="qnum">Retry '+(pos+1)+' of '+sub.length+'</div>'+
+          '<div class="topic">'+esc(q.t)+'</div></div><div class="qtext">'+esc(q.q)+'</div>';
+    q.o.forEach(function(o,i){
+      var cls="opt",dis="";
+      if(picked!==undefined){dis=" disabled";if(i===q.a)cls+=" right";else if(i===picked)cls+=" wrong";else cls+=" dim"}
+      h+='<button class="'+cls+'" data-i="'+i+'"'+dis+'><kbd>'+"ABCDE"[i]+'</kbd><span>'+esc(o)+'</span></button>';
+    });
+    var ok=picked===q.a;
+    h+='<div class="expl'+(picked!==undefined?" show":"")+'">'+
+       (picked!==undefined?'<b class="v '+(ok?"ok":"no")+'">'+(ok?"Correct.":"Still not it — the answer is "+"ABCDE"[q.a]+".")+'</b>':'')+
+       esc(q.e)+'</div><div class="act"><button class="btn" id="fw2"'+(picked===undefined?" disabled":"")+'>'+
+       (pos===sub.length-1?"Finish retry":"Next →")+'</button></div></div>';
+    var run=document.getElementById("run"); run.innerHTML=h;
+    run.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){ans[qi]=+b.dataset.i;save();paintTop();draw()}});
+    document.getElementById("fw2").onclick=function(){pos++;draw()};
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  draw();
+}
+
+function reset(shuf){
+  ans={};idx=0;started=true;
+  order=Q.map(function(_,i){return i});
+  if(shuf){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}
+  save();
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("done").classList.add("hidden");
+  document.getElementById("run").classList.remove("hidden");
+  render();
+}
+document.getElementById("start").onclick=function(){reset(false)};
+document.getElementById("shuffle").onclick=function(){reset(true)};
+document.getElementById("restart").onclick=function(){if(confirm("Clear your answers and start again?"))reset(false)};
+
+document.addEventListener("keydown",function(e){
+  if(document.getElementById("run").classList.contains("hidden"))return;
+  var k=e.key.toUpperCase(), i="ABCDE".indexOf(k);
+  if(i>-1){var b=document.querySelectorAll(".opt")[i]; if(b&&!b.disabled)b.click()}
+  if(e.key==="Enter"||e.key==="ArrowRight"){var f=document.getElementById("fw")||document.getElementById("fw2"); if(f&&!f.disabled)f.click()}
+  if(e.key==="ArrowLeft"){var bk=document.getElementById("bk"); if(bk&&!bk.disabled)bk.click()}
+});
+
+/* resume */
+if(started){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("run").classList.remove("hidden");
+  render();
+}else{paintTop()}
+})();
+</script>
+</body>
+</html>

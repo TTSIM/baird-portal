@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Examining the Joint — BAIRD Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0A0E11; --slate:#141A1E; --slate2:#1B2328; --line:#25313A; --line2:#334350;
+  --bone:#EFE6D6; --mute:#A79C8B; --dim:#6F675C;
+  --amber:#57B6D6; --ember:#4A86C9;
+  --lig:#63C08A; --stress:#E0706E; --warn:#E0B050;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --ui:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --top:56px; --strip:74px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--night);color:var(--bone);font-family:var(--ui);font-size:17.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1200px 700px at 88% -10%,color-mix(in srgb,var(--amber) 11%,transparent),transparent 62%)}
+::selection{background:color-mix(in srgb,var(--amber) 40%,transparent)}
+button{font-family:var(--ui)}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* chrome */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:40;display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:rgba(10,14,17,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .brand{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.top .brand em{font-style:italic;font-weight:500;color:var(--amber)}
+.top .lec{color:var(--mute);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .grow{flex:1}
+.top .count{font-family:var(--mono);font-size:13px;color:var(--dim);white-space:nowrap}
+.top .count b{color:var(--bone);font-weight:500}
+.tbtn{background:transparent;border:1px solid var(--line2);color:var(--mute);font-weight:600;font-size:14px;
+  border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
+.tbtn:hover{color:var(--bone);border-color:var(--amber)}
+
+.stage{position:absolute;top:var(--top);left:0;right:0;bottom:var(--strip);overflow-y:auto;overflow-x:hidden;z-index:1;scroll-behavior:smooth}
+.slide{display:none;max-width:1180px;margin:0 auto;padding:44px 48px 60px;min-height:100%}
+.slide.on{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:center;animation:in .3s ease both}
+.slide.one{grid-template-columns:1fr}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* chapter strip */
+.strip{position:fixed;left:0;right:0;bottom:0;height:var(--strip);z-index:40;background:rgba(10,14,17,.9);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);display:flex;align-items:center;gap:22px;padding:0 26px}
+.chapters{flex:1;display:flex;gap:6px;align-items:flex-end;height:100%;padding:12px 0}
+.ch{flex:1;min-width:0;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--dim);font-size:13px;font-weight:600;
+  display:flex;flex-direction:column;gap:7px;transition:color .15s}
+.ch span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch i{display:block;height:3px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.ch i::after{content:"";position:absolute;inset:0;width:calc(var(--p,0)*100%);background:var(--amber);transition:width .35s ease}
+.ch.cur{color:var(--bone)}
+.ch:hover{color:var(--amber)}
+.where{font-family:var(--display);font-style:italic;font-size:17px;color:var(--mute);white-space:nowrap;max-width:32ch;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:8px}
+.nav button{background:var(--slate);border:1px solid var(--line2);color:var(--bone);border-radius:6px;width:44px;height:38px;cursor:pointer;font-size:18px;line-height:1}
+.nav button:hover{border-color:var(--amber);color:var(--amber)}
+.nav button:disabled{opacity:.3;cursor:default;border-color:var(--line);color:var(--bone)}
+
+/* contents drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none}
+.scrim.on{display:block}
+.toc{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:51;background:var(--slate);border-left:1px solid var(--line2);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;padding:22px 22px 40px}
+.toc.on{transform:none}
+.toc h3{font-family:var(--display);font-weight:600;font-size:26px;margin:0 0 4px}
+.toc .sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+.toc h4{font-size:12.5px;color:var(--amber);font-weight:700;margin:20px 0 6px;letter-spacing:.02em}
+.toc a{display:flex;gap:12px;align-items:baseline;color:var(--mute);text-decoration:none;font-size:15px;padding:7px 10px;border-radius:6px;border-left:2px solid transparent}
+.toc a:hover{background:var(--slate2);color:var(--bone)}
+.toc a.cur{color:var(--amber);border-left-color:var(--amber);background:var(--slate2)}
+.toc a i{font-family:var(--mono);font-style:normal;font-size:12px;color:var(--dim);min-width:22px}
+.toc a.seen i::after{content:" ✓";color:var(--lig)}
+.toc .clear{margin-top:24px;width:100%}
+
+/* type */
+h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,5.4vw,66px);line-height:.98;margin:0 0 20px;letter-spacing:-.012em}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(34px,3.9vw,50px);line-height:1.04;margin:0 0 18px;letter-spacing:-.01em}
+h3{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.15;margin:22px 0 8px}
+h4{font-size:15px;font-weight:700;margin:0 0 6px;color:var(--amber)}
+p{margin:0 0 12px;max-width:58ch}
+.idea{font-family:var(--display);font-size:22px;line-height:1.42;color:var(--bone);margin:0 0 18px;max-width:44ch}
+.idea i{font-style:italic}
+.note{color:var(--mute);font-size:15.5px;max-width:54ch}
+.chapter{font-size:14px;font-weight:700;color:var(--amber);margin:0 0 12px}
+strong{color:#fff;font-weight:600}
+ul,ol{margin:0 0 14px;padding-left:20px;max-width:58ch}
+li{margin:0 0 6px}
+ul.plain{list-style:none;padding:0}
+ul.plain li{padding-left:22px;position:relative}
+ul.plain li::before{content:"";position:absolute;left:4px;top:.66em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.mono{font-family:var(--mono);font-size:.9em;font-weight:500}
+hr.rule{height:1px;border:0;margin:20px 0;background:linear-gradient(90deg,var(--amber),transparent)}
+
+/* the bench — every slide's interactive panel */
+.bench{background:var(--slate);border:1px solid var(--line);border-radius:14px;padding:22px 24px;position:relative;
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
+.bench.tight{padding:16px 18px}
+.bench h4{margin-bottom:10px}
+.bench p{font-size:15px;color:var(--mute)}
+.bench svg{display:block;width:100%;height:auto}
+.bench .foot{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:14.5px;color:var(--mute)}
+.bench .foot strong{color:var(--bone)}
+.readout{font-family:var(--mono);font-size:13.5px;color:var(--amber);font-weight:500}
+.readout.big{font-size:30px;line-height:1}
+.readout.g{color:var(--lig)} .readout.r{color:var(--stress)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--slate2);font-size:15px;color:var(--mute);min-height:44px;transition:border-color .2s}
+.verdict.g{border-color:color-mix(in srgb,var(--lig) 55%,transparent)}
+.verdict.r{border-color:color-mix(in srgb,var(--stress) 55%,transparent)}
+.verdict.a{border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
+.verdict strong{color:var(--bone)}
+
+/* controls */
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.chip{background:var(--slate2);border:1px solid var(--line2);color:var(--mute);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:600;cursor:pointer;
+  transition:all .15s;text-align:left}
+.chip:hover{border-color:var(--amber);color:var(--bone)}
+.chip[aria-pressed=true],.chip.on{background:color-mix(in srgb,var(--amber) 16%,var(--slate2));border-color:var(--amber);color:var(--bone)}
+.chip.g[aria-pressed=true]{background:color-mix(in srgb,var(--lig) 16%,var(--slate2));border-color:var(--lig)}
+.chip.r[aria-pressed=true]{background:color-mix(in srgb,var(--stress) 16%,var(--slate2));border-color:var(--stress)}
+.chip.sq{border-radius:8px}
+.btn{background:var(--amber);color:#1a1206;border:0;border-radius:7px;padding:9px 16px;font-weight:700;font-size:14.5px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line2)}
+.btn.ghost:hover{color:var(--bone);border-color:var(--amber)}
+.slider{display:flex;align-items:center;gap:14px;margin:12px 0}
+.slider label{font-size:14px;color:var(--mute);min-width:88px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;background:var(--line2);outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--amber);border:3px solid var(--night);box-shadow:0 0 0 1px var(--amber);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--amber);border:3px solid var(--night);cursor:pointer}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--slate2);border:1px solid var(--line);color:var(--bone);border-radius:8px;padding:11px 14px;font-size:15px;cursor:pointer;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--amber)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--lig);background:color-mix(in srgb,var(--lig) 14%,var(--slate2))}
+.opt.wrong{border-color:var(--stress);background:color-mix(in srgb,var(--stress) 14%,var(--slate2))}
+.fb{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.fb.show{display:block}
+.check .q{font-weight:600;font-size:16px;margin:0 0 12px}
+.check{margin-bottom:14px}
+.reveal{border:1px solid var(--line);border-radius:9px;margin:0 0 10px;overflow:hidden;background:var(--slate2)}
+.reveal>button{width:100%;text-align:left;background:none;border:0;color:var(--bone);font-weight:600;font-size:15.5px;padding:12px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.reveal>button::after{content:"+";font-family:var(--mono);color:var(--amber);font-size:18px}
+.reveal.open>button::after{content:"–"}
+.reveal .body{display:none;padding:0 15px 13px;font-size:15px;color:var(--mute)}
+.reveal.open .body{display:block}
+.reveal .body p:last-child{margin:0}
+.tabs .tb{display:flex;gap:6px;flex-wrap:wrap}
+.tabs .tb button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.tabs .tb button[aria-selected=true]{color:var(--bone);border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.tabs .tp{display:none;padding:14px 2px 0;font-size:15px;color:var(--mute)}
+.tabs .tp.on{display:block}
+.tabs .tp p:last-child,.tabs .tp ul:last-child{margin-bottom:0}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:14px}
+.stepper .dots{display:flex;gap:6px;flex:1}
+.stepper .dots i{height:4px;flex:1;border-radius:2px;background:var(--line)}
+.stepper .dots i.on{background:var(--amber)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.list li{background:var(--slate2);border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:baseline}
+.list li b{color:var(--bone);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--slate2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card p{margin:0;font-size:14.5px;color:var(--mute)}
+.card h4{margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--amber);font-weight:700;font-size:13.5px}
+td{color:var(--mute)} td strong{color:var(--bone)}
+tr:last-child td{border-bottom:0}
+.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:4px;padding:1px 6px;color:var(--mute)}
+
+/* cover */
+.slide.cover.on{grid-template-columns:1fr 1fr;gap:40px;padding-top:30px}
+.cover .lecnum{font-family:var(--display);font-style:italic;font-size:22px;color:var(--amber);margin-bottom:14px}
+.cover h1{font-size:clamp(46px,6.2vw,80px);line-height:.94;margin-bottom:22px}
+.cover .idea{font-size:24px;max-width:36ch}
+.cover .meta{color:var(--dim);font-size:14.5px;max-width:52ch;margin-top:26px}
+.cover .hero{background:var(--slate);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+.cover .hero .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;color:var(--mute);font-size:14.5px}
+@media (prefers-reduced-motion:no-preference){
+  .cover.on .lecnum,.cover.on h1,.cover.on .idea,.cover.on .meta{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .cover.on h1{animation-delay:.08s}.cover.on .idea{animation-delay:.18s}.cover.on .meta{animation-delay:.28s}
+  .cover.on .hero{animation:rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stage{scroll-behavior:auto}}
+@media (max-width:980px){
+  .slide.on,.slide.cover.on{grid-template-columns:1fr;gap:26px;align-items:start}
+  .slide{padding:26px 22px 40px}
+  .idea{font-size:20px}
+  .two,.grid3{grid-template-columns:1fr}
+  .top{padding:0 16px;gap:12px}.top .lec{display:none}
+  .strip{padding:0 14px;gap:12px}
+  .ch span{display:none}.ch.cur span{display:block}
+  .where{display:none}
+}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  .top,.strip,.toc,.scrim{display:none!important}
+  .stage{position:static;overflow:visible}
+  .slide{display:block!important;page-break-after:always;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">BAIRD <em>Academy</em></div>
+  <div class="lec">Lecture 2 of 3 — Examining the Joint</div>
+  <div class="grow"></div>
+  <div class="count"><b id="cn">1</b> / <span id="ct">1</span></div>
+  <button class="tbtn" id="tocBtn" aria-haspopup="dialog">Contents</button>
+</header>
+
+<main class="stage" id="stage">
+<!-- 1 ─ cover -->
+<section class="slide cover" data-part="Opening" data-title="Examining the Joint">
+<div>
+  <div class="lecnum">Lecture two of three</div>
+  <h1>Examining the Joint</h1>
+  <p class="idea">Three questions, both sides, every time. Then a number in millimetres that <i>someone else could repeat next year and compare.</i></p>
+  <p class="meta">Transcript sections six to eleven: history and examination, myofascial and referred pain, disc displacement with and without reduction, degenerative disease, hypermobility and dislocation. Move with <span class="kbd">←</span> <span class="kbd">→</span> or swipe; your place is saved on this device.</p>
+</div>
+<div class="hero">
+  <div class="cap"><span>Open and close a joint with a displaced disc.</span><span class="readout" id="hcR">0 mm</span></div>
+  <svg viewBox="0 0 560 300" aria-label="Sagittal joint: the condyle recaptures an anteriorly displaced disc on opening and loses it on closing">
+    <path d="M40 120 H150 C190 120 200 40 250 40 C300 40 310 110 350 130 C380 145 420 130 470 100 L520 90" fill="none" stroke="var(--bone)" stroke-width="2" stroke-linejoin="round" opacity=".9"/>
+    <path id="hcDisc" d="M262 80 q24 -18 52 -8 q26 8 44 -4 q-4 24 -32 32 q-32 10 -54 -2 q-10 -6 -10 -18 Z" fill="var(--amber)" opacity=".6"/>
+    <g id="hcAsm" transform="translate(250 100)"><path d="M-24 22 q-10 40 -46 62 M26 16 q6 40 -20 62" fill="none" stroke="var(--bone)" stroke-width="1.6"/><ellipse rx="34" ry="27" fill="var(--slate2)" stroke="var(--bone)" stroke-width="1.8"/></g>
+    <g id="hcClick" opacity="0"><text x="400" y="230" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="var(--amber)">click</text></g>
+    <text id="hcPhase" x="40" y="250" font-family="Cormorant Garamond,serif" font-size="24" fill="var(--bone)">Closed — disc anterior to the condyle</text>
+    <text id="hcSub" x="40" y="274" font-family="Rajdhani,sans-serif" font-size="14" fill="var(--mute)">the posterior band sits in front of the condyle</text>
+  </svg>
+  <div class="slider"><label for="hcS">Opening</label><input type="range" id="hcS" min="0" max="100" value="0" data-autofocus></div>
+</div>
+<script>(function(){
+  var s=document.getElementById("hcS"),last=0,cap=false,t=null;
+  function flash(){var c=document.getElementById("hcClick");c.setAttribute("opacity",1);clearTimeout(t);t=setTimeout(function(){c.setAttribute("opacity",0)},420)}
+  function u(){var v=+s.value/100,mm=Math.round(v*42);document.getElementById("hcR").textContent=mm+" mm";
+    var tr=Math.max(0,(v-.3)/.7),x=250+tr*104,y=100+tr*72;document.getElementById("hcAsm").setAttribute("transform","translate("+x+" "+y+") rotate("+(-Math.min(1,v/.4)*24)+")");
+    var recap=v>.42;if(recap!==cap){cap=recap;flash()}
+    var d=document.getElementById("hcDisc");d.setAttribute("transform",recap?"translate("+(x-250-56+0)+" "+(y-100-14)+")":"translate(0 0)");
+    document.getElementById("hcPhase").textContent=v<.05?"Closed — disc anterior to the condyle":!recap?"Rotating — the condyle is still behind the disc":"Recaptured — the disc rides with the condyle";
+    document.getElementById("hcSub").textContent=v<.05?"the posterior band sits in front of the condyle":!recap?"about to jump the posterior band":"on closing it slips forward again: the second click";last=v}
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 2 ─ map -->
+<section class="slide" data-part="Opening" data-title="Where this lecture goes">
+<div>
+  <div class="chapter">Opening</div>
+  <h2>From the history to four working diagnoses</h2>
+  <p class="idea">Most of the diagnosis is made before you touch the patient. The examination confirms it and produces the numbers that go in the record.</p>
+  <p class="note">Tap a chapter to jump there.</p>
+</div>
+<div class="bench tight"><div class="list" id="mapList"></div></div>
+<script>(function(){
+  var items=[["History","What the patient's hands say, what the day does to the pain, and how to write about trauma."],["Examination","Three questions per joint. Palpation pressure, the loading test, the eight descriptors of a sound, the protrusive test, millimetres, deviation, end feel and red flags."],["Muscle","Myofascial pain: how it presents, where to press, and where it refers."],["Disc","Displacement with reduction and without. When a click needs treatment, and why a closed lock is urgent."],["Joint","Degenerative disease, hypermobility and dislocation — and how to keep a dental appointment from causing one."],["Consolidation","The four diagnoses side by side, and a self-check."]];
+  var box=document.getElementById("mapList");items.forEach(function(it){var li=document.createElement("li");li.style.cursor="pointer";li.setAttribute("tabindex","0");li.innerHTML="<b></b><span></span>";li.querySelector("b").textContent=it[0];li.querySelector("span").textContent=it[1];
+    var go=function(){var parts=[].slice.call(document.querySelectorAll(".slide")).map(function(s){return s.dataset.part});window.go(parts.indexOf(it[0]))};li.addEventListener("click",go);li.addEventListener("keydown",function(e){if(e.key==="Enter")go()});box.appendChild(li)});
+})();</script>
+</section>
+
+<!-- 3 ─ body language -->
+<section class="slide" data-part="History" data-title="The history does the work">
+<div>
+  <div class="chapter">History</div>
+  <h2>Watch their hands before you use yours</h2>
+  <p class="idea">A structured pain history — SOCRATES — usually says muscle or joint before palpation begins. The way a patient shows you where it hurts is a clue, not a diagnosis, but it is a good one.</p>
+</div>
+<div class="bench">
+  <h4>Two ways of pointing</h4>
+  <div class="two">
+    <button class="opt" id="sweep" style="text-align:center;padding:18px">
+      <svg viewBox="0 0 200 120" style="height:110px;margin:0 auto"><ellipse cx="90" cy="60" rx="60" ry="55" fill="none" stroke="var(--line2)"/><path d="M60 50 q30 30 70 20 M55 70 q30 30 75 15 M60 30 q40 10 70 40" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>
+      <div style="margin-top:8px">Several fingers swept across cheek, temple and neck</div></button>
+    <button class="opt" id="point" style="text-align:center;padding:18px">
+      <svg viewBox="0 0 200 120" style="height:110px;margin:0 auto"><ellipse cx="90" cy="60" rx="60" ry="55" fill="none" stroke="var(--line2)"/><circle cx="146" cy="58" r="7" fill="var(--amber)"/><path d="M180 58 H156" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/></svg>
+      <div style="margin-top:8px">One fingertip, immediately in front of the ear</div></button>
+  </div>
+  <div class="verdict" id="handV">Tap one.</div>
+</div>
+<script>(function(){
+  var v=document.getElementById("handV");
+  document.getElementById("sweep").addEventListener("click",function(){v.className="verdict a";v.innerHTML="<strong>Diffuse muscular pain, most often.</strong> Expect a dull ache, morning stiffness, headache, and radiation to teeth, ear, neck or shoulder. Then confirm it by palpating and asking whether that is the familiar pain."});
+  document.getElementById("point").addEventListener("click",function(){v.className="verdict r";v.innerHTML="<strong>A local joint symptom, more likely.</strong> Sharp with loading, over the lateral pole. Still confirm: the loading test and palpation of the pole decide it, not the finger."});
+})();</script>
+</section>
+
+<!-- 4 ─ time course -->
+<section class="slide" data-part="History" data-title="The time course">
+<div>
+  <div class="chapter">History</div>
+  <h2>Ask what the day does to it</h2>
+  <p class="idea">Morning stiffness and headache that ease through the day point to nocturnal muscle activity. Pain that builds with chewing and as the day goes on points to joint loading or degenerative disease. Sharp pain when the back teeth meet firmly is inflamed retrodiscal tissue being compressed.</p>
+</div>
+<div class="bench">
+  <h4>Move through the day</h4>
+  <svg viewBox="0 0 560 180" aria-label="Two pain curves across a day: one falling from morning, one rising through the day">
+    <path d="M40 150 H520" stroke="var(--line2)"/><path d="M40 20 V150" stroke="var(--line2)"/>
+    <path d="M40 40 C160 60 240 120 520 130" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+    <path d="M40 130 C260 128 380 60 520 40" fill="none" stroke="var(--stress)" stroke-width="2.5"/>
+    <line id="tcLine" x1="40" y1="20" x2="40" y2="150" stroke="var(--bone)" stroke-dasharray="4 4"/>
+    <text x="40" y="170" font-family="Rajdhani,sans-serif" font-size="12" fill="var(--dim)">waking</text><text x="480" y="170" font-family="Rajdhani,sans-serif" font-size="12" fill="var(--dim)">evening</text>
+    <text x="440" y="122" font-family="Rajdhani,sans-serif" font-size="13" fill="var(--amber)">muscle</text><text x="450" y="34" font-family="Rajdhani,sans-serif" font-size="13" fill="var(--stress)">joint</text>
+  </svg>
+  <div class="slider"><label for="tc">Time of day</label><input type="range" id="tc" min="0" max="100" value="0"><span class="readout" id="tcR">07:00</span></div>
+  <div class="verdict" id="tcV"></div>
+</div>
+<script>(function(){
+  var s=document.getElementById("tc");
+  function u(){var v=+s.value/100,h=7+v*15;document.getElementById("tcR").textContent=(Math.floor(h)<10?"0":"")+Math.floor(h)+":"+(h%1<.5?"00":"30");document.getElementById("tcLine").setAttribute("x1",40+v*480);document.getElementById("tcLine").setAttribute("x2",40+v*480);
+    var vd=document.getElementById("tcV");vd.className="verdict "+(v<.3?"a":v>.7?"r":"");
+    vd.innerHTML=v<.3?"<strong>Morning.</strong> Stiff jaw, temples aching, hard to open — the muscles have worked all night. This patient has been bruxing.":v>.7?"<strong>Evening.</strong> Worse after every meal and worse than at breakfast — the joint has been loaded all day. Think degenerative disease or retrodiscal inflammation.":"<strong>Midday.</strong> The curves cross. Ask directly: was it worse when you woke, or is it worse now?";}
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 5 ─ SOCRATES -->
+<section class="slide" data-part="History" data-title="A structured pain history">
+<div>
+  <div class="chapter">History</div>
+  <h2>Eight things to ask, and what each one buys you</h2>
+  <p class="idea">The letters are a memory aid. The point is that every answer moves you towards muscle or joint, acute or chronic, and towards how much this is costing the patient.</p>
+</div>
+<div class="bench tight">
+  <div class="reveal"><button>Site — localised or diffuse?</button><div class="body"><p>Diffuse across cheek and temple leans muscle. A point in front of the ear leans joint.</p></div></div>
+  <div class="reveal"><button>Onset — after what?</button><div class="body"><p>A precipitating dental procedure, trauma or prolonged opening. A click that stopped the day the jaw locked.</p></div></div>
+  <div class="reveal"><button>Character — ache, sharp, pressure, fatigue?</button><div class="body"><p>Dull ache and fatigue are muscular. Sharp pain on firm closure is retrodiscal.</p></div></div>
+  <div class="reveal"><button>Radiation — temple, teeth, ear, neck, shoulder?</button><div class="body"><p>Referred pain patterns are muscular signatures. Neck and shoulder symptoms are common comorbidities.</p></div></div>
+  <div class="reveal"><button>Associated — click, crepitation, locking, headache, tinnitus, altered bite?</button><div class="body"><p>Each one narrows the diagnosis. An altered bite with crepitation suggests a remodelling condyle.</p></div></div>
+  <div class="reveal"><button>Timing — duration, frequency, and what the day does</button><div class="body"><p>Morning-worse is muscle; evening-worse is joint. Three months is the threshold at which symptoms are becoming chronic.</p></div></div>
+  <div class="reveal"><button>Exacerbating and relieving factors</button><div class="body"><p>Chewing, yawning, stress, long appointments. What has the patient already tried, and did it help?</p></div></div>
+  <div class="reveal"><button>Severity — eating, sleep, quality of life</button><div class="body"><p>This is what justifies active treatment later. A painless click that embarrasses someone at work is a quality-of-life problem, and that counts.</p></div></div>
+</div>
+</section>
+
+<!-- 6 ─ trauma wording -->
+<section class="slide" data-part="History" data-title="Writing about trauma">
+<div>
+  <div class="chapter">History</div>
+  <h2>Ask about the blow. Be careful how you record it.</h2>
+  <p class="idea">Ask about macrotrauma — direct blows, whiplash — and microtrauma from sustained parafunction. Then write it as one contributing factor in a multifactorial condition, particularly when a claim may be contemplated.</p>
+</div>
+<div class="bench">
+  <h4>Which sentence goes in the notes?</h4>
+  <div class="check" data-a="1"><p class="q">A patient with a six-month history of clicking and jaw ache mentions a rear-end collision eight months ago.</p>
+    <div class="opts"><button class="opt">"Patient's TMD was caused by the whiplash injury sustained in the collision."</button><button class="opt">"History of whiplash 8 months ago; this may be one contributing factor alongside reported nocturnal clenching."</button><button class="opt">"Patient reports a collision. Not relevant to the current complaint."</button></div>
+    <div class="fb">The middle sentence is accurate, honest and defensible. The first is a causal claim you cannot substantiate in a multifactorial condition and may be read out in a courtroom. The third discards information you may need.</div></div>
+</div>
+</section>
+
+<!-- 7 ─ three questions -->
+<section class="slide" data-part="Examination" data-title="Three questions for every joint">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Tender? Sounds? Range and path?</h2>
+  <p class="idea">Every joint examination answers three questions, and answers them separately for right and left. Everything else in this chapter is how to answer each one properly.</p>
+</div>
+<div class="bench">
+  <h4>Fill in the card</h4>
+  <table>
+    <tr><th></th><th>Right</th><th>Left</th></tr>
+    <tr><td><strong>Tender to palpation</strong></td><td><button class="chip" data-c="t" data-side="r">no</button></td><td><button class="chip" data-c="t" data-side="l">no</button></td></tr>
+    <tr><td><strong>Sound</strong></td><td><button class="chip" data-c="s" data-side="r">none</button></td><td><button class="chip" data-c="s" data-side="l">none</button></td></tr>
+    <tr><td><strong>Range and path</strong></td><td colspan="2"><button class="chip" data-c="m">normal</button></td></tr>
+  </table>
+  <div class="verdict" id="cardV">Tap any cell to cycle its value. The card becomes a note.</div>
+</div>
+<script>(function(){
+  var C={t:["no","yes"],s:["none","click","reciprocal click","crepitation"],m:["normal","reduced, straight","reduced, deviates right","reduced, deviates left","hypermobile"]};
+  var st={tr:0,tl:0,sr:0,sl:0,m:0},v=document.getElementById("cardV");
+  document.querySelectorAll("[data-c]").forEach(function(b){var k=b.dataset.c+(b.dataset.side||"");b.addEventListener("click",function(){st[k]=(st[k]+1)%C[b.dataset.c].length;b.textContent=C[b.dataset.c][st[k]];b.setAttribute("aria-pressed",st[k]>0);u()})});
+  function u(){var n="TMJ: R "+(st.tr?"tender":"not tender")+", "+C.s[st.sr]+"; L "+(st.tl?"tender":"not tender")+", "+C.s[st.sl]+". Range and path: "+C.m[st.m]+".";v.className="verdict a";v.innerHTML="<strong>Note:</strong> "+n+" <span style='color:var(--dim)'>Now add opening in millimetres.</span>"}
+})();</script>
+</section>
+
+<!-- 8 ─ palpation pressure -->
+<section class="slide" data-part="Examination" data-title="Palpation pressure">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Half a kilo for the joint. A kilo for the muscle.</h2>
+  <p class="idea">Those are the research-based pressures the course quoted. Calibrate your fingertip on a kitchen scale, then adapt to the patient — someone with acute tenderness may not tolerate the standard force, and that is a finding too.</p>
+  <p class="note">Tenderness over the capsule can support capsulitis. A topical anti-inflammatory gel may help superficial symptoms, but the driver still needs assessing.</p>
+</div>
+<div class="bench">
+  <h4>Press</h4>
+  <div class="row"><button class="chip" id="ppJ" aria-pressed="true">Joint</button><button class="chip" id="ppM">Muscle</button></div>
+  <svg viewBox="0 0 560 70" aria-hidden="true"><rect x="20" y="28" width="520" height="12" rx="6" fill="var(--line)"/><rect id="ppT" x="20" y="24" width="0" height="20" rx="4" fill="color-mix(in srgb,var(--lig) 35%,transparent)"/><rect id="ppB" x="20" y="28" width="0" height="12" rx="6" fill="var(--amber)"/><text x="20" y="62" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--dim)">0</text><text x="520" y="62" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--dim)">2 kg</text></svg>
+  <div class="slider"><label for="pp">Pressure</label><input type="range" id="pp" min="0" max="200" value="0"><span class="readout" id="ppR">0.00 kg</span></div>
+  <div class="verdict" id="ppV"></div>
+</div>
+<script>(function(){
+  var s=document.getElementById("pp"),joint=true;
+  function u(){var kg=+s.value/100,tgt=joint?.5:1;document.getElementById("ppR").textContent=kg.toFixed(2)+" kg";document.getElementById("ppB").setAttribute("width",kg/2*520);
+    document.getElementById("ppT").setAttribute("x",20+(tgt-.1)/2*520);document.getElementById("ppT").setAttribute("width",.2/2*520);
+    var d=Math.abs(kg-tgt),v=document.getElementById("ppV");v.className="verdict "+(d<=.1?"g":kg<tgt?"":"r");
+    v.innerHTML=d<=.1?"<strong>On target.</strong> "+(joint?"Fingertip beneath the zygomatic buttress over the lateral pole, half a kilo.":"About a kilo into the body of the masseter. Then ask: is that your usual pain?"):kg<tgt?"Lighter than the reference — fine for an acutely tender patient, but say so in the notes.":"<strong>Too hard.</strong> Everyone is tender at this pressure; you have lost the discrimination the test depends on.";}
+  document.getElementById("ppJ").addEventListener("click",function(){joint=true;this.setAttribute("aria-pressed",true);document.getElementById("ppM").setAttribute("aria-pressed",false);u()});
+  document.getElementById("ppM").addEventListener("click",function(){joint=false;this.setAttribute("aria-pressed",true);document.getElementById("ppJ").setAttribute("aria-pressed",false);u()});
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 9 ─ lateral pole -->
+<section class="slide" data-part="Examination" data-title="Finding the lateral pole">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Find the condyle that moves, not the arch above it</h2>
+  <p class="idea">Ask the patient to open and close, feel for the moving condyle, then let the fingertip settle just beneath the zygomatic buttress over the lateral pole. Pressing the arch or the masseter and calling it the joint is the commonest error.</p>
+  <p class="note">A pad of the little finger in the ear canal is an older, supplementary technique — inconsistent, uncomfortable, and not the routine test.</p>
+</div>
+<div class="bench">
+  <h4>Where is your finger?</h4>
+  <svg viewBox="0 0 560 240" id="poleSvg" aria-label="Side of the face with tappable landmarks: zygomatic arch, lateral pole, masseter, ear canal">
+    <path d="M120 40 q140 -50 260 20 q40 60 10 130 q-40 40 -110 40 q-90 -10 -150 -60 q-30 -60 -10 -130 Z" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <path d="M150 105 H360" stroke="var(--line2)" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="390" cy="118" rx="18" ry="24" fill="none" stroke="var(--line2)"/>
+    <g id="poleZones" style="cursor:pointer">
+      <circle data-l="arch" cx="250" cy="105" r="16" fill="var(--amber)" opacity=".25"/>
+      <circle data-l="pole" cx="352" cy="128" r="16" fill="var(--amber)" opacity=".25"/>
+      <circle data-l="mass" cx="270" cy="160" r="16" fill="var(--amber)" opacity=".25"/>
+      <circle data-l="ear" cx="392" cy="118" r="12" fill="var(--amber)" opacity=".25"/>
+    </g>
+    <text x="150" y="92" font-family="Rajdhani,sans-serif" font-size="12" fill="var(--dim)">zygomatic arch</text>
+  </svg>
+  <div class="row"><button class="btn ghost" id="poleOpen">Ask the patient to open</button></div>
+  <div class="verdict" id="poleV">Tap where you would palpate.</div>
+</div>
+<script>(function(){
+  var T={arch:["r","<strong>Zygomatic arch.</strong> Bone. Tender in nobody and diagnostic of nothing."],pole:["g","<strong>Lateral pole of the condyle.</strong> Half a kilo here, and ask whether it reproduces the familiar pain. Record right and left separately."],mass:["a","<strong>Masseter.</strong> Worth palpating — at a kilo — but this is the muscle question, not the joint question."],ear:["a","<strong>External auditory meatus.</strong> The intra-auricular technique: soft pad of the little finger, not the nail, and tell the patient before they open. Supplementary at best."]};
+  var v=document.getElementById("poleV");document.querySelectorAll("#poleZones circle").forEach(function(c){c.addEventListener("click",function(){document.querySelectorAll("#poleZones circle").forEach(function(x){x.setAttribute("stroke","none")});c.setAttribute("stroke","var(--bone)");c.setAttribute("stroke-width","1.5");v.className="verdict "+T[c.dataset.l][0];v.innerHTML=T[c.dataset.l][1]})});
+  document.getElementById("poleOpen").addEventListener("click",function(){var p=document.querySelector('[data-l="pole"]');var n=0,t=setInterval(function(){n++;p.setAttribute("cx",352+(n%2?18:0));p.setAttribute("cy",128+(n%2?10:0));if(n>5){clearInterval(t);p.setAttribute("cx",352);p.setAttribute("cy",128)}},260);v.className="verdict a";v.innerHTML="The condyle translates forwards and down under your finger. That moving structure is the one you palpate."});
+})();</script>
+</section>
+
+<!-- 10 ─ loading test -->
+<section class="slide" data-part="Examination" data-title="The loading test">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>A spatula on one side unloads that joint and loads the other</h2>
+  <p class="idea">Two halves of a wooden tongue spatula between the posterior teeth on one side; the patient bites gently. Familiar pain that eases on one side and appears on the other supports an intracapsular source. Pain that stays in the cheek is muscle.</p>
+  <p class="note">Cotton rolls compress and separate less. Always ask: is that your usual pain?</p>
+</div>
+<div class="bench">
+  <h4>Place the pivot</h4>
+  <div class="row"><button class="chip" data-pv="0" aria-pressed="true">No pivot</button><button class="chip" data-pv="1">Pivot on the right</button><button class="chip" data-pv="2">Pivot on the left</button></div>
+  <svg viewBox="0 0 560 200" aria-label="Front view of the mandible pivoting on a spatula, loading one joint and unloading the other">
+    <g id="ltJaw"><path d="M110 80 q170 120 340 0" fill="none" stroke="var(--bone)" stroke-width="2.4"/><rect id="ltSp" x="0" y="0" width="0" height="0" fill="var(--amber)"/></g>
+    <g><circle cx="110" cy="60" r="16" fill="var(--slate2)" stroke="var(--bone)" stroke-width="1.6"/><circle cx="450" cy="60" r="16" fill="var(--slate2)" stroke="var(--bone)" stroke-width="1.6"/></g>
+    <text id="ltRL" x="110" y="30" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="14" fill="var(--mute)">right joint</text><text id="ltLL" x="450" y="30" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="14" fill="var(--mute)">left joint</text>
+    <text id="ltR" x="110" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="var(--amber)">loaded</text><text id="ltL" x="450" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="var(--amber)">loaded</text>
+  </svg>
+  <div class="verdict" id="ltV">Both joints share the load in normal closure.</div>
+</div>
+<script>(function(){
+  var v=document.getElementById("ltV");document.querySelectorAll("[data-pv]").forEach(function(b){b.addEventListener("click",function(){var p=+b.dataset.pv;document.querySelectorAll("[data-pv]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    var sp=document.getElementById("ltSp");if(p){sp.setAttribute("x",p===1?150:370);sp.setAttribute("y",118);sp.setAttribute("width",40);sp.setAttribute("height",10)}else{sp.setAttribute("width",0)}
+    document.getElementById("ltJaw").setAttribute("transform",p===1?"rotate(-4 280 100)":p===2?"rotate(4 280 100)":"");
+    var R=document.getElementById("ltR"),L=document.getElementById("ltL");R.textContent=p===1?"unloaded":p===2?"more load":"loaded";L.textContent=p===2?"unloaded":p===1?"more load":"loaded";R.setAttribute("fill",p===1?"var(--lig)":p===2?"var(--stress)":"var(--amber)");L.setAttribute("fill",p===2?"var(--lig)":p===1?"var(--stress)":"var(--amber)");
+    v.className="verdict "+(p?"a":"");v.innerHTML=p?"<strong>The "+(p===1?"right":"left")+" joint is separated; the "+(p===1?"left":"right")+" takes more load.</strong> If the patient's familiar "+(p===1?"right":"left")+"-sided pain eases now and their "+(p===1?"left":"right")+" side starts to ache, the source is inside the capsule. If the cheek still hurts, it is the muscle.":"Both joints share the load in normal closure."})});
+})();</script>
+</section>
+
+<!-- 11 ─ sounds -->
+<section class="slide" data-part="Examination" data-title="Recording joint sounds">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>A click is eight descriptors, not a yes</h2>
+  <p class="idea">Type, single or reciprocal, constant or intermittent, opening or closing, early or late, which side, painful or not, and what happens in protrusion. A stethoscope helps separate a true click from a hypermobile condyle moving, and helps compare sides.</p>
+</div>
+<div class="bench">
+  <h4>Describe what you heard</h4>
+  <div class="row" id="snd">
+    <button class="chip" data-g="type" data-v="click">click</button><button class="chip" data-g="type" data-v="crepitation">crepitation</button>
+    <button class="chip" data-g="n" data-v="single">single</button><button class="chip" data-g="n" data-v="reciprocal">reciprocal</button>
+    <button class="chip" data-g="c" data-v="constant">constant</button><button class="chip" data-g="c" data-v="intermittent">intermittent</button>
+    <button class="chip" data-g="w" data-v="opening">opening</button><button class="chip" data-g="w" data-v="closing">closing</button><button class="chip" data-g="w" data-v="both">both</button>
+    <button class="chip" data-g="t" data-v="early">early</button><button class="chip" data-g="t" data-v="mid">mid</button><button class="chip" data-g="t" data-v="late">late</button>
+    <button class="chip" data-g="s" data-v="right">right</button><button class="chip" data-g="s" data-v="left">left</button><button class="chip" data-g="s" data-v="bilateral">bilateral</button>
+    <button class="chip" data-g="p" data-v="painful">painful</button><button class="chip" data-g="p" data-v="painless">painless</button>
+    <button class="chip" data-g="x" data-v="gone in protrusion">gone in protrusion</button><button class="chip" data-g="x" data-v="persists in protrusion">persists in protrusion</button>
+  </div>
+  <div class="verdict" id="sndV">Choose one from each row.</div>
+</div>
+<script>(function(){
+  var st={},v=document.getElementById("sndV"),cs=document.querySelectorAll("#snd .chip");
+  cs.forEach(function(c){c.addEventListener("click",function(){st[c.dataset.g]=c.dataset.v;cs.forEach(function(x){if(x.dataset.g===c.dataset.g)x.setAttribute("aria-pressed",x===c)});u()})});
+  function u(){var o=["type","n","c","w","t","s","p","x"].map(function(k){return st[k]}).filter(Boolean),rec=o.join(", ");
+    var i;if(st.type==="crepitation")i=["r","Coarse grating suggests degenerative joint disease — bone on bone. Look for pain worse through the day and a remodelling occlusion."];
+    else if(st.n==="reciprocal"&&st.c==="constant")i=["a","Constant reciprocal clicking is the signature of disc displacement with reduction."+(st.x==="gone in protrusion"?" Disappearing in protrusion confirms it is anterior — the only situation in which a repositioning appliance is even discussable.":st.x==="persists in protrusion"?" Persisting in protrusion: medial, lateral or atypical displacement. Not an anterior repositioning case.":"")];
+    else if(st.n==="single"&&st.c==="intermittent")i=["g","An intermittent single click may be transient pull from the lateral pterygoid — tension, not an established displacement."];
+    else i=["","Keep describing."];
+    v.className="verdict "+i[0];v.innerHTML=(rec?"<strong>Record:</strong> "+rec+".<br>":"")+i[1]}
+})();</script>
+</section>
+
+<!-- 12 ─ protrusive test -->
+<section class="slide" data-part="Examination" data-title="The protrusive test">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Edge to edge, then open. Did the click go?</h2>
+  <p class="idea">Protrusion carries the condyle forwards beneath the displaced disc, so opening from there needs no recapture. A reciprocal click that reliably disappears supports an anterior displacement with reduction. One that persists or gets louder is medial, lateral or atypical — and no appliance should be built to that position.</p>
+</div>
+<div class="bench">
+  <h4>Run the test</h4>
+  <div class="row"><button class="chip" id="ptNorm" aria-pressed="true">Open from the normal position</button><button class="chip" id="ptProt">Open from edge to edge</button><button class="chip" id="ptAtyp">Displacement is not anterior</button></div>
+  <svg viewBox="0 0 560 200" aria-label="Condyle opening from a normal or protruded start with the disc either recaptured with a click or already beneath it">
+    <path d="M40 120 H150 C190 120 200 40 250 40 C300 40 310 110 350 130 C380 145 420 130 470 100 L520 90" fill="none" stroke="var(--bone)" stroke-width="2" opacity=".9"/>
+    <path id="ptDisc" d="M262 80 q24 -18 52 -8 q26 8 44 -4 q-4 24 -32 32 q-32 10 -54 -2 q-10 -6 -10 -18 Z" fill="var(--amber)" opacity=".6"/>
+    <g id="ptAsm" transform="translate(250 100)"><ellipse rx="34" ry="27" fill="var(--slate2)" stroke="var(--bone)" stroke-width="1.8"/></g>
+    <text id="ptClick" x="420" y="60" font-family="Cormorant Garamond,serif" font-style="italic" font-size="30" fill="var(--amber)" opacity="0">click</text>
+  </svg>
+  <div class="slider"><label for="pt">Opening</label><input type="range" id="pt" min="0" max="100" value="0"></div>
+  <div class="verdict" id="ptV">Start from the normal closed position.</div>
+</div>
+<script>(function(){
+  var s=document.getElementById("pt"),mode=0,cap=false,t=null,v=document.getElementById("ptV");
+  function flash(){var c=document.getElementById("ptClick");c.setAttribute("opacity",1);clearTimeout(t);t=setTimeout(function(){c.setAttribute("opacity",0)},420)}
+  function u(){var f=+s.value/100,start=mode===1?.35:0,tr=Math.max(0,(f*(1-start)+start-.3)/.7);var x=250+tr*104,y=100+tr*72;
+    document.getElementById("ptAsm").setAttribute("transform","translate("+x+" "+y+")");
+    var recap=mode===1?true:(f*(1-start)+start)>.42;if(mode===2)recap=(f>.42);
+    if(recap!==cap){cap=recap;if(mode!==1)flash()}
+    var d=document.getElementById("ptDisc");d.setAttribute("transform",recap?"translate("+(x-250-56)+" "+(y-100-14)+")":mode===1?"translate(30 20)":"translate(0 0)");
+    v.className="verdict "+(mode===1?"g":mode===2?"r":"a");
+    v.innerHTML=mode===0?(f<.42?"Opening normally. The condyle has to jump the posterior band…":"<strong>Click.</strong> Recaptured. On closing it will slip again."):mode===1?"<strong>No click.</strong> From edge to edge the condyle already sits beneath the disc, so opening needs no recapture. Anterior displacement with reduction — confirmed.":(f<.42?"Protruded — but the disc lies medially, not anteriorly…":"<strong>Still clicks.</strong> Protrusion did not put the condyle under this disc. An anterior repositioning appliance would fix the jaw forward for nothing.");}
+  [["ptNorm",0],["ptProt",1],["ptAtyp",2]].forEach(function(p){document.getElementById(p[0]).addEventListener("click",function(){mode=p[1];cap=false;s.value=0;["ptNorm","ptProt","ptAtyp"].forEach(function(id){document.getElementById(id).setAttribute("aria-pressed",id===p[0])});u()})});
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 13 ─ measuring opening -->
+<section class="slide" data-part="Examination" data-title="Measuring opening">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>The most objective thing you will write down</h2>
+  <p class="idea">Maximum interincisal opening, in millimetres, with a calliper or bite gauge rather than a ruler. Lower reference limits of roughly 30 to 35 mm in women and 35 to 40 mm in men — but the individual baseline and the change over time matter more than the population figure.</p>
+  <p class="note">A change of 2 mm can be clinically meaningful when you are monitoring recovery. "Seems a bit better" is not.</p>
+</div>
+<div class="bench">
+  <h4>Read the gauge</h4>
+  <svg viewBox="0 0 560 120" aria-label="Opening scale with interpretation bands">
+    <rect x="30" y="50" width="500" height="10" rx="5" fill="var(--line)"/>
+    <rect x="30" y="50" width="167" height="10" rx="5" fill="var(--stress)" opacity=".6"/><rect x="197" y="50" width="83" height="10" fill="var(--warn)" opacity=".6"/><rect x="280" y="50" width="83" height="10" fill="var(--warn)" opacity=".35"/><rect x="363" y="50" width="167" height="10" rx="5" fill="var(--lig)" opacity=".5"/>
+    <g font-family="JetBrains Mono,monospace" font-size="11" fill="var(--dim)"><text x="30" y="80">0</text><text x="190" y="80">20</text><text x="272" y="80">30</text><text x="355" y="80">40</text><text x="510" y="80">60</text></g>
+    <line id="moLine" x1="30" y1="36" x2="30" y2="74" stroke="var(--bone)" stroke-width="2"/>
+    <text id="moF" x="30" y="108" font-family="Rajdhani,sans-serif" font-size="13" fill="var(--mute)"></text>
+  </svg>
+  <div class="slider"><label for="mo">Opening</label><input type="range" id="mo" min="0" max="60" value="42"><span class="readout big" id="moR">42 mm</span></div>
+  <div class="verdict" id="moV"></div>
+</div>
+<script>(function(){
+  var s=document.getElementById("mo");
+  function u(){var mm=+s.value;document.getElementById("moR").textContent=mm+" mm";document.getElementById("moLine").setAttribute("x1",30+mm/60*500);document.getElementById("moLine").setAttribute("x2",30+mm/60*500);
+    var v=document.getElementById("moV"),f=document.getElementById("moF");f.setAttribute("x",Math.min(430,30+mm/60*500));
+    var txt,cls;if(mm<20){txt="<strong>Severe restriction.</strong> Below 20 mm warrants careful assessment — closed lock, or something that is not TMD at all. See the red flags.";cls="r";f.textContent="one finger"}
+    else if(mm<25){txt="<strong>Rotation only, or close to it.</strong> Typical of an established closed lock: the patient can open a limited distance but cannot translate.";cls="r";f.textContent="one finger"}
+    else if(mm<30){txt="<strong>Two fingers.</strong> Restricted. Record it and measure again in two weeks; the direction of change is the diagnosis.";cls="a";f.textContent="two fingers"}
+    else if(mm<35){txt="<strong>Three fingers, with difficulty.</strong> Some translation is happening. Below the reference range for a man, at the lower end for a woman.";cls="a";f.textContent="three fingers, just"}
+    else if(mm<=50){txt="<strong>Within the normal range.</strong> Write the number down anyway — it is next year's baseline.";cls="g";f.textContent="three fingers"}
+    else{txt="<strong>Hypermobile range.</strong> Watch the condyle at full opening; this is the patient to prop early in a long appointment.";cls="a";f.textContent="wide"}
+    v.className="verdict "+cls;v.innerHTML=txt}
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 14 ─ excursions -->
+<section class="slide" data-part="Examination" data-title="Excursions and home monitoring">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Sideways counts too</h2>
+  <p class="idea">Measure lateral excursion each way; about 8 mm was the lower reference quoted. Asymmetry is a finding in itself. At home, a numbered bundle of tongue spatulas lets the patient track opening — but the millimetre reading still goes in your notes.</p>
+</div>
+<div class="bench">
+  <h4>Record both sides</h4>
+  <div class="slider"><label for="exR">Right</label><input type="range" id="exR" min="0" max="14" value="9"><span class="readout" id="exRr">9 mm</span></div>
+  <div class="slider"><label for="exL">Left</label><input type="range" id="exL" min="0" max="14" value="9"><span class="readout" id="exLr">9 mm</span></div>
+  <div class="verdict" id="exV"></div>
+  <div class="foot"><strong>Home monitoring.</strong> A bundle of tongue spatulas, numbered. The patient counts how many fit between the incisors each morning. Tap to add spatulas: <span class="row" id="spat" style="display:inline-flex;gap:4px;vertical-align:middle;margin:0 8px"></span><span class="readout" id="spatR">0</span></div>
+</div>
+<script>(function(){
+  var r=document.getElementById("exR"),l=document.getElementById("exL"),v=document.getElementById("exV");
+  function u(){var a=+r.value,b=+l.value;document.getElementById("exRr").textContent=a+" mm";document.getElementById("exLr").textContent=b+" mm";var low=Math.min(a,b),d=Math.abs(a-b);
+    v.className="verdict "+(low<8?"r":d>=3?"a":"g");v.innerHTML=low<8?"<strong>"+(a<b?"Right":"Left")+" excursion below 8 mm.</strong> "+(d>=3?"And asymmetric — a unilateral restriction. Which side deviates on opening?":"Restricted both ways: think muscle guarding or a bilateral process."):d>=3?"<strong>Asymmetric.</strong> Both within range, but a "+d+" mm difference is information. Note which side is shorter and compare with the opening path.":"<strong>Symmetric and within range.</strong> Record both numbers.";}
+  r.addEventListener("input",u);l.addEventListener("input",u);u();
+  var n=0,box=document.getElementById("spat");box.style.cursor="pointer";box.setAttribute("tabindex","0");box.title="Add a spatula";
+  function paint(){box.innerHTML="";for(var i=0;i<Math.max(n,1);i++){var d=document.createElement("i");d.style.cssText="display:inline-block;width:6px;height:22px;border-radius:2px;background:"+(i<n?"var(--amber)":"var(--line2)");box.appendChild(d)}document.getElementById("spatR").textContent=n+(n?" — about "+(n*2)+" mm":"")}
+  box.addEventListener("click",function(){n=(n+1)%16;paint()});paint();
+})();</script>
+</section>
+
+<!-- 15 ─ deviation -->
+<section class="slide" data-part="Examination" data-title="Deviation">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Does it come back to the midline?</h2>
+  <p class="idea">Transient deviation — towards the affected side, then back as the disc is recaptured — goes with a unilateral reducing displacement. Lasting deviation, still off midline at maximum opening, goes with a non-reducing one. A fixed diagonal path suggests ankylosis or structural restriction. Bilateral disorders may hardly deviate at all.</p>
+</div>
+<div class="bench">
+  <h4>Watch the chin</h4>
+  <div class="row"><button class="chip" data-dv="0" aria-pressed="true">Transient</button><button class="chip" data-dv="1">Lasting</button><button class="chip" data-dv="2">Bilateral</button></div>
+  <svg viewBox="0 0 560 200" aria-label="Path of the chin during opening, viewed from the front">
+    <line x1="280" y1="20" x2="280" y2="190" stroke="var(--line2)" stroke-dasharray="4 4"/>
+    <path id="dvPath" d="M280 30 C280 60 330 90 330 110 C330 140 280 160 280 185" fill="none" stroke="var(--amber)" stroke-width="2.5"/>
+    <circle id="dvChin" cx="280" cy="30" r="9" fill="var(--bone)"/>
+    <text x="30" y="40" font-family="Rajdhani,sans-serif" font-size="12" fill="var(--dim)">closed</text><text x="30" y="185" font-family="Rajdhani,sans-serif" font-size="12" fill="var(--dim)">maximum opening</text>
+    <text x="440" y="110" font-family="Rajdhani,sans-serif" font-size="12" fill="var(--dim)">patient's right →</text>
+  </svg>
+  <div class="slider"><label for="dv">Opening</label><input type="range" id="dv" min="0" max="100" value="0"></div>
+  <div class="verdict" id="dvV"></div>
+</div>
+<script>(function(){
+  var P=["M280 30 C280 60 330 90 330 110 C330 140 280 160 280 185","M280 30 C280 70 300 120 330 185 L330 185","M280 30 L280 185"];
+  var V=["<strong>Transient.</strong> The chin swung towards the right while the condyle jumped the disc, then returned. Unilateral displacement with reduction on the right.","<strong>Lasting.</strong> Still off midline at full opening — the right condyle cannot translate past a disc that will not recapture. Closed lock on the right, or a structural restriction if the path is rigidly diagonal.","<strong>Straight.</strong> A straight path does not exclude disease: bilateral displacement or bilateral muscle pain can open perfectly symmetrically."];
+  var mode=0,s=document.getElementById("dv"),path=document.getElementById("dvPath"),chin=document.getElementById("dvChin");
+  function u(){path.setAttribute("d",P[mode]);var L=path.getTotalLength(),p=path.getPointAtLength(L*(+s.value/100));chin.setAttribute("cx",p.x);chin.setAttribute("cy",p.y);var v=document.getElementById("dvV");v.className="verdict "+(mode===1?"r":mode===0?"a":"");v.innerHTML=V[mode]}
+  document.querySelectorAll("[data-dv]").forEach(function(b){b.addEventListener("click",function(){mode=+b.dataset.dv;document.querySelectorAll("[data-dv]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});u()})});
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 16 ─ end feel -->
+<section class="slide" data-part="Examination" data-title="End feel">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Soft and springy, or hard and blocked</h2>
+  <p class="idea">At maximum opening, gentle passive pressure. A soft, resistant end feel that gives a few more millimetres means muscle guarding or spasm. A hard stop with nothing more means a physical obstruction — typically a disc that will not reduce.</p>
+</div>
+<div class="bench">
+  <h4>Press gently at the limit</h4>
+  <div class="row"><button class="chip" id="efM" aria-pressed="true">Muscle guarding</button><button class="chip" id="efJ">Non-reducing disc</button></div>
+  <div class="row" style="align-items:stretch;gap:16px">
+    <button class="btn" id="efPress" style="min-width:150px">Hold to press</button>
+    <div style="flex:1"><div class="readout big" id="efR">28 mm</div><div id="efS" style="font-size:14px;color:var(--mute)">active maximum</div></div>
+  </div>
+  <div class="verdict" id="efV">The patient has opened as far as they can.</div>
+</div>
+<script>(function(){
+  var muscle=true,press=false,v=document.getElementById("efV");
+  function u(){var mm=28+(press&&muscle?4:0);document.getElementById("efR").textContent=mm+" mm";document.getElementById("efS").textContent=press?(muscle?"gave 4 mm under gentle pressure":"no further movement"):"active maximum";
+    document.getElementById("efM").setAttribute("aria-pressed",muscle);document.getElementById("efJ").setAttribute("aria-pressed",!muscle);
+    v.className="verdict "+(press?(muscle?"a":"r"):"");v.innerHTML=!press?"The patient has opened as far as they can.":muscle?"<strong>Soft, resistant, and it gave.</strong> The limit is muscle. This patient can be treated with muscle-directed care and physiotherapy.":"<strong>Hard and blocked.</strong> Nothing more, however gently you press. Something is in the way — and forcing it will not help."}
+  var b=document.getElementById("efPress");["mousedown","touchstart","keydown"].forEach(function(e){b.addEventListener(e,function(ev){if(ev.type==="keydown"&&ev.key!==" "&&ev.key!=="Enter")return;if(ev.type!=="mousedown")ev.preventDefault();press=true;u()},{passive:false})});["mouseup","mouseleave","touchend","keyup","blur"].forEach(function(e){b.addEventListener(e,function(){press=false;u()})});
+  document.getElementById("efM").addEventListener("click",function(){muscle=true;u()});document.getElementById("efJ").addEventListener("click",function(){muscle=false;u()});u();
+})();</script>
+</section>
+
+<!-- 17 ─ red flags -->
+<section class="slide" data-part="Examination" data-title="Trismus red flags">
+<div>
+  <div class="chapter">Examination</div>
+  <h2>Not every restricted opening is TMD</h2>
+  <p class="idea">One patient's only symptom was progressive restriction below 20 mm. Urgent referral found a tumour of the maxillary sinus extending into the pterygoid region. Trismus after a nerve block or a long procedure is usually muscular — but it should improve as expected, and failure to improve changes the risk.</p>
+</div>
+<div class="bench">
+  <h4>Screen this restriction</h4>
+  <div class="row" id="rfRow">
+    <button class="chip">Progressive or unexplained</button><button class="chip">No TMD history, no dental cause</button><button class="chip">Hard mechanical restriction</button><button class="chip">Cervical lymphadenopathy</button><button class="chip">Weight loss or systemic symptoms</button><button class="chip">Altered sensation or cranial nerve signs</button><button class="chip">History of malignancy</button><button class="chip">Older patient, rising concern</button><button class="chip">Mass, swelling or asymmetry</button>
+  </div>
+  <div class="verdict g" id="rfV"><strong>Nothing selected.</strong> Restriction with a clear benign cause and an expected trajectory — review it, and make sure it does improve.</div>
+</div>
+<script>(function(){
+  var cs=document.querySelectorAll("#rfRow .chip"),v=document.getElementById("rfV");
+  cs.forEach(function(c){c.addEventListener("click",function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true");var n=0;cs.forEach(function(x){if(x.getAttribute("aria-pressed")==="true")n++});
+    v.className="verdict "+(n===0?"g":"r");v.innerHTML=n===0?"<strong>Nothing selected.</strong> Restriction with a clear benign cause and an expected trajectory — review it, and make sure it does improve.":"<strong>"+n+" red flag"+(n>1?"s":"")+".</strong> Urgent investigation or referral. Do not write TMD in the notes and book a review in six weeks."})});
+})();</script>
+</section>
+
+<!-- 18 ─ myofascial presentation -->
+<section class="slide" data-part="Muscle" data-title="Typical presentation">
+<div>
+  <div class="chapter">Muscle</div>
+  <h2>Myofascial pain is diffuse, dull, and worst in the morning</h2>
+  <p class="idea">A dull ache over cheek or temple, spreading to teeth, ear, mandible, neck or shoulder. Morning stiffness and headache. Fatigue on chewing. Intermittent clicking rather than a reciprocal one. Tender masseter, temporalis or digastric. Parafunctional signs.</p>
+  <p class="note">Neck and shoulder symptoms travel with it — one reason a TMD-trained physiotherapist earns their place.</p>
+</div>
+<div class="bench">
+  <h4>Which findings belong to myofascial pain?</h4>
+  <div class="row" id="mfRow">
+    <button class="chip" data-y="1">Dull ache across the cheek</button><button class="chip" data-y="0">Coarse crepitation</button><button class="chip" data-y="1">Morning headache</button><button class="chip" data-y="1">Fatigue when chewing</button><button class="chip" data-y="0">Hard mechanical end feel</button><button class="chip" data-y="1">Intermittent single click</button><button class="chip" data-y="0">Constant reciprocal click</button><button class="chip" data-y="1">Tender temporalis</button><button class="chip" data-y="1">Cheek ridging</button><button class="chip" data-y="0">Opening fixed at 22 mm</button>
+  </div>
+  <div class="verdict" id="mfV">Select the ones that fit, then check.</div>
+  <div class="row"><button class="btn" id="mfCheck">Check</button></div>
+</div>
+<script>(function(){
+  var cs=document.querySelectorAll("#mfRow .chip"),v=document.getElementById("mfV");
+  cs.forEach(function(c){c.addEventListener("click",function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true")})});
+  document.getElementById("mfCheck").addEventListener("click",function(){var ok=0,bad=0;cs.forEach(function(c){var on=c.getAttribute("aria-pressed")==="true",y=c.dataset.y==="1";c.className="chip "+(y?"g":"r");if(on===y)ok++;else bad++;c.setAttribute("aria-pressed",y)});
+    v.className="verdict "+(bad===0?"g":"a");v.innerHTML=bad===0?"<strong>All ten.</strong> The four you left out — crepitation, hard end feel, reciprocal click, fixed opening — are the joint's findings.":"<strong>"+ok+" of 10.</strong> Now highlighted: green belongs to muscle, red to the joint. Crepitation, a hard block, a constant reciprocal click and a fixed 22 mm are intracapsular."});
+})();</script>
+</section>
+
+<!-- 19 ─ palpating muscles -->
+<section class="slide" data-part="Muscle" data-title="Palpating the muscles">
+<div>
+  <div class="chapter">Muscle</div>
+  <h2>Clench, find it, then press — a kilo, in the right places</h2>
+  <p class="idea">Masseter: body, origin at the arch, insertion near the angle, rolled between an intraoral and extraoral finger where useful. Temporalis: anterior, middle and posterior fibres separately. Beneath the mandible near the posterior belly of digastric in anterior-tooth loaders.</p>
+  <p class="note">Big does not mean tender. A hypertrophic muscle may be fine while the teeth or periodontium are the weakest link.</p>
+</div>
+<div class="bench">
+  <h4>Seven sites</h4>
+  <svg viewBox="0 0 560 230" aria-label="Side of the face with seven tappable palpation sites">
+    <path d="M140 40 q120 -60 240 0 q60 40 40 120 q-20 40 -70 60 l-100 10 q-60 -10 -100 -60 q-40 -70 -10 -130 Z" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <path d="M300 200 q-60 20 -110 0 l-10 -40" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <g id="mpz" style="cursor:pointer">
+      <circle data-i="0" cx="180" cy="70" r="11" fill="var(--amber)" opacity=".8"/><circle data-i="1" cx="240" cy="50" r="11" fill="var(--amber)" opacity=".8"/><circle data-i="2" cx="300" cy="60" r="11" fill="var(--amber)" opacity=".8"/>
+      <circle data-i="3" cx="255" cy="125" r="11" fill="var(--amber)" opacity=".8"/><circle data-i="4" cx="265" cy="160" r="11" fill="var(--amber)" opacity=".8"/><circle data-i="5" cx="270" cy="200" r="11" fill="var(--amber)" opacity=".8"/>
+      <circle data-i="6" cx="210" cy="212" r="11" fill="var(--amber)" opacity=".8"/>
+    </g>
+  </svg>
+  <div class="verdict" id="mpV">Tap each site.</div>
+</div>
+<script>(function(){
+  var T=["<strong>Anterior temporalis.</strong> Refers to the anterior teeth and temple. Palpate with the patient clenching briefly to find the fibres.","<strong>Middle temporalis.</strong> The band people forget. Palpate each band separately.","<strong>Posterior temporalis.</strong> Refers to the posterior maxillary teeth and scalp.","<strong>Masseter origin.</strong> At the zygomatic arch. Name the site in the referral — 'right masseter origin' helps a physiotherapist.","<strong>Masseter body.</strong> Roll it between an intraoral and an extraoral finger where appropriate. About a kilo.","<strong>Masseter insertion.</strong> Near the angle. Ask: is that your usual pain?","<strong>Posterior belly of digastric.</strong> Beneath the mandible. Tender in anterior-tooth loaders and sleep bruxers — morning soreness under the jaw, or a 'sore throat' that eases by lunchtime."];
+  var v=document.getElementById("mpV"),seen=0;document.querySelectorAll("#mpz circle").forEach(function(c){c.addEventListener("click",function(){if(c.getAttribute("fill")!=="var(--lig)"){seen++;c.setAttribute("fill","var(--lig)")}v.className="verdict a";v.innerHTML=T[+c.dataset.i]+(seen===7?" <em style='color:var(--lig)'>All seven.</em>":"")})});
+})();</script>
+</section>
+
+<!-- 20 ─ referred pain -->
+<section class="slide" data-part="Muscle" data-title="Referred pain">
+<div>
+  <div class="chapter">Muscle</div>
+  <h2>"All my top back teeth hurt" is a muscle sentence</h2>
+  <p class="idea">Trigger points refer pain away from the muscle. When every tooth in a quadrant hurts, consider a non-odontogenic source, confirm pulpal findings before anything irreversible, and press the suspected muscle — does that reproduce the familiar pain?</p>
+  <p class="note">Sudden or severe headache is not automatically TMD. Exclude neurological and medical causes where the history indicates.</p>
+</div>
+<div class="bench">
+  <h4>Press a muscle, see where it refers</h4>
+  <div class="row"><button class="chip" data-rp="0">Anterior temporalis</button><button class="chip" data-rp="1">Posterior temporalis</button><button class="chip" data-rp="2">Masseter</button><button class="chip" data-rp="3">Deeper muscles</button></div>
+  <svg viewBox="0 0 560 170" aria-label="Regions that light up as referral targets: anterior teeth, posterior maxillary teeth, temple, scalp, ear, infraorbital region, preauricular region, throat">
+    <g id="rpZ" font-family="Rajdhani,sans-serif" font-size="13">
+      <g data-z="temple"><rect x="20" y="20" width="110" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="75" y="42" text-anchor="middle" fill="var(--mute)">temple</text></g>
+      <g data-z="scalp"><rect x="150" y="20" width="110" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="205" y="42" text-anchor="middle" fill="var(--mute)">scalp</text></g>
+      <g data-z="ear"><rect x="280" y="20" width="110" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="335" y="42" text-anchor="middle" fill="var(--mute)">ear</text></g>
+      <g data-z="infra"><rect x="410" y="20" width="130" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="475" y="42" text-anchor="middle" fill="var(--mute)">infraorbital</text></g>
+      <g data-z="ant"><rect x="20" y="70" width="160" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="100" y="92" text-anchor="middle" fill="var(--mute)">anterior teeth</text></g>
+      <g data-z="postmax"><rect x="200" y="70" width="170" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="285" y="92" text-anchor="middle" fill="var(--mute)">posterior maxillary teeth</text></g>
+      <g data-z="post"><rect x="390" y="70" width="150" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="465" y="92" text-anchor="middle" fill="var(--mute)">posterior teeth</text></g>
+      <g data-z="pre"><rect x="20" y="120" width="200" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="120" y="142" text-anchor="middle" fill="var(--mute)">preauricular region</text></g>
+      <g data-z="throat"><rect x="240" y="120" width="120" height="34" rx="6" fill="var(--slate2)" stroke="var(--line)"/><text x="300" y="142" text-anchor="middle" fill="var(--mute)">throat</text></g>
+    </g>
+  </svg>
+  <div class="verdict" id="rpV">Choose a muscle.</div>
+</div>
+<script>(function(){
+  var M=[["ant","temple"],["postmax","scalp"],["post","ear","infra"],["pre","throat"]],N=["Anterior temporalis","Posterior temporalis","Masseter","Deeper muscles"];
+  var v=document.getElementById("rpV");document.querySelectorAll("[data-rp]").forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.rp;document.querySelectorAll("[data-rp]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    document.querySelectorAll("#rpZ [data-z]").forEach(function(g){var on=M[i].indexOf(g.dataset.z)>=0;g.querySelector("rect").setAttribute("fill",on?"color-mix(in srgb,var(--amber) 28%,var(--slate2))":"var(--slate2)");g.querySelector("rect").setAttribute("stroke",on?"var(--amber)":"var(--line)");g.querySelector("text").setAttribute("fill",on?"var(--bone)":"var(--mute)")});
+    v.className="verdict a";v.innerHTML="<strong>"+N[i]+"</strong> refers to "+M[i].map(function(z){return document.querySelector('[data-z="'+z+'"] text').textContent}).join(" and ")+"."+(i===1?" The patient who says every upper molar aches.":i===2?" Ear pain with a normal eardrum is often this.":"")})});
+})();</script>
+</section>
+
+<!-- 21 ─ hypertrophy, headache -->
+<section class="slide" data-part="Muscle" data-title="Hypertrophy and headache">
+<div>
+  <div class="chapter">Muscle</div>
+  <h2>Two things not to over-treat</h2>
+  <p class="idea">Masseter asymmetry from unilateral chewing and overuse is managed by restoring posterior function, encouraging bilateral chewing and physiotherapy. Botulinum toxin has a place in selected hypertrophy or dystonia, especially cosmetic asymmetry — not as routine first-line treatment for bruxism.</p>
+</div>
+<div class="bench tight">
+  <div class="reveal"><button>Visible masseter asymmetry</button><div class="body"><p>Ask which side they chew on and why. Missing posterior teeth on one side? Restore them. Then bilateral chewing, and physiotherapy. Toxin only for selected cases and under a recognised protocol.</p></div></div>
+  <div class="reveal"><button>Prominent muscles that are not tender</button><div class="body"><p>Prominence is not tenderness. The weakest link may be the teeth or the periodontium — look for fractures, fremitus and wear rather than assuming a muscle problem.</p></div></div>
+  <div class="reveal"><button>Sudden or severe headache</button><div class="body"><p>Do not attribute it to TMD by reflex. Neurological or medical causes are excluded first where the history points that way. Morning tension headache easing through the day is the TMD pattern; a thunderclap is not.</p></div></div>
+  <div class="reveal"><button>Neck and shoulder pain alongside</button><div class="body"><p>Common comorbidities. A referral that says "right masseter origin, anterior temporalis, associated neck and shoulder pain" gets the patient the right physiotherapist.</p></div></div>
+</div>
+</section>
+
+<!-- 22 ─ DDwR mechanism -->
+<section class="slide" data-part="Disc" data-title="Disc displacement with reduction">
+<div>
+  <div class="chapter">Disc</div>
+  <h2>Recaptured on opening, lost again on closing</h2>
+  <p class="idea">At closure the disc lies in front of the condyle. On opening the translating condyle jumps the posterior band and recaptures it — the first click. On closing the disc slips forward again — the second. The lecturer preferred "recapturing" to "reduction", though the term stays.</p>
+</div>
+<div class="bench">
+  <h4>Features that support the diagnosis</h4>
+  <div class="opts" id="ddwr"></div>
+  <div class="verdict" id="ddwrV">Tap each feature to see why it counts.</div>
+</div>
+<script>(function(){
+  var F=[["Consistent rather than occasional clicking","Occasional clicks are muscle pull; the disc is either displaced or not."],["Opening and closing clicks","Recapture and re-displacement — two events, two sounds."],["Transient deviation","Towards the affected side while the condyle is behind the disc, then back once recaptured."],["Normal or near-normal opening","Translation completes once the disc is recaptured, so range is preserved."],["The click disappears from edge to edge","The protrusive test: the condyle already sits under the disc."],["Trauma or long-standing parafunction in the history","The usual antecedents."],["Pain from retrodiscal tissue in some patients","But many are painless — a pseudodisc may have formed."]];
+  var box=document.getElementById("ddwr"),v=document.getElementById("ddwrV");F.forEach(function(f){var b=document.createElement("button");b.className="opt";b.textContent=f[0];b.addEventListener("click",function(){b.classList.add("right");v.className="verdict a";v.innerHTML="<strong>"+f[0]+".</strong> "+f[1]});box.appendChild(b)});
+})();</script>
+</section>
+
+<!-- 23 ─ when to treat -->
+<section class="slide" data-part="Disc" data-title="When to treat a click">
+<div>
+  <div class="chapter">Disc</div>
+  <h2>Most clicks are explained and watched</h2>
+  <p class="idea">A painless click is a sign, not a disease. Active treatment is considered for three reasons only: pain attributable to the displacement, frequent intermittent locking or a drift towards closed lock, or a real effect on quality of life — embarrassment counts. Younger patients often adapt, particularly once a stressful period has passed.</p>
+</div>
+<div class="bench">
+  <h4>Does this patient need more than advice?</h4>
+  <div class="row" id="txRow"><button class="chip">Pain attributable to the displacement</button><button class="chip">Frequent intermittent locking</button><button class="chip">Social embarrassment or quality of life</button></div>
+  <div class="verdict g" id="txV"><strong>Explain, prevent, monitor.</strong> A painless reciprocal click that is not locking and does not bother the patient needs education, not an appliance.</div>
+</div>
+<script>(function(){
+  var cs=document.querySelectorAll("#txRow .chip"),v=document.getElementById("txV");cs.forEach(function(c){c.addEventListener("click",function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true");var on=[];cs.forEach(function(x){if(x.getAttribute("aria-pressed")==="true")on.push(x.textContent)});
+    v.className="verdict "+(on.length?"a":"g");v.innerHTML=on.length?"<strong>Active treatment can be considered.</strong> "+(on.indexOf("Frequent intermittent locking")>=0?"Locking is the one that should hurry you — a click that is starting to catch is heading for closed lock. ":"")+"Reversible options first: physiotherapy, load reduction, a stabilisation splint. A repositioning appliance only if the protrusive test says the displacement is anterior and the patient accepts strict review.":"<strong>Explain, prevent, monitor.</strong> A painless reciprocal click that is not locking and does not bother the patient needs education, not an appliance."})});
+})();</script>
+</section>
+
+<!-- 24 ─ preventive advice -->
+<section class="slide" data-part="Disc" data-title="Preventive advice">
+<div>
+  <div class="chapter">Disc</div>
+  <h2>Six things to tell a patient with a reducing disc</h2>
+  <p class="idea">The aim is to stop the disc being lost: no very wide opening, support the chin or put the tongue on the palate to yawn, cut apples and crusty bread rather than biting them, no chewing gum, a prop for long appointments — and report a click that stops at the same time as opening drops.</p>
+</div>
+<div class="bench">
+  <h4>What would you say about each?</h4>
+  <div class="grid3" id="advGrid"></div>
+  <div class="verdict" id="advV">Tap an item.</div>
+</div>
+<script>(function(){
+  var I=[["A wide yawn","Support the chin with a hand, or keep the tongue on the palate. The disc is lost at extremes of opening."],["An apple","Cut it. Same for carrots, crusty bread and a tall sandwich — incising with the front teeth means maximum opening."],["Chewing gum","Stop. Hours of loading for no nutritional reason."],["A long dental appointment","Ask for a mouth prop, sized and placed early, with rest breaks."],["Testing the click","Do not keep opening wide to check it is still there."],["The click suddenly stops","And opening drops? Report it that week. Clicking joints are not locked; locked joints do not click."]];
+  var g=document.getElementById("advGrid"),v=document.getElementById("advV");I.forEach(function(it){var b=document.createElement("button");b.className="opt";b.style.textAlign="center";b.textContent=it[0];b.addEventListener("click",function(){b.classList.add("right");v.className="verdict a";v.innerHTML="<strong>"+it[0]+".</strong> "+it[1]});g.appendChild(b)});
+})();</script>
+</section>
+
+<!-- 25 ─ closed lock -->
+<section class="slide" data-part="Disc" data-title="Closed lock">
+<div>
+  <div class="chapter">Disc</div>
+  <h2>The click stopped. So did the opening.</h2>
+  <p class="idea">Without reduction, the disc stays in front of the condyle and blocks translation. Rotation still works, so the patient opens to around 20 to 25 mm and stops, with a hard end feel, lasting deviation towards the affected side, and a feeling of something stuck — an elastic band holding it. Pain may be mild or absent.</p>
+</div>
+<div class="bench">
+  <h4>Try to open</h4>
+  <svg viewBox="0 0 560 200" aria-label="Condyle rotating but unable to translate past a non-reducing disc">
+    <path d="M40 120 H150 C190 120 200 40 250 40 C300 40 310 110 350 130 C380 145 420 130 470 100 L520 90" fill="none" stroke="var(--bone)" stroke-width="2" opacity=".9"/>
+    <path d="M262 80 q24 -18 52 -8 q26 8 44 -4 q-4 24 -32 32 q-32 10 -54 -2 q-10 -6 -10 -18 Z" fill="var(--amber)" opacity=".6" transform="translate(14 6)"/>
+    <g id="clAsm" transform="translate(250 100)"><ellipse rx="34" ry="27" fill="var(--slate2)" stroke="var(--bone)" stroke-width="1.8"/><path d="M0 -27 V0" stroke="var(--dim)" stroke-width="1.2" stroke-dasharray="3 3"/></g>
+    <text id="clMM" x="40" y="180" font-family="JetBrains Mono,monospace" font-size="20" fill="var(--amber)">0 mm</text>
+    <text id="clStop" x="400" y="180" font-family="Cormorant Garamond,serif" font-style="italic" font-size="26" fill="var(--stress)" opacity="0">blocked</text>
+  </svg>
+  <div class="slider"><label for="cl">Effort</label><input type="range" id="cl" min="0" max="100" value="0"></div>
+  <div class="verdict" id="clV">The patient begins to open.</div>
+</div>
+<script>(function(){
+  var s=document.getElementById("cl"),v=document.getElementById("clV");
+  function u(){var f=+s.value/100,mm=Math.round(Math.min(23,f*46)),rot=Math.min(1,f/.5);document.getElementById("clAsm").setAttribute("transform","translate("+(250+Math.min(1,f/.5)*8)+" 100) rotate("+(-rot*26)+")");document.getElementById("clMM").textContent=mm+" mm";
+    document.getElementById("clStop").setAttribute("opacity",f>.5?1:0);v.className="verdict "+(f>.5?"r":"a");
+    v.innerHTML=f<=.5?"Rotating in the lower joint space — this part still works.":"<strong>"+mm+" mm and a hard stop.</strong> The condyle meets the posterior band and cannot pass it. More effort produces no more opening — only more pain in the retrodiscal tissue behind it."}
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 26 ─ act quickly -->
+<section class="slide" data-part="Disc" data-title="Closed lock: act quickly">
+<div>
+  <div class="chapter">Disc</div>
+  <h2>Days, not weeks</h2>
+  <p class="idea">A fresh closed lock can often be recaptured conservatively before the disc deforms. That means urgent assessment and early referral to a physiotherapist or clinician experienced in TMD manipulation. If guarding prevents it, a maxillofacial team can manipulate under sedation or anaesthesia. Surgery comes last: fibrosis and ankylosis are among its risks.</p>
+  <p class="note">The described manipulation — a spatula pivot on the affected side, then gentle downward and posterior pressure — is not for the untrained. It can be painful or harmful.</p>
+</div>
+<div class="bench">
+  <h4>How long has it been locked?</h4>
+  <div class="slider"><label for="lk">Duration</label><input type="range" id="lk" min="0" max="12" value="0"><span class="readout" id="lkR">today</span></div>
+  <svg viewBox="0 0 560 40" aria-hidden="true"><rect x="0" y="14" width="560" height="12" rx="6" fill="var(--line)"/><rect id="lkBar" x="0" y="14" width="560" height="12" rx="6" fill="var(--lig)"/></svg>
+  <div class="verdict g" id="lkV"><strong>Fresh.</strong> The best chance of conservative recapture. Refer this week — not to a six-week review.</div>
+</div>
+<script>(function(){
+  var s=document.getElementById("lk");function u(){var w=+s.value;document.getElementById("lkR").textContent=w===0?"today":w+" week"+(w>1?"s":"");var f=1-w/12;document.getElementById("lkBar").setAttribute("width",Math.max(30,560*f));document.getElementById("lkBar").setAttribute("fill",w<2?"var(--lig)":w<6?"var(--warn)":"var(--stress)");
+    var v=document.getElementById("lkV");v.className="verdict "+(w<2?"g":w<6?"a":"r");v.innerHTML=w<2?"<strong>Fresh.</strong> The best chance of conservative recapture. Refer this week — not to a six-week review.":w<6?"<strong>Weeks of continued loading.</strong> Recapture is getting harder as the disc deforms. Urgent referral; sedation-assisted manipulation may be needed.":"<strong>"+w+" weeks.</strong> The disc has probably changed shape. Physiotherapy and load management still come first; surgery is a specialist decision with real risks."}
+  s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 27 ─ DJD -->
+<section class="slide" data-part="Joint" data-title="Degenerative joint disease">
+<div>
+  <div class="chapter">Joint</div>
+  <h2>Crepitation, worse by evening, and a bite that is changing</h2>
+  <p class="idea">The disc and articular surfaces deteriorate; bone loads bone. Localised preauricular pain that worsens with function and through the day, coarse grating, restricted movement, an occlusion that shifts as the condyle remodels, and flattening or osteophytes on imaging in advanced disease.</p>
+  <p class="note">The lecturer saw an association with lost posterior support — as clinical observation, not evidence. Restoring it may help load distribution; it is not a promise of cure.</p>
+</div>
+<div class="bench">
+  <h4>Management, in order</h4>
+  <div class="tabs">
+    <div class="tb"><button>First</button><button>Then</button><button>Specialist</button><button>Not first line</button></div>
+    <div class="tp"><p>Explanation and reassurance. Load reduction and avoidance of parafunction. Anti-inflammatory medication where medically suitable.</p></div>
+    <div class="tp"><p>A stabilisation splint where appropriate. Restoration of posterior support where clinically justified — for load distribution, not as a cure.</p></div>
+    <div class="tp"><p>Arthrocentesis to wash inflammatory mediators from the upper joint space, with sodium hyaluronate as an adjunct. Arthroscopy or surgery for selected severe cases; severe osteophytes occasionally need condylectomy.</p></div>
+    <div class="tp"><p>Repeated intra-articular corticosteroid injections — possible harm to joint structures. Reserved for selected severe inflammatory cases in secondary care.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 28 ─ hypermobility -->
+<section class="slide" data-part="Joint" data-title="Hypermobility and dislocation">
+<div>
+  <div class="chapter">Joint</div>
+  <h2>Prop early, prop small</h2>
+  <p class="idea">Dislocation is the condyle passing in front of the eminence and staying there; the patient cannot close. Hypermobility feels like a clunk on palpation — auscultation and observation separate a translating condyle from a recapturing disc. A small prop inserted before the condyle reaches its extreme forward position prevents the appointment causing it.</p>
+</div>
+<div class="bench">
+  <h4>When do you place the prop?</h4>
+  <div class="slider"><label for="hm">Opening</label><input type="range" id="hm" min="0" max="100" value="0"><span class="readout" id="hmR">0 mm</span></div>
+  <svg viewBox="0 0 560 160" aria-label="Condyle position relative to the eminence with the prop placement point">
+    <path d="M40 120 H150 C190 120 200 40 250 40 C300 40 310 110 350 130 C380 145 420 130 470 100 L520 90" fill="none" stroke="var(--bone)" stroke-width="2" opacity=".9"/>
+    <g id="hmAsm" transform="translate(250 100)"><ellipse rx="34" ry="27" fill="var(--slate2)" stroke="var(--bone)" stroke-width="1.8"/></g>
+    <text id="hmT" x="380" y="40" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="var(--mute)"></text>
+  </svg>
+  <div class="row"><button class="btn" id="hmProp">Place the prop now</button><button class="btn ghost" id="hmReset">Reset</button></div>
+  <div class="verdict" id="hmV">Open the patient's mouth, and decide when to put the prop in.</div>
+</div>
+<script>(function(){
+  var s=document.getElementById("hm"),placed=null,v=document.getElementById("hmV");
+  function u(){var f=+s.value/100,tr=Math.max(0,(f-.3)/.7),x=250+tr*130,y=100+tr*60;document.getElementById("hmAsm").setAttribute("transform","translate("+x+" "+y+")");document.getElementById("hmR").textContent=Math.round(f*55)+" mm";
+    document.getElementById("hmT").textContent=tr>.85?"past the eminence":tr>.5?"on the eminence":"";
+    if(placed===null){v.className="verdict";v.innerHTML=f<.3?"Rotation phase — the condyle is still in the fossa.":tr<.5?"Translating. This is the moment.":"<strong>The condyle is already forward.</strong> A large prop now may trap the patient in an unstable position."}}
+  document.getElementById("hmProp").addEventListener("click",function(){var f=+s.value/100,tr=Math.max(0,(f-.3)/.7);placed=f;v.className="verdict "+(tr<.5?"g":"r");v.innerHTML=tr<.5?"<strong>Good.</strong> A suitably small prop, in before the hypermobile condyle reached its extreme. The joint is supported for the whole appointment.":"<strong>Too late, and probably too big.</strong> Placed after excessive translation, the prop holds the condyle where it least wants to be. If it dislocates: spatulas to fatigue the elevators, then guide the mandible down and back — and if that fails promptly, A&amp;E or a sedation service, not repeated force."});
+  document.getElementById("hmReset").addEventListener("click",function(){placed=null;s.value=0;u()});s.addEventListener("input",u);u();
+})();</script>
+</section>
+
+<!-- 29 ─ four side by side -->
+<section class="slide" data-part="Consolidation" data-title="The four side by side">
+<div>
+  <div class="chapter">Consolidation</div>
+  <h2>Name the diagnosis from the findings</h2>
+  <p class="idea">Myofascial pain, displacement with reduction, closed lock, degenerative disease. Each has a signature — sound, timing, opening, end feel. Eight patients; say which is which.</p>
+</div>
+<div class="bench">
+  <div id="fxQ" style="font-family:var(--display);font-size:21px;line-height:1.4;color:var(--bone);min-height:64px"></div>
+  <div class="row"><button class="chip sq" data-d="0">Myofascial</button><button class="chip sq" data-d="1">Reducing disc</button><button class="chip sq" data-d="2">Closed lock</button><button class="chip sq" data-d="3">Degenerative</button></div>
+  <div class="stepper"><div class="dots" id="fxDots"></div><span class="readout" id="fxR">0 / 8</span></div>
+  <div class="verdict" id="fxV"></div>
+</div>
+<script>(function(){
+  var Q=[["Constant reciprocal click, transient deviation, opens to 44 mm, click gone from edge to edge.",1,"Recaptured on opening, lost on closing, and the protrusive test says anterior."],["Diffuse ache, worse on waking, tender masseter and temporalis, soft end feel, 38 mm.",0,"Timing, character and end feel are all muscular."],["Fourteen years of clicking, then silence last Tuesday. Now 22 mm, hard stop, chin off to the right.",2,"The click stopped when the disc stopped being recaptured."],["Coarse grating, pain in front of the ear worse by evening, opening 26 mm, bite feels different.",3,"Bone on bone, load-related, and a remodelling condyle."],["Intermittent single click that comes and goes with stressful weeks; nothing on the protrusive test.",0,"Transient lateral pterygoid pull — tension, not displacement."],["Sixteen years old, 17 mm, 'like an elastic band', a week of catching before it stuck.",2,"Fresh closed lock — refer within days."],["Sixty-seven, partial denture, four years of crunching, flattening on the radiograph.",3,"Degenerative disease, possibly with lost posterior support."],["Painless click for years, no locking, opening normal, patient not bothered.",1,"Reducing disc — explain, prevent, monitor. No appliance."]];
+  var i=0,score=0,q=document.getElementById("fxQ"),v=document.getElementById("fxV"),d=document.getElementById("fxDots"),r=document.getElementById("fxR");Q.forEach(function(){d.appendChild(document.createElement("i"))});
+  function show(){if(i>=Q.length){q.textContent="Done.";v.className="verdict g";v.innerHTML="<strong>"+score+" of 8.</strong> Sound tells you the category; timing tells you muscle or joint; end feel and millimetres tell you whether it is locked.";return}q.textContent=Q[i][0]}
+  document.querySelectorAll("[data-d]").forEach(function(b){b.addEventListener("click",function(){if(i>=Q.length)return;var ok=+b.dataset.d===Q[i][1];if(ok)score++;d.children[i].className="on";d.children[i].style.background=ok?"var(--lig)":"var(--stress)";v.className="verdict "+(ok?"g":"r");v.innerHTML="<strong>"+(ok?"Yes":"No")+" — "+["myofascial pain","disc displacement with reduction","closed lock","degenerative joint disease"][Q[i][1]]+".</strong> "+Q[i][2];i++;r.textContent=score+" / "+i;setTimeout(show,1000)})});show();
+})();</script>
+</section>
+
+<!-- 30 ─ check and carry -->
+<section class="slide" data-part="Consolidation" data-title="Check yourself and carry forward">
+<div>
+  <div class="chapter">Consolidation</div>
+  <h2>Three questions, then six sentences for Lecture 3</h2>
+  <p class="idea">Lecture 3 is management: self-care, splints, physiotherapy, the occlusion, and the records that protect you. Quiz 2 has thirty questions on this lecture.</p>
+</div>
+<div class="bench">
+  <div class="check" data-a="1"><p class="q">A spatula pivot on the right side:</p><div class="opts"><button class="opt">Loads the right joint</button><button class="opt">Unloads the right joint and loads the left</button><button class="opt">Unloads both joints</button></div><div class="fb">The pivot separates the joint on its own side and increases load on the opposite one.</div></div>
+  <div class="check" data-a="2"><p class="q">A click that persists or gets louder from edge to edge means:</p><div class="opts"><button class="opt">The displacement is anterior</button><button class="opt">The joint is locked</button><button class="opt">The displacement is medial, lateral or atypical — and a repositioning appliance is unlikely to help</button></div><div class="fb">Only a click that reliably vanishes in the proposed position justifies an ARPS.</div></div>
+  <div class="check" data-a="0"><p class="q">A change in maximum opening that can be clinically meaningful when monitoring:</p><div class="opts"><button class="opt">2 mm</button><button class="opt">10 mm</button><button class="opt">Only a change of more than 15 mm</button></div><div class="fb">Which is why it is measured with a calliper and written down.</div></div>
+  <div class="opts" id="carry2" style="margin-top:6px"></div>
+</div>
+<script>(function(){
+  var K="baird-tmd-lec2-carry",S=["Three questions per joint, both sides: tender, sound, range and path.","Half a kilo on the joint, a kilo on the muscle, and ask if it is the familiar pain.","Constant reciprocal click that vanishes in protrusion is a reducing anterior disc.","A click that stops as opening drops is a closed lock — refer in days.","Crepitation and evening-worse pain are degenerative.","Progressive unexplained trismus is a red flag, not TMD."];
+  var box=document.getElementById("carry2"),on={};try{on=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+  S.forEach(function(t,i){var b=document.createElement("button");b.className="opt"+(on[i]?" right":"");b.textContent=t;b.addEventListener("click",function(){on[i]=!on[i];b.classList.toggle("right",!!on[i]);try{localStorage.setItem(K,JSON.stringify(on))}catch(e){}});box.appendChild(b)});
+})();</script>
+</section>
+
+</main>
+
+<footer class="strip">
+  <div class="chapters" id="chapters"></div>
+  <div class="where" id="where"></div>
+  <div class="nav">
+    <button id="prev" aria-label="Previous slide">←</button>
+    <button id="next" aria-label="Next slide">→</button>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="toc" id="toc" role="dialog" aria-label="Contents">
+  <h3>Examining the Joint</h3>
+  <p class="sub">History, palpation, measurement and the four working diagnoses.</p>
+  <div id="tocList"></div>
+  <button class="tbtn clear" id="clearBtn">Clear saved progress</button>
+</aside>
+
+<script>
+(function(){
+  var KEY="baird-tmd-lec2";
+  var slides=[].slice.call(document.querySelectorAll(".slide"));
+  var N=slides.length, cur=0, seen={};
+  var parts=[], partOf=[];
+  slides.forEach(function(s,i){var p=s.dataset.part||"";if(parts.indexOf(p)<0)parts.push(p);partOf[i]=parts.indexOf(p)});
+  try{var st=JSON.parse(localStorage.getItem(KEY)||"{}");if(st.cur<N)cur=st.cur||0;seen=st.seen||{}}catch(e){}
+
+  var chBox=document.getElementById("chapters");
+  parts.forEach(function(p,pi){
+    var b=document.createElement("button");b.className="ch";b.innerHTML="<span></span><i></i>";b.querySelector("span").textContent=p;
+    b.addEventListener("click",function(){go(partOf.indexOf(pi))});chBox.appendChild(b);
+  });
+  var tl=document.getElementById("tocList"),lastP=null;
+  slides.forEach(function(s,i){
+    if(partOf[i]!==lastP){var h=document.createElement("h4");h.textContent=s.dataset.part;tl.appendChild(h);lastP=partOf[i]}
+    var a=document.createElement("a");a.href="#";a.innerHTML="<i>"+(i+1)+"</i><span></span>";a.querySelector("span").textContent=s.dataset.title||("Slide "+(i+1));
+    a.addEventListener("click",function(e){e.preventDefault();go(i);toggleToc(false)});tl.appendChild(a);
+  });
+  document.getElementById("ct").textContent=N;
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({cur:cur,seen:seen}))}catch(e){}}
+  function paint(){
+    document.getElementById("cn").textContent=cur+1;
+    document.getElementById("where").textContent=slides[cur].dataset.title||"";
+    document.getElementById("prev").disabled=cur===0;document.getElementById("next").disabled=cur===N-1;
+    var chs=chBox.children;
+    for(var pi=0;pi<parts.length;pi++){
+      var idx=[];for(var i=0;i<N;i++)if(partOf[i]===pi)idx.push(i);
+      var done=idx.filter(function(i){return seen[i]}).length;
+      chs[pi].style.setProperty("--p",done/idx.length);chs[pi].classList.toggle("cur",partOf[cur]===pi);
+    }
+    var links=tl.querySelectorAll("a");links.forEach(function(a,i){a.classList.toggle("cur",i===cur);a.classList.toggle("seen",!!seen[i])});
+  }
+  function go(i){
+    if(i<0||i>=N)return;
+    slides[cur].classList.remove("on");cur=i;slides[cur].classList.add("on");seen[cur]=1;
+    document.getElementById("stage").scrollTop=0;
+    var f=slides[cur].querySelector("[data-autofocus]");if(f)setTimeout(function(){f.focus({preventScroll:true})},50);
+    paint();save();
+  }
+  window.go=go;
+  document.getElementById("prev").addEventListener("click",function(){go(cur-1)});
+  document.getElementById("next").addEventListener("click",function(){go(cur+1)});
+  document.addEventListener("keydown",function(e){
+    var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(cur+1)}
+    else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1)}
+    else if(e.key==="Home"){go(0)}else if(e.key==="End"){go(N-1)}
+    else if(e.key==="Escape"){toggleToc(false)}
+  });
+  var sx=null,sy=null;
+  document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&e.target.tagName!=="INPUT")go(dx<0?cur+1:cur-1);sx=sy=null;
+  },{passive:true});
+
+  function toggleToc(on){document.getElementById("toc").classList.toggle("on",on);document.getElementById("scrim").classList.toggle("on",on)}
+  document.getElementById("tocBtn").addEventListener("click",function(){toggleToc(!document.getElementById("toc").classList.contains("on"))});
+  document.getElementById("scrim").addEventListener("click",function(){toggleToc(false)});
+  document.getElementById("clearBtn").addEventListener("click",function(){seen={};try{localStorage.removeItem(KEY)}catch(e){}go(0);toggleToc(false)});
+
+  /* generic widgets */
+  document.querySelectorAll(".reveal>button").forEach(function(b){b.addEventListener("click",function(){b.parentNode.classList.toggle("open")})});
+  document.querySelectorAll(".check").forEach(function(c){
+    var opts=c.querySelectorAll(".opt"),fb=c.querySelector(".fb"),a=+c.dataset.a;
+    opts.forEach(function(o,i){o.addEventListener("click",function(){
+      opts.forEach(function(x){x.disabled=true});o.classList.add(i===a?"right":"wrong");if(i!==a)opts[a].classList.add("right");if(fb)fb.classList.add("show");
+    })});
+  });
+  document.querySelectorAll(".tabs").forEach(function(t){
+    var bs=t.querySelectorAll(".tb button"),ps=t.querySelectorAll(".tp");
+    bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x,j){x.setAttribute("aria-selected",i===j)});ps.forEach(function(p,j){p.classList.toggle("on",i===j)})})});
+    if(bs[0]){bs[0].setAttribute("aria-selected",true);ps[0].classList.add("on")}
+  });
+  document.querySelectorAll("[data-toggle]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")||"false");
+    b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")})});
+
+  slides.forEach(function(s){s.classList.remove("on")});
+  slides[cur].classList.add("on");seen[cur]=1;paint();save();
+})();
+</script>
+</body>
+</html>
