@@ -157,6 +157,40 @@ async function loadUsers() {
   ).join("")}`;
 }
 
+const syncButton = $("#course-sync");
+const syncStatus = $("#course-sync-status");
+let syncTimer;
+let checkingSync = false;
+
+async function courseSync(method = "GET") {
+  if (checkingSync) return;
+  checkingSync = true;
+  clearTimeout(syncTimer);
+  syncButton.disabled = true;
+  if (method === "POST") syncStatus.textContent = "Starting sync…";
+  try {
+    const job = await api("/api/admin/course-sync", { method });
+    const busy = ["queued", "running"].includes(job.status);
+    syncStatus.classList.toggle("status-failed", job.status === "failed");
+    syncStatus.textContent = job.message + (!busy && job.updatedAt ? " · " + formatDate(job.updatedAt) : "");
+    syncButton.disabled = busy;
+    syncButton.textContent = busy ? "Syncing…" : job.status === "failed" ? "Retry sync" : "Sync course library";
+    if (busy) syncTimer = setTimeout(() => courseSync(), 4000);
+  } catch (error) {
+    syncStatus.textContent = error.message + " Refresh to check sync status.";
+    syncStatus.classList.add("status-failed");
+    syncButton.textContent = "Sync course library";
+  } finally {
+    checkingSync = false;
+  }
+}
+
+syncButton.addEventListener("click", () => courseSync("POST"));
+function refreshKnowledge() {
+  courseSync();
+  loadKnowledge().catch((error) => setStatus(error.message));
+}
+
 async function loadKnowledge(schedule = true) {
   window.clearTimeout(state.knowledgeTimer);
   const data = await api("/api/admin/knowledge");
@@ -229,7 +263,7 @@ $$("[data-section]").forEach((button) => {
   button.addEventListener("click", () => {
     $$("[data-section]").forEach((item) => item.classList.toggle("active", item === button));
     $$(".admin-section").forEach((section) => section.classList.toggle("active", section.id === `section-${button.dataset.section}`));
-    if (button.dataset.section === "knowledge") loadKnowledge().catch((error) => setStatus(error.message));
+    if (button.dataset.section === "knowledge") refreshKnowledge();
     if (button.dataset.section === "community") loadCommunity().catch((error) => setStatus(error.message));
   });
 });
@@ -347,7 +381,7 @@ $("#knowledge-rows").addEventListener("click", async (event) => {
     setStatus(error.message);
   }
 });
-$("#refresh-knowledge").addEventListener("click", () => loadKnowledge().catch((error) => setStatus(error.message)));
+$("#refresh-knowledge").addEventListener("click", refreshKnowledge);
 $("#refresh-community").addEventListener("click", () => loadCommunity().catch((error) => setStatus(error.message)));
 $("#section-community").addEventListener("click", async (event) => {
   const button = event.target.closest("[data-community-action]");
@@ -381,6 +415,7 @@ try {
   state.actorRole = me.user.role;
   $("#account-name").textContent = me.user.name;
   $("#new-user-role").innerHTML = roleOptions("delegate");
+  if (location.hash === "#knowledge") $('[data-section="knowledge"]').click();
   await Promise.all([loadUsers(), loadUsage()]);
 } catch (error) {
   setStatus(error.message);

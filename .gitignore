@@ -1,6 +1,7 @@
 .netlify
 node_modules
 dist
+generated/course-library.json
 playwright-report
 test-results
 .env

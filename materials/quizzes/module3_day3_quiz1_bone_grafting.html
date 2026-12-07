@@ -240,7 +240,7 @@ function showResults() {
   document.getElementById('resultsScreen').classList.add('active');
   document.getElementById('scoreNum').textContent = score;
   const pct = Math.round(score/30*100);
-  let grade = pct>=90?'Excellent — Outstanding knowledge':'pct>=70?'Good — Solid understanding':'pct>=50?'Pass — Review areas below':'Needs Review — Please revisit Lecture 01';
+  let grade;
   if(pct>=90) grade='Excellent — Outstanding knowledge 🏆';
   else if(pct>=70) grade='Good — Solid understanding ✓';
   else if(pct>=50) grade='Pass — Some areas to review';

@@ -29,7 +29,9 @@ The page, course extractor, Netlify function, rate limiting, and automated tests
 
    Add the local Netlify origin and production origin to the Google OAuth web client's authorised JavaScript origins.
 
-4. Upload and index all current course sources:
+4. Run `npm run build` before deploying. The build validates the catalogue and packages the extracted module text privately with the background function. After publishing, open **Admin → Knowledge → Sync course library**. The sync runs on Netlify using the production Functions credentials. You can leave the page and return to check progress. Retry reuses completed entries. The sync checks search results for each module and leaves private uploads alone.
+
+   To sync all repository sources including private references from a trusted environment with OpenAI credentials, run:
 
    ```sh
    npm run knowledge:sync
@@ -45,7 +47,7 @@ The page, course extractor, Netlify function, rate limiting, and automated tests
 
 Administrators can upload files up to 4 MB from the private Knowledge screen. The originals are stored in a private Netlify Blob store and are not published with the site.
 
-For larger text-searchable PDF, Word, PowerPoint, HTML, Markdown, or text files, copy them into `knowledge/additional/` and assign each file to a course in `knowledge/additional/manifest.json`. Run `npm run knowledge:check` before committing. The production build syncs these private AI-only references but does not publish the originals.
+For larger text-searchable PDF, Word, PowerPoint, HTML, Markdown, or text files, copy them into `knowledge/additional/` and assign each file to a course in `knowledge/additional/manifest.json`. Run `npm run knowledge:check` before committing and `npm run knowledge:sync` to index them. The originals are excluded from both the public site and the portal sync.
 
 ## Verification
 

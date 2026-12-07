@@ -33,6 +33,10 @@ test("extracts visible lectures, alternate quiz arrays, and iframe quiz banks", 
   assert.match(byPath.get("materials/module3-day1/quiz-1.html"), /Correct answer:/);
   assert.match(byPath.get("materials/module4-day1/quiz-1-evidence-critical-appraisal.html"), /current AI when appraising/i);
   assert.match(byPath.get("materials/quizzes/module2_day2_quiz1.html"), /Correct answer:/);
+  for (const [file, text] of byPath) {
+    if (/quiz/i.test(file)) assert.match(text, /Correct answer: .+/, file);
+    if (/^materials\/module[678]-day\d\/.*quiz/i.test(file)) assert.match(text, /Explanation: .+/, file);
+  }
 });
 
 test("recognizes supported quiz bank variable names without executing source code", () => {

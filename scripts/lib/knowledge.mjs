@@ -10,7 +10,7 @@ export const SUPPORTED_ADDITIONAL_EXTENSIONS = new Set([
   ".pdf", ".doc", ".docx", ".pptx", ".html", ".md", ".txt"
 ]);
 
-const QUESTION_ARRAY_NAMES = new Set(["questions", "qs", "q"]);
+const QUESTION_ARRAY_NAMES = new Set(["questions", "qs", "q", "qz", "quiz"]);
 
 function normalizeWhitespace(value) {
   return String(value || "")
@@ -105,7 +105,8 @@ export function extractQuestionBanks(scriptText) {
   visitAst(program, (node) => {
     if (node.type !== "VariableDeclarator" || node.id?.type !== "Identifier") return;
     if (!QUESTION_ARRAY_NAMES.has(node.id.name.toLowerCase())) return;
-    const value = literalFromNode(node.init);
+    const bank = literalFromNode(node.init);
+    const value = bank?.questions ?? bank;
     if (!Array.isArray(value) || !value.some((item) => item && typeof item === "object")) return;
     banks.push(value);
   });
@@ -151,7 +152,7 @@ function normalizeQuestion(item) {
   const question = item.q ?? item.question ?? item.prompt;
   const options = item.opts ?? item.options ?? item.o ?? item.answers;
   const answer = item.ans ?? item.answer ?? item.a ?? item.correct ?? item.c;
-  const explanation = item.fb ?? item.feedback ?? item.e ?? item.explanation ?? item.rationale ?? item.exp;
+  const explanation = item.fb ?? item.feedback ?? item.e ?? item.explanation ?? item.rationale ?? item.exp ?? item.why;
 
   if (typeof question !== "string" || !Array.isArray(options)) return null;
 

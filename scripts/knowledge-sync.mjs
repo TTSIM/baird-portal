@@ -1,11 +1,11 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import OpenAI, { toFile } from "openai";
+import { mkdir, writeFile } from "node:fs/promises";
+import OpenAI from "openai";
 import {
   buildKnowledgeRecords,
   COURSE_MATERIAL_COUNT,
-  formatKnowledgeSummary,
-  MANAGED_BY
+  formatKnowledgeSummary
 } from "./lib/knowledge.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -30,100 +30,16 @@ if (checkOnly) {
   process.exit(0);
 }
 
-const apiKey = process.env.OPENAI_API_KEY;
-const vectorStoreId = process.env.OPENAI_VECTOR_STORE_ID;
-if (!apiKey || !vectorStoreId) {
-  console.error("OPENAI_API_KEY and OPENAI_VECTOR_STORE_ID are required. Run npm run knowledge:init first.");
-  process.exit(1);
+if (process.argv.includes("--pack")) {
+  const directory = path.join(rootDirectory, "generated");
+  await mkdir(directory, { recursive: true });
+  const files = result.records.filter(r => r.attributes.scope === "module")
+    .map(({ filename, attributes, buffer }) => ({ filename, attributes, text: buffer.toString("utf8") }));
+  if (files.length !== COURSE_MATERIAL_COUNT) throw new Error("Incomplete course library");
+  await writeFile(path.join(directory, "course-library.json"), JSON.stringify(files));
+} else {
+  const { syncLibrary } = await import("../netlify/functions/_shared/sync-library.ts");
+  const { OPENAI_API_KEY: apiKey, OPENAI_VECTOR_STORE_ID: store } = process.env;
+  if (!apiKey || !store) throw new Error("OPENAI_API_KEY and OPENAI_VECTOR_STORE_ID are required.");
+  console.log(await syncLibrary(new OpenAI({ apiKey }), store, result.records, console.log, true));
 }
-
-const client = new OpenAI({ apiKey });
-const currentFiles = [];
-const currentPage = await client.vectorStores.files.list(vectorStoreId, { limit: 100 });
-for await (const file of currentPage) currentFiles.push(file);
-
-const managedFiles = currentFiles.filter((file) => file.attributes?.managed_by === MANAGED_BY);
-const currentByPath = new Map(managedFiles.map((file) => [String(file.attributes?.source_path), file]));
-const desiredPaths = new Set(result.records.map((record) => record.relativePath));
-
-let uploaded = 0;
-let unchanged = 0;
-let metadataUpdated = 0;
-let removed = 0;
-const pendingRecords = [];
-
-for (const record of result.records) {
-  const current = currentByPath.get(record.relativePath);
-  if (current?.attributes?.content_sha256 === record.hash && current.status === "completed") {
-    const metadataMatches = Object.entries(record.attributes)
-      .every(([key, value]) => current.attributes?.[key] === value);
-    if (metadataMatches) {
-      unchanged += 1;
-    } else {
-      await client.vectorStores.files.update(current.id, {
-        vector_store_id: vectorStoreId,
-        attributes: record.attributes
-      });
-      metadataUpdated += 1;
-      console.log(`Updated access metadata for ${record.relativePath}`);
-    }
-    continue;
-  }
-
-  pendingRecords.push({ record, current });
-}
-
-if (pendingRecords.length) {
-  const uploadedFiles = new Array(pendingRecords.length);
-  const iterator = pendingRecords.entries();
-  const workerCount = Math.min(5, pendingRecords.length);
-
-  await Promise.all(
-    Array.from({ length: workerCount }, async () => {
-      for (const [index, { record }] of iterator) {
-        uploadedFiles[index] = await client.files.create({
-          file: await toFile(record.buffer, record.filename),
-          purpose: "assistants"
-        });
-      }
-    })
-  );
-
-  const timeoutSignal = AbortSignal.timeout(20 * 60 * 1_000);
-  const batch = await client.vectorStores.fileBatches.createAndPoll(
-    vectorStoreId,
-    {
-      files: pendingRecords.map(({ record }, index) => ({
-        file_id: uploadedFiles[index].id,
-        attributes: record.attributes
-      }))
-    },
-    { pollIntervalMs: 5_000, signal: timeoutSignal }
-  );
-
-  if (batch.status !== "completed" || batch.file_counts.failed > 0) {
-    throw new Error(
-      `OpenAI could not index the course library: ${batch.status}; ${batch.file_counts.failed} file(s) failed`
-    );
-  }
-
-  for (const { record, current } of pendingRecords) {
-    if (current) {
-      await client.vectorStores.files.delete(current.id, { vector_store_id: vectorStoreId });
-      await client.files.delete(current.id).catch(() => undefined);
-    }
-    uploaded += 1;
-    console.log(`Synced ${record.relativePath}`);
-  }
-}
-
-for (const current of managedFiles) {
-  const sourcePath = String(current.attributes?.source_path || "");
-  if (desiredPaths.has(sourcePath)) continue;
-  await client.vectorStores.files.delete(current.id, { vector_store_id: vectorStoreId });
-  await client.files.delete(current.id).catch(() => undefined);
-  removed += 1;
-  console.log(`Removed stale source ${sourcePath || current.id}`);
-}
-
-console.log(`Knowledge sync complete: ${uploaded} uploaded, ${metadataUpdated} metadata updated, ${unchanged} unchanged, ${removed} removed.`);

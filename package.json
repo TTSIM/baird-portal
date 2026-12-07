@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run knowledge:sync && npm run build:static",
+    "build": "node scripts/knowledge-sync.mjs --pack && npm run build:static",
     "build:static": "node scripts/build-site.mjs",
     "dev": "npx --yes netlify-cli@17.38.1 dev",
     "knowledge:init": "node scripts/knowledge-init.mjs",
     "knowledge:check": "node scripts/knowledge-sync.mjs --check",
-    "knowledge:sync": "node scripts/knowledge-sync.mjs",
+    "knowledge:sync": "node --import tsx scripts/knowledge-sync.mjs",
     "test": "node --import tsx --test tests/unit/*.test.mjs",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit"

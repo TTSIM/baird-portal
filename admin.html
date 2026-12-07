@@ -105,9 +105,19 @@
 
     <section class="admin-section" id="section-knowledge">
       <div class="section-heading">
-        <div><h2>Knowledge</h2><p>Private AI-only course references. Delegates cannot browse or download these files.</p></div>
+        <div><h2>Knowledge</h2><p>Manage the sources Ask Dr Hassan can search.</p></div>
         <button id="refresh-knowledge" type="button">Refresh</button>
       </div>
+      <div class="section-heading course-sync">
+        <div>
+          <h3>Course library</h3>
+          <p>Sync published lectures and quizzes. Delegates can search only their unlocked modules.</p>
+          <p id="course-sync-status" role="status"></p>
+        </div>
+        <button id="course-sync" type="button" class="primary" disabled>Sync course library</button>
+      </div>
+      <h3>Private references</h3>
+      <p>Delegates can ask about these files but cannot browse or download them.</p>
       <form class="inline-form upload-form" id="knowledge-form">
         <label>File
           <input name="file" type="file" accept=".pdf,.doc,.docx,.pptx,.txt,.md,.html" required>

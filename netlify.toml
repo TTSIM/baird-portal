@@ -16,5 +16,8 @@ node_bundler = "esbuild"
 [functions.emails]
 node_bundler = "zisi"
 
+[functions.course-sync-background]
+included_files = ["generated/course-library.json"]
+
 [[plugins]]
 package = "@netlify/plugin-emails"
