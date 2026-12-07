@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 2 · Full-Arch Planning & Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121922;--panel2:#18212c;--line:#253142;--ink:#ece7dc;--muted:#98a4b1;--gold:#c9a45c;--acc:#e09f5a;--ok:#5cc08f;--bad:#e2706a;--warn:#e5b55a;--r:14px;
+--serif:'Cormorant Garamond',Georgia,serif;--ui:Rajdhani,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 18.5px/1.5 var(--ui)}
+body{background:radial-gradient(1100px 560px at 85% -12%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.brand{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--gold);flex:1}
+.brand small{color:var(--muted);font-family:var(--ui);font-size:.8rem;margin-left:8px;font-weight:600}
+.hs{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 22px 60px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.12}
+h1{font-size:2.8rem}h1 em{color:var(--acc)}
+h2{font-size:1.75rem;margin-bottom:10px}
+h3{font-size:1.3rem;color:var(--gold);margin-bottom:6px}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;transition:.18s;margin:4px 8px 4px 0}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.p:hover{filter:brightness(1.1);color:var(--bg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.bar{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.92rem;font-weight:600}
+.topic{color:var(--acc)}
+.qtext{font-size:1.32rem;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel2);transition:.15s}
+.opt:hover{border-color:var(--acc)}
+.opt b{font-family:var(--mono);min-width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font-size:.85rem;flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.right b{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.wrong b{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.locked .opt{cursor:default}
+.exp{display:none;margin-top:14px;padding:14px 16px;border-left:3px solid var(--acc);background:var(--panel2);border-radius:0 10px 10px 0}
+.locked .exp{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dots span{width:22px;height:22px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font:600 .65rem var(--mono);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.dots span.c{background:color-mix(in srgb,var(--ok) 30%,transparent);border-color:var(--ok);color:var(--ink)}
+.dots span.w{background:color-mix(in srgb,var(--bad) 30%,transparent);border-color:var(--bad);color:var(--ink)}
+.dots span.cur{outline:2px solid var(--acc)}
+.trow{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.trow .tb{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--acc)}
+.trow .v{font-family:var(--mono);font-size:.85rem;text-align:right}
+@media(max-width:640px){.trow{grid-template-columns:1fr 60px}.trow .tb{grid-column:1/-1;order:3}h1{font-size:2.1rem}}
+.rv{border-bottom:1px solid var(--line);padding:12px 0}.rv:last-child{border:0}
+.rv .a{font-size:.95rem;margin-top:4px}
+.ring{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--panel2);border:1px solid var(--line);margin:3px 4px 3px 0}
+label.sw{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;margin-right:14px}
+input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
+kbd{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel2)}
+</style>
+</head>
+<body>
+<header><div class="brand">BAIRD Academy<small>5 December · Full-arch prosthetics, scanning &amp; materials</small></div><span class="hs" id="hs"></span></header>
+<div class="wrap" id="app"></div>
+<script>
+const QUIZ={"h1": "Quiz 2 · <em>Full-arch</em> planning &amp; maintenance", "intro": "Facially driven planning, FP classification, immediate loading, staged augmentation, case lessons and maintenance — from Lecture 2.", "questions": [{"t": "Philosophy", "q": "How did both lecturers characterise fixed full-arch treatment?", "o": ["A surgical procedure with a prosthetic component", "A prosthetic procedure with a surgical component", "A laboratory procedure", "A periodontal procedure"], "a": 1, "e": "Almost all complications are prosthetic; Ahmed called implant failure 'the easiest thing to manage in a full arch'."}, {"t": "Philosophy", "q": "Which two broad reasons were given for fixed full-arch failure?", "o": ["Implant fracture and allergy", "Cost and patient expectation", "Periodontal/biological problems from uncleansable designs, and mechanical problems from lack of passive fit", "Smoking and diabetes"], "a": 2, "e": "Concave fitting surfaces and big flanges lead to peri-implantitis; non-passive frameworks lead to screw and framework complications."}, {"t": "Philosophy", "q": "Why is losing one implant under a fixed full arch so costly?", "o": ["You usually lose the whole bridge: a new implant needs new records and a new prosthesis", "Implants cannot be replaced in the same site", "The other implants always fail too", "The bridge cannot be removed"], "a": 0, "e": "Final lab fees of roughly £2,500–4,000 plus trials — before chair time — and a patient back in a denture."}, {"t": "Philosophy", "q": "Which list matches Hassan's four priorities for a fixed full arch, in order?", "o": ["Aesthetics, speed, cost, durability", "Strength, translucency, retention, price", "Implant number, length, diameter, angulation", "Passive fit, ability to clean, low-cost maintenance, retrievability"], "a": 3, "e": "'Unbreakable does not exist; unrepairable is what we avoid.' He tells patients hygiene matters more than cosmetics."}, {"t": "Philosophy", "q": "Why might some clinicians deliberately avoid immediate loading in a 'difficult' patient?", "o": ["Immediate loading is contraindicated in all full arches", "After living with a conventional denture, the implant bridge is perceived as an upgrade rather than a compromise", "Dentures preserve bone better", "It reduces the lab bill"], "a": 1, "e": "Going from natural teeth straight to an implant bridge invites comparison with their own teeth."}, {"t": "Face first", "q": "What is the first thing a facially driven full-arch plan establishes?", "o": ["The number of implants", "The MUA angle", "The incisal edge position", "The bone height"], "a": 2, "e": "Incisal edge first, then the smile line — everything else is derived from where the teeth must be."}, {"t": "Face first", "q": "How does Ahmed obtain the exaggerated smile photograph?", "o": ["Ask the patient to say 'eee' so the cheeks lift and the eyes narrow", "Retract the lips with cheek retractors", "Ask the patient to bite together", "Use the patient's old social photos"], "a": 0, "e": "Patients with failing teeth have 'forgotten how to smile'. Post-op they will smile fully, so the plan is based on the highest lip position."}, {"t": "Face first", "q": "What does the 'drop of water' test check on an FP3 bridge?", "o": ["Shade match of the pink", "Whether the fitting surface is flat or convex so it can be cleaned", "Whether the bridge is passive", "The patient's saliva flow"], "a": 1, "e": "If a drop stays on the surface it is concave — a food trap and a planned failure. It should run off."}, {"t": "FP classes", "q": "In Misch's classification, what is an FP1 prosthesis?", "o": ["A removable overdenture", "Long crowns with no pink", "Teeth plus pink gingival replacement", "Crowns only, looking like natural teeth emerging from the gum"], "a": 3, "e": "FP1 replaces crowns only; it needs minimal bone loss, ideal implant positions and often grafting — 'perio-prosthetic' surgery."}, {"t": "FP classes", "q": "How did Ahmed describe FP2?", "o": ["His preferred design for most patients", "Basically an FP1 that didn't go too well", "A removable prosthesis", "The design for zygomatic implants"], "a": 1, "e": "Teeth without pink that look longer because of tissue loss; he rarely resorts to it."}, {"t": "FP classes", "q": "What distinguishes RP5 from RP4?", "o": ["RP5 is fixed; RP4 is removable", "RP5 uses zirconia", "RP5 is retained by implants but supported by the tissue, so some rocking is expected", "RP5 needs six implants"], "a": 2, "e": "RP4 is stabilised and retained by implants (often four, with a bar); RP5 typically uses two implants for retention only."}, {"t": "FP classes", "q": "For a partial arch next to healthy natural teeth, which design should you aim for?", "o": ["FP1 — never a partial FP3 beside natural teeth", "FP3, because it hides bone loss", "RP4", "FP2 by default"], "a": 0, "e": "A chunky pink segment beside natural teeth looks wrong and the patient can't tell where to clean. Graft to make it an FP1 site, or reassess the whole dentition."}, {"t": "FP classes", "q": "How does Ahmed decide between FP1 and FP3?", "o": ["By the patient's budget alone", "By the number of remaining teeth", "By the implant system", "From the facially driven wax-up merged with the CBCT: measuring from the planned gingival margin to the bone and assessing the soft tissue"], "a": 3, "e": "'Aesthetics first' — the teeth stay where the face needs them; the tissues are assessed against that, with plan A, B and C made in advance."}, {"t": "FP classes", "q": "Why did Hassan say clinicians often reduce bone rather than build it up for full arches?", "o": ["Bone reduction is always more aesthetic", "Vertical grafting needs adjacent teeth, a staged approach and support for a temporary — usually absent in full-arch cases — so shaving is far easier", "Grafting materials are not licensed for full arches", "Reduction improves implant stability"], "a": 1, "e": "Reduction also levels uneven ridges and moves the transition line above the smile line. Not deciding this at planning leads to visible transitions or concave fitting surfaces."}, {"t": "Planning", "q": "With MUAs available only at 0°, 17° and 30°, a posterior implant is planned at 25°. What's the problem?", "o": ["None — any angle can be corrected", "25° implants cannot integrate", "No MUA makes it parallel: 17° leaves it divergent, 30° over-corrects", "It requires a zygomatic implant"], "a": 2, "e": "The tilt is calculated to match an MUA you can actually buy, so the platforms end up parallel. Plan the tilt around the catalogue."}, {"t": "Planning", "q": "What maximum inter-implant divergence did Ahmed aim to stay under during planning?", "o": ["5°", "10°", "20°", "45°"], "a": 2, "e": "Under 20°, checked in the planning software. If not, he changes the MUA, uprights or moves the implant — before surgery."}, {"t": "Planning", "q": "On an FP1 anterior tooth, where should the implant be aligned for good emergence?", "o": ["Through the incisal edge", "With the tooth's mesial line angle, not simply a palatal screw hole", "Through the buccal surface", "Wherever bone is thickest"], "a": 1, "e": "On a narrow lateral there is no room for error — one of the main reasons FP1 is digitally guided."}, {"t": "Surgery & loading", "q": "With a tooth-supported surgical guide, what must you check before extracting teeth?", "o": ["Which teeth the guide needs for support, so you keep them until the guide is stabilised", "The shade of the remaining teeth", "That all teeth are mobile", "Nothing — extract all teeth first"], "a": 0, "e": "Take out the guide's supporting teeth and you lose its reference."}, {"t": "Surgery & loading", "q": "Ahmed's guide was planned for a 13 mm implant; he placed an 18 mm. What was the point of the story?", "o": ["Guides are inaccurate and shouldn't be used", "Always place the longest implant possible", "Plans should be made freehand", "If things go wrong digitally you must have the freehand skills to adapt"], "a": 3, "e": "Guided surgery still needs a surgeon who can work without the guide."}, {"t": "Surgery & loading", "q": "For immediate loading on MUAs, what insertion torque does each implant need, and what then happens to the MUA?", "o": ["35 Ncm; the MUA is torqued to 35 Ncm and left undisturbed (one-time abutment)", "15 Ncm; MUA hand-tight", "20 Ncm; MUA removed at every visit", "50 Ncm; MUA fitted at 12 weeks"], "a": 0, "e": "If the implant can't resist 35 Ncm, torquing the MUA may spin it."}, {"t": "Surgery & loading", "q": "One anterior implant reaches only 25 Ncm. Which approach did Hassan describe as wrong?", "o": ["Leaving that implant out of the temporary", "Shortening the temporary if needed", "Fitting its MUA but not torquing it fully", "Not loading the case"], "a": 2, "e": "An under-torqued MUA isn't fully seated, so the temporary made today won't fit once it is tightened."}, {"t": "Surgery & loading", "q": "Why do MUAs protect implants if the temporary breaks at 8 weeks?", "o": ["MUAs make the temporary unbreakable", "The bridge screw (~15 Ncm) acts on the MUA, so the not-yet-integrated implant isn't torqued when the temporary is removed or replaced", "MUAs speed integration", "MUAs can be removed by the patient"], "a": 1, "e": "With a temporary screwed directly to the implants, unscrewing it could unscrew or spin the implant. The lab printed a replacement within 24 hours."}, {"t": "Surgery & loading", "q": "Which technique did Ahmed use to thicken thin buccal tissue during FP1 surgery?", "o": ["Free gingival graft only", "Apically repositioned flap", "Frenectomy", "Palatal roll flap — de-epithelialise and roll the palatal tissue buccally"], "a": 3, "e": "He combined palatal roll flaps, a rotated flap, a tunnelled connective tissue graft and double cross sutures around the bridge."}, {"t": "Cases", "q": "Why did Hassan avoid a denture over a staged bone graft?", "o": ["Dentures are too expensive", "Rocking causes micro-movement that activates fibroblasts rather than osteoblasts, so the graft fails", "Dentures can't be made in time", "Patients refuse dentures"], "a": 1, "e": "He used a long adhesive temporary bridge with a backup denture and a consent form (debonding, bite, speech). Now: graphene-reinforced PMMA, never flanges."}, {"t": "Cases", "q": "Why did Hassan choose allograft for the staged 'sausage' graft?", "o": ["It is cheaper than xenograft", "It needs no membrane", "It converts to natural bone in a high percentage, whereas xenograft would largely remain at re-entry", "It resorbs within four weeks"], "a": 2, "e": "You're coming back to place implants, so you want bone — not residual xenograft."}, {"t": "Cases", "q": "The dense PTFE membrane became exposed. Why did Hassan not panic?", "o": ["Dense, highly polished PTFE resists bacterial penetration — clean it, teach cleaning, and leave it", "Exposure never matters", "He replaced it immediately", "He prescribed antibiotics and removed the graft"], "a": 0, "e": "With a standard membrane the graft would likely have been lost. At 24-week re-entry the bone had taken well."}, {"t": "Cases", "q": "What was the drawback of the non-indexed implant-level abutments Hassan used nine years ago?", "o": ["The bridge could never be passive", "They need more vertical space than MUAs", "They cannot be made in zirconia", "They engage only the top of the connection, and every removal disturbs the subgingival tissue close to bone"], "a": 3, "e": "Full arches should come off at least yearly for cleaning; with MUAs, removal happens above the tissue."}, {"t": "Cases", "q": "In Hassan's 11-year review, what happened where implants were placed too close together?", "o": ["Massive bone loss and peri-implantitis compared with about 1 mm where they were well spaced", "Nothing different", "They integrated better", "The bridge fractured"], "a": 0, "e": "'We know now we don't need eight implants for a full arch' — more than six crowds them, thins the bone and blocks cleaning."}, {"t": "Cases", "q": "In the '£4,000 lesson', what did needing thumb pressure to seat a one-piece Duralay jig indicate?", "o": ["Normal seating", "That the implants were mobile", "The fit was not passive — the flexible jig disguised it, but the rigid zirconia final could not", "That the screw was too short"], "a": 2, "e": "A passive framework screws down with no resistance. The redo used an analogue impression and a sectioned jig joined in the mouth."}, {"t": "Maintenance", "q": "Which maintenance arrangement matches Hassan's description?", "o": ["No reviews unless there is a problem", "Hygienist four times a year plus an annual one-hour visit to remove, clean and refit the bridge", "Bridge removal every five years", "Patient removes the bridge at home"], "a": 1, "e": "He charges his own patients less than external patients for this 'MOT', and keeps spare prosthetic screws. Ahmed instead does a 30-minute annual review and removes the bridge every 2–3 years."}]};
+(function(){
+const KEY='baird-5dec-Q2';const Q=QUIZ.questions;const app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L='ABCDEF';
+let st=store.get(KEY+':state',null);
+const best=()=>store.get(KEY+':best',null);
+function save(){store.set(KEY+':state',st)}
+function hs(){const b=best();document.getElementById('hs').textContent=b!=null?'Best: '+b+' / '+Q.length:''}
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function newRun(ids,shuf){st={order:shuf?shuffle(ids.slice()):ids.slice(),ans:{},cur:0,done:false};save();render()}
+function topics(){const m={};Q.forEach(q=>{m[q.t]=(m[q.t]||0)+1});return m}
+function start(){hs();const tp=topics();const inprog=st&&!st.done&&Object.keys(st.ans).length>0;
+app.innerHTML=`<h1>${QUIZ.h1}</h1><p class="muted" style="font-size:1.1rem;margin-top:10px">${QUIZ.intro}</p>
+<div class="card"><h3>${Q.length} questions · instant feedback · explanations</h3><div>${Object.keys(tp).map(t=>`<span class="pill">${esc(t)} · ${tp[t]}</span>`).join('')}</div>
+<p class="muted" style="margin-top:12px">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>Enter</kbd>/<kbd>→</kbd> next · <kbd>←</kbd> back. Progress is saved on this device.</p>
+<label class="sw"><input type="checkbox" id="shuf"> Shuffle question order</label></div>
+${inprog?`<button class="btn p" id="resume">Resume (${Object.keys(st.ans).length} / ${st.order.length} answered)</button>`:''}
+<button class="btn ${inprog?'':'p'}" id="go">${inprog?'Start again':'Start quiz'}</button>`;
+const g=document.getElementById('go');g.onclick=()=>newRun(Q.map((_,k)=>k),document.getElementById('shuf').checked);
+const r=document.getElementById('resume');if(r)r.onclick=render;}
+function render(){if(!st)return start();if(st.done)return results();
+const qi=st.order[st.cur],q=Q[qi],a=st.ans[qi];const n=st.order.length;const answered=Object.keys(st.ans).length;
+app.innerHTML=`<div class="qmeta"><span>Question ${st.cur+1} of ${n}</span><span class="topic">${esc(q.t)}</span></div>
+<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+<div class="card ${a!=null?'locked':''}" id="qc"><div class="qtext">${q.q}</div>
+${q.o.map((o,k)=>`<button class="opt ${a!=null?(k===q.a?'right':(k===a?'wrong':'')):''}" data-k="${k}"><b>${L[k]}</b><span>${o}</span></button>`).join('')}
+<div class="exp">${a!=null?(a===q.a?'<b class="ok">Correct. </b>':'<b class="bad">Incorrect — the answer is '+L[q.a]+'. </b>'):''}${q.e}</div></div>
+<div class="nav"><div><button class="btn" id="bk" ${st.cur===0?'disabled':''}>‹ Back</button><button class="btn" id="home">Menu</button></div>
+<div><button class="btn p" id="nx" ${a==null?'disabled':''}>${st.cur===n-1?'See results':'Next ›'}</button></div></div>
+<div class="dots">${st.order.map((x,k)=>`<span data-j="${k}" class="${st.ans[x]!=null?(st.ans[x]===Q[x].a?'c':'w'):''} ${k===st.cur?'cur':''}">${k+1}</span>`).join('')}</div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+app.querySelectorAll('.dots span').forEach(d=>d.onclick=()=>{st.cur=+d.dataset.j;save();render()});
+document.getElementById('bk').onclick=()=>{st.cur--;save();render()};
+document.getElementById('home').onclick=start;
+document.getElementById('nx').onclick=next;window.scrollTo({top:0,behavior:'smooth'})}
+function pick(k){const qi=st.order[st.cur];if(st.ans[qi]!=null)return;st.ans[qi]=k;save();render()}
+function next(){const qi=st.order[st.cur];if(st.ans[qi]==null)return;if(st.cur<st.order.length-1){st.cur++;save();render()}else{finish()}}
+function finish(){const un=st.order.filter(x=>st.ans[x]==null);if(un.length){st.cur=st.order.indexOf(un[0]);save();render();return}
+st.done=true;save();if(st.order.length===Q.length){const sc=st.order.filter(x=>st.ans[x]===Q[x].a).length;const b=best();if(b==null||sc>b)store.set(KEY+':best',sc)}results()}
+function results(){hs();const ids=st.order;const sc=ids.filter(x=>st.ans[x]===Q[x].a).length;const pct=Math.round(sc/ids.length*100);
+const tp={};ids.forEach(x=>{const t=Q[x].t;tp[t]=tp[t]||[0,0];tp[t][1]++;if(st.ans[x]===Q[x].a)tp[t][0]++});
+const wrong=ids.filter(x=>st.ans[x]!==Q[x].a);const C=2*Math.PI*52;
+const msg=pct>=90?'Excellent — ready to teach this.':pct>=75?'Strong. Review the topics below the bar.':pct>=55?'Solid start — revisit the lecture chapters flagged below.':'Worth another pass through the lecture before retrying.';
+app.innerHTML=`<h2>Results</h2><div class="card ring"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="52" fill="none" stroke="#18212c" stroke-width="12"/>
+<circle cx="65" cy="65" r="52" fill="none" style="stroke:var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 65 65)"/>
+<text x="65" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="26" font-weight="600" fill="#ece7dc">${pct}%</text></svg>
+<div><div style="font-family:var(--serif);font-size:2rem">${sc} / ${ids.length}</div><p class="muted">${msg}</p>
+${wrong.length?'<button class="btn p" id="rw">Retry the '+wrong.length+' missed</button>':''}<button class="btn" id="ra">Restart all</button><button class="btn" id="mn">Menu</button></div></div>
+<div class="card"><h3>By topic</h3>${Object.keys(tp).map(t=>`<div class="trow"><span>${esc(t)}</span><span class="tb"><i style="width:${tp[t][0]/tp[t][1]*100}%"></i></span><span class="v">${tp[t][0]}/${tp[t][1]}</span></div>`).join('')}</div>
+<div class="card"><h3>Review</h3>${ids.map((x,k)=>{const q=Q[x],a=st.ans[x],r=a===q.a;return `<div class="rv"><b class="${r?'ok':'bad'}">${r?'✓':'✗'} ${k+1}.</b> ${q.q}
+<div class="a">${r?'':`<span class="bad">Your answer: ${L[a]}. ${q.o[a]}</span><br>`}<span class="ok">Answer: ${L[q.a]}. ${q.o[q.a]}</span></div><div class="a muted">${q.e}</div></div>`}).join('')}</div>`;
+const rw=document.getElementById('rw');if(rw)rw.onclick=()=>newRun(wrong,true);
+document.getElementById('ra').onclick=()=>newRun(Q.map((_,k)=>k),false);document.getElementById('mn').onclick=()=>{start()}}
+document.addEventListener('keydown',e=>{if(!st||st.done||!document.getElementById('qc'))return;const k=e.key.toUpperCase();
+let idx='1234'.indexOf(k);if(idx<0)idx='ABCD'.indexOf(k);if(idx>=0&&idx<Q[st.order[st.cur]].o.length){pick(idx);return}
+if(e.key==='Enter'||e.key==='ArrowRight')next();else if(e.key==='ArrowLeft'&&st.cur>0){st.cur--;save();render()}});
+start();
+})();
+</script>
+</body>
+</html>

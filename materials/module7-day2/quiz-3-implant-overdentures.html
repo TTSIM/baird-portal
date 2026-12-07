@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 3 · Implant Overdentures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121a24;--panel2:#17212d;--line:#243244;--tx:#ebe6dc;--mu:#98a4b1;--gold:#c9a961;--ac:#a78bfa;--ok:#5fd39a;--bad:#ef6f6c;
+--fh:'Cormorant Garamond',Georgia,serif;--fb:'Rajdhani','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:19px;font-weight:500;line-height:1.42}
+body{background:radial-gradient(1100px 650px at 90% -10%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(201,169,97,.07),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.94);backdrop-filter:blur(6px)}
+header .t{font-family:var(--fh);font-size:1.2rem;color:var(--gold);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .t b{color:var(--tx);font-weight:600}
+.stat{font-family:var(--fm);font-size:.82rem;color:var(--mu)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .3s}
+main{max-width:920px;margin:0 auto;padding:26px 20px 60px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.kick{font-family:var(--fh);font-style:italic;color:var(--ac);font-size:1.15rem}
+.mu{color:var(--mu)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.btn{background:var(--panel2);border:1px solid color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:99px;padding:8px 18px;font-weight:600}
+.btn:hover{background:color-mix(in srgb,var(--ac) 22%,var(--panel2))}
+.btn.pri{background:color-mix(in srgb,var(--ac) 30%,var(--panel2))}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{padding:3px 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:.85rem;color:var(--mu);font-weight:600}
+.qtag{font-size:.85rem;color:var(--ac);font-weight:700}
+.qnum{font-family:var(--fm);font-size:.8rem;color:var(--mu)}
+.qtext{font-family:var(--fh);font-size:1.7rem;font-weight:600;line-height:1.2;margin:8px 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1.02rem}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--mu);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.82rem}
+.opt.ok{border-color:var(--ok);background:rgba(95,211,154,.11)}.opt.ok .k{background:var(--ok);color:#0a0e13;border-color:var(--ok)}
+.opt.no{border-color:var(--bad);background:rgba(239,111,108,.1)}.opt.no .k{background:var(--bad);color:#0a0e13;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-left:3px solid var(--gold);background:rgba(201,169,97,.07);padding:12px 16px;border-radius:0 12px 12px 0;display:none}
+.exp.on{display:block;animation:f .3s}
+.exp b{font-family:var(--fh);font-style:italic;font-size:1.15rem}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:22px}
+.navgrid button{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-family:var(--fm);font-size:.78rem;color:var(--mu)}
+.navgrid button.cur{outline:2px solid var(--ac);color:var(--tx)}
+.navgrid button.ok{background:rgba(95,211,154,.18);border-color:var(--ok);color:var(--tx)}
+.navgrid button.no{background:rgba(239,111,108,.16);border-color:var(--bad);color:var(--tx)}
+.big{font-family:var(--fh);font-size:4.4rem;color:var(--ac);line-height:1}
+.tb{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr auto;gap:10px;align-items:center;margin:7px 0;font-size:.95rem}
+.tb .m{height:10px;background:var(--line);border-radius:8px;overflow:hidden}.tb .m i{display:block;height:100%;background:var(--ac)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev .qtext{font-size:1.25rem;margin:4px 0 8px}
+.rev .a{font-size:.95rem}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--mu);cursor:pointer}
+.hint{font-size:.8rem;color:var(--mu);margin-top:14px}
+@media(max-width:640px){.qtext{font-size:1.4rem}.tb{grid-template-columns:1fr auto}.tb .m{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="t"><b>24 October</b> · Quiz 3</div><span class="stat" id="stat"></span><button class="btn" id="home" style="padding:4px 12px;font-size:.85rem">Menu</button></header>
+<div class="bar"><i id="prog"></i></div>
+<main id="app"></main>
+<script>
+const QUIZ={"title": "Quiz 3 · Implant Overdentures", "brand": "<b>24 October<\/b> · Quiz 3", "kicker": "Implant overdentures: attachments, planning, surgery & pick-up", "accent": "#a78bfa", "key": "oct24-Q3", "out": "Overdentures Quiz 3 - Implant Overdentures.html", "intro": "Thirty questions on bars versus Locators, prosthetic space, implant numbers and distribution, the Baird planning flowcharts, implant positioning and depth, surgical guides, chairside pick-up and splinted digital workflows.", "questions": [{"t": "Attachments", "q": "Why does the course teach unsplinted Locator overdentures before bar overdentures?", "o": ["Locators need more implants", "Splinting introduces passive-fit demands comparable to a fixed full arch", "Bars can only be used in the maxilla", "Locators require no laboratory involvement"], "a": 1, "e": "Linking implants means a framework not fully seated on one implant invites peri-implantitis — the same discipline as fixed work."}, {"t": "Attachments", "q": "With a direct-retained bar (clips grip the bar itself), what happens as the bar wears?", "o": ["Only the denture teeth need replacing", "Retention improves over time", "Locators are screwed in to compensate", "The clips no longer fit and the bar may need replacing"], "a": 3, "e": "With secondary attachments the Locators wear instead, and they can be changed without replacing the bar."}, {"t": "Attachments", "q": "What can a bar with secondary attachments achieve that freestanding Locators cannot?", "o": ["Parallel attachments even when the implants themselves are divergent", "Less prosthetic space", "Lower laboratory cost", "Easier hygiene"], "a": 0, "e": "Channels milled into the bar let Locators be placed where wanted and aligned, compensating for off-angle implants."}, {"t": "Space", "q": "Approximately how much vertical space (implant platform to opposing teeth) does a Locator overdenture need?", "o": ["4–5 mm", "14 mm", "8–9 mm", "16–18 mm"], "a": 2, "e": "A Locator sits about 1.5 mm above the gum; bars need around 14 mm, or 16–18 mm with secondary attachments."}, {"t": "Space", "q": "How much space does the course quote for a bar with secondary attachments such as Locators?", "o": ["8–9 mm", "16–18 mm", "10 mm", "24 mm"], "a": 1, "e": "Hence bar cases often need planned bone removal."}, {"t": "Space", "q": "Hassan’s first bar overdenture developed tissue overgrowth within a year or two. Why?", "o": ["Inadequate interarch space meant the bar sat closer than ~3 mm to the mucosa", "The bar was made of PEEK", "The patient was a smoker", "The Locators were too tall"], "a": 0, "e": "Hyperplasia followed; the bar was removed and Locators fitted."}, {"t": "Attachments", "q": "Which Locator component is designed to wear first and is typically changed every one to two years?", "o": ["The abutment", "The metal housing", "The implant cover screw", "The nylon or PEEK insert"], "a": 3, "e": "A deliberate, easily managed failure point; PEEK inserts outlast nylon in the lecturer’s experience."}, {"t": "Attachments", "q": "Standard Locator inserts accommodate up to what total divergence between two implants?", "o": ["5°", "40°", "20° (10° each)", "75°"], "a": 2, "e": "Extended-range inserts take about 40° (20° each); angled 18° abutments plus ER inserts roughly 75° by the lecturer’s sum."}, {"t": "Splinted & digital", "q": "What do MegaGen’s reverse scan bodies allow in the lecturer’s one-visit fixed workflow?", "o": ["Photogrammetry without a camera", "Scanning the denture with locked-in cylinders 360° without pouring a cast", "Verifying passivity without screws", "Immediate loading without a try-in"], "a": 1, "e": "They act as scannable analogues on the cylinders, giving teeth, bite and implant positions in one scan."}, {"t": "Attachments", "q": "Which insert retention does the lecturer start with at the fit?", "o": ["Medium or light — never the strongest first", "Always the strongest", "Always the zero-retention insert", "Whatever colour the lab supplies"], "a": 0, "e": "If you start with the strongest there is nowhere to go when the patient wants more grip; elderly patients with dexterity issues may need light."}, {"t": "Attachments", "q": "How should Locator abutment cuff height be selected?", "o": ["Measure average tissue height and add 1.5 mm", "Choose the tallest available for stability", "Match the implant length", "Probe from the platform to the tallest point of soft tissue and order that height"], "a": 3, "e": "The manufacturer has already built the retentive head above the cuff — adding 1.5 mm is a common error."}, {"t": "Attachments", "q": "What is the consequence of choosing a Locator abutment that is too tall?", "o": ["Better retention and stability", "Faster osseointegration", "Rocking around the abutment, lost prosthetic space and denture fracture", "Easier insert changes"], "a": 2, "e": "Acrylic can’t engage down the abutment, leaving a pivot and thin acrylic over it."}, {"t": "Attachments", "q": "If the implant platform is more than about 6 mm below the mucosa, what are the options?", "o": ["Use the tallest Locator available", "A bar, or avoid it at placement with a cuff implant", "Add 3 mm of acrylic to the housing", "Use ball attachments only"], "a": 1, "e": "Locators top out at about 6 mm, so the head would sit below the gum."}, {"t": "Splinted & digital", "q": "In the bar overdenture workflow, why is a tooth try-in completed before the bar is milled?", "o": ["The bar must be designed around the final tooth positions or it will be in the way of the teeth", "Milling centres require a try-in fee", "The try-in verifies implant osseointegration", "The bar is cast inside the try-in"], "a": 0, "e": "Impression → verification jig → bite → tooth try-in → bar milled → bar try-in → sleeve and denture."}, {"t": "Numbers & planning", "q": "What is the minimum number of implants for a maxillary overdenture, and why?", "o": ["Two — as in the mandible", "Three — to form a tripod", "Six — always", "Four — implant loss is roughly tripled with fewer"], "a": 3, "e": "Softer bone and less resilient mucosa; fewer than four carries a much higher failure rate."}, {"t": "Numbers & planning", "q": "Where does the lecturer typically place four maxillary overdenture implants?", "o": ["First molar regions bilaterally", "Central incisor sites only", "Lateral/canine region and the 5 region just anterior to the sinus", "Wherever bone is thickest, ignoring arch position"], "a": 2, "e": "Avoids sinus surgery in often older patients and matches All-on-4 sites, keeping a fixed option open."}, {"t": "Numbers & planning", "q": "In a V-shaped mandibular arch, where are the anterior implants better placed?", "o": ["Canine sites", "Lateral incisor sites", "First premolar sites", "The midline only"], "a": 1, "e": "Canine implants in a V arch leave a long anterior cantilever in front of the fulcrum line."}, {"t": "Numbers & planning", "q": "What did the ITI consensus (8 RCTs, ~1,000 implants, ~400 patients) find for splinted versus unsplinted overdentures?", "o": ["No significant differences in bone loss, complications, survival or prosthetic complications", "Splinted designs had significantly better survival", "Unsplinted designs had more bone loss", "Splinted designs had fewer prosthetic complications"], "a": 0, "e": "Supporting Locators as a sound default."}, {"t": "Numbers & planning", "q": "Mandibular flowchart: not enough bone for four implants and the patient will not accept anteroposterior rocking. What is offered?", "o": ["A single midline implant", "Four Locators anyway", "A conventional denture only", "A bar on two implants — bulkier, costlier, possibly with bone removal"], "a": 3, "e": "Warn the patient at the start about bulk, higher cost and bone removal."}, {"t": "Numbers & planning", "q": "Four maxillary implants can only be placed anterior to the sinuses; the patient declines grafting and a bar. The compromise is…", "o": ["A horseshoe design", "Two implants only", "More palatal coverage to share the load", "Strongest-retention inserts"], "a": 2, "e": "The palate is the primary support area of the maxilla."}, {"t": "Positioning", "q": "Where should the implant axis exit for an anterior overdenture implant?", "o": ["Through the incisal edge", "About 2 mm lingual/palatal to the cingulum", "Exactly at the cingulum", "Labial to the incisors"], "a": 1, "e": "More prosthetic bulk around the housing, reducing fracture risk."}, {"t": "Positioning", "q": "How much buccal bone does the lecturer cite as ideal around the fixture?", "o": ["1.8–2 mm", "0.5 mm", "4 mm", "No buccal bone is needed"], "a": 0, "e": "If absent and grafting isn’t wanted, choose a different site."}, {"t": "Positioning", "q": "A bone-level implant is placed in mandibular mucosa 1 mm thick. What does the lecturer expect once it is exposed?", "o": ["No change", "Gingival hyperplasia", "Immediate failure", "About 2–3 mm of crestal bone loss as a 3–4 mm soft-tissue attachment re-establishes"], "a": 3, "e": "Plan depth from the mucosa: rough surface 3–4 mm below the mucosal surface."}, {"t": "Positioning", "q": "What is the main advantage of a cuff implant (e.g. BD Cuff) for overdentures?", "o": ["It needs no torque", "Rough surface placed deep while a machined collar keeps the connection high — often avoiding grafting", "It can be loaded with a bar only", "It is shorter than standard implants"], "a": 1, "e": "Rough part ≥1 mm below the crest; collar top about 2 mm submucosal."}, {"t": "Surgery & guides", "q": "How does the lecturer create reference points to align an edentulous patient’s denture to the CBCT?", "o": ["Flowable composite spots on the buccal and lingual surfaces of the denture", "Composite on the occlusal surfaces", "Metal ball bearings in the teeth", "Nothing — dentures are radiopaque"], "a": 0, "e": "Off-occlusal markers mean the patient can bite during the CBCT, so the denture is fully seated."}, {"t": "Surgery & guides", "q": "Which surgical guide does the lecturer describe as the most secure and simplest?", "o": ["Mucosa-borne, hand-held", "Bone-supported after full flap", "A clear denture replica with no pins", "Tooth-supported, using retained teeth"], "a": 3, "e": "Retained teeth (often canines) support the guide, align scans and retain a transitional partial."}, {"t": "Surgery & guides", "q": "With a tooth-supported guide and four planned implants, what order is used?", "o": ["Posterior implants first, then anterior", "All four drilled simultaneously", "Anterior implants between the teeth first, fixation pins into them, then posterior", "Posterior flapless, then remove the teeth"], "a": 2, "e": "Between teeth the guide can’t rock; the anterior implants then anchor pins that stabilise it for the posterior sites."}, {"t": "Pick-up", "q": "What is the main clinical advantage of chairside Locator pick-up over laboratory pick-up?", "o": ["Shorter fit appointment", "Housings are cured with the mucosa compressed in the biting position", "Stronger bond than heat-cured", "No risk of locking"], "a": 1, "e": "Stone doesn’t compress like mucosa; lab-cured housings can unclip posteriorly when patients bite hard anteriorly."}, {"t": "Pick-up", "q": "In the chairside Quick Up protocol, when is the denture removed?", "o": ["At 3½ minutes from starting to express the material", "After 10 minutes", "As soon as the patient closes", "When the excess has fully hardened"], "a": 0, "e": "Timing prevents the resin locking into undercuts. Block out with rings or rubber dam and check space first; verify against current instructions."}, {"t": "Splinted & digital", "q": "Why are multi-unit abutments used when splinting several implants?", "o": ["They are cheaper than titanium bases", "They increase the implant’s internal taper", "They allow cement retention", "Their flat platforms let a framework seat passively, unlike tapered internal connections"], "a": 3, "e": "Non-parallel tapered connections (15° quoted for Blue Diamond) can’t all be engaged by one framework."}]};
+(function(){
+const KEY=QUIZ.key,Q=QUIZ.questions,app=document.getElementById('app'),L='ABCD';
+let s=load()||fresh(false);
+function fresh(sh){const order=Q.map((_,i)=>i);if(sh)for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}
+ return {order,ans:{},cur:0,view:'start',shuffle:sh,opt:Object.fromEntries(Q.map((q,i)=>[i,sh?permute(q.o.length):[...Array(q.o.length).keys()]]))}}
+function permute(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+const esc=x=>x;
+function score(){return s.order.filter(i=>s.ans[i]!==undefined&&s.ans[i]===Q[i].a).length}
+function answered(){return s.order.filter(i=>s.ans[i]!==undefined).length}
+function hdr(){document.getElementById('stat').textContent=s.view==='q'||s.view==='res'?answered()+'/'+s.order.length+' answered · '+score()+' correct':'';document.getElementById('prog').style.width=(answered()/s.order.length*100)+'%'}
+function topics(){return [...new Set(Q.map(q=>q.t))]}
+function start(){
+ const has=answered()>0&&answered()<s.order.length;
+ app.innerHTML=`<div class="kick">${QUIZ.kicker}</div><h1>${QUIZ.title}</h1><p class="mu" style="max-width:720px;margin:12px 0 4px">${QUIZ.intro}</p>
+ <div class="chips">${topics().map(t=>'<span class="chip">'+t+'</span>').join('')}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><div><b>${Q.length} questions</b> <span class="mu">· single best answer · instant feedback with explanation</span></div></div>
+ <label class="toggle" style="margin-top:12px"><input type="checkbox" id="shf" ${s.shuffle?'checked':''}> Shuffle questions and options</label>
+ <div class="row" style="margin-top:16px">${has?'<button class="btn pri" id="res">Resume (question '+(s.cur+1)+')</button>':''}<button class="btn ${has?'':'pri'}" id="go">${has?'Start over':'Start quiz'}</button>${answered()===s.order.length?'<button class="btn" id="rs">View results</button>':''}</div></div>
+ <p class="hint">Keys: 1–4 or A–D to answer · Enter or → for next · ← previous. Progress saves automatically in this browser.</p>`;
+ document.getElementById('go').onclick=()=>{s=fresh(document.getElementById('shf').checked);s.view='q';save();render()};
+ const r=document.getElementById('res');if(r)r.onclick=()=>{s.view='q';save();render()};
+ const rs=document.getElementById('rs');if(rs)rs.onclick=()=>{s.view='res';save();render()};
+}
+function question(){
+ const qi=s.order[s.cur],q=Q[qi],perm=s.opt[qi],a=s.ans[qi];
+ app.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="qtag">${q.t}</span><span class="qnum">Question ${s.cur+1} of ${s.order.length}</span></div>
+ <div class="qtext">${q.q}</div><div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${L[k]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="exp" id="exp"></div>
+ <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="pv" ${s.cur===0?'disabled':''}>&#8592; Previous</button><button class="btn pri" id="nx">${s.cur===s.order.length-1?'See results':'Next &#8594;'}</button></div></div>
+ <div class="navgrid">${s.order.map((i,k)=>`<button data-k="${k}" class="${k===s.cur?'cur ':''}${s.ans[i]===undefined?'':(s.ans[i]===Q[i].a?'ok':'no')}">${k+1}</button>`).join('')}</div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.oi));
+ app.querySelectorAll('.navgrid button').forEach(b=>b.onclick=()=>{s.cur=+b.dataset.k;save();render()});
+ document.getElementById('pv').onclick=()=>{if(s.cur>0){s.cur--;save();render()}};
+ document.getElementById('nx').onclick=next;
+ if(a!==undefined)mark();
+}
+function pick(oi){const qi=s.order[s.cur];if(s.ans[qi]!==undefined)return;s.ans[qi]=oi;save();mark();hdr();
+ const nb=app.querySelector('.navgrid button.cur');if(nb)nb.classList.add(oi===Q[qi].a?'ok':'no')}
+function mark(){const qi=s.order[s.cur],q=Q[qi],a=s.ans[qi];
+ app.querySelectorAll('.opt').forEach(b=>{const oi=+b.dataset.oi;b.disabled=true;if(oi===q.a)b.classList.add('ok');else if(oi===a)b.classList.add('no')});
+ const e=document.getElementById('exp');e.innerHTML='<b>'+(a===q.a?'Correct.':'Not quite.')+'</b> '+q.e;e.classList.add('on')}
+function next(){if(s.cur<s.order.length-1){s.cur++;save();render()}else{s.view='res';save();render()}}
+function results(){
+ const sc=score(),n=s.order.length,pct=Math.round(sc/n*100);
+ const band=pct>=85?'Excellent — ready to apply this clinically.':pct>=70?'Solid grasp — review the misses below.':pct>=50?'Getting there — revisit the lecture chapters flagged below.':'Worth another pass through the lecture before retrying.';
+ const tp=topics().map(t=>{const qs=s.order.filter(i=>Q[i].t===t);const c=qs.filter(i=>s.ans[i]===Q[i].a).length;return {t,c,n:qs.length}});
+ const wrong=s.order.filter(i=>s.ans[i]!==Q[i].a);
+ app.innerHTML=`<div class="kick">Results</div><div class="row" style="gap:22px;margin:6px 0 10px"><div class="big">${pct}%</div><div><h2>${sc} of ${n} correct</h2><p class="mu" style="margin:4px 0 0">${band}</p></div></div>
+ <div class="card"><h3 style="font-size:1.4rem;margin-bottom:8px">By topic</h3>${tp.map(x=>`<div class="tb"><span>${x.t}</span><div class="m"><i style="width:${x.n?x.c/x.n*100:0}%;background:${x.c/x.n>=.7?'var(--ok)':x.c/x.n>=.5?'var(--gold)':'var(--bad)'}"></i></div><span class="qnum">${x.c}/${x.n}</span></div>`).join('')}
+ <div class="row" style="margin-top:16px">${wrong.length?'<button class="btn pri" id="rw">Retry the '+wrong.length+' missed</button>':''}<button class="btn" id="ra">Restart all</button><button class="btn" id="bk">Back to questions</button></div></div>
+ <h3 style="margin:26px 0 6px;font-size:1.5rem">${wrong.length?'Review: questions to revisit':'Every answer correct'}</h3>
+ ${wrong.map(i=>{const q=Q[i];return `<div class="rev"><span class="qtag">${q.t}</span><div class="qtext">${q.q}</div><div class="a"><span style="color:var(--bad)">${s.ans[i]===undefined?'Not answered':'Your answer: '+q.o[s.ans[i]]}</span><br><span style="color:var(--ok)">Correct: ${q.o[q.a]}</span></div><p class="mu" style="margin:6px 0 0">${q.e}</p></div>`}).join('')}`;
+ const rw=document.getElementById('rw');if(rw)rw.onclick=()=>{const keep=s.shuffle;const o=wrong.slice();s=fresh(keep);s.order=o;s.view='q';save();render()};
+ document.getElementById('ra').onclick=()=>{s=fresh(s.shuffle);s.view='q';save();render()};
+ document.getElementById('bk').onclick=()=>{s.view='q';s.cur=0;save();render()};
+}
+function render(){hdr();if(s.view==='q')question();else if(s.view==='res')results();else start();window.scrollTo(0,0)}
+document.getElementById('home').onclick=()=>{s.view='start';save();render()};
+document.addEventListener('keydown',e=>{if(s.view!=='q'||e.target.matches('input'))return;const k=e.key.toUpperCase();
+ const i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'ABCD'.indexOf(k);
+ if(i>=0&&k.length===1){const b=app.querySelectorAll('.opt')[i];if(b&&!b.disabled)b.click()}
+ else if(e.key==='Enter'||e.key==='ArrowRight'){if(s.ans[s.order[s.cur]]!==undefined)next()}
+ else if(e.key==='ArrowLeft'&&s.cur>0){s.cur--;save();render()}});
+render();
+})();
+</script>
+</body>
+</html>

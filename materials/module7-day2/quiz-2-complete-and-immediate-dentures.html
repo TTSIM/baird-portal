@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 2 · Complete & Immediate Dentures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121a24;--panel2:#17212d;--line:#243244;--tx:#ebe6dc;--mu:#98a4b1;--gold:#c9a961;--ac:#e8a25a;--ok:#5fd39a;--bad:#ef6f6c;
+--fh:'Cormorant Garamond',Georgia,serif;--fb:'Rajdhani','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:19px;font-weight:500;line-height:1.42}
+body{background:radial-gradient(1100px 650px at 90% -10%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(201,169,97,.07),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.94);backdrop-filter:blur(6px)}
+header .t{font-family:var(--fh);font-size:1.2rem;color:var(--gold);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .t b{color:var(--tx);font-weight:600}
+.stat{font-family:var(--fm);font-size:.82rem;color:var(--mu)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .3s}
+main{max-width:920px;margin:0 auto;padding:26px 20px 60px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.kick{font-family:var(--fh);font-style:italic;color:var(--ac);font-size:1.15rem}
+.mu{color:var(--mu)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.btn{background:var(--panel2);border:1px solid color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:99px;padding:8px 18px;font-weight:600}
+.btn:hover{background:color-mix(in srgb,var(--ac) 22%,var(--panel2))}
+.btn.pri{background:color-mix(in srgb,var(--ac) 30%,var(--panel2))}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{padding:3px 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:.85rem;color:var(--mu);font-weight:600}
+.qtag{font-size:.85rem;color:var(--ac);font-weight:700}
+.qnum{font-family:var(--fm);font-size:.8rem;color:var(--mu)}
+.qtext{font-family:var(--fh);font-size:1.7rem;font-weight:600;line-height:1.2;margin:8px 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1.02rem}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--mu);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.82rem}
+.opt.ok{border-color:var(--ok);background:rgba(95,211,154,.11)}.opt.ok .k{background:var(--ok);color:#0a0e13;border-color:var(--ok)}
+.opt.no{border-color:var(--bad);background:rgba(239,111,108,.1)}.opt.no .k{background:var(--bad);color:#0a0e13;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-left:3px solid var(--gold);background:rgba(201,169,97,.07);padding:12px 16px;border-radius:0 12px 12px 0;display:none}
+.exp.on{display:block;animation:f .3s}
+.exp b{font-family:var(--fh);font-style:italic;font-size:1.15rem}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:22px}
+.navgrid button{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-family:var(--fm);font-size:.78rem;color:var(--mu)}
+.navgrid button.cur{outline:2px solid var(--ac);color:var(--tx)}
+.navgrid button.ok{background:rgba(95,211,154,.18);border-color:var(--ok);color:var(--tx)}
+.navgrid button.no{background:rgba(239,111,108,.16);border-color:var(--bad);color:var(--tx)}
+.big{font-family:var(--fh);font-size:4.4rem;color:var(--ac);line-height:1}
+.tb{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr auto;gap:10px;align-items:center;margin:7px 0;font-size:.95rem}
+.tb .m{height:10px;background:var(--line);border-radius:8px;overflow:hidden}.tb .m i{display:block;height:100%;background:var(--ac)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev .qtext{font-size:1.25rem;margin:4px 0 8px}
+.rev .a{font-size:.95rem}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--mu);cursor:pointer}
+.hint{font-size:.8rem;color:var(--mu);margin-top:14px}
+@media(max-width:640px){.qtext{font-size:1.4rem}.tb{grid-template-columns:1fr auto}.tb .m{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="t"><b>24 October</b> · Quiz 2</div><span class="stat" id="stat"></span><button class="btn" id="home" style="padding:4px 12px;font-size:.85rem">Menu</button></header>
+<div class="bar"><i id="prog"></i></div>
+<main id="app"></main>
+<script>
+const QUIZ={"title": "Quiz 2 · Complete & Immediate Dentures", "brand": "<b>24 October<\/b> · Quiz 2", "kicker": "Complete & immediate dentures: the analogue foundation", "accent": "#e8a25a", "key": "oct24-Q2", "out": "Overdentures Quiz 2 - Complete and Immediate Dentures.html", "intro": "Thirty questions on case assessment, denture-bearing anatomy, primary and secondary impressions, special trays, record blocks, jaw registration, occlusal schemes, try-in, fit and immediate denture workflows.", "questions": [{"t": "Assessment", "q": "For private complete dentures, what laboratory arrangement does the lecturer recommend?", "o": ["Any lab, as long as it is fully digital", "A different specialist technician for each stage", "One dedicated technician with agreed photographic feedback before processing", "The cheapest lab, with adjustments made chairside"], "a": 2, "e": "Relay labs pass stages between people; one technician keeps communication open — e.g. photographing each re-set tooth for approval."}, {"t": "Assessment", "q": "A patient arrives with a bag of unsuccessful dentures. What should this prompt?", "o": ["Careful assessment of fit, expectations and tolerance before promising a better denture", "An immediate referral for psychiatric assessment", "Starting a new denture straight away with a different material", "Recommending a fixed full arch"], "a": 0, "e": "It’s a red flag: the problem may be tolerating any prosthesis. If the existing dentures are decent, a new one may not help — but it isn’t an automatic psychological diagnosis."}, {"t": "Assessment", "q": "Using the cited Sheffield complexity index, a patient scores 15. How is the case classified?", "o": ["Straightforward", "Intermediate — judgement required", "Not assessable", "Complicated — consider referral if inexperienced"], "a": 3, "e": "Below 10 is straightforward; above 13 is complicated; scores in between need judgement."}, {"t": "Assessment", "q": "An upper denture is loose and stops short of the vibrating line; the complaint is retention. What quick chairside test does the lecturer use?", "o": ["Add denture adhesive and review in a month", "Extend it posteriorly with greenstick or silicone and ask if that retention would satisfy them", "Take a new primary impression", "Reduce the OVD"], "a": 1, "e": "If the extended denture feels good to the patient, you know a well-extended post-dam will fix the problem — a likely green case."}, {"t": "Anatomy", "q": "Where does most support for a maxillary complete denture come from?", "o": ["The labial flange", "The residual ridge", "The hard palate", "The tuberosities alone"], "a": 2, "e": "The palate provides most support — the reason for more palatal coverage when implants are concentrated anteriorly."}, {"t": "Anatomy", "q": "Which are the primary support areas of the mandibular denture?", "o": ["Buccal shelves and retromolar pads", "Lingual sulcus and genial tubercles only", "The labial flange", "The alveolar crest alone"], "a": 0, "e": "Capturing them protects anterior implants from overload in an overdenture."}, {"t": "Anatomy", "q": "Denture retention is mainly provided by…", "o": ["The weight of the denture", "Cusp height", "The neutral zone", "A peripheral seal around the borders"], "a": 3, "e": "Support resists movement towards the mucosa; stability comes from teeth in the neutral zone; retention from the peripheral seal."}, {"t": "Anatomy", "q": "The neutral zone is best described as…", "o": ["The space between the ridges at rest", "The zone of balance between the lips/cheeks and the tongue", "The area of the post-dam", "The vertical space for the teeth"], "a": 1, "e": "Teeth outside it are pushed by muscle forces and the denture lifts."}, {"t": "Impressions", "q": "What should be the main difference between a good primary impression and the secondary impression?", "o": ["Surface detail of the palate", "Depth of the sulcus", "Width at the borders", "Position of the incisive papilla"], "a": 2, "e": "Depth should already be close to true; the special tray brings the flange closer to the ridge so width is correct."}, {"t": "Impressions", "q": "In the putty-and-alginate primary technique, how far short of the sulcus is the putty cut back?", "o": ["2–3 mm", "0.5 mm", "5–6 mm", "It isn’t cut back"], "a": 0, "e": "The alginate wash then flows into and defines the true sulcus."}, {"t": "Impressions", "q": "As demonstrated, how are Transform heat-mouldable trays softened?", "o": ["Flamed with a torch until glossy", "Microwaved for one minute", "Boiled for two minutes", "Immersed in water at about 70 °C for up to 20 seconds"], "a": 3, "e": "Then mould by hand and let it harden for about 10 s or dip in cold water — check current instructions."}, {"t": "Impressions", "q": "Why is an intraoral-scanned bite unreliable when posterior teeth are missing?", "o": ["Scanners can’t image soft tissue", "Without a posterior tripod there’s no anteroposterior reference", "The scan always captures the tongue", "Bite scans are only possible with dentures in"], "a": 1, "e": "The scanner records the bite like a bite rim; anterior teeth alone form a line the jaw can hinge around."}, {"t": "Impressions", "q": "Whatever the scanner, what can’t an intraoral scan capture in an edentulous arch?", "o": ["Functional sulcus depth and width", "The incisive papilla", "The palate", "The ridge crest"], "a": 0, "e": "These are functional and depend on muscle movement. An upper scan can still serve as a primary for a special tray."}, {"t": "Impressions", "q": "What is a key advantage of closed-mouth functional impressions, as practised by the Japanese clinicians?", "o": ["They need no adhesive", "They avoid the need for a special tray in every case", "Patient movement shapes the sulcus, avoiding the clinician over-trimming", "They capture the bite at the same time"], "a": 2, "e": "The lecturer feels clinicians over-muscle-trim; patient-driven moulding gives better suction."}, {"t": "Immediates", "q": "In the hybrid immediate workflow, why is the alginate over-impression cut back before pouring?", "o": ["To save stone", "To remove the remaining teeth from the record", "To make room for a bite block", "So the silicone wash, not the alginate, defines the sulcus"], "a": 3, "e": "The alginate picks up the modified denture and teeth; cutting it back ensures the functional silicone sets the borders on the cast."}, {"t": "Special trays", "q": "What do tissue stops on a spaced special tray achieve?", "o": ["They increase retention of the final denture", "They seat the tray in the same position each time and give even material thickness", "They replace border moulding", "They mark the post-dam"], "a": 1, "e": "A tripod of contacts holds the tray at the right height; without them, each re-seat during border moulding is slightly different."}, {"t": "Special trays", "q": "For a medium-body silicone secondary impression the lecturer prescribes a tray that is…", "o": ["Close-fitting with no spacer", "Perforated with 4 mm spacing", "Spaced about 1.5–2 mm and non-perforated", "Made from light-cured wax"], "a": 2, "e": "With good border moulding a non-perforated spaced tray already has suction before the silicone goes in."}, {"t": "Secondary impressions", "q": "How is the rehearsal impression taken?", "o": ["Alginate in the border-moulded tray, without adhesive", "Light-body silicone with adhesive", "Zinc oxide eugenol in a stock tray", "Greenstick only"], "a": 0, "e": "It reveals over- and under-extension, border-moulding errors and tray show-through, and lets the patient practise."}, {"t": "Secondary impressions", "q": "Why does the lecturer prefer fast-set over regular-set monophase silicone for the secondary?", "o": ["It has better surface detail", "It is cheaper", "It bonds better to acrylic", "It stiffens sooner, so patients can’t over-trim the borders thin"], "a": 3, "e": "About 2.5 minutes set — the borders come out right. The evidence across materials is equivocal; process matters more."}, {"t": "Records", "q": "The Alma gauge records incisor position relative to which landmark?", "o": ["The labial frenum", "The incisive papilla", "The vibrating line", "The tuberosity"], "a": 1, "e": "It gives labial and vertical readings from the papilla so the lab can trim the rim to match a good existing denture."}, {"t": "Records", "q": "What is the main drawback of using heat-cured acrylic record bases?", "o": ["They have poorer suction than wax", "They must be remade for the final denture", "The post-dam must be communicated and cut in from the start", "They can’t be relined"], "a": 2, "e": "Because the base becomes the final denture base, mark the post-dam on the impression or cast for the lab."}, {"t": "Records", "q": "Why does a three-pillar lower rim suffice?", "o": ["The lower rim only needs to convey OVD and the anteroposterior relationship", "Lower teeth are set to aesthetics, not the ridge", "It replaces the need for a try-in", "It records the occlusal plane"], "a": 0, "e": "Lower teeth go over the ridge crest regardless; three contacts form a stable tripod and leave room to hold the base down."}, {"t": "Jaw registration", "q": "How does the lecturer confirm a registration position is acceptable?", "o": ["Gothic arch tracing in every case", "Measuring 3 mm below rest vertical dimension", "Manual chin-point guidance only", "Scribed lines on the rims meet in the same place on repeated tapping"], "a": 3, "e": "Tongue curled back, tap five or six times; consistent, reproducible and comfortable at the chosen OVD."}, {"t": "Jaw registration", "q": "What is the lecturer’s view of gothic arch tracing?", "o": ["Essential for every edentulous patient", "Rarely needed; it can place patients too far back — CR is a zone", "Only for immediate dentures", "Replaced by the Alma gauge"], "a": 1, "e": "He has needed it about twice in ten years; consistency and comfort within the CR zone matter more."}, {"t": "Occlusion & set-up", "q": "In lingualised occlusion…", "o": ["All cusps contact bilaterally in excursion", "Teeth are flat with no cusps", "Upper palatal cusps contact while upper buccal cusps are kept out of contact", "Only canines contact in excursion"], "a": 2, "e": "Simple for the lab and effective; no evidence that bilateral balance is superior."}, {"t": "Occlusion & set-up", "q": "Why does the lecturer usually omit second molars on complete dentures?", "o": ["They sit over the ascending ramus, tipping the denture and cramping the tongue", "They are too expensive", "They make the bite registration harder", "They cannot be lingualised"], "a": 0, "e": "Without them the tongue spreads over that area and helps hold the denture down."}, {"t": "Try-in & fit", "q": "In the modified neutral-zone test at try-in, the patient…", "o": ["Opens wide and swallows repeatedly", "Bites on cotton rolls for five minutes", "Says “Mississippi” with the rims out", "Keeps the teeth together in RCP and makes silent “ooh–ah” movements for 30–60 seconds"], "a": 3, "e": "Silicone on the lower incisal tips is moulded by the lip, showing how far the tips can procline."}, {"t": "Try-in & fit", "q": "At the fit, pressure-indicating paste is pushed over the flange in large amounts. This means the border is…", "o": ["Overextended", "Underextended", "Too thick palatally", "Perfectly adapted"], "a": 1, "e": "Paste wiped through to the base indicates pressure or overextension; paste pooling over the flange indicates underextension."}, {"t": "Immediates", "q": "Which flange design does the lecturer favour for immediate dentures?", "o": ["Socket fit with no flange", "Full flange into the undercut", "A partial flange to the surveyed undercut line", "A flange only on the lingual"], "a": 2, "e": "Peripheral seal and strength with room to reline, without over-plumping the lip."}, {"t": "Immediates", "q": "What review pattern does the lecturer describe after fitting an immediate denture?", "o": ["Leave it in 48 hours, review at about 1 week, then 4 weeks, then 3 months", "Remove nightly from day one; review at 6 months", "Review the next day only", "Review at 2 weeks and 1 year"], "a": 0, "e": "Keeping it in for 48 hours prevents swelling stopping reinsertion; tailor aftercare to the case."}]};
+(function(){
+const KEY=QUIZ.key,Q=QUIZ.questions,app=document.getElementById('app'),L='ABCD';
+let s=load()||fresh(false);
+function fresh(sh){const order=Q.map((_,i)=>i);if(sh)for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}
+ return {order,ans:{},cur:0,view:'start',shuffle:sh,opt:Object.fromEntries(Q.map((q,i)=>[i,sh?permute(q.o.length):[...Array(q.o.length).keys()]]))}}
+function permute(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+const esc=x=>x;
+function score(){return s.order.filter(i=>s.ans[i]!==undefined&&s.ans[i]===Q[i].a).length}
+function answered(){return s.order.filter(i=>s.ans[i]!==undefined).length}
+function hdr(){document.getElementById('stat').textContent=s.view==='q'||s.view==='res'?answered()+'/'+s.order.length+' answered · '+score()+' correct':'';document.getElementById('prog').style.width=(answered()/s.order.length*100)+'%'}
+function topics(){return [...new Set(Q.map(q=>q.t))]}
+function start(){
+ const has=answered()>0&&answered()<s.order.length;
+ app.innerHTML=`<div class="kick">${QUIZ.kicker}</div><h1>${QUIZ.title}</h1><p class="mu" style="max-width:720px;margin:12px 0 4px">${QUIZ.intro}</p>
+ <div class="chips">${topics().map(t=>'<span class="chip">'+t+'</span>').join('')}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><div><b>${Q.length} questions</b> <span class="mu">· single best answer · instant feedback with explanation</span></div></div>
+ <label class="toggle" style="margin-top:12px"><input type="checkbox" id="shf" ${s.shuffle?'checked':''}> Shuffle questions and options</label>
+ <div class="row" style="margin-top:16px">${has?'<button class="btn pri" id="res">Resume (question '+(s.cur+1)+')</button>':''}<button class="btn ${has?'':'pri'}" id="go">${has?'Start over':'Start quiz'}</button>${answered()===s.order.length?'<button class="btn" id="rs">View results</button>':''}</div></div>
+ <p class="hint">Keys: 1–4 or A–D to answer · Enter or → for next · ← previous. Progress saves automatically in this browser.</p>`;
+ document.getElementById('go').onclick=()=>{s=fresh(document.getElementById('shf').checked);s.view='q';save();render()};
+ const r=document.getElementById('res');if(r)r.onclick=()=>{s.view='q';save();render()};
+ const rs=document.getElementById('rs');if(rs)rs.onclick=()=>{s.view='res';save();render()};
+}
+function question(){
+ const qi=s.order[s.cur],q=Q[qi],perm=s.opt[qi],a=s.ans[qi];
+ app.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="qtag">${q.t}</span><span class="qnum">Question ${s.cur+1} of ${s.order.length}</span></div>
+ <div class="qtext">${q.q}</div><div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${L[k]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="exp" id="exp"></div>
+ <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="pv" ${s.cur===0?'disabled':''}>&#8592; Previous</button><button class="btn pri" id="nx">${s.cur===s.order.length-1?'See results':'Next &#8594;'}</button></div></div>
+ <div class="navgrid">${s.order.map((i,k)=>`<button data-k="${k}" class="${k===s.cur?'cur ':''}${s.ans[i]===undefined?'':(s.ans[i]===Q[i].a?'ok':'no')}">${k+1}</button>`).join('')}</div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.oi));
+ app.querySelectorAll('.navgrid button').forEach(b=>b.onclick=()=>{s.cur=+b.dataset.k;save();render()});
+ document.getElementById('pv').onclick=()=>{if(s.cur>0){s.cur--;save();render()}};
+ document.getElementById('nx').onclick=next;
+ if(a!==undefined)mark();
+}
+function pick(oi){const qi=s.order[s.cur];if(s.ans[qi]!==undefined)return;s.ans[qi]=oi;save();mark();hdr();
+ const nb=app.querySelector('.navgrid button.cur');if(nb)nb.classList.add(oi===Q[qi].a?'ok':'no')}
+function mark(){const qi=s.order[s.cur],q=Q[qi],a=s.ans[qi];
+ app.querySelectorAll('.opt').forEach(b=>{const oi=+b.dataset.oi;b.disabled=true;if(oi===q.a)b.classList.add('ok');else if(oi===a)b.classList.add('no')});
+ const e=document.getElementById('exp');e.innerHTML='<b>'+(a===q.a?'Correct.':'Not quite.')+'</b> '+q.e;e.classList.add('on')}
+function next(){if(s.cur<s.order.length-1){s.cur++;save();render()}else{s.view='res';save();render()}}
+function results(){
+ const sc=score(),n=s.order.length,pct=Math.round(sc/n*100);
+ const band=pct>=85?'Excellent — ready to apply this clinically.':pct>=70?'Solid grasp — review the misses below.':pct>=50?'Getting there — revisit the lecture chapters flagged below.':'Worth another pass through the lecture before retrying.';
+ const tp=topics().map(t=>{const qs=s.order.filter(i=>Q[i].t===t);const c=qs.filter(i=>s.ans[i]===Q[i].a).length;return {t,c,n:qs.length}});
+ const wrong=s.order.filter(i=>s.ans[i]!==Q[i].a);
+ app.innerHTML=`<div class="kick">Results</div><div class="row" style="gap:22px;margin:6px 0 10px"><div class="big">${pct}%</div><div><h2>${sc} of ${n} correct</h2><p class="mu" style="margin:4px 0 0">${band}</p></div></div>
+ <div class="card"><h3 style="font-size:1.4rem;margin-bottom:8px">By topic</h3>${tp.map(x=>`<div class="tb"><span>${x.t}</span><div class="m"><i style="width:${x.n?x.c/x.n*100:0}%;background:${x.c/x.n>=.7?'var(--ok)':x.c/x.n>=.5?'var(--gold)':'var(--bad)'}"></i></div><span class="qnum">${x.c}/${x.n}</span></div>`).join('')}
+ <div class="row" style="margin-top:16px">${wrong.length?'<button class="btn pri" id="rw">Retry the '+wrong.length+' missed</button>':''}<button class="btn" id="ra">Restart all</button><button class="btn" id="bk">Back to questions</button></div></div>
+ <h3 style="margin:26px 0 6px;font-size:1.5rem">${wrong.length?'Review: questions to revisit':'Every answer correct'}</h3>
+ ${wrong.map(i=>{const q=Q[i];return `<div class="rev"><span class="qtag">${q.t}</span><div class="qtext">${q.q}</div><div class="a"><span style="color:var(--bad)">${s.ans[i]===undefined?'Not answered':'Your answer: '+q.o[s.ans[i]]}</span><br><span style="color:var(--ok)">Correct: ${q.o[q.a]}</span></div><p class="mu" style="margin:6px 0 0">${q.e}</p></div>`}).join('')}`;
+ const rw=document.getElementById('rw');if(rw)rw.onclick=()=>{const keep=s.shuffle;const o=wrong.slice();s=fresh(keep);s.order=o;s.view='q';save();render()};
+ document.getElementById('ra').onclick=()=>{s=fresh(s.shuffle);s.view='q';save();render()};
+ document.getElementById('bk').onclick=()=>{s.view='q';s.cur=0;save();render()};
+}
+function render(){hdr();if(s.view==='q')question();else if(s.view==='res')results();else start();window.scrollTo(0,0)}
+document.getElementById('home').onclick=()=>{s.view='start';save();render()};
+document.addEventListener('keydown',e=>{if(s.view!=='q'||e.target.matches('input'))return;const k=e.key.toUpperCase();
+ const i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'ABCD'.indexOf(k);
+ if(i>=0&&k.length===1){const b=app.querySelectorAll('.opt')[i];if(b&&!b.disabled)b.click()}
+ else if(e.key==='Enter'||e.key==='ArrowRight'){if(s.ans[s.order[s.cur]]!==undefined)next()}
+ else if(e.key==='ArrowLeft'&&s.cur>0){s.cur--;save();render()}});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Occlusion, Centric Relation & Jaw Records — BAIRD Implant Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1014;--bg2:#131920;--panel:#182028;--line:#26313b;--ink:#e6e1d6;--ink2:#a7a297;--muted:#6f7a84;--acc:#c9a45c;--acc2:#e6d3a3;--ok:#7fc99a;--bad:#e8615f;--warn:#e6b45c;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani','Segoe UI',sans-serif;--mono:'JetBrains Mono',Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+header .sup{font-family:var(--mono);color:var(--acc);font-size:14px}
+header h1{font:600 46px/1.05 var(--serif);margin:8px 0 6px}
+header p{color:var(--ink2);max-width:64ch;margin:0 0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pill{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.prog{height:3px;background:var(--line);border-radius:2px;margin:6px 0 22px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+.tag{font-size:14px;color:var(--acc);margin-bottom:8px}
+.q{font:600 26px/1.25 var(--serif);margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);font-size:17px;transition:border-color .15s}
+.opts button:hover{border-color:var(--acc)}
+.opts button.right{border-color:var(--ok);background:rgba(127,201,154,.12)}
+.opts button.wrong{border-color:var(--bad);background:rgba(232,97,95,.12)}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:16px;padding:14px 16px;border-left:3px solid var(--acc);color:var(--ink2);font-size:16px;background:rgba(255,255,255,.03)}
+.card.done .fb{display:block}
+.fb b{color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:20px;justify-content:space-between}
+.btn{padding:9px 18px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:500;font-size:16px}
+.btn:hover{background:var(--acc);color:#0c1014}.btn.ghost{border-color:var(--line);color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin:22px 0}
+.grid button{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.grid button.cur{border-color:var(--acc);color:var(--acc)}.grid button.r{background:rgba(127,201,154,.2);color:var(--ok)}.grid button.w{background:rgba(232,97,95,.2);color:var(--bad)}
+#result{display:none}#result .big{font:600 72px/1 var(--serif);color:var(--acc)}
+.topics{display:grid;grid-template-columns:1fr auto;gap:6px 18px;font-size:16px;margin:18px 0}
+.topics .bar{height:8px;background:var(--line);border-radius:4px;align-self:center;min-width:160px}.topics .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+@media(max-width:600px){header h1{font-size:34px}.q{font-size:22px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="sup">BAIRD Implant Course · Occlusion module · Quiz 2</div><h1>Dynamic Occlusion, Centric Relation & Jaw Records</h1><p>30 questions on guidance schemes, interferences, canine risers, centric relation, deprogramming, CR records and tooth wear planning.</p></header>
+<div class="top"><span class="pill" id="score">0 correct · 0 answered</span><button class="btn ghost" id="restart">Restart quiz</button></div>
+<div class="prog"><i id="pb"></i></div>
+<div class="grid" id="grid"></div>
+<div class="card" id="card"><div class="tag" id="tag"></div><div class="q" id="qt"></div><div class="opts" id="opts"></div><div class="fb" id="fb"></div><div class="nav"><button class="btn ghost" id="prev">‹ Previous</button><button class="btn" id="next">Next ›</button></div></div>
+<div class="card" id="result"><div class="tag">Result</div><div class="big" id="pct"></div><p id="rsum"></p><div class="topics" id="topics"></div><div class="nav"><button class="btn ghost" id="review">Review answers</button><button class="btn" id="again">Try again</button></div></div>
+</div>
+<script>
+const QUESTIONS=[
+{t:'Guidance',q:'Why did the lecturer find the "inside-to-outside" excursion from ICP particularly useful?',o:['It mimics chewing exactly','It identifies contacts made during clenching and grinding','It measures condylar guidance','It replaces the need for articulating paper'],a:1,e:'Chewing usually approaches ICP from outside; parafunction happens with the teeth together, so sliding out from ICP finds grinding contacts.'},
+{t:'Guidance',q:'If the patient opens slightly while sliding sideways during the excursion check, the risk is:',o:['Damage to the articulating paper','A posterior interference is missed because of false disclusion','The canine is overloaded','The facebow record becomes invalid'],a:1,e:'The patient must maintain contact throughout the movement; support the chin if needed.'},
+{t:'Guidance',q:'Static contacts and excursive contacts typically appear on articulating paper as:',o:['Lines and dots respectively','Dots and lines respectively','Both as dots','Both as lines'],a:1,e:'Discrete dots for static closure, tracks or lines for excursions. Using two colours keeps them distinguishable.'},
+{t:'Guidance',q:'For a general tooth examination, the lecturer\'s tip on marking order was:',o:['Always static first','Mark dynamic contacts first if that keeps the lines distinguishable from the dots','Never use two colours','Mark protrusion only'],a:1,e:'Dots first then a second colour dragged over them can produce a confusing mixture. The splint-fitting sequence is the reverse — different contexts, not one mandatory order.'},
+{t:'Guidance',q:'Why did the lecturer consider a natural canine a good guiding tooth?',o:['It has the thinnest enamel','Position away from the hinge, root support and sensory feedback','It is always the longest tooth in the arch','It never wears'],a:1,e:'Guidance occurs away from the posterior hinge region, and the canine can disclude restored posterior teeth — particularly useful when posterior implants are present.'},
+{t:'Guidance',q:'In the course\'s own convention, group function required:',o:['Molars carrying the guidance','The canine participating together with the premolars','No canine involvement','Bilateral balancing contacts'],a:1,e:'Canine plus two premolars, molars discluded. Editorial note [E2]: the Glossary definition does not expressly require the canine; the narrower convention is retained so the quiz makes sense.'},
+{t:'Guidance',q:'On lateral excursion towards the right, the marks are on UR4 and UR5 only with no canine track. The course classified this as:',o:['Group function','Canine guidance','Working-side interference','Non-working-side interference'],a:2,e:'Recorded quiz item 1: working-side interference — the jaw moved towards that side and the canine was not involved.'},
+{t:'Guidance',q:'A worn canine has allowed the premolars to join the guidance; the patient is comfortable with no destructive pattern. The course advised:',o:['Rebuild the canine steeply to restore canine guidance','Accept the adapted scheme; do not rebuild merely because the tip is worn','Extract the canine','Fit an NTI device'],a:1,e:'An overly steep rebuilt canine can itself interfere and fracture. The decision changes when posterior restorations repeatedly break or a specific harmful contact is identified.'},
+{t:'Guidance',q:'Which of the following did the lecturer NOT list as a reason to avoid sole canine guidance?',o:['The canine is a bridge pontic','The canine is an implant-supported crown','The canine is sound and unrestored','The canine is structurally compromised and restored'],a:2,e:'A sound natural canine is the ideal guiding unit. Pontic, implant crown, compromised restored canine and (in some clinicians\' view) a fragile root-treated canine were the situations for sharing guidance. Recorded quiz item 8 concerned the pontic.'},
+{t:'Guidance',q:'The lecturer\'s observation about the curve of Spee was that a flatter plane:',o:['Requires group function','May make canine guidance easier to construct','Prevents any guidance','Is a fixed rule for rehabilitation'],a:1,e:'A general observation, not a rule: flatter plane favours canine guidance; a pronounced curve may favour group function in some rehabilitations.'},
+{t:'Guidance',q:'Which cause of a non-working-side interference was illustrated in the course?',o:['A missing first molar with tilting of the second molar','A correctly contoured gold onlay','A Class I canine relationship','A balanced complete denture'],a:0,e:'Tilting, migration or over-eruption and an incorrectly shaped restoration were the illustrated causes. Deliberate balancing contacts on complete dentures are the exception, not an interference.'},
+{t:'Guidance',q:'To examine for a non-working-side contact on the left, the patient moves the mandible:',o:['To the left with paper on the left','To the right with paper on the left','To the right with paper on the right','Forwards'],a:1,e:'Paper stays on the side being examined; the movement is towards the opposite side, making the examined side the non-working side.'},
+{t:'Guidance',q:'In the video, paper that stayed trapped after the canines had crossed over was interpreted as:',o:['A normal finding','A clear interference','Wet paper artefact','Proof of TMD'],a:1,e:'Persistent trapping through the excursion contrasted with paper that releases or drags slightly. Paper retention illustrates the contact; it does not quantify force or prove symptoms.'},
+{t:'Interferences',q:'For a symptomatic patient with a visible posterior interference, the lecturer\'s proposed sequence was:',o:['Immediate occlusal adjustment','Stabilisation splint, review over ~3 months, gradual withdrawal, reconsider if symptoms return','Crown the interfering tooth','Refer for arthrocentesis'],a:1,e:'Editorial [E4]: recurrence after withdrawal does not prove a tooth caused TMD, and improvement with a splint is not a validated test identifying a contact to grind. Guidance favours conservative TMD care.'},
+{t:'Interferences',q:'The purpose of a "mock equilibration" on mounted casts is to:',o:['Polish the casts','See whether removing one contact exposes another, whether the guidance is achievable and how much reduction is needed','Replace the need for a facebow','Test the patient\'s tolerance of a splint'],a:1,e:'Trial the proposed change on a semi-adjustable articulator before touching enamel. A small correction of a high restoration is different from an extensive change in guidance.'},
+{t:'Interferences',q:'When constructing a composite canine riser, the addition should:',o:['Cover the existing centric stop to open the bite','Develop the guiding surface from the marked static stop towards the incisal tip, preserving the stop','Be as bulky as possible for strength','Extend onto the labial surface'],a:1,e:'Covering the stop opens the bite unintentionally; a bulky, steep riser becomes the interference it was meant to remove. Check static contact, lateral guidance, posterior disclusion and protrusion afterwards.'},
+{t:'Interferences',q:'Why did the lecturer recommend duplicating a wax-up before making a silicone matrix?',o:['To send one copy to the patient','The matrix-making process could distort or damage the wax','To increase laboratory fees','Because the articulator needs two casts'],a:1,e:'The duplicated wax-up preserves the planned guidance and anterior build-ups; the matrix then guides intraoral composite placement.'},
+{t:'Interferences',q:'A case of lateral guidance concentrated on an upper lateral incisor showed mobility and widening of the PDL space. The lecturer\'s response was to:',o:['Ignore it — lateral incisors tolerate guidance','Assess ways to redistribute the guidance','Extract and place an implant that carries sole guidance','Add a canine riser to the lateral incisor'],a:1,e:'He was particularly cautious about sole guidance on a lateral-incisor implant. Editorial: mobility, fremitus and radiographic change need wider assessment before attribution to occlusion alone.'},
+{t:'Centric relation',q:'In the course\'s usage, RCP referred to:',o:['The habitual intercuspal position','The first tooth contact encountered on closure in the recorded centric-relation relationship','The most protruded position','Centric occlusion'],a:1,e:'ICP/MIP is tooth-guided; CR is a jaw relationship independent of tooth contact; RCP is the first contact on closure in CR.'},
+{t:'Centric relation',q:'Why did the lecturer advise avoiding the term "centric occlusion"?',o:['It is obsolete for complete dentures only','He used it as an older synonym for ICP, but in standard terminology it means tooth contact in CR, which may differ from MIP','It refers to a fully adjustable articulator','It is a trade name'],a:1,e:'Editorial [E2]: to avoid confusion, the notes use ICP/MIP for the habitual tooth-guided position.'},
+{t:'Centric relation',q:'The lecturer\'s "spare tyre" analogy for centric relation meant:',o:['CR is only for emergencies','CR is a reference available when the usual tooth-guided reference is absent or unsuitable','CR should replace ICP in every patient','CR is rarely reproducible'],a:1,e:'Examples: complete dentures, unstable severe tooth wear, deliberate construction of a stabilisation splint.'},
+{t:'Centric relation',q:'The condylar relationship the lecturer favoured for CR was:',o:['As far posterior as the operator can push','Anterior-superior and musculoskeletally stable, with unstrained musculature','Fully protruded','Lateral to the eminence'],a:1,e:'He rejected the older "push it back" concept. Guide rather than force; a position obtained by overpowering muscle resistance is not a reliable relaxation-based reference.'},
+{t:'Centric relation',q:'The name corrupted in the transcript as "posted", "Postel" and "Bossert" refers to:',o:['Posselt\'s envelope of mandibular border movements','A type of articulator','A deprogramming appliance','A bite-registration material'],a:0,e:'Ulf Posselt described the borders of mandibular movement; the course cared about ICP, the first CR contact and the slide between them.'},
+{t:'Centric relation',q:'The RCP–ICP slide should be regarded as:',o:['Always pathological and requiring equilibration','Present in most dentate patients and not automatically pathological','Present only in Class II patients','Impossible to detect clinically'],a:1,e:'Teaching figures: ~90% have a difference, ~10% coincidence (no recoverable source). The conformative objective is to understand it and avoid changing it unnecessarily.'},
+{t:'Centric relation',q:'Before restoring a posterior tooth that carries the first CR contact, the course recommended:',o:['Nothing — only ICP matters in conformative work','Check the first contact and slide, mark the contact, and compare after treatment','Reorganise the whole occlusion to CR','Extract the tooth'],a:1,e:'Preparing that tooth can change the slide without the clinician noticing; "last tooth in the arch syndrome" was the lecturer\'s label for this problem.'},
+{t:'Centric relation',q:'In bimanual manipulation, the operator\'s fingers should rest on:',o:['The soft tissues of the floor of the mouth','The bony lower border of the mandible, thumbs around the symphysis','The condyles through the skin','The angles of the mandible only'],a:1,e:'C-shaped hands, relaxed wrists, no pressure into soft tissue, small gentle opening and closing movements — no wide opening or backward shove.'},
+{t:'Deprogramming',q:'If the jaw becomes stiff and resists manipulation, the lecturer advised:',o:['Applying more force until the condyles seat','Stopping — give a break or deprogramme','Recording whatever position is reached','Switching to a fully adjustable articulator'],a:1,e:'A stiff jaw is a reason to reconsider the recording procedure, not to assume the position is correct. Simple supervised measures like cotton rolls come first.'},
+{t:'Deprogramming',q:'The desired movement trace on a Lucia jig platform was described as:',o:['A single dot','An arrowhead or gull-wing shape','A straight vertical line','A circle'],a:1,e:'The platform should be roughly parallel to the incisal edges and flat anteroposteriorly, allowing free forward, right and left movement rather than steering the jaw.'},
+{t:'Recording CR',q:'In the greenstick technique, why did the lecturer place the posterior PVS on the upper teeth?',o:['Upper teeth are larger','Material on the lower teeth could be displaced by the tongue','It sets faster on the upper teeth','The facebow requires it'],a:1,e:'Medium-body PVS bilaterally on the upper posteriors, the patient guided back onto the set anterior stop, then the sections joined into one horseshoe record.'},
+{t:'Recording CR',q:'The transcript says "100 microns is 1 millimetre". The correct conversion is:',o:['100 µm = 1 mm','100 µm = 0.1 mm','100 µm = 10 mm','100 µm = 0.01 mm'],a:1,e:'Check the actual leaf thickness of the gauge in use rather than inferring it from the corrupted spoken conversion. The aim is the minimum separation that clears the posteriors.'}
+];
+(function(){
+const KEY='baird-occ-quiz2';
+let ans=JSON.parse(localStorage.getItem(KEY)||'{}'),i=0;
+const $=id=>document.getElementById(id);
+const grid=$('grid');QUESTIONS.forEach((q,n)=>{const b=document.createElement('button');b.textContent=n+1;b.onclick=()=>show(n);grid.appendChild(b);});
+function save(){localStorage.setItem(KEY,JSON.stringify(ans));}
+function stats(){let c=0,a=0;for(const k in ans){a++;if(ans[k]===QUESTIONS[k].a)c++;}return{c,a};}
+function paint(){const{c,a}=stats();$('score').textContent=c+' correct · '+a+' answered of '+QUESTIONS.length;$('pb').style.width=(a/QUESTIONS.length*100)+'%';[...grid.children].forEach((b,n)=>{b.className=(n===i?'cur ':'')+(ans[n]==null?'':ans[n]===QUESTIONS[n].a?'r':'w');});}
+function show(n){i=n;$('result').style.display='none';$('card').style.display='block';const q=QUESTIONS[i];$('tag').textContent='Question '+(i+1)+' · '+q.t;$('qt').textContent=q.q;const o=$('opts');o.innerHTML='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(k);o.appendChild(b);});$('fb').innerHTML='';$('card').classList.remove('done');if(ans[i]!=null)mark();paint();$('next').textContent=i===QUESTIONS.length-1?'See result':'Next ›';}
+function pick(k){if(ans[i]!=null)return;ans[i]=k;save();mark();paint();}
+function mark(){const q=QUESTIONS[i],bs=$('opts').children;[...bs].forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===ans[i])b.classList.add('wrong');});$('fb').innerHTML='<b>'+(ans[i]===q.a?'Correct.':'Not quite.')+'</b> '+q.e;$('card').classList.add('done');}
+function result(){$('card').style.display='none';$('result').style.display='block';const{c,a}=stats();const p=Math.round(c/QUESTIONS.length*100);$('pct').textContent=p+'%';$('rsum').textContent=c+' of '+QUESTIONS.length+' correct'+(a<QUESTIONS.length?' ('+(QUESTIONS.length-a)+' unanswered)':'')+'.';const T={};QUESTIONS.forEach((q,n)=>{T[q.t]=T[q.t]||[0,0];T[q.t][1]++;if(ans[n]===q.a)T[q.t][0]++;});const el=$('topics');el.innerHTML='';for(const t in T){el.insertAdjacentHTML('beforeend','<span>'+t+' — '+T[t][0]+'/'+T[t][1]+'</span><div class="bar"><i style="width:'+(T[t][0]/T[t][1]*100)+'%"></i></div>');}}
+$('next').onclick=()=>i===QUESTIONS.length-1?result():show(i+1);$('prev').onclick=()=>show(Math.max(0,i-1));
+$('review').onclick=()=>show(0);
+const reset=()=>{if(!confirm('Clear all answers and start again?'))return;ans={};save();show(0);};
+$('restart').onclick=reset;$('again').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();const k=parseInt(e.key);if(k>=1&&k<=4&&ans[i]==null)pick(k-1);});
+let first=0;for(let n=0;n<QUESTIONS.length;n++){if(ans[n]==null){first=n;break;}first=n;}
+show(first);
+})();
+</script>
+</body>
+</html>

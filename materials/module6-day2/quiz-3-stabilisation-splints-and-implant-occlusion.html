@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stabilisation Splints & Implant Occlusion — BAIRD Implant Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1014;--bg2:#131920;--panel:#182028;--line:#26313b;--ink:#e6e1d6;--ink2:#a7a297;--muted:#6f7a84;--acc:#c9a45c;--acc2:#e6d3a3;--ok:#7fc99a;--bad:#e8615f;--warn:#e6b45c;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani','Segoe UI',sans-serif;--mono:'JetBrains Mono',Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+header .sup{font-family:var(--mono);color:var(--acc);font-size:14px}
+header h1{font:600 46px/1.05 var(--serif);margin:8px 0 6px}
+header p{color:var(--ink2);max-width:64ch;margin:0 0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pill{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.prog{height:3px;background:var(--line);border-radius:2px;margin:6px 0 22px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+.tag{font-size:14px;color:var(--acc);margin-bottom:8px}
+.q{font:600 26px/1.25 var(--serif);margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);font-size:17px;transition:border-color .15s}
+.opts button:hover{border-color:var(--acc)}
+.opts button.right{border-color:var(--ok);background:rgba(127,201,154,.12)}
+.opts button.wrong{border-color:var(--bad);background:rgba(232,97,95,.12)}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:16px;padding:14px 16px;border-left:3px solid var(--acc);color:var(--ink2);font-size:16px;background:rgba(255,255,255,.03)}
+.card.done .fb{display:block}
+.fb b{color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:20px;justify-content:space-between}
+.btn{padding:9px 18px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:500;font-size:16px}
+.btn:hover{background:var(--acc);color:#0c1014}.btn.ghost{border-color:var(--line);color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin:22px 0}
+.grid button{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.grid button.cur{border-color:var(--acc);color:var(--acc)}.grid button.r{background:rgba(127,201,154,.2);color:var(--ok)}.grid button.w{background:rgba(232,97,95,.2);color:var(--bad)}
+#result{display:none}#result .big{font:600 72px/1 var(--serif);color:var(--acc)}
+.topics{display:grid;grid-template-columns:1fr auto;gap:6px 18px;font-size:16px;margin:18px 0}
+.topics .bar{height:8px;background:var(--line);border-radius:4px;align-self:center;min-width:160px}.topics .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+@media(max-width:600px){header h1{font-size:34px}.q{font-size:22px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="sup">BAIRD Implant Course · Occlusion module · Quiz 3</div><h1>Stabilisation Splints & Implant Occlusion</h1><p>30 questions on splint design, fitting and review, and the occlusal design of implant restorations.</p></header>
+<div class="top"><span class="pill" id="score">0 correct · 0 answered</span><button class="btn ghost" id="restart">Restart quiz</button></div>
+<div class="prog"><i id="pb"></i></div>
+<div class="grid" id="grid"></div>
+<div class="card" id="card"><div class="tag" id="tag"></div><div class="q" id="qt"></div><div class="opts" id="opts"></div><div class="fb" id="fb"></div><div class="nav"><button class="btn ghost" id="prev">‹ Previous</button><button class="btn" id="next">Next ›</button></div></div>
+<div class="card" id="result"><div class="tag">Result</div><div class="big" id="pct"></div><p id="rsum"></p><div class="topics" id="topics"></div><div class="nav"><button class="btn ghost" id="review">Review answers</button><button class="btn" id="again">Try again</button></div></div>
+</div>
+<script>
+const QUESTIONS=[
+{t:'Splint design',q:'A stabilisation splint, as taught, must provide:',o:['A hard covering with whatever contacts result','Stable bilateral contacts in the chosen jaw relationship, smooth anterior guidance and posterior disclusion','Posterior balancing contacts in excursions','A single anterior contact only'],a:1,e:'Neither "hard" nor "expensive" guarantees an effective design. Several patients arrived with multiple appliances and no symptom control.'},
+{t:'Splint design',q:'The lecturer\'s position on soft bite guards was:',o:['They must never be used','Acceptable as an initial option when comfortable and reviewed; reconsider if symptoms worsen or the guard is rapidly damaged','They are superior to hard splints for TMD','They should be worn continuously'],a:1,e:'Editorial [E3]: wear demonstrates loading but does not itself prove the appliance increased bruxism; no universal superiority of soft versus stabilisation splints is established.'},
+{t:'Splint design',q:'The lecturer\'s main concern with long-term partial-coverage appliances (NTI- or Gelb-type) was:',o:['Cost','Occlusal change and open bite from sustained altered contact permitting tooth movement','Poor aesthetics','They cannot be relined'],a:1,e:'Compare a long-term deprogrammer or Dahl-type appliance. The transcript is inconsistent about the direction of open bite; the learning point is the risk of unintended change. Small devices also raised retention and inhalation concerns.'},
+{t:'Splint design',q:'In a Class III patient with reduced overjet, the lecturer often favoured:',o:['An upper Michigan splint','A lower Tanner appliance','An NTI device','No splint at all'],a:1,e:'Upper guidance can be difficult to accommodate comfortably with reduced overjet. Patient preference, visibility for daytime wear, periodontal condition and retention also influence the choice.'},
+{t:'Splint design',q:'When the upper arch is complete and several lower teeth are missing, the lecturer tended to place the appliance:',o:['On the upper arch','On the lower arch, so the complete upper arch supplies more distributed contacts','On both arches','On neither'],a:1,e:'Place it where it receives more opposing contacts — while acknowledging the choice is debated and depends on fit, retention and support, not just the number missing.'},
+{t:'Splint design',q:'Recorded quiz item 7: should the anterior guidance ramp of an upper stabilisation splint be concave?',o:['No — it should be convex','Yes, in the orientation and design demonstrated','It should be flat','It should be absent'],a:1,e:'Upper splint: concave guiding surface (echoing the palatal surfaces of upper anteriors). Lower splint: convex (echoing the labial surfaces of lower anteriors).'},
+{t:'Splint design',q:'The intended static contact pattern on a balanced splint is:',o:['Deep indentations for every cusp','Small, discrete, bilateral contacts, particularly from the canines backwards, according to the teeth present','One heavy contact on each molar','Contacts on the incisors only'],a:1,e:'Identical numbers of marks each side are not expected when the opposing dentitions are unequal. "Eccentric stops" in the source means centric stops.'},
+{t:'Splint design',q:'The dual-laminate construction the lecturer later preferred consists of:',o:['Two hard layers','A softer fitting layer with a hard external occlusal surface built to the stabilisation design','A soft occlusal surface over a hard base','Metal reinforced acrylic'],a:1,e:'Better retention and comfort with an adjustable hard working surface — distinct from a simple soft guard. He noted the construction needed self-cured acrylic and could be more porous or discolour.'},
+{t:'Splint design',q:'On clasps, the lecturer preferred:',o:['Adams clasps on every splint','A secure passive fit without clasps where achievable; Adams clasps only if retention remains inadequate','Ball clasps as standard','No retention — the occlusion holds it'],a:1,e:'A patient should not leave with a loose, wobbling appliance simply because the outer surface is shaped correctly.'},
+{t:'Fitting',q:'How long did the lecturer advise for an initial fitting when relining and balancing are needed?',o:['10 minutes','20 minutes','45–60 minutes','2 hours'],a:2,e:'Reviews were about ten minutes. Explain that fitting includes retention, static contacts and guidance — not merely handing over the appliance.'},
+{t:'Fitting',q:'When adjusting acrylic, the lecturer discouraged:',o:['Using a straight handpiece','Using a small pointed bur or bur tip to excavate individual marks','Using two colours of paper','Dust control'],a:1,e:'Pits or "potholes" can trap opposing cusps and obstruct free movement. He used the side of a large acrylic or tungsten-carbide bur for broad, controlled reductions.'},
+{t:'Fitting',q:'When balancing the bite on a splint, adjustment is made to:',o:['The fitting surface','The occlusal surface; the fitting surface is altered only to correct fit','Both equally','The opposing natural teeth'],a:1,e:'Establish static contacts first, then dynamic. The target is bilateral, discrete contacts from the canines backwards.'},
+{t:'Fitting',q:'A supporting-cusp contact looks too prominent on the first pass. The instruction was to:',o:['Remove it completely','Ease it while preserving it as a centric stop','Ignore it','Adjust the fitting surface beneath it'],a:1,e:'Do not chase every mark until nothing contacts. Redistribute so the patient closes evenly; good small contacts are left alone.'},
+{t:'Fitting',q:'A "comet-tail" track behind the canine on the splint indicates:',o:['Ideal canine guidance','Unwanted posterior guidance to be reduced up to the static stop','A fitting-surface problem','A wet paper artefact'],a:1,e:'Reduce the excursive track while preserving the stop; repeat until the planned anterior or canine guidance operates without the posterior track. Check protrusion as well.'},
+{t:'Fitting',q:'Why balance the splint clinically when the laboratory already made it in CR on an articulator?',o:['Laboratories never use articulators','Errors and changes can arise between records, casts, mounting, fabrication and the mouth','To justify the fee','Because the lab uses ICP'],a:1,e:'Accurate lab work reduces adjustment but does not remove the need to verify. Once balanced, the appliance supplies the contacting surface so the original isolated first contact is no longer the sole stop.'},
+{t:'Fitting',q:'For a night-time appliance, the lecturer assessed the bite with the patient:',o:['Standing','Supine','Seated upright only','Prone'],a:1,e:'If daytime wear was intended he also checked upright, because posture can alter the perceived relationship.'},
+{t:'Fitting',q:'In the salvage of a splint with an incorrect bite, a fine mechanical pencil was used to:',o:['Sign the appliance','Mark the contact points in the added acrylic so they could be preserved while removing excess','Measure the thickness','Mark the midline'],a:1,e:'Rebuild the occlusal surface in the correct relationship rather than grind a grossly inaccurate surface thinner. The full fitting sequence is repeated afterwards, including the ramp.'},
+{t:'Review',q:'The lecturer\'s review protocol for symptomatic patients was:',o:['Wear continuously for a year','Nightly for three months with review about every two weeks, taper in the fourth month, then intermittent use','Daytime only for six weeks','Alternate nights from the start'],a:1,e:'Course qualification [E3]: his clinical protocol, not a fixed schedule for every patient. UK guidance supports assessing benefit over at least three months and regular review, without mandating a fortnightly schedule.'},
+{t:'Review',q:'A patient reports being much better and reluctant to reduce wear; shimstock shows a bite change she had not noticed. The lecturer emphasised:',o:['Continuing indefinitely because she is happy','Documenting the finding, discussing it openly, and recording her preference — while reassessing the appliance and plan','Immediately discarding the appliance','Adding clasps'],a:1,e:'Editorial: a record of consent does not make a deteriorating bite clinically acceptable or transfer responsibility to the patient.'},
+{t:'Review',q:'The transcript\'s suggestion that implant patients have "no worry" about bite change during splint wear is:',o:['Correct — implants do not move','Too broad — adjacent and opposing natural teeth, prosthetic contacts and the wider relationship can still change','Correct for full-arch cases only','Correct for single implants only'],a:1,e:'The implant itself does not erupt, but monitoring is still needed.'},
+{t:'Review',q:'Should a stabilisation splint be provided routinely after every single implant?',o:['Yes, always','No — when parafunctional loading is suspected or an unfavourable contact exists; emphasis in multiple-implant cases','Only for anterior implants','Only if the patient requests it'],a:1,e:'The repeated priority was to avoid an interference and assess individual loading risk. A single vulnerable crown in a bruxist could still justify one.'},
+{t:'Implant occlusion',q:'Recorded quiz item 15: should an implant-supported restoration ideally change the existing occlusion?',o:['Yes — implants need a new scheme','No — the conformative approach applies in the case discussed','Only in bruxists','Only if the facebow shows a cant'],a:1,e:'Implant occlusion was introduced as a more cautious application of familiar restorative principles, not a separate scheme.'},
+{t:'Implant occlusion',q:'The quoted long-bone comparison was that bone is approximately:',o:['30% weaker in tension and 65% weaker in shear than in compression','Equally strong in all directions','Strongest in shear','65% weaker in tension and 30% weaker in shear'],a:0,e:'Biomechanical teaching figures, not validated patient-specific estimates for peri-implant jawbone.'},
+{t:'Implant occlusion',q:'Recorded quiz item 16: the supporting cusp of the opposing tooth should contact the implant restoration:',o:['On the marginal ridge','As close as possible to the central axis of the implant','On the buccal cusp incline','At the embrasure'],a:1,e:'Minimise the lever arm. A contact that is axially central is different from one at the edge of a wide crown even if both look similar on paper.'},
+{t:'Implant occlusion',q:'The course recommendation for buccolingual occlusal-table width on an implant crown was a reduction of about:',o:['5–10%','30–40%','60–70%','No reduction'],a:1,e:'Upper crown: mainly from the palatal; lower: mainly from the buccal. Secondary contacts about 1 mm inward from the marginal ridge. Design guidance, not universal prescriptions.'},
+{t:'Implant occlusion',q:'Recorded quiz item 24: each 10° increase in cusp inclination produces about a 30% decrease in torque. True or false?',o:['True','False — the quoted statement was a 30% increase in torque','True only for zirconia','True only for cantilevers'],a:1,e:'The Misch-derived figure is an increase; its model assumptions were not given, so it is a quoted course figure rather than a universal calculation.'},
+{t:'Implant occlusion',q:'Recorded quiz item 21: do contacts on cusp angles reduce shear stress on the implant?',o:['Yes','No — incline contacts increase the non-axial component','Only with a narrow table','Only on anterior implants'],a:1,e:'Item 18 asked what force such contacts produce: shear, in contrast to the intended axial compression.'},
+{t:'Implant occlusion',q:'Using 8 µm shimstock, the demonstration target for a ~30 µm clearance was:',o:['One layer held','Two layers pass, three held','Three layers pass, four held','Five layers pass'],a:2,e:'3 × 8 = 24 µm passes; 4 × 8 = 32 µm held, bracketing a gap near 30 µm. Not an exact in-vivo calibration — material, closure force and access all matter.'},
+{t:'Implant occlusion',q:'Recorded quiz item 20: the proximal contact between an implant crown and an adjacent tooth should be:',o:['A point','Long and parallel','Positioned gingivally only','Absent'],a:1,e:'Linked to seating and force distribution; proximal contact opening is a common problem because the tooth moves and the implant does not. One design consideration, not a guarantee.'},
+{t:'Implant occlusion',q:'Recorded quiz item 25: does the quoted pressure of approximately 0.14–0.55 MPa describe parafunctional loading?',o:['Yes','No — the lecturer said it related to normal function','Yes, for bruxists only','The lecturer did not say'],a:1,e:'The parafunctional value was not supplied in the recording and has not been invented; the wording of the range was not reliably preserved.'}
+];
+(function(){
+const KEY='baird-occ-quiz3';
+let ans=JSON.parse(localStorage.getItem(KEY)||'{}'),i=0;
+const $=id=>document.getElementById(id);
+const grid=$('grid');QUESTIONS.forEach((q,n)=>{const b=document.createElement('button');b.textContent=n+1;b.onclick=()=>show(n);grid.appendChild(b);});
+function save(){localStorage.setItem(KEY,JSON.stringify(ans));}
+function stats(){let c=0,a=0;for(const k in ans){a++;if(ans[k]===QUESTIONS[k].a)c++;}return{c,a};}
+function paint(){const{c,a}=stats();$('score').textContent=c+' correct · '+a+' answered of '+QUESTIONS.length;$('pb').style.width=(a/QUESTIONS.length*100)+'%';[...grid.children].forEach((b,n)=>{b.className=(n===i?'cur ':'')+(ans[n]==null?'':ans[n]===QUESTIONS[n].a?'r':'w');});}
+function show(n){i=n;$('result').style.display='none';$('card').style.display='block';const q=QUESTIONS[i];$('tag').textContent='Question '+(i+1)+' · '+q.t;$('qt').textContent=q.q;const o=$('opts');o.innerHTML='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(k);o.appendChild(b);});$('fb').innerHTML='';$('card').classList.remove('done');if(ans[i]!=null)mark();paint();$('next').textContent=i===QUESTIONS.length-1?'See result':'Next ›';}
+function pick(k){if(ans[i]!=null)return;ans[i]=k;save();mark();paint();}
+function mark(){const q=QUESTIONS[i],bs=$('opts').children;[...bs].forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===ans[i])b.classList.add('wrong');});$('fb').innerHTML='<b>'+(ans[i]===q.a?'Correct.':'Not quite.')+'</b> '+q.e;$('card').classList.add('done');}
+function result(){$('card').style.display='none';$('result').style.display='block';const{c,a}=stats();const p=Math.round(c/QUESTIONS.length*100);$('pct').textContent=p+'%';$('rsum').textContent=c+' of '+QUESTIONS.length+' correct'+(a<QUESTIONS.length?' ('+(QUESTIONS.length-a)+' unanswered)':'')+'.';const T={};QUESTIONS.forEach((q,n)=>{T[q.t]=T[q.t]||[0,0];T[q.t][1]++;if(ans[n]===q.a)T[q.t][0]++;});const el=$('topics');el.innerHTML='';for(const t in T){el.insertAdjacentHTML('beforeend','<span>'+t+' — '+T[t][0]+'/'+T[t][1]+'</span><div class="bar"><i style="width:'+(T[t][0]/T[t][1]*100)+'%"></i></div>');}}
+$('next').onclick=()=>i===QUESTIONS.length-1?result():show(i+1);$('prev').onclick=()=>show(Math.max(0,i-1));
+$('review').onclick=()=>show(0);
+const reset=()=>{if(!confirm('Clear all answers and start again?'))return;ans={};save();show(0);};
+$('restart').onclick=reset;$('again').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();const k=parseInt(e.key);if(k>=1&&k<=4&&ans[i]==null)pick(k-1);});
+let first=0;for(let n=0;n<QUESTIONS.length;n++){if(ans[n]==null){first=n;break;}first=n;}
+show(first);
+})();
+</script>
+</body>
+</html>

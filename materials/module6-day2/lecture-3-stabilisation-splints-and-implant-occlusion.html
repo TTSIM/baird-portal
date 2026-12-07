@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stabilisation Splints & Implant Occlusion — BAIRD Implant Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1014;--bg2:#131920;--panel:#182028;--line:#26313b;--ink:#e6e1d6;--ink2:#a7a297;--muted:#6f7a84;
+  --acc:#c9a45c;--acc2:#e6d3a3;--dot:#5fb3e8;--trk:#e8615f;--ok:#7fc99a;--warn:#e6b45c;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani','Segoe UI',sans-serif;--mono:'JetBrains Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45;overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#deck{position:fixed;inset:0;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:48px 64px 84px;overflow:auto;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.slide h1{font:600 46px/1.05 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.slide h2{font:600 36px/1.1 var(--serif);margin:0 0 18px}
+.slide h3{font:600 20px/1.2 var(--sans);margin:22px 0 8px;color:var(--acc)}
+.slide p{max-width:72ch;margin:8px 0}
+.slide ul{max-width:72ch;padding-left:22px}.slide li{margin:5px 0}
+.slide em{font-style:italic;color:var(--acc2)}
+.k{font-family:var(--mono);font-size:.8em;color:var(--acc);background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px}
+.lead{font:400 24px/1.35 var(--serif);color:var(--ink2);max-width:60ch}
+.ch{font-size:15px;color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.box.acc{border-color:var(--acc)}
+.note{border-left:3px solid var(--warn);padding:8px 14px;color:var(--ink2);font-size:16px;max-width:72ch;margin:14px 0}
+.note b{color:var(--warn)}
+.ed{border-left:3px solid var(--muted);padding:6px 14px;color:var(--muted);font-size:15px;max-width:72ch;margin:12px 0}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .lbl{font-size:13px;fill:var(--ink2)}
+svg .tooth{fill:#efe9dc;stroke:#c8bfae;stroke-width:1.5}
+svg .bone{fill:#3a3230;stroke:#5a4e48}
+svg .imp{fill:#9aa3ad;stroke:#c7ced6;stroke-width:1.2}
+/* cover */
+.cover{padding:0;display:grid;grid-template-columns:1.1fr .9fr}
+.cover .l{padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.cover .r{background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:40px}
+.cover .sup{font-family:var(--mono);color:var(--acc);font-size:14px;margin-bottom:22px}
+.cover h1{font-size:64px;margin-bottom:18px}
+.cover .lead{margin-bottom:34px}
+.cover .meta{color:var(--muted);font-size:15px;line-height:1.7}
+/* interactives */
+.reveal .item{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0;cursor:pointer;transition:border-color .2s}
+.reveal .item:hover{border-color:var(--acc)}
+.reveal .item .q{font-weight:600}
+.reveal .item .ans{display:none;margin-top:8px;color:var(--ink2);font-size:16px}
+.reveal .item.open .ans{display:block}.reveal .item.open{border-color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;font-weight:500}
+.tabs button.on{background:var(--acc);color:#0c1014;border-color:var(--acc)}
+[data-panel]{display:none}[data-panel].on{display:block}
+.flip{perspective:900px;cursor:pointer;min-height:130px}
+.flip .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:130px}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .front,.flip .back{position:absolute;inset:0;backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .back{transform:rotateY(180deg);border-color:var(--acc);color:var(--ink2);font-size:16px}
+.mcq .opts{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-width:640px}
+.mcq .opts button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:17px}
+.mcq .opts button.right{border-color:var(--ok);background:rgba(127,201,154,.12)}
+.mcq .opts button.wrong{border-color:var(--trk);background:rgba(232,97,95,.12)}
+.mcq .fb{display:none;color:var(--ink2);font-size:16px;max-width:64ch}.mcq.done .fb{display:block}
+.order .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.order .chips button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.order .chips button.used{opacity:.35;pointer-events:none}
+.order .seq{min-height:44px;display:flex;gap:8px;flex-wrap:wrap;padding:8px;border:1px dashed var(--line);border-radius:8px}
+.order .seq span{padding:6px 12px;background:rgba(255,255,255,.06);border-radius:6px;font-size:16px}
+.order .seq span.bad{outline:1px solid var(--trk)}.order .seq span.good{outline:1px solid var(--ok)}
+.order .res{margin-top:8px;color:var(--ink2);font-size:16px}
+.btn{padding:8px 16px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:500;font-size:16px}
+.btn.on,.btn:hover{background:var(--acc);color:#0c1014}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.out{font-family:var(--mono);color:var(--acc)}
+.sw{display:none}.sw.on{display:inline}
+/* notes */
+.notes{display:none;position:absolute;right:0;top:0;bottom:0;width:380px;background:var(--bg2);border-left:1px solid var(--line);padding:24px;overflow:auto;font-size:15px;color:var(--ink2);z-index:5}
+.notes h4{margin:0 0 10px;color:var(--acc);font:600 18px var(--sans)}
+body.notes-on .notes{display:block}body.notes-on .slide{padding-right:440px}
+/* chrome */
+#bar{height:56px;display:flex;align-items:center;gap:18px;padding:0 20px;border-top:1px solid var(--line);background:var(--bg2);font-size:15px}
+#chapters{display:flex;gap:2px;flex:1;overflow:auto;scrollbar-width:none}
+#chapters button{padding:6px 12px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
+#chapters button.cur{color:var(--acc);border-color:var(--acc)}
+#chapters button.done{color:var(--ink2)}
+#ctr{font-family:var(--mono);color:var(--muted)}
+#prog{position:absolute;top:0;left:0;height:3px;background:var(--acc);transition:width .3s;z-index:6}
+.navb{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font-size:18px;color:var(--ink2)}
+.navb:hover{border-color:var(--acc);color:var(--acc)}
+#help{position:absolute;bottom:64px;right:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--ink2);display:none;z-index:7}
+@media (max-width:900px){body{font-size:16px}.slide{padding:26px 22px 76px}.cols,.cols3{grid-template-columns:1fr;gap:16px}.cover{grid-template-columns:1fr}.cover .l{padding:44px 26px}.cover h1{font-size:42px}.slide h1{font-size:34px}.slide h2{font-size:28px}.notes{width:100%;left:0}body.notes-on .slide{padding-right:22px}}
+</style>
+</head>
+<body>
+<div id="deck">
+<div id="prog"></div>
+<div id="stage">
+<!-- L3 1 cover -->
+<section class="slide cover" data-ch="Start">
+<div class="l"><div class="sup">BAIRD Implant Course · Occlusion module · Lecture 3 of 3</div>
+<h1>Stabilisation Splints &amp; Implant Occlusion</h1>
+<p class="lead">Design, fit, balance and review an appliance that actually stabilises the bite — then apply the same discipline, more cautiously, to the crown on an implant.</p>
+<div class="meta">Splint selection and design · Fitting, balancing and repair · Wear review and monitoring · Axial loading, table width, cusp angle, cantilevers, freedom in centric · Recorded revision quiz<br>Source recordings B8, M30 · 30 slides · ~55 minutes</div></div>
+<div class="r"><svg viewBox="0 0 360 300" width="360"><path class="bone" d="M40 300 L40 170 Q180 140 320 170 L320 300Z"/><rect x="164" y="150" width="32" height="120" rx="6" class="imp"/><g fill="#7f8891"><rect x="160" y="170" width="40" height="4"/><rect x="160" y="190" width="40" height="4"/><rect x="160" y="210" width="40" height="4"/><rect x="160" y="230" width="40" height="4"/></g><path class="tooth" d="M130 150 Q130 90 180 85 Q230 90 230 150Z"/><path d="M180 30 L180 92" stroke="var(--ok)" stroke-width="4" marker-end="url(#a3)"/><circle cx="180" cy="94" r="7" fill="var(--dot)"/><defs><marker id="a3" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0 0 L8 0 L4 8Z" fill="var(--ok)"/></marker></defs><text x="180" y="290" text-anchor="middle" class="lbl">load along the axis</text></svg></div>
+<aside class="notes"><h4>Teaching notes</h4>Two halves: the splint (chapters 12–14) and the implant crown (chapter 15), joined by the same idea — stable bilateral stops, smooth anterior guidance, no posterior excursive burden. The recorded revision quiz is folded into the slides and into Quiz 3.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Purpose</div>
+<h2>A hard cover is not a stabilisation splint</h2>
+<div class="cols"><div>
+<p>For selected patients with myofascial symptoms, bruxism-related damage or vulnerable restorations, a well-designed stabilisation splint was a substantial part of the lecturer's management.</p>
+<p>What it must provide: stable bilateral contacts in the selected jaw relationship, smooth anterior guidance, posterior disclusion in excursions. Neither "hard" nor "expensive" guarantees any of that; several patients arrived with a drawer of appliances and no symptom control.</p></div>
+<div class="reveal">
+<div class="item"><div class="q">Static requirement</div><div class="ans">Small, discrete, bilateral contacts — particularly from the canines backwards, subject to the teeth actually present.</div></div>
+<div class="item"><div class="q">Dynamic requirement</div><div class="ans">An anterior ramp that guides lateral and protrusive movement and separates the posterior teeth.</div></div>
+<div class="item"><div class="q">Jaw relationship</div><div class="ans">The chosen reference — in the workflow taught, centric relation, recorded as in Lecture 2 and transferred with a facebow.</div></div>
+<div class="item"><div class="q">What it is not</div><div class="ans">A hard sheet over the teeth with whatever contacts happen to result. Making and balancing are different things.</div></div>
+</div></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Soft bite guards</div>
+<h2>Comfortable for some; chewed by others</h2>
+<div class="cols3">
+<div class="flip"><div class="in"><div class="front">The lecturer's experience</div><div class="back">Some patients clench or chew more on a soft guard. He cited earlier work by Jeffrey Okeson and his own 2007 Dental Update article (title not recoverable), a small ~10-subject historical study whose size was criticised, and a later Rob Jagger article on perforation, occlusal change and possible worsening.</div></div></div>
+<div class="flip"><div class="in"><div class="front">His actual position</div><div class="back">Not "never". Acceptable as an initial option when comfortable and reviewed; reconsider the design if symptoms worsen or the appliance is quickly damaged.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Signs that prompted a change</div><div class="back">Perforation, abrasion, whitening or stress marks, and the patient reporting active chewing on it. Used to explain the recommendation for a different appliance.</div></div></div>
+</div>
+<div class="ed" style="margin-top:22px"><b>[E3]</b> Wear shows the appliance was loaded; it does not by itself prove the appliance increased the underlying bruxism. Comparative efficacy of soft versus stabilisation splints for TMD is not established as universally favouring one material.</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Two cautions</div>
+<h2>Heating a soft guard; partial-coverage appliances</h2>
+<div data-tabs><div class="tabs"><button data-tab="h">The heating suggestion</button><button data-tab="p">Why partial coverage worried him</button></div>
+<div data-panel="h"><div class="cols"><div><p>To improve contact distribution on a soft guard the lecturer suggested briefly softening its occlusal surface and having the patient close into it. He used the word "flame" and warned against burning the material.</p></div><div class="ed">Preserved as a description of the demonstration, not a modification instruction. Suitability, method, temperature and cooling depend on the specific material; the recording gives no safe manufacturer-specific protocol for direct flaming.</div></div></div>
+<div data-panel="p"><div class="cols"><div><p>Long-term partial-coverage appliances — NTI-type and Gelb-type designs — were shown alongside examples of substantial occlusal change and open bite, sometimes after prolonged wear or failure to cover a terminal tooth.</p><p>Compare an anterior partial-coverage device with a long-term deprogrammer or Dahl-type appliance: sustained altered contact permits relative tooth movement and dentoalveolar change.</p><p>He accepted some partial-coverage devices help selected patients, but preferred full coverage; small devices also raise retention and inhalation concerns.</p></div><div class="ed">The transcript is inconsistent about the <em>direction</em> of open bite produced; it depends on the appliance and the tooth movements. The learning point is the risk of unintended change, not one universal direction.</div></div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Uncovered teeth move</div>
+<h2>Why every tooth that can move should be covered</h2>
+<div class="cols"><div>
+<p>Drag through months of wear of an appliance that leaves the terminal molars uncovered. The mechanism in the source is described with the words "remodelling", "over-eruption" and "dentoalveolar compensation"; case detail was insufficient to pin down the exact mechanism in each photograph.</p>
+<input type="range" min="0" max="100" value="0" id="pcov"><p id="pcovt" style="color:var(--ink2)">appliance fitted</p>
+<div class="note"><b>Full coverage</b> removes an avoidable source of differential tooth movement. Even then, fit, contact distribution and the patient's actual wear pattern need review.</div></div>
+<div><svg viewBox="0 0 360 220"><g fill="#efe9dc"><rect x="40" y="40" width="44" height="40" rx="8"/><rect x="94" y="40" width="44" height="40" rx="8"/><rect x="148" y="40" width="44" height="40" rx="8"/><rect x="202" y="40" width="44" height="40" rx="8"/><rect x="256" y="40" width="44" height="40" rx="8"/></g>
+<rect x="36" y="82" width="216" height="16" rx="4" fill="var(--acc)" opacity=".8"/><text x="144" y="112" class="lbl" font-size="12" text-anchor="middle">appliance (terminal tooth uncovered)</text>
+<g fill="#d8d0c0"><rect x="40" y="120" width="44" height="40" rx="8"/><rect x="94" y="120" width="44" height="40" rx="8"/><rect x="148" y="120" width="44" height="40" rx="8"/><rect x="202" y="120" width="44" height="40" rx="8"/></g>
+<g id="pcm" fill="#d8d0c0"><rect x="256" y="120" width="44" height="40" rx="8"/></g><g id="pcu"><rect x="256" y="40" width="44" height="40" rx="8" fill="#efe9dc"/></g>
+<text x="278" y="190" class="lbl" font-size="12" text-anchor="middle" id="pcl">uncovered pair</text></svg>
+<script>(function(){const r=document.getElementById('pcov'),m=document.getElementById('pcm'),u=document.getElementById('pcu'),t=document.getElementById('pcovt');r.addEventListener('input',()=>{const v=+r.value/100;m.setAttribute('transform','translate(0 '+(-14*v)+')');u.setAttribute('transform','translate(0 '+(14*v)+')');t.textContent=v<.2?'appliance fitted':v<.6?'uncovered pair drifting towards each other':'uncovered pair now contacts first — the bite has changed';});})();</script></div></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Upper or lower?</div>
+<h2>Michigan (upper) or Tanner (lower)</h2>
+<p>No universal rule — practical considerations. For each factor, which arch did the lecturer tend towards?</p>
+<div class="cols3" id="ul"></div><p id="ulsc" style="color:var(--ink2)"></p>
+<script>(function(){const items=[['Patient gags easily / dislikes upper coverage','L'],['Patient dislikes loss of tongue space','U'],['Class III or reduced overjet','L'],['Intermittent daytime wear (visibility)','L'],['Upper arch complete, several lower teeth missing','L'],['Mobile lower teeth needing collective support','L']];const w=document.getElementById('ul');let n=0,ok=0;items.forEach(([t,k])=>{const d=document.createElement('div');d.className='box';d.innerHTML='<p style="margin:0 0 8px">'+t+'</p><div class="btnrow"><button class="btn" data-k="U">Upper</button><button class="btn" data-k="L">Lower</button></div>';d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;const r=b.dataset.k===k;d.style.borderColor=r?'var(--ok)':'var(--trk)';n++;if(r)ok++;document.getElementById('ulsc').textContent=ok+' / '+n+(n===items.length?' — done. Periodontal condition, retention and support of the teeth also weigh in.':'');});w.appendChild(d);});})();</script>
+<div class="ed">Covering mobile teeth for collective support should not be read as justification for a splint over untreated active periodontal disease; that context needs assessment first. [E3]</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Missing teeth</div>
+<h2>Put the appliance where it will receive more contacts</h2>
+<div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="up" data-desc="Upper appliance: the incomplete lower arch offers only three opposing contacts.">Upper appliance</button><button class="btn" data-show="lo" data-desc="Lower appliance on the arch with the gaps: the complete upper arch supplies five distributed contacts.">Lower appliance</button></div>
+<svg viewBox="0 0 360 200"><g fill="#efe9dc"><rect x="30" y="30" width="50" height="36" rx="8"/><rect x="92" y="30" width="50" height="36" rx="8"/><rect x="154" y="30" width="50" height="36" rx="8"/><rect x="216" y="30" width="50" height="36" rx="8"/><rect x="278" y="30" width="50" height="36" rx="8"/></g><text x="180" y="20" class="lbl" font-size="12" text-anchor="middle">upper: complete</text>
+<g fill="#d8d0c0"><rect x="30" y="140" width="50" height="36" rx="8"/><rect x="154" y="140" width="50" height="36" rx="8"/><rect x="278" y="140" width="50" height="36" rx="8"/></g><text x="180" y="195" class="lbl" font-size="12" text-anchor="middle">lower: two teeth missing</text>
+<g class="sw up"><rect x="26" y="68" width="306" height="14" rx="4" fill="var(--acc)" opacity=".8"/><g fill="var(--dot)"><circle cx="55" cy="76" r="5"/><circle cx="179" cy="76" r="5"/><circle cx="303" cy="76" r="5"/></g></g>
+<g class="sw lo"><rect x="26" y="124" width="306" height="14" rx="4" fill="var(--acc)" opacity=".8"/><g fill="var(--dot)"><circle cx="55" cy="131" r="5"/><circle cx="117" cy="131" r="5"/><circle cx="179" cy="131" r="5"/><circle cx="241" cy="131" r="5"/><circle cx="303" cy="131" r="5"/></g></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><p>The lecturer favoured the arch with more missing teeth when that lets a greater number of opposing teeth supply stabilising contacts.</p><p>He acknowledged the choice is debated. It depends on fit, retention, support and the actual distribution of teeth — not just the total number missing.</p></div></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">The anterior ramp</div>
+<h2>Concave on an upper, convex on a lower</h2>
+<div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="up" data-desc="Upper splint: a concave guiding surface in the demonstrated orientation — echoing the palatal surfaces of the upper anterior teeth.">Upper splint ramp</button><button class="btn" data-show="lo" data-desc="Lower splint: an outwardly convex guiding surface — echoing the labial surfaces of the lower anterior teeth.">Lower splint ramp</button></div>
+<svg viewBox="0 0 340 200"><g class="sw up"><path d="M60 40 L60 100 Q120 140 200 150 L260 150 L260 130 L200 128 Q140 120 90 80 L90 40Z" fill="var(--acc)" opacity=".85"/><text x="70" y="30" class="lbl" font-size="12">labial</text><text x="230" y="120" class="lbl" font-size="12">palatal</text><path d="M120 165 Q140 178 180 182" fill="none" stroke="var(--trk)" stroke-width="4" stroke-linecap="round"/><text x="200" y="185" class="lbl" font-size="12" fill="var(--trk)">lower incisor glides on a concave ramp</text></g>
+<g class="sw lo"><path d="M80 160 L80 100 Q120 60 180 55 L260 55 L260 75 L190 78 Q140 82 110 110 L110 160Z" fill="var(--acc)" opacity=".85"/><text x="70" y="180" class="lbl" font-size="12">labial</text><text x="230" y="45" class="lbl" font-size="12">lingual</text><path d="M110 40 Q130 30 160 28" fill="none" stroke="var(--trk)" stroke-width="4" stroke-linecap="round"/><text x="170" y="32" class="lbl" font-size="12" fill="var(--trk)">upper incisor glides on a convex ramp</text></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><h3>Why the shape matters</h3><p>A suitably shaped ramp gives smooth guidance and removes posterior excursive contacts easily. A wrong or steep ramp creates an interference and prolongs chairside adjustment.</p><p>Much of the confusion in the recording came from orienting the lower splint in the hand — the apparent shape flips if viewed from the wrong side. The intended point is the <em>outward convexity</em> of the lower guiding surface.</p><p>The lecturer showed a technician copying a reference splint to learn the form: a physical example helps when a laboratory has not made the design before. The lab uses the jaw records and articulator to begin the guidance; the clinician verifies it in the mouth.</p></div></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Design objectives</div>
+<h2>What a balanced splint looks like</h2>
+<div class="cols"><div><p>Tap the regions of the occlusal surface.</p>
+<svg viewBox="0 0 320 240" id="spl"><path d="M60 220 Q40 60 160 40 Q280 60 260 220" fill="var(--acc)" opacity=".75"/><path d="M110 60 Q160 48 210 60" fill="none" stroke="#0c1014" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<g class="hs" data-t="Anterior ramp: smooth guidance for lateral and protrusive movement, separating the posteriors. No deep indentations." cursor="pointer"><rect x="105" y="45" width="110" height="26" fill="transparent" stroke="var(--ink)" stroke-dasharray="3 3"/></g>
+<g class="hs" data-t="Canine region: the lateral guiding contact — a line here on excursion is the goal." cursor="pointer"><circle cx="95" cy="90" r="10" fill="var(--trk)"/><circle cx="225" cy="90" r="10" fill="var(--trk)"/></g>
+<g class="hs" data-t="Posterior stops: small, discrete, bilateral dots from canines backwards, distributed according to the opposing teeth present. Equal numbers each side are not expected when the dentitions are unequal." cursor="pointer"><g fill="var(--dot)"><circle cx="78" cy="130" r="6"/><circle cx="70" cy="165" r="6"/><circle cx="66" cy="200" r="6"/><circle cx="242" cy="130" r="6"/><circle cx="250" cy="165" r="6"/><circle cx="254" cy="200" r="6"/></g></g>
+<g class="hs" data-t="What should NOT be here: posterior excursive tracks, isolated heavy contacts, deep indentations. Any of these means the splint is incompletely balanced, even if the patient can insert it." cursor="pointer"><path d="M242 130 L232 160" stroke="var(--trk)" stroke-width="5" stroke-dasharray="4 3" opacity=".6"/></g>
+<text x="20" y="232" class="lbl" id="splt" font-size="13">tap: ramp · canine · stops · what should not be there</text></svg>
+<script>(function(){document.querySelectorAll('#spl .hs').forEach(h=>h.addEventListener('click',()=>{const t=document.getElementById('splt');t.textContent='';const w=h.dataset.t.split(' ');let line='',y=232;w.forEach(x=>{if((line+x).length>46){const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);line='';y+=15;}line+=x+' ';});const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);t.setAttribute('transform','translate(0 '+(232-y)+')');}));})();</script></div>
+<div><h3>Static</h3><p>Small discrete contacts distributed bilaterally, particularly from the canines backwards, according to the teeth present.</p><h3>Dynamic</h3><p>The ramp guides lateral movement and separates the posteriors; protrusion also needs smooth anterior guidance without posterior rubbing.</p><div class="ed">The source sometimes says "eccentric stops" for the static contacts; the intended term there is <em>centric stops</em>.</div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-ch="Splint design">
+<div class="ch">Construction</div>
+<h2>Material, retention, thickness, clasps</h2>
+<div class="reveal">
+<div class="item"><div class="q">Why not plain hard acrylic?</div><div class="ans">Historically the lecturer often relined hard acrylic splints chairside, because repeated fitting on stone models left them loose in the mouth.</div></div>
+<div class="item"><div class="q">Dual-laminate</div><div class="ans">A softer fitting layer for close adaptation, with a hard external occlusal surface built to the stabilisation design: better retention and comfort, still an adjustable hard working surface. This is not a soft guard — the hard surface still needs planned stops and guidance.</div></div>
+<div class="item"><div class="q">How the technician built it</div><div class="ans">Formed and trimmed a sheet, prepared its outer surface, built self-curing acrylic on top while developing the occlusion on the articulator. The lecturer said the method needed self-cured rather than heat-cured acrylic and could be more porous or discolour — a statement about that construction, not every laminated, milled or printed material.</div></div>
+<div class="item"><div class="q">Thickness</div><div class="ans">About 3 mm was mentioned, ~3.5 mm cited during adjustment. Examples from the demonstrated splints, not fixed dimensions for every location or material.</div></div>
+<div class="item"><div class="q">Clasps</div><div class="ans">Prefer a secure passive fit without clasps. Adams clasps are an option when retention stays inadequate, not the default. Never let a patient leave with a loose, wobbling appliance just because the outer surface is right.</div></div>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">The fitting appointment</div>
+<h2>Book the time, and reline before you balance</h2>
+<div data-tabs><div class="tabs"><button data-tab="t">Time and expectations</button><button data-tab="r">Relining a loose hard splint</button></div>
+<div data-panel="t"><div class="cols"><div><p>Allow about <span class="k">45–60 min</span> for an initial fit when relining and balancing are needed. If record, mounting and fabrication are accurate the splint may need little — but that cannot be assumed. Reviews were roughly ten minutes.</p></div><div class="box"><h3 style="margin-top:0">Tell the patient</h3><p>Fitting means checking retention, establishing even static contacts and developing guidance. It is not handing over the appliance.</p></div></div></div>
+<div data-panel="r"><div class="cols"><div><p>Fitting surface relined with a compatible self-curing acrylic — a material named <b>Trim</b> was preferred. Protemp, in his experience, could chip away from the fitting surface and alarm the patient (a reported compatibility experience, not a comparison of every formulation).</p><p>Mixed material into the fitting surface; seated at the right dough stage; excess removed; splint taken out <em>before</em> complete intraoral polymerisation and placed in warm/hot water to finish setting; trimmed and refitted. Then confirm it seats fully, passively, with retention. Balancing does not start on an appliance that rocks.</p></div><div class="ed">No safe temperature, curing time or complete protocol is specified in the transcript. Compatibility, heat, monomer exposure and locking into undercuts must be handled using the actual product instructions; this is not a standalone relining protocol.</div></div></div></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">Instruments</div>
+<h2>Broad, controlled reduction — no potholes</h2>
+<div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="side" data-desc="Straight handpiece, large acrylic or tungsten-carbide bur, side of the bur: a broad, smooth reduction.">Side of a large bur</button><button class="btn" data-show="tip" data-desc="Small pointed bur or bur tip chasing each mark: pits that trap opposing cusps and obstruct free movement.">Tip of a small bur</button></div>
+<svg viewBox="0 0 320 160"><rect x="20" y="80" width="280" height="60" rx="8" fill="var(--acc)" opacity=".8"/>
+<g class="sw side"><path d="M20 80 L300 80" stroke="var(--ok)" stroke-width="3"/><rect x="100" y="30" width="120" height="44" rx="22" fill="#8a94a0"/><text x="160" y="155" class="lbl" font-size="12" text-anchor="middle">surface stays smooth</text></g>
+<g class="sw tip"><path d="M20 80 L110 80 L120 105 L130 80 L190 80 L200 110 L210 80 L300 80" fill="none" stroke="var(--trk)" stroke-width="3"/><path d="M118 20 L128 20 L120 78 Z" fill="#8a94a0"/><text x="160" y="155" class="lbl" font-size="12" text-anchor="middle">"potholes" lock the cusps</text></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><ul><li>Thin paper — normally ~40 µm — in proper forceps; two colours for static and dynamic.</li><li>Dust control and eye protection.</li><li>Objective throughout: preserve a smooth surface across repeated adjustment.</li></ul></div></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">Static first</div>
+<h2>Ease the outlier; keep it as a stop</h2>
+<div class="cols"><div>
+<p>Seat, dry, manipulate into the intended relationship (beginners: both hands, assistant on bilateral paper). Patient taps gently. Remove and inspect: a reproducible distribution, not smudged colour.</p>
+<p>In the demonstration one posterior mark was prominent while other areas barely touched. Tap the prominent mark to ease it and watch the pattern redistribute. Adjust the occlusal surface, not the fitting surface; the inside is altered only to correct fit.</p>
+<div class="note"><b>Target:</b> bilateral, discrete contacts from the canines backwards, allowing for missing opposing teeth. Several passes are normal.</div></div>
+<div><svg viewBox="0 0 320 240" id="stat"><path d="M60 220 Q40 60 160 40 Q280 60 260 220" fill="var(--acc)" opacity=".75"/>
+<g id="statdots"><circle cx="250" cy="165" r="14" fill="var(--dot)" id="big" cursor="pointer"/><circle cx="78" cy="130" r="3" fill="var(--dot)" opacity=".4"/><circle cx="70" cy="165" r="3" fill="var(--dot)" opacity=".4"/><circle cx="66" cy="200" r="3" fill="var(--dot)" opacity=".4"/><circle cx="242" cy="130" r="3" fill="var(--dot)" opacity=".4"/><circle cx="254" cy="200" r="3" fill="var(--dot)" opacity=".4"/></g>
+<text x="160" y="235" class="lbl" font-size="13" text-anchor="middle" id="statt">tap the heavy mark to ease it (pass 1 of 3)</text></svg>
+<script>(function(){const b=document.getElementById('big'),t=document.getElementById('statt'),o=[...document.querySelectorAll('#statdots circle')].slice(1);let p=0;b.addEventListener('click',()=>{if(p>=3)return;p++;b.setAttribute('r',14-3*p);o.forEach(c=>{c.setAttribute('r',3+p);c.setAttribute('opacity',.4+.2*p);});t.textContent=p<3?'tap again (pass '+(p+1)+' of 3)':'balanced: the outlier is still a stop, the others now share the load';});})();</script></div></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">Preserve the stops</div>
+<h2>Do not chase every mark to nothing</h2>
+<div class="cols"><div>
+<p>A supporting-cusp contact is valuable even when it first looks too prominent: ease it, never remove it. Redistribute so the patient closes evenly into the selected relationship; good small contacts are left untouched while a problem area is reduced.</p>
+<h3>Position and feedback</h3><p>Night appliance: assess supine. Daytime wear intended: also check upright, because posture can alter the perceived relationship. Ask whether it feels balanced — then verify clinically. One patient could reliably feel a small side-to-side difference that matched repeated paper marks and the digital display. Listen, but do not act on "it feels high" alone.</p></div>
+<div class="mcq"><p><b>Check.</b> After two passes, LR6 still shows a slightly darker dot than the others. The patient says it feels fine. What next?</p><div class="opts"><button>Grind LR6 until it no longer marks</button><button data-ok>Leave it if the distribution is now even and reproducible; a slightly darker dot is not proof of heavier load</button><button>Adjust the fitting surface under LR6</button></div><div class="fb">The aim is even, reproducible bilateral contact with stops preserved. Mark darkness alone does not quantify force; and the fitting surface is only altered to correct fit.</div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">Dynamic adjustment</div>
+<h2>The comet tail</h2>
+<div class="cols"><div>
+<p>With static contacts acceptable, fresh paper in a second colour; replace it as it wets or depletes, and dry the appliance again. Patient closes and slides right and left keeping contact; support the chin to stop an opening movement faking posterior disclusion.</p>
+<p>Distinguish dots from tracks. A "comet tail" behind the canine is unwanted posterior guidance. Reduce the track <em>up to</em> the static stop while preserving the stop, and repeat until the planned canine or anterior guidance works without the posterior track. Check protrusion too.</p>
+<p>A guiding canine may leave a broader mark against a worn opposing canine — the criterion is smooth guidance in the intended place and no posterior contact, not a single fine line.</p></div>
+<div><svg viewBox="0 0 320 240" id="dyn"><path d="M60 220 Q40 60 160 40 Q280 60 260 220" fill="var(--acc)" opacity=".75"/><circle cx="225" cy="90" r="9" fill="var(--dot)"/><path d="M225 90 L212 118" stroke="var(--trk)" stroke-width="6" stroke-linecap="round"/><circle cx="242" cy="130" r="6" fill="var(--dot)"/><path id="comet" d="M242 130 L226 170" stroke="var(--trk)" stroke-width="6" stroke-linecap="round" cursor="pointer"/><text x="160" y="232" class="lbl" font-size="13" text-anchor="middle" id="dynt">tap the posterior track to reduce it</text></svg>
+<script>(function(){const c=document.getElementById('comet'),t=document.getElementById('dynt');let n=0;c.addEventListener('click',()=>{n++;const L=[[226,170],[232,155],[238,140],[242,130]][Math.min(n,3)];c.setAttribute('d','M242 130 L'+L[0]+' '+L[1]);t.textContent=n<3?'shorter — keep going, but stop at the dot':'track removed up to the stop; the stop itself is untouched. Now check protrusion.';});})();</script></div></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">Verification</div>
+<h2>Why repeat what the lab already did — and a digital cross-check</h2>
+<div class="cols">
+<div class="reveal">
+<div class="item"><div class="q">"The lab made it in CR on an articulator. Why manipulate and balance again?"</div><div class="ans">Errors and changes arise between clinical record, cast production, mounting, fabrication and the mouth. Good lab work reduces adjustment; it does not remove the need to verify.</div></div>
+<div class="item"><div class="q">What does a correctly balanced splint change?</div><div class="ans">The opposing teeth contact the appliance simultaneously at the selected relationship; the original isolated first tooth-to-tooth contact is no longer the sole stop, because the appliance supplies the new contacting surface.</div></div>
+<div class="item"><div class="q">OccluSense during adjustment</div><div class="ans">A posterior column in lateral movement matched residual posterior contact; after repeated adjustment and conventional checks the display showed contact concentrated at the intended canine. About an hour, partly to develop and document the technique — not a suggestion that every fitting needs digital analysis. Corroboration, not reliance on a screen.</div></div>
+</div>
+<div class="box"><h3 style="margin-top:0">Sequence recap</h3><ol><li>Fit and retention (reline if loose)</li><li>Static stops — bilateral, discrete, preserved</li><li>Dynamic — right, left, protrusive; remove posterior tracks up to the stops</li><li>Ramp verified</li><li>Patient feedback checked against findings</li></ol></div></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-ch="Fitting">
+<div class="ch">Salvage</div>
+<h2>Rebuilding an incorrect bite on an existing hard splint</h2>
+<p>A patient with several previous appliances did not want to pay for another. The overall design was usable; the occlusal relationship was wrong. Order the salvage steps.</p>
+<div class="order" data-seq="a,b,c,d,e,f"><div class="chips"><button data-id="d">Opposing teeth indent the added acrylic</button><button data-id="b">Check reproducibility of the jaw relationship by manipulation</button><button data-id="f">Remove excess, shape a smooth platform and guidance; recheck the ramp; full fitting sequence again</button><button data-id="a">Explain that modification might render the appliance unusable; roughen the external acrylic</button><button data-id="e">Mark the relevant contact points with a fine mechanical pencil so they are preserved</button><button data-id="c">Add compatible self-curing acrylic and re-establish the desired relationship</button></div><div class="seq"></div><div class="res"></div><div class="btnrow"><button class="btn reset">Reset</button></div></div>
+<div class="cols" style="margin-top:12px"><div class="note"><b>Principle:</b> rebuild the occlusal surface in the correct relationship rather than grind a grossly inaccurate surface thinner. Less ideal than making a suitable splint from the start.</div><div class="ed">Material compatibility, retention and safe polymerisation remain essential; not automatically applicable to printed, milled or laminated splints, and a worn or damaged appliance may simply need replacing. A repair that gives bilateral contact but leaves posterior excursive interference or an unsuitable ramp is incomplete.</div></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-ch="Review">
+<div class="ch">Review protocol</div>
+<h2>The lecturer's schedule for symptomatic patients</h2>
+<div class="cols"><div>
+<p>Tap the phases of the timeline.</p>
+<svg viewBox="0 0 360 150" id="tl"><line x1="20" y1="70" x2="340" y2="70" stroke="var(--line)" stroke-width="3"/>
+<g class="hs" data-t="Months 1–3: wear every night. Review about every two weeks." cursor="pointer"><rect x="20" y="58" width="180" height="24" rx="6" fill="var(--acc)" opacity=".85"/><text x="110" y="75" font-size="12" text-anchor="middle" fill="#0c1014">nightly · 3 months</text></g>
+<g class="hs" data-t="Month 4: taper. Alternate nights, then progressively longer gaps. Not continuous day-and-night wear." cursor="pointer"><rect x="204" y="58" width="60" height="24" rx="6" fill="var(--warn)" opacity=".85"/><text x="234" y="75" font-size="12" text-anchor="middle" fill="#0c1014">taper</text></g>
+<g class="hs" data-t="Afterwards: intermittent use according to symptoms and the individual need for protection. Recognised awake bruxism sometimes earned intermittent daytime use — with review, not continuous wear." cursor="pointer"><rect x="268" y="58" width="72" height="24" rx="6" fill="var(--muted)" opacity=".85"/><text x="304" y="75" font-size="12" text-anchor="middle" fill="#0c1014">intermittent</text></g>
+<text x="20" y="115" class="lbl" font-size="13" id="tlt">tap a phase</text></svg>
+<script>(function(){document.querySelectorAll('#tl .hs').forEach(h=>h.addEventListener('click',()=>{const t=document.getElementById('tlt');t.textContent='';const w=h.dataset.t.split(' ');let line='',y=105;w.forEach(x=>{if((line+x).length>56){const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);line='';y+=15;}line+=x+' ';});const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);}));})();</script></div>
+<div><div class="ed"><b>Course qualification [E3].</b> This is the lecturer's clinical protocol, not a fixed schedule for every patient or indication. Current UK guidance supports assessing benefit over at least three months where tolerated, reducing use when symptoms are controlled, and regular review — it does not make a fortnightly schedule mandatory.</div>
+<h3>Warn the patient in advance</h3><p>Further adjustment is part of the expected process — small changes follow relaxation and altered muscle behaviour after initial use. At review, reassess fit and bilateral contact rather than assuming the balance persists; sometimes nothing should be changed. Explained beforehand, a review adjustment is not read as proof the appliance was made wrongly.</p></div></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-ch="Review">
+<div class="ch">What to monitor</div>
+<h2>A comfortable appliance still needs inspecting</h2>
+<div class="cols"><div class="reveal">
+<div class="item"><div class="q">Symptoms</div><div class="ans">Better, unchanged or worse.</div></div>
+<div class="item"><div class="q">Actual wear pattern</div><div class="ans">Including unreported daytime or continuous use.</div></div>
+<div class="item"><div class="q">The appliance</div><div class="ans">Retention, stability, comfort; wear, perforation, cracks, chipping.</div></div>
+<div class="item"><div class="q">Contacts</div><div class="ans">Static distribution and guidance on the appliance.</div></div>
+<div class="item"><div class="q">The natural bite</div><div class="ans">Changes assessed against baseline contacts and shimstock findings — the patient may not notice a developing open bite until speech, chewing or soft tissues are affected.</div></div>
+<div class="item"><div class="q">The indication</div><div class="ans">Symptom management, restoration protection, or both — and whether it still applies.</div></div>
+</div>
+<div><div class="box"><h3 style="margin-top:0">The patient who did not want to stop</h3><p>Pain much improved; distressed at the idea of reducing use; on questioning, wearing the splint far longer than advised. The clinician found a bite change with shimstock before the patient noticed. Document, discuss openly, record the preference if she wishes to continue.</p></div>
+<div class="ed"><b>Editorial.</b> A record of consent does not make a deteriorating bite clinically acceptable or transfer responsibility to the patient. The case shows the need to reassess appliance and plan when changes occur.</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-ch="Review">
+<div class="ch">Coverage and implants</div>
+<h2>Occlusal change under long-term wear</h2>
+<div class="cols3">
+<div class="flip"><div class="in"><div class="front">Gelb-type appliance</div><div class="back">One example: substantial anterior open bite requiring orthodontic correction.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Soft guard, posterior tooth uncovered</div><div class="back">Another example of occlusal change with prolonged wear. Full coverage removes an avoidable source of differential tooth movement — fit, contact distribution and actual wear pattern still need review.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Implants and the opposing natural teeth</div><div class="back">An osseointegrated implant does not erupt, so the lecturer was less concerned about the implant moving during splint wear. Editorial: monitoring is still needed — adjacent and opposing natural teeth, prosthetic contacts and the wider relationship can still change. "No worry" for implant patients is too broad.</div></div></div>
+</div>
+<div class="note" style="margin-top:22px"><b>Mechanism words in the source</b> — "remodelling", "over-eruption", "dentoalveolar compensation" — were not backed by enough case detail to establish the exact mechanism in each photograph.</div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-ch="Review">
+<div class="ch">Practical questions</div>
+<h2>Protection, retainers, fees and the dog</h2>
+<div class="cols">
+<div class="reveal">
+<div class="item"><div class="q">Splint after veneers, composite, crowns or full-mouth work without pain?</div><div class="ans">Favoured when parafunctional loading is suspected; particular emphasis in multiple-implant cases; potentially relevant even for a single vulnerable crown in a bruxist. Not automatic after every single implant in a patient with no evidence of parafunction or an unfavourable contact. Avoid the interference and assess individual loading risk.</div></div>
+<div class="item"><div class="q">Patient also needs an orthodontic retainer</div><div class="ans">One patient alternated appliances. Do not simply tell them to stop the retainer; coordinate retention with the splint plan. No validated alternating schedule or combined design was established.</div></div>
+<div class="item"><div class="q">"B-splint / Beastplan"?</div><div class="ans">Unidentified product; the lecturer did not use it and preferred the stabilisation workflow shown.</div></div>
+<div class="item"><div class="q">Fee</div><div class="ans">About £2,000 quoted for the private course of care — assessment, records, fitting and reviews, not just the appliance. A figure from the recording, not a recommendation; the point is that clinical time and follow-up are the bulk of the service.</div></div>
+<div class="item"><div class="q">Storage advice</div><div class="ans">Keep it away from pets — a dog chewed a successful splint. Give plain storage instructions, and when an appliance is "lost or broken", ask what happened before assuming the design failed.</div></div>
+</div>
+<div class="box"><h3 style="margin-top:0">Personal wear</h3><p>The lecturer wore his own appliance intermittently during stress, concentration or gym activity. A personal example, not a universal prescription. The Leeds laboratory's name was not reliably recorded.</p></div></div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Starting principle</div>
+<h2>Familiar rules, applied more cautiously</h2>
+<div class="cols"><div>
+<p>Implant occlusion is not a separate scheme; it is restorative occlusion with less tolerance. Limited conformative case: preserve the usable existing occlusion, avoid new premature or excursive contacts. Larger reconstruction: plan guidance and loading deliberately.</p>
+<p>Direct force close to the long axis and centre of the implant. Offset or lateral load produces bending and shear. Move the contact off-axis and watch the lever arm grow.</p>
+<label>Contact offset from implant axis: <span class="out" id="off-out"></span></label><input type="range" min="0" max="3" step="0.25" value="0" id="off" data-out="off-out" data-unit=" mm">
+<p>The factors repeatedly highlighted: parafunction, large cantilevers, an overly wide occlusal table, steep cusp inclines, premature contacts, unfavourable excursive contacts. The lecturer also acknowledged that some implants involved in excursions do well, particularly without wider occlusal disruption or heavy parafunction — an important qualification to his more absolute warnings.</p></div>
+<div><svg viewBox="0 0 320 260"><path class="bone" d="M20 260 L20 150 Q160 125 300 150 L300 260Z"/><rect x="144" y="130" width="32" height="120" rx="6" class="imp"/><path class="tooth" d="M100 130 Q100 70 160 65 Q220 70 220 130Z"/>
+<line x1="160" y1="60" x2="160" y2="250" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<g id="offg"><path d="M160 20 L160 68" stroke="var(--ok)" stroke-width="5" marker-end="url(#a4)" id="offar"/><circle cx="160" cy="70" r="7" fill="var(--dot)" id="offc"/></g>
+<path id="mom" d="M160 190 A30 30 0 0 1 190 220" fill="none" stroke="var(--trk)" stroke-width="0"/>
+<defs><marker id="a4" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0 0 L8 0 L4 8Z" fill="var(--ok)"/></marker></defs>
+<text x="160" y="255" class="lbl" font-size="13" text-anchor="middle" id="offt">axial: compression along the implant</text></svg>
+<script>(function(){const r=document.getElementById('off'),g=document.getElementById('offg'),m=document.getElementById('mom'),t=document.getElementById('offt'),a=document.getElementById('offar');r.addEventListener('input',()=>{const v=+r.value;g.setAttribute('transform','translate('+(v*18)+' '+(v*4)+')');m.setAttribute('stroke-width',v*3);m.setAttribute('d','M160 190 A'+(30+v*10)+' '+(30+v*10)+' 0 0 1 '+(190+v*10)+' '+(220+v*4));a.style.stroke=v>1.5?'var(--trk)':v>0?'var(--warn)':'var(--ok)';t.textContent=v==0?'axial: compression along the implant':v<=1.5?'offset: a bending moment appears':'well off-axis: bending and shear dominate';});})();</script></div></div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Why bone cares</div>
+<h2>Compression is tolerated; shear is not</h2>
+<div class="cols"><div>
+<p>The lecturer quoted human long-bone comparisons: roughly <span class="k">30% weaker</span> in tension and <span class="k">65% weaker</span> in shear than in compression. Biomechanical teaching figures — not validated patient-specific estimates for peri-implant jawbone.</p>
+<div class="ed">The source sometimes says overload plus interference makes implant failure almost inevitable. That certainty is not established. Mechanical complications, bone change, inflammation, patient factors and prosthetic design cannot be reduced to one deterministic rule.</div>
+<h3>The main contact</h3><p>Central fossa, close to the implant axis; the implant ideally planned in line with the adjacent central fossae where anatomy and the plan allow. First-molar example: the opposing mesiopalatal cusp into the lower restoration's central fossa. One suitable central contact was considered sufficient — the aim is a short lever arm, not many marks.</p></div>
+<div class="mcq"><p><b>Course quiz.</b> Which of these contact arrangements can achieve axial loading on an implant crown?</p><div class="opts"><button>A single contact on the buccal cusp incline</button><button data-ok>Tripodised contacts around the central fossa</button><button>A contact at the marginal ridge</button><button>Contacts on the buccal and lingual inclines during excursion</button></div><div class="fb">Tripodisation: stable contacts around the fossa rather than an isolated incline contact. Contacts on cusp inclines produce shear (also a quiz item); a contact at the extreme marginal ridge is offset from the axis.</div></div></div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Table width and secondary contacts</div>
+<h2>Narrow the load-bearing table over the implant</h2>
+<div class="cols"><div>
+<p>A <span class="k">30–40%</span> reduction in buccolingual occlusal-table width was the course figure: less offset loading, easier clearance in excursions. Upper implant crown: reduce mainly the <em>palatal</em>; lower: mainly the <em>buccal</em> — the supporting-cusp sides in the conventional relationship.</p>
+<p>Secondary contacts should not sit on the extreme marginal ridge; move them about <span class="k">1 mm</span> inward. Read within the actual crown and opposing contacts, not as a measurement detached from the implant.</p>
+<label>Table width reduction: <span class="out" id="tw-out"></span></label><input type="range" min="0" max="50" step="5" value="0" id="tw" data-out="tw-out" data-unit="%">
+<div class="ed">"The crown contour should coincide with the implant diameter" (also a quiz answer) means keep the load-bearing table centred over the implant — not that the whole clinical crown must equal the fixture width. The quiz's green/blue secondary-contact colour cannot be recovered without the image.</div></div>
+<div><svg viewBox="0 0 320 270"><path class="bone" d="M20 240 L20 160 Q160 135 300 160 L300 240Z"/><rect x="144" y="140" width="32" height="90" rx="6" class="imp"/><text x="80" y="60" class="lbl" font-size="12">buccal</text><text x="220" y="60" class="lbl" font-size="12">lingual</text>
+<path class="tooth" id="crown" d="M90 140 Q90 80 160 75 Q230 80 230 140Z"/><circle cx="160" cy="82" r="6" fill="var(--dot)"/><circle id="sec" cx="205" cy="98" r="5" fill="var(--warn)"/>
+<text x="160" y="262" class="lbl" font-size="13" text-anchor="middle" id="twt">full-width table</text></svg>
+<script>(function(){const r=document.getElementById('tw'),c=document.getElementById('crown'),s=document.getElementById('sec'),t=document.getElementById('twt');r.addEventListener('input',()=>{const v=+r.value/100;const bw=90+8*v*100/50*.5, lw=230-70*v*2;c.setAttribute('d','M'+(90+14*v*2)+' 140 Q'+(90+14*v*2)+' 80 160 75 Q'+(lw)+' 80 '+(lw)+' 140Z');s.setAttribute('cx',205-40*v*2);t.textContent=v==0?'full-width table':v<.3?'narrowing from the lingual (lower crown: from the buccal)':'30–40%: table centred over the fixture, secondary contact inboard';});})();</script></div></div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Cusp inclination</div>
+<h2>Steeper cusps, more torque</h2>
+<div class="cols"><div>
+<p>Relatively shallow posterior cusps; no isolated incline contacts. A flatter form keeps the principal contact near the implant body and reduces lateral force components — a flatter occlusal form concentrates force more directly over the implant (quiz item 23).</p>
+<p>Quoted from Misch: each <span class="k">10°</span> increase in cusp inclination produces about <span class="k">30%</span> more torque. Model assumptions and the original study were not given — a quoted course figure, not a universal calculation. (Quiz item 24: it is an <em>increase</em>, not a decrease.)</p>
+<label>Cusp inclination: <span class="out" id="ci-out"></span></label><input type="range" min="0" max="40" step="10" value="0" id="ci" data-out="ci-out" data-unit="°">
+<p>Relative torque (course figure): <span class="out" id="cit"></span></p>
+<div class="ed">Finite-element illustrations showed more modelled stress with wider tables and steeper inclines. FEA models stress under stated assumptions; it does not establish a clinical failure rate or prove a given crown will cause bone loss. "FEA findings do not lie" overstates it.</div></div>
+<div><svg viewBox="0 0 320 220"><path class="bone" d="M20 220 L20 160 Q160 135 300 160 L300 220Z"/><rect x="144" y="140" width="32" height="70" rx="6" class="imp"/><path id="cusp" class="tooth" d="M100 140 L100 100 L160 100 L220 100 L220 140Z"/><path id="cf2" d="M160 30 L160 96" stroke="var(--ok)" stroke-width="5" marker-end="url(#a5)"/><defs><marker id="a5" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0 0 L8 0 L4 8Z" fill="var(--ok)"/></marker></defs><text x="160" y="215" class="lbl" font-size="13" text-anchor="middle" id="cit2">flat platform: load over the fixture</text></svg>
+<script>(function(){const r=document.getElementById('ci'),c=document.getElementById('cusp'),f=document.getElementById('cf2'),t=document.getElementById('cit'),t2=document.getElementById('cit2');const u=()=>{const a=+r.value;const h=Math.tan(a*Math.PI/180)*60;c.setAttribute('d','M100 140 L100 '+(100)+' L130 '+(100-h)+' L160 100 L190 '+(100-h)+' L220 100 L220 140Z');f.setAttribute('d','M'+(190-h*.3)+' '+(30)+' L'+(190-h*.05)+' '+(96-h*.9));f.style.stroke=a<20?'var(--ok)':a<30?'var(--warn)':'var(--trk)';t.textContent=Math.round(Math.pow(1.3,a/10)*100)+'% of flat';t2.textContent=a==0?'flat platform: load over the fixture':'incline contact: lateral component grows with the angle';};r.addEventListener('input',u);u();})();</script></div></div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Cantilevers and freedom in centric</div>
+<h2>Force magnifiers, and a platform rather than a lock</h2>
+<div data-tabs><div class="tabs"><button data-tab="c">Cantilevers</button><button data-tab="f">Freedom in centric</button></div>
+<div data-panel="c"><div class="cols"><div><p>Load farther from the supporting implant creates a larger moment: cantilevers magnify force. Avoid or limit where possible. Not every cantilever is unacceptable — sometimes it is part of the solution; then keep contact away from the unsupported extension and towards the implant support.</p></div><div class="ed">Design limits depend on the restoration, implant distribution and loading. The transcript gives no numerical cantilever-length limit.</div></div></div>
+<div data-panel="f"><div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="lock" data-desc="A single deep point locks the opposing cusp: any small movement immediately deflects it up an incline.">Deep locking point</button><button class="btn" data-show="plat" data-desc="A small flat platform or broader fossa: limited movement around the contact with no immediate deflection. Support kept; restriction removed.">Flat platform</button></div>
+<svg viewBox="0 0 320 150"><path class="tooth" d="M60 40 L140 40 L100 100Z"/><g class="sw lock"><path d="M40 130 L80 130 L100 108 L120 130 L280 130 L280 150 L40 150Z" fill="#d8d0c0" stroke="#c8bfae"/><path d="M100 120 L130 100" stroke="var(--trk)" stroke-width="3"/></g><g class="sw plat"><path d="M40 130 L70 130 L70 112 L130 112 L130 130 L280 130 L280 150 L40 150Z" fill="#d8d0c0" stroke="#c8bfae"/><path d="M80 118 L120 118" stroke="var(--ok)" stroke-width="3"/></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><p>Applied both to posterior implants and to the effect posterior contacts have on anterior loading. Distinct from infraocclusion: the restoration still needs its stable contacts.</p><div class="mcq"><p>Quiz 5: are fractured cusps and restorations, especially in bruxists, common consequences of a freedom-in-centric scheme?</p><div class="opts"><button>Yes</button><button data-ok>No</button></div><div class="fb">Freedom in centric provides space for movement rather than imposing a restrictive interference.</div></div></div></div></div></div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Light contact</div>
+<h2>The 30 µm idea, demonstrated with shimstock</h2>
+<div class="cols"><div>
+<p>Natural teeth displace in their sockets; an osseointegrated implant does not. A clearance of roughly 30 µm was discussed for selected situations so the implant crown does not take the first and heaviest load.</p>
+<p>The demonstration used layers of 8 µm shimstock. Add layers and see where the gap is bracketed: the target was three layers passing while four are held.</p>
+<div class="btnrow"><button class="btn" id="addl">Add a layer</button><button class="btn" id="reml">Remove a layer</button></div>
+<p>Layers: <span class="out" id="ln">0</span> · total <span class="out" id="lt">0 µm</span> · <span id="lres" style="color:var(--ink2)"></span></p>
+<div class="ed">The arithmetic is clear; it is not an exact in-vivo calibration of a 30 µm space — material, closure force, access and contacts tested all matter. Anterior implants: no contact on light closure, minimal on firm closure. Do not grossly remove an implant restoration from the scheme without regard to the opposing natural tooth (Lecture 1, infraocclusion). Case-specific design recommendations, not one threshold for every crown, splinted restoration or full arch.</div></div>
+<div><svg viewBox="0 0 320 200"><rect x="90" y="20" width="140" height="60" rx="10" class="tooth"/><rect x="90" y="130" width="140" height="60" rx="10" fill="#d8d0c0" stroke="#c8bfae"/><g id="layers"></g><text x="160" y="110" class="lbl" font-size="12" text-anchor="middle" id="ltext">~30 µm gap</text></svg>
+<script>(function(){let n=0;const g=document.getElementById('layers');const u=()=>{g.innerHTML='';for(let i=0;i<n;i++)g.insertAdjacentHTML('beforeend','<rect x="95" y="'+(126-i*4-3)+'" width="130" height="3" fill="var(--acc)"/>');document.getElementById('ln').textContent=n;document.getElementById('lt').textContent=(n*8)+' µm';document.getElementById('lres').textContent=n===0?'':n<=3?'passes through — gap larger than '+(n*8)+' µm':'held — gap smaller than '+(n*8)+' µm';document.getElementById('ltext').textContent=n===3?'3 × 8 = 24 µm passes':n===4?'4 × 8 = 32 µm held → gap ≈ 30 µm':'~30 µm gap';};document.getElementById('addl').onclick=()=>{if(n<6)n++;u();};document.getElementById('reml').onclick=()=>{if(n>0)n--;u();};u();})();</script></div></div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Proximal contact</div>
+<h2>Long and parallel, and no cusp in the embrasure</h2>
+<div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="pt" data-desc="Tiny point contact between implant crown and natural tooth, with an opposing cusp driving into the embrasure: a wedge that opens the contact over time.">Point contact + embrasure cusp</button><button class="btn" data-show="lg" data-desc="Long, relatively parallel contact area; adjacent restored tooth reshaped so the opposing cusp lands in a fossa, not the embrasure.">Long contact + fossa</button></div>
+<svg viewBox="0 0 320 200"><path class="bone" d="M20 200 L20 150 L300 150 L300 200Z"/><rect x="60" y="60" width="90" height="90" rx="14" class="tooth"/><rect x="170" y="60" width="90" height="90" rx="14" fill="#d8d0c0" stroke="#c8bfae"/><rect x="92" y="150" width="26" height="45" class="imp"/><text x="105" y="55" class="lbl" font-size="11" text-anchor="middle">implant crown</text><text x="215" y="55" class="lbl" font-size="11" text-anchor="middle">natural tooth</text>
+<g class="sw pt"><circle cx="160" cy="100" r="4" fill="var(--trk)"/><path class="tooth" d="M135 5 L185 5 L160 60Z"/><path d="M150 58 L130 80 M170 58 L190 80" stroke="var(--trk)" stroke-width="2"/></g>
+<g class="sw lg"><rect x="156" y="80" width="8" height="45" fill="var(--ok)"/><path class="tooth" d="M195 5 L245 5 L220 58Z"/><circle cx="220" cy="66" r="5" fill="var(--dot)"/></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><p>The course favoured a long, relatively parallel proximal contact rather than a point (quiz item 20), linked to seating and force distribution. Proximal contact opening between an implant crown and a natural tooth is a common problem: the implant is fixed, the tooth moves. A broad contact is one design consideration, not a guarantee.</p><p>An opposing cusp biting into the embrasure between crown and tooth may add a wedging force. Where an adjacent tooth is already restored (the example was composite), reshape it so the cusp meets a fossa or concavity.</p><div class="ed">This does not justify indiscriminate alteration of sound adjacent teeth, nor does it prevent every proximal-contact problem.</div></div></div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-ch="Implant occlusion">
+<div class="ch">Guidance and protection</div>
+<h2>Keep the implant out of the excursions when you can</h2>
+<div data-tabs><div class="tabs"><button data-tab="l">Lateral</button><button data-tab="p">Protrusive</button><button data-tab="s">Appliances and review</button></div>
+<div data-panel="l"><div class="cols"><div><p>Where natural teeth can guide, keep a posterior implant crown clear in lateral movement. A former delegate's photograph — group function on natural teeth, the implant crown free of excursive contact — was held up as a successful application.</p><p>A canine implant should not automatically be given sole canine guidance; in the lecturer's own case, natural teeth shared it. Full-arch implant restorations were more often discussed with shared group-function contacts than guidance on a single canine unit — a whole-arch plan, distinct from the isolated posterior implant.</p></div><div class="mcq"><p>Quiz 4: to minimise non-axial loading, should the implant ideally be involved in lateral or protrusive guidance?</p><div class="opts"><button>Yes — implants tolerate guidance well</button><button data-ok>No — avoid unnecessary excursive loading in the situation taught</button></div><div class="fb">And quiz 13: among listed overload factors, canine guidance (protecting a posterior implant) was the exception that does <em>not</em> negatively influence longevity — not a recommendation to put sole guidance on a canine implant.</div></div></div></div>
+<div data-panel="p"><p>Anterior teeth guide protrusion and disclude the posterior restorations where the situation allows. Shape the buccal and lingual cusps of a posterior implant crown to avoid rubbing in that movement. The ~25° condylar setting from the articulator workflow was revisited — a workflow setting, not a measured patient value. The endpoint is clinical verification of posterior clearance, not a laboratory setting.</p></div>
+<div data-panel="s"><p>Consider a well-balanced stabilisation splint when parafunctional loading threatens implant restorations — especially multiple implants, or a history of fractures or heavy grinding. Ongoing occlusal review, with annual monitoring mentioned: contacts change as teeth, restorations and components change.</p><div class="note"><b>The final course message:</b> examine implant occlusion actively with proper records and contact assessment; it is not a laboratory detail that stops mattering after fit.</div></div></div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-ch="Summary">
+<div class="ch">Closing demonstration and summary</div>
+<h2>Two chairside tests, and what to take away</h2>
+<div class="cols"><div>
+<div class="reveal">
+<div class="item"><div class="q">Posture shimstock test for freedom in centric</div><div class="ans">Patient upright, closing; shimstock between the anterior contacts. Tilt the head back and check again. Release on extension suggested some freedom; persistent trapping prompted a look for a restrictive contact. Adjustment: ~200 µm paper first to show the broad area, then 40 µm to refine — keep the required contact rather than grinding the restoration out. Repeat the test. Editorial: diagnostic validity as a standalone test is not established; do not reduce a contact solely on this posture-dependent result.</div></div>
+<div class="item"><div class="q">Fremitus</div><div class="ans">Fingertip on the anterior teeth while the patient taps, feeling for movement — used alongside the broader occlusal examination.</div></div>
+<div class="item"><div class="q">Arthrocentesis (a closing question)</div><div class="ans">Lavage of the upper joint compartment with saline via inflow and drainage; hyaluronic acid an adjunct in some settings; local anaesthesia, sometimes sedation; specialist maxillofacial practice. A brief description, not procedural instruction.</div></div>
+</div></div>
+<div class="cols3" style="grid-template-columns:1fr 1fr">
+<div class="flip"><div class="in"><div class="front">Splint = stops + ramp + review</div><div class="back">Full coverage, small bilateral stops from the canines back, concave/convex ramp, posterior tracks removed up to the stops, fortnightly review then taper — reassessed with shimstock against baseline.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Implant crown = short lever arm</div><div class="back">Central fossa contact near the axis, table narrowed 30–40%, shallow cusps, secondary contacts 1 mm inboard, light contact, long proximal contact, out of the excursions where natural teeth can guide.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Both</div><div class="back">Records that seat, verification in the mouth, and honest limits: the course figures are design guidance, not universal prescriptions.</div></div></div>
+<div class="flip"><div class="in"><div class="front">End of the module</div><div class="back">Quiz 3 covers this lecture and the recorded revision questions. The full evidence register for editorial clarifications is in the course notes (E1–E4).</div></div></div>
+</div></div>
+</section>
+
+</div>
+<div id="help">← → navigate · <b>N</b> notes · <b>Home/End</b> first/last · swipe on touch</div>
+<div id="bar">
+  <button class="navb" id="prev" aria-label="Previous">‹</button>
+  <div id="chapters"></div>
+  <span id="ctr"></span>
+  <button class="navb" id="nb" title="Teaching notes (N)">n</button>
+  <button class="navb" id="hb" title="Help">?</button>
+  <button class="navb" id="next" aria-label="Next">›</button>
+</div>
+</div>
+<script>
+(function(){
+const KEY='baird-occ-L3';
+const slides=[...document.querySelectorAll('.slide')];
+let i=Math.min(+(localStorage.getItem(KEY+'-pos')||0),slides.length-1);
+const done=new Set(JSON.parse(localStorage.getItem(KEY+'-done')||'[]'));
+const chapters=[];slides.forEach((s,n)=>{const c=s.dataset.ch;if(c&&!chapters.find(x=>x.c===c))chapters.push({c,n});});
+const chEl=document.getElementById('chapters');
+chapters.forEach(ch=>{const b=document.createElement('button');b.textContent=ch.c;b.onclick=()=>go(ch.n);chEl.appendChild(b);});
+function go(n){
+  if(n<0||n>=slides.length)return;
+  slides[i].classList.remove('on');i=n;slides[i].classList.add('on');slides[i].scrollTop=0;
+  done.add(i);localStorage.setItem(KEY+'-pos',i);localStorage.setItem(KEY+'-done',JSON.stringify([...done]));
+  document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('ctr').textContent=(i+1)+' / '+slides.length;
+  const cur=slides[i].dataset.ch;
+  [...chEl.children].forEach((b,k)=>{b.classList.toggle('cur',chapters[k].c===cur);const nxt=chapters[k+1]?chapters[k+1].n:slides.length;let all=true;for(let z=chapters[k].n;z<nxt;z++)if(!done.has(z))all=false;b.classList.toggle('done',all&&chapters[k].c!==cur);});
+  const c=chEl.querySelector('.cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'});
+  localStorage.setItem('baird-occ-progress-L3',Math.round(done.size/slides.length*100));
+}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nb').onclick=()=>document.body.classList.toggle('notes-on');
+document.getElementById('hb').onclick=()=>{const h=document.getElementById('help');h.style.display=h.style.display==='block'?'none':'block';};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);else if(e.key==='n'||e.key==='N')document.body.classList.toggle('notes-on');});
+let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(d<0?i+1:i-1);},{passive:true});
+/* helpers */
+document.querySelectorAll('.reveal .item').forEach(it=>it.addEventListener('click',()=>it.classList.toggle('open')));
+document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll('[data-tab]'),ps=w.querySelectorAll('[data-panel]');const sel=k=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.tab===k));ps.forEach(p=>p.classList.toggle('on',p.dataset.panel===k));};bs.forEach(b=>b.onclick=()=>sel(b.dataset.tab));sel(bs[0].dataset.tab);});
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+document.querySelectorAll('.mcq').forEach(m=>{m.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(m.classList.contains('done'))return;m.classList.add('done');b.classList.add(b.dataset.ok!=null?'right':'wrong');m.querySelectorAll('.opts button[data-ok]').forEach(x=>x.classList.add('right'));});});
+document.querySelectorAll('.order').forEach(o=>{const seq=o.dataset.seq.split(',');const chips=o.querySelectorAll('.chips button'),out=o.querySelector('.seq'),res=o.querySelector('.res');let n=0;chips.forEach(c=>c.onclick=()=>{c.classList.add('used');const s=document.createElement('span');s.textContent=c.textContent;s.classList.add(c.dataset.id===seq[n]?'good':'bad');out.appendChild(s);n++;if(n===seq.length){const ok=[...out.children].every(x=>x.classList.contains('good'));res.textContent=ok?'Correct sequence.':'Not quite — the highlighted steps are out of order. Reset to try again.';}});const r=o.querySelector('.reset');if(r)r.onclick=()=>{chips.forEach(c=>c.classList.remove('used'));out.innerHTML='';res.textContent='';n=0;};});
+document.querySelectorAll('.toggle-svg').forEach(w=>{const bs=w.querySelectorAll('button[data-show]');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');w.querySelectorAll('.sw').forEach(g=>g.classList.toggle('on',g.id===b.dataset.show||g.classList.contains(b.dataset.show)));const d=w.querySelector('.desc');if(d&&b.dataset.desc)d.textContent=b.dataset.desc;});bs[0].click();});
+document.querySelectorAll('input[type=range][data-out]').forEach(r=>{const o=document.getElementById(r.dataset.out);const f=()=>{o.textContent=r.value+(r.dataset.unit||'');};r.addEventListener('input',f);f();});
+go(i);
+})();
+</script>
+</body>
+</html>

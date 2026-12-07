@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 2 · Connections, Biomechanics & Positioning · BAIRD Module 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#e0955f;--accent2:#d4a857}
+/* BAIRD Module 7 — shared dark clinical-luxury design system */
+:root{
+  --bg:#0a0d12;--bg2:#0f141b;--panel:#141b25;--panel2:#1a2330;--line:#26334a;
+  --ink:#e9eef4;--mute:#97a5b8;--dim:#5f6d80;
+  --acc:var(--accent,#5ec8c0);--acc2:var(--accent2,#d4a857);
+  --good:#4fbf8f;--bad:#e36a60;--warn:#e9b94e;--info:#6aa8e8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Rajdhani','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%),var(--bg)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0 0 .4em}
+h2{font-size:2.15rem;line-height:1.1}
+h3{font-size:1.35rem;color:var(--acc)}
+p{margin:.35em 0 .7em}
+b,strong{color:#fff}
+em{color:var(--acc2);font-style:normal}
+code,.mono{font-family:var(--mono);font-size:.85em}
+small,.small{font-size:.82rem;color:var(--mute)}
+ul{margin:.3em 0 .7em;padding-left:1.15em}
+li{margin:.2em 0}
+li::marker{color:var(--acc)}
+
+/* ---------- App frame ---------- */
+.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.75);backdrop-filter:blur(8px)}
+.brand{font-family:var(--serif);font-size:1.15rem;white-space:nowrap;color:var(--mute)}
+.brand b{color:var(--acc)}
+.chapters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-behavior:smooth}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{background:none;border:1px solid transparent;border-radius:999px;padding:4px 13px;color:var(--mute);cursor:pointer;white-space:nowrap;font-size:.9rem;font-weight:600}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:#0a0d12;background:var(--acc);border-color:var(--acc)}
+.chapters button.seen:not(.on){color:var(--ink)}
+.stage{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:34px max(28px,calc((100vw - 1240px)/2)) 40px;display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom{display:flex;align-items:center;gap:14px;padding:8px 22px;border-top:1px solid var(--line);background:rgba(10,13,18,.8)}
+.navbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px;cursor:pointer;font-weight:600}
+.navbtn:hover{border-color:var(--acc);color:var(--acc)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--mono);font-size:.8rem;color:var(--mute);min-width:70px;text-align:center}
+.prog{flex:1;height:4px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.stitle{font-size:.85rem;color:var(--mute);max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbd{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ---------- Layout helpers ---------- */
+.lead{font-size:1.15rem;color:#cfd8e3;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.g-60{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2,.grid3,.grid4,.grid5,.g-60{grid-template-columns:minmax(0,1fr)}.stitle{display:none}h2{font-size:1.7rem}html,body{font-size:17px}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h4{margin:0 0 .35em;font-size:1.05rem;color:var(--acc2);font-weight:700}
+.callout{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.callout.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.callout.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--mute);margin:2px 4px 2px 0}
+.pill.acc{border-color:var(--acc);color:var(--acc)}
+.big{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--acc)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--acc2);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.svgbox svg{width:100%;height:auto;display:block;max-height:54vh}
+.cap{font-size:.8rem;color:var(--mute);margin-top:6px}
+.note{font-size:.78rem;color:var(--dim);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+
+/* ---------- Interactive components ---------- */
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;margin:3px 4px 3px 0}
+.btn:hover,.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.hidden{display:none!important}
+.reveal-body{display:none;margin-top:8px}
+.reveal-body.show{display:block;animation:fade .3s}
+
+/* flip cards */
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:auto}
+.flip .fa{display:flex;flex-direction:column;justify-content:center}
+.flip .fa h4{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin:0}
+.flip .fa::after{content:'tap to flip ↻';position:absolute;bottom:8px;right:12px;font-size:.7rem;color:var(--dim)}
+.flip .fb{transform:rotateY(180deg);border-color:var(--acc);font-size:.92rem}
+
+/* tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabbar button.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tab{display:none}
+.tab.on{display:block;animation:fade .3s}
+
+/* quick check */
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
+.qc .q{font-weight:700;margin-bottom:8px}
+.qc .q::before{content:'QUICK CHECK  ';font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:1px}
+.qc .opts{display:grid;gap:6px}
+.qc .opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.qc .opts button:hover{border-color:var(--acc)}
+.qc .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.qc .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.qc .fb{display:none;margin-top:8px;font-size:.92rem;color:#cfd8e3}
+.qc.done .fb{display:block}
+
+/* step-through */
+.steps ol{padding-left:1.3em;margin:0}
+.steps li{display:none;margin:.45em 0}
+.steps li.show{display:list-item;animation:fade .35s}
+.steps .ctrl{margin-top:10px}
+
+/* hotspots */
+[data-tip]{cursor:pointer}
+svg [data-tip]:hover{filter:brightness(1.35)}
+.hot-sel{filter:drop-shadow(0 0 6px var(--acc))}
+.tipbox{min-height:64px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:.95rem;margin-top:10px}
+.tipbox:empty::before{content:'Click a highlighted element to learn more.';color:var(--dim)}
+
+/* classify */
+.classify .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg2)}
+.classify .item .txt{flex:1 1 260px}
+.classify .item button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.85rem;font-weight:600}
+.classify .item.ok{border-color:var(--good)}
+.classify .item.no{border-color:var(--bad)}
+.classify .item .why{flex-basis:100%;font-size:.85rem;color:var(--mute);display:none}
+.classify .item.ok .why,.classify .item.no .why{display:block}
+.classify .score{font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+
+/* sliders / readouts */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--panel2);border-radius:6px;outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+.readout{font-family:var(--mono);font-size:.9rem;color:var(--acc)}
+.verdict{padding:8px 12px;border-radius:10px;font-weight:700;margin-top:8px;border:1px solid var(--line)}
+.verdict.good{color:var(--good);border-color:var(--good)}
+.verdict.warn{color:var(--warn);border-color:var(--warn)}
+.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s,background .25s}
+select{max-width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.95rem}
+label.chk{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}
+
+/* cover */
+.cover{display:flex!important;flex-direction:column;justify-content:center;min-height:100%}
+.slide.cover:not(.active){display:none!important}
+.cover .kicker{font-family:var(--mono);font-size:.8rem;color:var(--acc);letter-spacing:2px}
+.cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0}
+.cover .sub{font-size:1.25rem;color:var(--mute);max-width:60ch}
+.cover .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.cover .art{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(40vw,460px);opacity:.9;pointer-events:none}
+@media(max-width:900px){.cover .art{position:static;transform:none;width:100%;max-width:340px;margin-top:20px}}
+.disclaimer{font-size:.75rem;color:var(--dim);max-width:70ch;margin-top:26px}
+
+</style>
+</head>
+<body data-key="baird-m7-L2">
+<div class="app">
+  <header class="top">
+    <div class="brand">BAIRD · <b>M7</b> · Connections & Biomechanics</div>
+    <nav class="chapters" aria-label="Chapters"></nav>
+  </header>
+  <main class="stage">
+<!-- L2 slides 1-10 -->
+<section class="slide cover" data-chapter="Opening" data-title="Cover">
+  <div class="kicker">BAIRD ACADEMY · MODULE 7 · RESTORATIVE DAY 2 · LECTURE 2 OF 3</div>
+  <h1>Connections,<br><em>Biomechanics</em> &amp;<br>Positioning</h1>
+  <p class="sub">"The clue is in the screw." Why the implant–abutment connection decides whether bone stays put, how forces travel, and where to put implants so the prosthesis can survive.</p>
+  <div class="meta"><span class="pill acc">Connection design</span><span class="pill acc">Microgap</span><span class="pill acc">Passive fit</span><span class="pill acc">Platform switching</span><span class="pill acc">Cantilevers</span><span class="pill acc">Planning factors</span></div>
+  <p class="disclaimer">Built from a lightly edited lecture transcript. System names, figures and study references are as presented by the lecturer and include his preferences; verify specifications with manufacturers. ← → or swipe · F for full screen.</p>
+  <svg class="art" viewBox="0 0 300 380" aria-hidden="true">
+    <defs><linearGradient id="c2t" x1="0" x2="1"><stop offset="0" stop-color="#7f8a98"/><stop offset=".5" stop-color="#dfe4ea"/><stop offset="1" stop-color="#7f8a98"/></linearGradient></defs>
+    <path d="M70 150 L230 150 L210 360 Q150 380 90 360Z" fill="url(#c2t)"/>
+    <path d="M115 150 L185 150 L168 300 L132 300Z" fill="#0a0d12"/>
+    <path d="M128 40 L172 40 L170 150 L183 150 L166 290 L134 290 L117 150 L130 150Z" fill="#c8ced6"/>
+    <rect x="140" y="10" width="20" height="290" rx="4" fill="#e0955f" opacity=".9"/>
+    <g stroke="#59636f" stroke-width="3"><line x1="66" y1="190" x2="234" y2="180"/><line x1="68" y1="230" x2="230" y2="220"/><line x1="72" y1="270" x2="226" y2="260"/><line x1="78" y1="310" x2="220" y2="300"/></g>
+    <path d="M115 150 L185 150" stroke="#e0955f" stroke-width="3"/>
+    <text x="236" y="154" fill="#e0955f" font-size="12" font-family="monospace">microgap</text>
+  </svg>
+</section>
+
+<section class="slide" data-chapter="Retention" data-title="Two classifications">
+  <h2>Two ways to classify a fixed implant restoration</h2>
+  <p class="lead">Axis 1: <b>cement- or screw-retained</b>. Axis 2: <b>directly on the implant</b>, or <b>on top of an abutment</b>. Click a cell.</p>
+  <div class="grid2">
+    <div class="hot">
+      <svg viewBox="0 0 420 300" style="width:100%">
+        <rect width="420" height="300" rx="12" fill="#0f141b"/>
+        <text x="160" y="26" fill="#97a5b8" font-size="12" text-anchor="middle">Cement-retained</text><text x="330" y="26" fill="#97a5b8" font-size="12" text-anchor="middle">Screw-retained</text>
+        <text x="40" y="100" fill="#97a5b8" font-size="12" transform="rotate(-90 40 100)" text-anchor="middle">Direct to implant</text>
+        <text x="40" y="230" fill="#97a5b8" font-size="12" transform="rotate(-90 40 230)" text-anchor="middle">On an abutment</text>
+        <rect x="75" y="40" width="165" height="120" rx="10" fill="#1a2330" stroke="#26334a" data-tip="<b>One-piece implant (abutment integrated)</b><br>+ No microgap, no hollow components → rigid, strong; used for narrow ridges.<br>− Cement only; poor 'potato on a stick' emergence."/>
+        <rect x="245" y="40" width="165" height="120" rx="10" fill="#1a2330" stroke="#26334a" data-tip="<b>Screw-retained directly to implant</b> — today usually a crown bonded to a titanium abutment (one piece) with a single screw. Retrievable, no residual cement."/>
+        <rect x="75" y="165" width="165" height="120" rx="10" fill="#1a2330" stroke="#26334a" data-tip="<b>Abutment screwed in, crown cemented</b> — free choice of abutment, but residual cement can never be 100% excluded and retrieval is difficult. Lecturer: 'I'd like to think they're obsolete.'"/>
+        <rect x="245" y="165" width="165" height="120" rx="10" fill="#1a2330" stroke="#26334a" data-tip="<b>Abutment-level screw-retained</b> — e.g. multi-unit or older two-screw designs; bridge screws onto abutments. Two microgaps and two screws."/>
+        <text x="157" y="105" fill="#e0955f" font-size="13" text-anchor="middle">one-piece</text><text x="327" y="105" fill="#e0955f" font-size="13" text-anchor="middle">implant-level SR</text><text x="157" y="230" fill="#e0955f" font-size="13" text-anchor="middle">abutment + cement</text><text x="327" y="230" fill="#e0955f" font-size="13" text-anchor="middle">abutment-level SR</text>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div class="card"><h4>Why it matters for the lab ticket</h4><p>Both axes must be stated. "Screw-retained" alone doesn't tell the lab whether you want an implant-level one-piece restoration or abutment-level components — nor which abutment.</p><div class="callout">Lecture 3 builds this into a full prescription.</div></div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Retention" data-title="From Brånemark to today">
+  <h2>From Brånemark's rules to modern surfaces</h2>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="a">1960s–80s</button><button data-t="b">Surface revolution</button><button data-t="c">Connection revolution</button></div>
+    <div class="tab" data-t="a"><div class="grid2"><div class="card"><h4>Brånemark's machined implant</h4><ul><li>Polished/machined titanium → long healing (≈24 weeks).</li><li>Rules of the era: implants must be <b>long</b>; maxillary implants and smokers have poor outcomes.</li><li>External hex connection.</li></ul></div><div class="callout warn">Many of those "rules" reflected the <b>surface</b>, not biology.</div></div></div>
+    <div class="tab" data-t="b"><div class="grid2"><div class="card"><h4>Roughened surfaces</h4><p>Sandblasting, acid-etching, coatings (e.g. calcium) — each company has its own formula.</p><p>Result: short implants, maxillary implants and (with care) smokers became treatable.</p></div><div class="card"><h4>Lecturer's view</h4><p>"Surface is old news — all implants integrate, some at 6 weeks, some at 12." What matters now is the connection.</p></div></div></div>
+    <div class="tab" data-t="c"><div class="grid2"><div class="card"><h4>Shape &amp; connection</h4><p>Cylindrical → tapered bodies; the industry converged on <b>internal conical</b> connections.</p></div><div class="card"><h4>Why</h4><p>The connection decides: will the implant <b>crack or survive</b>, and will it <b>leak or seal</b>?</p></div></div></div>
+  </div>
+  <div class="qc" data-answer="1"><div class="q">Historically ~1 mm of first-year bone loss was considered acceptable. In the lecturer's account, what was largely to blame?</div><div class="opts"><button>Rough implant surfaces</button><button>Flat-to-flat external connections with leaking margins</button><button>Short implants</button></div><div class="fb">External hex joints opened at the edges under screw tightening, creating a leaking microgap — so bone loss was accepted as normal.</div></div>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="External hex mechanics">
+  <h2>External hex: flat on flat</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 320 260" id="l2ex">
+        <rect width="320" height="260" rx="10" fill="#0c1118"/>
+        <path d="M80 150 L240 150 L230 250 L90 250Z" fill="#9aa7b5"/>
+        <rect x="140" y="130" width="40" height="20" fill="#c8ced6"/>
+        <g id="l2ex-ab"><path d="M80 148 L240 148 L220 60 L100 60Z" fill="#c8ced6"/></g>
+        <rect x="152" y="40" width="16" height="170" rx="3" fill="#e0955f"/>
+        <g id="l2ex-gap" opacity="0"><path d="M80 148 L100 140 L100 150Z M240 148 L220 140 L220 150Z" fill="#e36a60"/><circle cx="92" cy="146" r="3" fill="#e9b94e"/><circle cx="228" cy="146" r="3" fill="#e9b94e"/><text x="160" y="30" fill="#e36a60" font-size="11" text-anchor="middle">edges lift → open margin → leakage</text></g>
+      </svg>
+      <div data-toggle-group="l2ex"><button class="btn" data-state="0">Seated</button><button class="btn" data-state="1">Torque the screw</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Advantages</h4><p>No hollow internal chamber → the implant body itself is strong and rigid. External hexes were once <b>universal</b> — one system's components fitted another's.</p></div>
+      <div class="card" style="margin-top:10px"><h4>Problems</h4><ul><li>Tightening pulls the middle together while the <b>edges separate</b>.</li><li>Preload stays in the screw → under unfavourable loads it releases → <b>screw loosening</b>.</li><li>The open margin leaks bacteria → more <b>horizontal bone loss</b>.</li></ul></div>
+    </div>
+  </div>
+  <style>#l2ex-ab{transition:transform .4s;transform-origin:160px 148px}#l2ex[data-state="1"] #l2ex-ab{transform:scaleX(.985) translateY(-3px)}#l2ex[data-state="1"] #l2ex-gap{opacity:1}#l2ex-gap{transition:opacity .4s}</style>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="Internal conical connections">
+  <h2>Internal conical: forces go to the walls, not the screw</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Abutment cone seats into the implant cone.</li>
+        <li>Tightening transfers load <b>from the screw → abutment walls → implant walls</b>.</li>
+        <li>The screw becomes relatively <b>passive</b>: less retained preload energy → less loosening.</li>
+        <li>Chewing pushes the cone <b>further home</b> — engagement improves under function.</li>
+        <li>Net result: smaller microgap, less micromobility, less bacterial leakage.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 300 260" id="l2con">
+        <rect width="300" height="260" rx="10" fill="#0c1118"/>
+        <path d="M60 110 L240 110 L225 250 L75 250Z" fill="#9aa7b5"/>
+        <path d="M110 110 L190 110 L170 200 L130 200Z" fill="#0c1118"/>
+        <g id="l2con-ab"><path d="M112 108 L188 108 L169 196 L131 196Z" fill="#c8ced6"/><path d="M95 108 L205 108 L190 30 L110 30Z" fill="#c8ced6"/></g>
+        <rect x="144" y="20" width="12" height="210" rx="3" fill="#e0955f"/>
+        <g id="l2con-ar" opacity="0" stroke="#5ec8c0" stroke-width="3" fill="none"><path d="M140 150 L118 150"/><path d="M160 150 L182 150"/><path d="M118 150 l6 -5 M118 150 l6 5 M182 150 l-6 -5 M182 150 l-6 5"/></g>
+      </svg>
+      <div class="cap">Arrows: load transferred to the cone walls.</div>
+    </div>
+  </div>
+  <script>(function(){var w=document.currentScript.parentElement.querySelector('.steps'),a=document.getElementById('l2con-ar'),ab=document.getElementById('l2con-ab');w.addEventListener('step',function(e){a.setAttribute('opacity',e.detail>=2?1:0);ab.style.transition='transform .4s';ab.style.transform=e.detail>=4?'translateY(3px)':'none';});})();</script>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="Anatomy of a connection">
+  <h2>Anatomy of a modern connection (example: X-FIT)</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 320 290">
+        <rect width="320" height="290" rx="10" fill="#0c1118"/>
+        <path d="M50 90 L270 90 L250 285 L70 285Z" fill="#7f8a98"/>
+        <path d="M120 90 L200 90 L184 210 L136 210Z" fill="#0c1118"/>
+        <path d="M122 92 L198 92 L185 175 L135 175Z" fill="#c8ced6" data-tip="<b>Conical seal (coronal compartment)</b> — the cone gives the tight seal and small microgap. Here a 15° internal taper."/>
+        <rect x="136" y="175" width="48" height="30" fill="#e0955f" data-tip="<b>Index (apical compartment)</b> — octagon at the base engages the implant: anti-rotation, extra rigidity, and it fills the apical space."/>
+        <g fill="#5ec8c0"><rect x="118" y="110" width="8" height="18" rx="3" data-tip="<b>Additional locking features</b> — double arches ('keystones') click into corresponding grooves: stability before the screw is even tightened, and resistance to rotation."/><rect x="194" y="110" width="8" height="18" rx="3" data-tip="<b>Additional locking features</b> — arches/grooves resisting rotational forces."/></g>
+        <path d="M100 90 Q110 60 92 20 L228 20 Q210 60 220 90Z" fill="#b9c2cc" data-tip="<b>Abutment emergence ('biological S-line')</b> — convergent then concave design intended to preserve soft tissue and bone."/>
+        <rect x="154" y="20" width="12" height="230" rx="3" fill="#e9b94e" opacity=".85" data-tip="<b>Abutment screw</b> — 'the clue is in the screw': the connection design determines how much load the screw carries."/>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <div class="card"><h4>What the design aims for</h4><ul><li>Stable connection</li><li>Minimum screw loosening and fracture</li><li>Even stress distribution — not concentrated on one wall or on the screw</li><li>Minimum microgap: less bacteria in, less bacteria out</li></ul></div>
+      <div class="callout">Lab test cited by the lecturer: the 15°, deep connection resisted fracture comparably to a leading titanium-alloy implant despite being commercially pure titanium (cold-worked/compressed). Treat single-company comparisons with appropriate caution.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="Taper: 5° vs 15°">
+  <h2>The taper trade-off</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Internal taper: <span class="readout" id="l2tp-v">10</span>°</label><input type="range" id="l2tp" min="5" max="15" value="10">
+      <label>Connection depth: <span class="readout" id="l2dp-v">3.0</span> mm</label><input type="range" id="l2dp" min="1.5" max="5" step=".5" value="3">
+      <p class="small">Wall thickness (fracture resistance)</p><div class="bar"><i id="l2b-w"></i></div>
+      <p class="small">Rigidity / grip (resists micromotion)</p><div class="bar"><i id="l2b-r"></i></div>
+      <p class="small">Ease of passive fit for multi-unit</p><div class="bar"><i id="l2b-p"></i></div>
+      <p class="small">Shortest implant length possible</p><div class="readout" id="l2b-s"></div>
+      <div class="verdict" id="l2tp-o"></div>
+    </div>
+    <div>
+      <div class="svgbox"><svg viewBox="0 0 300 220"><rect width="300" height="220" rx="10" fill="#0c1118"/><path d="M60 20 L240 20 L230 210 L70 210Z" fill="#8e99a6"/><path id="l2tp-cav" d="" fill="#0c1118"/><text x="150" y="215" fill="#97a5b8" font-size="10" text-anchor="middle"></text></svg></div>
+      <div class="card" style="margin-top:10px"><p><b>5°</b>: rigid, but thin walls → the implant itself breaks more easily.<br><b>15°</b>: thicker walls → stronger implant, but less rigid → compensate with a <b>deeper</b> connection.</p><p class="small">"You correct one challenge and create another."</p></div>
+    </div>
+  </div>
+  <script>(function(){var t=document.getElementById('l2tp'),d=document.getElementById('l2dp'),c=document.getElementById('l2tp-cav'),o=document.getElementById('l2tp-o');
+  function u(){var T=+t.value,D=+d.value;document.getElementById('l2tp-v').textContent=T;document.getElementById('l2dp-v').textContent=D.toFixed(1);
+  var h=D*30,topHalf=55,bot=Math.max(10,topHalf-h*Math.tan(T*Math.PI/180));c.setAttribute('d','M'+(150-topHalf)+' 20 L'+(150+topHalf)+' 20 L'+(150+bot)+' '+(20+h)+' L'+(150-bot)+' '+(20+h)+'Z');
+  var wall=(T-5)/10*70+20,rig=Math.min(100,(15-T)/10*55+D*10),pas=Math.max(5,100-rig);
+  document.getElementById('l2b-w').style.width=wall+'%';document.getElementById('l2b-r').style.width=rig+'%';document.getElementById('l2b-p').style.width=pas+'%';
+  var sl=D>=4?'≈7 mm (deep connection — no 5 mm option)':D>=3?'≈6 mm':'≈5 mm possible';document.getElementById('l2b-s').textContent=sl;
+  if(T<=7&&D<3){o.className='verdict warn';o.textContent='Rigid and short — allows very short implants, but thin walls: fracture risk.';}else if(T>=12&&D<3){o.className='verdict warn';o.textContent='Strong walls but shallow and steep — passive and easy, yet less rigid and more leakage.';}else if(T>=12&&D>=3.5){o.className='verdict good';o.textContent='Thick walls + depth compensating for rigidity — the deep 15° design (cost: shortest implant ≈7 mm).';}else{o.className='verdict';o.textContent='Intermediate balance.';}}
+  [t,d].forEach(function(e){e.addEventListener('input',u);});u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="Depth and short implants">
+  <h2>Deep connections and the shortest implant</h2>
+  <div class="grid2">
+    <div class="flip" style="min-height:220px"><div class="in"><div class="fa"><span class="pill acc">Deep, 15° (e.g. Blue Diamond)</span><h4>Why no 5 mm implant?</h4></div><div class="fb">The connection is so deep that a 5 mm implant would be "through and through". Shortest is labelled 7 mm (measured ~6.4 mm per the lecture). Trade-off accepted for strength + rigidity.</div></div></div>
+    <div class="flip" style="min-height:220px"><div class="in"><div class="fa"><span class="pill acc">Shallow, 5° (e.g. AnyRidge)</span><h4>Why can it be 5 mm — and what's the catch?</h4></div><div class="fb">Shallow connection allows a 5 mm implant and one connection for all diameters. Catch: thinner walls at 5° → implant fracture risk.</div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h4>Deep conical in practice</h4><p>The abutment "clicks" in and is stable before the screw is tightened — far less fiddly than shallow tissue-level connections where the crown falls off while you reach for the driver.</p></div>
+    <div class="qc" data-answer="2"><div class="q">The lecturer would use a narrow (3.3 mm) external-connection implant in a molar site for full arch. Why?</div><div class="opts"><button>They have a 15° taper</button><button>They have a deep internal cone</button><button>No hollow internal connection — the body is rigid and strong</button></div><div class="fb">External connections have no internal chamber weakening the implant body, so narrow diameters are mechanically robust (screw-joint issues aside).</div></div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="Three kinds of force">
+  <h2>Compressive, lateral — and the worst: rotational</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 320 280">
+        <defs><marker id="m2a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>
+        <rect width="320" height="280" rx="10" fill="#0c1118"/>
+        <rect x="0" y="190" width="320" height="90" fill="#3a3226"/>
+        <rect x="140" y="170" width="40" height="110" rx="5" fill="#8e99a6"/>
+        <path d="M144 172 Q120 140 95 120 L225 120 Q200 140 176 172Z" fill="#b9c2cc"/>
+        <path d="M80 122 Q60 60 100 40 Q160 25 220 40 Q260 60 240 122Z" fill="#efe8d8"/>
+        <g style="color:#4fbf8f" stroke="#4fbf8f" stroke-width="5" data-tip="<b>Compressive (axial)</b> — down the long axis of abutment and implant. Good forces that stimulate bone."><line x1="160" y1="0" x2="160" y2="34" marker-end="url(#m2a)"/><rect x="145" y="0" width="30" height="40" fill="transparent" stroke="none"/></g>
+        <g style="color:#e9b94e" stroke="#e9b94e" stroke-width="5" data-tip="<b>Lateral (off-axis)</b> — shear and tear on screw, connection and bone. Steep cusps and wide occlusal tables increase them."><line x1="300" y1="80" x2="250" y2="80" marker-end="url(#m2a)"/><rect x="250" y="65" width="55" height="30" fill="transparent" stroke="none"/></g>
+        <g style="color:#e36a60" stroke="#e36a60" stroke-width="5" fill="none" data-tip="<b>Rotational / bending</b> — from cantilevers: an extra pontic, or simply a crown much wider than the implant. Loads the screw first, then the implant, then bone. The worst type."><path d="M85 40 Q60 10 30 30" marker-end="url(#m2a)"/><line x1="90" y1="60" x2="90" y2="100" marker-end="url(#m2a)"/><rect x="25" y="10" width="75" height="95" fill="transparent" stroke="none"/></g>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <p class="lead">Even a perfectly contoured molar on one implant has a "cantilever" component: forces over the implant are compressive; forces over the overhanging cusps are bending/rotational.</p>
+      <div class="callout">Hence the value of <b>anti-rotational features</b> in the connection rather than relying on the implant alone.</div>
+      <div class="qc" data-answer="2"><div class="q">Which force do cantilevers mainly introduce?</div><div class="opts"><button>Compressive</button><button>Purely lateral</button><button>Rotational / bending</button></div><div class="fb">Rotational bending moments — destructive for screw, implant and bone.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Connections" data-title="Abutment anatomy and originals">
+  <h2>Every abutment shares a manufacturer-made base</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 300 280">
+        <rect width="300" height="280" rx="10" fill="#0c1118"/>
+        <path d="M110 30 L190 30 L185 110 L115 110Z" fill="#c8ced6" data-tip="<b>Retentive part</b> — cement core or bonding chimney for the crown. Custom-designed on CAD/CAM; fixed on stock/Ti-base."/>
+        <path d="M115 110 L185 110 Q200 150 175 185 L125 185 Q100 150 115 110Z" fill="#9aa7b5" data-tip="<b>Transmucosal / emergence part</b> — this is where stock vs Ti-base vs CAD/CAM differ, and where customised beats stock."/>
+        <path d="M125 185 L175 185 L165 245 L135 245Z" fill="#e0955f" data-tip="<b>Connection base</b> — cone, index, locking features. Made by the implant company — identical whether the abutment is stock, Ti-base or CAD/CAM (milled from a pre-made blank). Not interchangeable between systems."/>
+        <text x="215" y="70" fill="#97a5b8" font-size="11">retentive</text><text x="215" y="150" fill="#97a5b8" font-size="11">emergence</text><text x="215" y="220" fill="#e0955f" font-size="11">connection</text>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <div class="card"><h4>Replica ("reverse-engineered") abutments</h4><p>Sold at roughly half price. Look identical macroscopically, but manufacturers don't share the exact taper and tolerances — microscopically the seal isn't the same → <b>more leakage and micromotion</b>.</p><p>Some labs use them without telling you.</p></div>
+      <div class="callout bad">"Like buying a Ferrari and fitting cheap tyres." Specify <b>original components</b> on every ticket.</div>
+    </div>
+  </div>
+</section>
+
+<!-- L2 slides 11-20 -->
+<section class="slide" data-chapter="Microgap" data-title="Deep vs shallow; index shapes">
+  <h2>Deep vs shallow connections — and many index shapes</h2>
+  <div class="grid2">
+    <table class="tbl">
+      <tr><th></th><th>Deep / tight</th><th>Shallow / steep</th></tr>
+      <tr><td>Rigidity</td><td>High</td><td>Lower</td></tr>
+      <tr><td>Microgap &amp; leakage</td><td>Smaller</td><td>Larger (lecturer cites shallow-hex systems losing more bone)</td></tr>
+      <tr><td>Passive fit, multi-unit</td><td>Harder</td><td>Easier</td></tr>
+      <tr><td>Chairside handling</td><td>Clicks in, stable before screwing</td><td>Can be fiddly — crown drops off</td></tr>
+    </table>
+    <div class="hot">
+      <svg viewBox="0 0 360 150" style="width:100%">
+        <rect width="360" height="150" rx="10" fill="#0f141b"/>
+        <g fill="none" stroke="#e0955f" stroke-width="3">
+          <polygon points="45,40 65,52 65,76 45,88 25,76 25,52" data-tip="<b>Hexagon</b> — the most common index (e.g. Osstem, AnyRidge per lecture)."/>
+          <polygon points="120,38 134,44 140,58 134,72 120,78 106,72 100,58 106,44" transform="translate(0,6)" data-tip="<b>Octagon</b> — e.g. Blue Diamond X-FIT and Straumann tissue-level."/>
+          <rect x="176" y="42" width="40" height="40" data-tip="<b>Square / 'T-octagon'-type</b> index shapes in some systems."/>
+          <path d="M270 40 Q290 50 290 70 Q270 90 250 80 Q240 60 270 40Z" data-tip="<b>Trilobe</b> — tri-channel designs (e.g. some Nobel connections)."/>
+          <polygon points="330,36 336,52 352,52 339,62 344,78 330,68 316,78 321,62 308,52 324,52" data-tip="<b>Star / multi-groove</b> — e.g. Straumann BLX. Many engaging surfaces: excellent anti-rotation, harder to fit passively in bridges."/>
+        </g>
+        <text x="180" y="125" fill="#97a5b8" font-size="11" text-anchor="middle">click a shape</text>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+  </div>
+  <div class="callout">External hexes were universal; proprietary internal shapes arrived with marketing — though each company also argues theirs leaks less, fits more passively or is easier to use. Either way: <b>components are system-specific</b>.</div>
+</section>
+
+<section class="slide" data-chapter="Microgap" data-title="Microgap and the micro-pump">
+  <h2>Microgap: smaller gap, less bacteria, less "pumping"</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Microgap size: <span class="readout" id="l2mg-v">5</span> µm</label><input type="range" id="l2mg" min="1" max="40" value="5">
+      <label>Micromotion under load: <span class="readout" id="l2mm-v">low</span></label><input type="range" id="l2mm" min="0" max="2" value="0">
+      <div class="verdict" id="l2mg-o"></div>
+      <p class="small">There are two components, so a gap always exists. Aim to make it as tight and stable as possible.</p>
+    </div>
+    <div class="svgbox"><svg viewBox="0 0 300 220" id="l2mgs"><rect width="300" height="220" rx="10" fill="#0c1118"/><rect x="0" y="150" width="300" height="70" fill="#3a3226"/><path d="M70 100 L230 100 L220 220 L80 220Z" fill="#8e99a6"/><path id="l2mg-ab" d="" fill="#c8ced6"/><g id="l2mg-bac"></g></svg></div>
+  </div>
+  <script>(function(){var g=document.getElementById('l2mg'),m=document.getElementById('l2mm'),ab=document.getElementById('l2mg-ab'),bac=document.getElementById('l2mg-bac'),o=document.getElementById('l2mg-o');
+  function u(){var G=+g.value,M=+m.value;document.getElementById('l2mg-v').textContent=G;document.getElementById('l2mm-v').textContent=['low','moderate','high'][M];var gap=G*.35;
+  ab.setAttribute('d','M70 '+(100-gap)+' L230 '+(100-gap)+' L210 20 L90 20Z');var n=Math.round(G*.6+M*8),h='';for(var i=0;i<n;i++){var x=75+Math.random()*150,y=(i%3===0)?(140+Math.random()*30):(100-gap/2+(Math.random()-.5)*gap);h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.4" fill="#e9b94e" opacity="'+(y>130?0.85:1)+'"/>';}bac.innerHTML=h;
+  var s=G*1+M*12;if(s<12){o.className='verdict good';o.textContent='Tight, stable seal: minimal reservoir, minimal pumping into the crestal zone.';}else if(s<30){o.className='verdict warn';o.textContent='Larger reservoir and some wobble — saliva and bacteria are pumped in and out with function.';}else{o.className='verdict bad';o.textContent='"Micro-pump" effect: bacteria sprayed onto the crestal bone with every chew → marginal bone loss.';}}
+  [g,m].forEach(function(e){e.addEventListener('input',u);});u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Microgap" data-title="Platform switching: an accident">
+  <h2>Platform switching was discovered by accident</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Implants and abutments were traditionally <b>diameter-matched</b> (4 mm on 4 mm).</li>
+        <li>One company released 5 mm implants but couldn't manufacture 5 mm abutments in time.</li>
+        <li>Clinicians who couldn't wait fitted <b>4 mm abutments onto 5 mm implants</b> — narrower fits into wider.</li>
+        <li>Later, matched 5 mm abutments arrived and were used instead.</li>
+        <li>The <b>mismatched</b> group showed <b>better bone stability</b>.</li>
+        <li>Explanation: leaking bacteria must travel the horizontal offset; concentration is "diluted" before reaching bone.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="svgbox"><svg viewBox="0 0 320 170"><rect width="320" height="170" rx="10" fill="#0c1118"/>
+        <text x="80" y="20" fill="#97a5b8" font-size="11" text-anchor="middle">matched</text><text x="240" y="20" fill="#97a5b8" font-size="11" text-anchor="middle">switched</text>
+        <rect x="0" y="110" width="320" height="60" fill="#3a3226"/>
+        <rect x="45" y="100" width="70" height="70" fill="#8e99a6"/><rect x="45" y="40" width="70" height="60" fill="#c8ced6"/><circle cx="46" cy="100" r="5" fill="#e36a60"/><circle cx="114" cy="100" r="5" fill="#e36a60"/><path d="M38 112 Q46 104 54 112" stroke="#e36a60" fill="none"/>
+        <rect x="205" y="100" width="70" height="70" fill="#8e99a6"/><rect x="220" y="40" width="40" height="60" fill="#c8ced6"/><circle cx="221" cy="100" r="5" fill="#e9b94e"/><circle cx="259" cy="100" r="5" fill="#e9b94e"/><path d="M221 100 L206 100" stroke="#e9b94e" stroke-dasharray="2 2"/>
+        <text x="80" y="160" fill="#e36a60" font-size="10" text-anchor="middle">leak right at bone level</text><text x="240" y="160" fill="#e9b94e" font-size="10" text-anchor="middle">leak moved inward</text></svg></div>
+      <div class="card" style="margin-top:10px"><h4>The house analogy</h4><p>Your dream home is no. 12, but no. 10 is a student house with music day and night. <b>Platform switching</b> = buy no. 18 instead: further from the noise. <b>A rigid connection</b> = go to no. 10 and limit the students and parties — tackle the source.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Microgap" data-title="Rigidity beats switching">
+  <h2>What matters more: the switch or the seal?</h2>
+  <div class="grid2">
+    <div class="card"><h4>The study described</h4><p>Implants designed with platform switching on one side and none on the other, all with a <b>rigid conical connection</b>, were placed in patients. <b>No difference in bone loss</b> between sides.</p><p>Interpretation: with a tight connection producing far fewer bacteria to begin with, the "distance" trick adds little. The <b>rigidity</b> (small microgap, little spray) drives bone stability.</p></div>
+    <div>
+      <div class="qc" data-answer="1"><div class="q">Which statement best reflects the lecturer's position?</div><div class="opts"><button>Platform switching is the main reason modern implants keep bone</button><button>Connection rigidity and microgap control matter more; switching is a helpful extra</button><button>Platform switching is harmful</button></div><div class="fb">Switching works, but "something better" is controlling the source — a rigid connection with a minimal microgap. Most modern systems include both.</div></div>
+      <div class="callout" style="margin-top:12px"><b>Tissue-level implants</b> are a kind of <b>vertical</b> platform switch: the microgap is moved up, away from bone, rather than inwards — at the cost of a fixed collar in the soft tissue.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Passive fit" data-title="Passive fit">
+  <h2>Rigidity vs passivity: the multi-unit dilemma</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 340 240" id="l2pf">
+        <rect width="340" height="240" rx="10" fill="#0c1118"/>
+        <rect x="0" y="150" width="340" height="90" fill="#3a3226"/>
+        <rect x="70" y="140" width="44" height="100" rx="5" fill="#8e99a6"/>
+        <rect x="226" y="140" width="44" height="100" rx="5" fill="#8e99a6" transform="rotate(4 248 190)"/>
+        <g id="l2pf-br"><rect x="50" y="60" width="240" height="56" rx="16" fill="#efe8d8"/><rect x="80" y="116" width="24" height="26" fill="#c8ced6"/><rect x="236" y="116" width="24" height="26" fill="#c8ced6"/></g>
+        <g id="l2pf-st" opacity="0"><path d="M240 140 l6 -8 l6 8 l6 -8" stroke="#e36a60" stroke-width="2" fill="none"/><path d="M60 150 Q50 160 60 170" stroke="#e36a60" stroke-width="2" fill="none"/><text x="170" y="40" fill="#e36a60" font-size="11" text-anchor="middle">forced seat → stress concentration</text></g>
+        <text id="l2pf-t" x="170" y="40" fill="#e9b94e" font-size="11" text-anchor="middle">one abutment seats, the other doesn't</text>
+      </svg>
+      <div data-toggle-group="l2pf"><button class="btn" data-state="mis">Misfit</button><button class="btn" data-state="force">Force it to seat</button><button class="btn" data-state="pass">Passive fit</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>The opposite of passive fit is…</h4><p>either a <b>misfit</b> (open margin → leakage, mobility) or a <b>fit with stress concentration</b> (screws tightened against resistance).</p></div>
+      <div class="card" style="margin-top:10px"><h4>Consequence ladder</h4><p>Lucky: screw loosening → screw fracture.<br>Unlucky: implant fracture or bone loss.</p></div>
+      <p class="small">Passive = all abutments click home together, smoothly; screws tighten without resistance.</p>
+    </div>
+  </div>
+  <style>#l2pf-br{transition:transform .4s}#l2pf[data-state=mis] #l2pf-br{transform:rotate(-2.5deg) translate(0,-6px);transform-origin:92px 140px}#l2pf[data-state=force] #l2pf-st{opacity:1}#l2pf[data-state=force] #l2pf-t,#l2pf[data-state=pass] #l2pf-t{opacity:0}#l2pf-st{transition:opacity .3s}</style>
+</section>
+
+<section class="slide" data-chapter="Passive fit" data-title="Case: NC scan body in an RC implant">
+  <h2>Case: the crown that loosened four times in six months</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Lower 5: 4.1 mm implant with a <b>regular (RC)</b> connection.</li>
+        <li>At the scan, a <b>narrow (NC) scan body</b> was fitted — narrow fits into regular, and subgingivally the gap isn't visible.</li>
+        <li>Lab received NC data → NC analogue → NC abutment → screw-retained crown.</li>
+        <li>NC abutment sits in an RC connection: it "fits" but is <b>unsupported and wobbly</b>.</li>
+        <li>Re-tightened, occlusion adjusted, out of contact — loose again within a month, four times.</li>
+        <li>Spotted on removal: abutment too narrow, and the <b>wrong colour code</b> for the platform.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="svgbox"><svg viewBox="0 0 300 150"><rect width="300" height="150" rx="10" fill="#0c1118"/><path d="M40 40 L130 40 L120 140 L50 140Z" fill="#8e99a6"/><path d="M60 40 L110 40 L102 100 L68 100Z" fill="#0c1118"/><path d="M68 40 L102 40 L96 90 L74 90Z" fill="#e9b94e"/><text x="85" y="30" fill="#e9b94e" font-size="10" text-anchor="middle">NC in RC: gaps</text><path d="M170 40 L260 40 L250 140 L180 140Z" fill="#8e99a6"/><path d="M190 40 L240 40 L232 100 L198 100Z" fill="#0c1118"/><path d="M190 40 L240 40 L232 100 L198 100Z" fill="#a990ec"/><text x="215" y="30" fill="#a990ec" font-size="10" text-anchor="middle">RC in RC: supported</text></svg></div>
+      <div class="callout warn"><b>Rule:</b> regular won't fit narrow, but <b>narrow will fit regular</b> — the dangerous direction. Colour codes exist to prevent it; check them on every scan body, analogue and abutment.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Passive fit" data-title="One connection size or several?">
+  <h2>One connection for every diameter — or matched sizes?</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Implant diameter: <span class="readout" id="l2cs-v">4.0</span> mm</label><input type="range" id="l2cs" min="3.3" max="6" step=".1" value="4">
+      <div data-toggle-group="l2csw"><button class="btn" data-state="one">One size fits all (2 mm)</button><button class="btn" data-state="two">Narrow / Regular</button></div>
+      <svg id="l2csw" viewBox="0 0 300 120" style="width:100%;margin-top:8px"><rect width="300" height="120" rx="10" fill="#0c1118"/><circle id="l2cs-o" cx="150" cy="60" r="40" fill="#8e99a6"/><circle id="l2cs-i" cx="150" cy="60" r="20" fill="#0c1118"/></svg>
+      <div class="verdict" id="l2cs-out"></div>
+    </div>
+    <div>
+      <div class="card"><h4>The argument</h4><p>A lateral sees far less force than a molar. Why give a 6 mm molar implant the same narrow connection (and screw) as a lateral? Wider implants in big teeth deserve <b>wider connections</b>.</p><p>"Keep it simple" (one scan body, one healing abutment) is convenient — but the lecturer prefers <b>two groups (narrow/regular)</b>: easy to distinguish, mechanically sensible. Four sizes add mix-up risk.</p></div>
+      <p class="small">Familiarity matters too — the lecturer has always used two-platform systems.</p>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l2cs'),s=document.getElementById('l2csw'),oc=document.getElementById('l2cs-o'),ic=document.getElementById('l2cs-i'),out=document.getElementById('l2cs-out');
+  function u(){var D=+r.value,mode=s.getAttribute('data-state')||'one';document.getElementById('l2cs-v').textContent=D.toFixed(1);var conn=mode==='one'?2:(D<4.0?2:2.8);oc.setAttribute('r',D*10);ic.setAttribute('r',conn*10);var wall=(D-conn)/2;
+  if(mode==='one'&&D>=5){out.className='verdict warn';out.textContent='Wall '+wall.toFixed(2)+' mm per side — strong walls, but a narrow screw/connection under a molar.';}else if(wall<0.7){out.className='verdict bad';out.textContent='Wall '+wall.toFixed(2)+' mm — thin; fracture risk.';}else{out.className='verdict good';out.textContent='Wall '+wall.toFixed(2)+' mm per side; connection '+conn+' mm — proportionate.';}}
+  r.addEventListener('input',u);s.addEventListener('state',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Passive fit" data-title="Seven features of a connection">
+  <h2>Seven features that distinguish one connection from another</h2>
+  <div class="grid4">
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">1</span><h4>Size</h4></div><div class="fb">One for all, two (NC/RC), or several platforms.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">2</span><h4>Depth</h4></div><div class="fb">Deep = rigid, stable seat; shallow = passive but leakier.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">3</span><h4>Taper</h4></div><div class="fb">Less taper → more rigidity; more taper → thicker walls and more passivity.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">4</span><h4>Platform switching</h4></div><div class="fb">Now near-universal; some systems use a large offset.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">5</span><h4>Interface position</h4></div><div class="fb">Bone level, subcrestal, or tissue level (cuff).</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">6</span><h4>Index shape</h4></div><div class="fb">Hex, octagon, square, trilobe, star…</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">7</span><h4>Extra locking</h4></div><div class="fb">Arches, grooves, multiple projections resisting rotation.</div></div></div>
+    <div class="card"><h4>Remember</h4><p class="small">Connection features solve <b>biological</b> challenges (microgap) and <b>mechanical</b> ones (stress, rotation).</p></div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Positioning" data-title="BD Cuff and patient-specific options">
+  <h2>A third option for vertical deficiency</h2>
+  <p class="lead">Lower 6 with a vertically deficient ridge and the nerve close by. What do you offer?</p>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="g">1 · Graft (default)</button><button data-t="d">2 · Place deeper / accept long crown</button><button data-t="c">3 · Cuff implant</button></div>
+    <div class="tab" data-t="g"><div class="grid2"><div class="card"><p>Implant in the ideal position (≈3–4 mm below the planned margin), staying clear of the nerve, and <b>GBR</b> to rebuild the ridge.</p><p>Best long-term architecture — but more surgery.</p></div><div class="callout">The lecturer's default — "I pride myself as the one who loves bone grafts."</div></div></div>
+    <div class="tab" data-t="d"><div class="grid2"><div class="card"><p>For e.g. a 75-year-old, a diabetic patient you'd rather not graft, or someone with bleeding disorders: place at the available bone and accept a <b>long clinical crown</b>.</p><p>Limit: sometimes the nerve doesn't allow deeper placement.</p></div><div class="callout warn">"One size does not fit all" — breaking the rules can be in the patient's best interest.</div></div></div>
+    <div class="tab" data-t="c"><div class="grid2"><div class="card"><p><b>Cuff (e.g. BD Cuff)</b>: ~5 mm threads plus a polished cuff of 2, 4 or 6 mm that may sit in soft tissue. Calcium-treated surface and grooves are claimed to allow bone integration and soft-tissue attachment.</p><p>Anterior use: cuff outside a knife-edge ridge buccally/palatally, threads in the <b>basal bone</b> — potentially avoiding a staged graft. Soft-tissue grafting usually still added.</p></div><div class="callout bad"><b>Caveat:</b> about one year on the UK market (longer in Korea). Evidence is premature — consent accordingly; some patients will want 5-year data first.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Positioning" data-title="Micromovement cascade">
+  <h2>Why micromovement costs bone</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li><b>Micromovement</b> at the implant–abutment junction under function.</li>
+        <li>→ <b>Microgap</b> opens and fills with bacteria-laden saliva.</li>
+        <li>→ <b>Micro-pump</b>: each chew sprays bacteria out towards the crestal bone.</li>
+        <li>→ <b>Fretting / abrasion</b>: two metal surfaces rubbing release <b>titanium particles</b> → foreign-body inflammation.</li>
+        <li>→ Abraded surface re-forms its oxide layer, again and again → <b>corrosion</b>: a chemical challenge next to bone.</li>
+        <li>→ <b>Marginal bone loss</b>.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Lab evidence described</h4><p>Under multiplied loads, all connections showed micromotion — but <b>conical</b> connections maintained a tight seal, <b>shallow internal hex</b> showed a gap, and <b>external hex</b> opened most.</p></div>
+      <div class="callout">"You and I don't notice it — bacteria find it easily." Hence: a connection rigid enough, and original components.</div>
+    </div>
+  </div>
+</section>
+
+<!-- L2 slides 21-30 -->
+<section class="slide" data-chapter="Positioning" data-title="Poor mesiodistal placement">
+  <h2>What poor mesiodistal placement does to the restoration</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 360 250">
+        <rect width="360" height="250" rx="10" fill="#0c1118"/>
+        <rect x="0" y="170" width="360" height="80" fill="#3a3226"/>
+        <path d="M0 170 L0 120 Q20 110 40 112 L40 170Z M360 170 L360 120 Q340 110 320 112 L320 170Z" fill="#c9737b" opacity=".85"/>
+        <rect x="70" y="160" width="36" height="90" rx="5" fill="#8e99a6" data-tip="<b>Implant too mesial</b> → its distal crown portion becomes a <b>cantilever</b>."/>
+        <rect x="258" y="160" width="36" height="90" rx="5" fill="#8e99a6" data-tip="<b>Implant too distal</b> → mesial cantilever on this unit; both units now load their screws with bending."/>
+        <path d="M45 60 Q45 30 110 28 Q175 30 178 60 L178 118 Q140 130 110 160 L70 160 Q50 130 45 118Z" fill="#efe8d8"/>
+        <path d="M182 60 Q185 30 250 28 Q315 30 315 60 L315 118 Q300 130 290 160 L258 160 Q220 130 182 118Z" fill="#efe8d8"/>
+        <rect x="174" y="40" width="12" height="80" fill="#e36a60" opacity=".55" data-tip="<b>Contact area</b> — no room for the lab to build a proper contact; compromised embrasures."/>
+        <path d="M110 162 Q150 150 180 125 L180 170 L110 170Z M290 162 Q230 150 186 125 L186 170 L258 170Z" fill="#e9b94e" opacity=".35" data-tip="<b>Food trap / uncleansable zone</b> — poor emergence profile; patient would have to floss deep subgingivally, which won't happen."/>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <p class="lead">Being inside the <b>prosthetic envelope</b> is not enough. Outside the ideal emergence profile you compromise:</p>
+      <ul><li><b>Mechanics</b> — cantilever effect</li><li><b>Emergence profile</b> — food traps, hygiene</li><li><b>Contacts</b> — no space for good contact areas</li></ul>
+      <div class="qc" data-answer="1"><div class="q">Two implants for two premolars placed too far apart (one mesial, one distal). Main mechanical consequence?</div><div class="opts"><button>Purely compressive loading</button><button>Opposing cantilevers on each unit — bending on both screws</button><button>No consequence if splinted</button></div><div class="fb">Each crown overhangs its implant: mesial cantilever on one, distal on the other.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Cantilevers" data-title="Cantilever biomechanics">
+  <h2>Cantilevers magnify — and change — the force</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Cantilever length: <span class="readout" id="l2cl-v">7</span> mm</label><input type="range" id="l2cl" min="0" max="14" value="7">
+      <label>Position</label>
+      <div data-toggle-group="l2clp"><button class="btn" data-state="mes">Mesial</button><button class="btn" data-state="dis">Distal</button></div>
+      <label class="chk"><input type="checkbox" id="l2cl-m"> Cantilevered unit is a molar</label>
+      <label class="chk"><input type="checkbox" id="l2cl-n"> Supporting implant has a narrow (NC) connection</label>
+      <p class="small">Relative bending moment</p><div class="bar"><i id="l2cl-b"></i></div>
+      <div class="verdict" id="l2cl-o"></div>
+      <span id="l2clp"></span>
+    </div>
+    <div class="svgbox"><svg viewBox="0 0 320 220"><rect width="320" height="220" rx="10" fill="#0c1118"/><rect x="0" y="150" width="320" height="70" fill="#3a3226"/><rect x="60" y="140" width="40" height="80" rx="5" fill="#8e99a6"/><rect id="l2cl-beam" x="40" y="80" width="140" height="50" rx="14" fill="#efe8d8"/><line id="l2cl-f" x1="0" y1="20" x2="0" y2="76" stroke="#e36a60" stroke-width="5"/><path id="l2cl-fh" d="" fill="#e36a60"/><text x="80" y="210" fill="#97a5b8" font-size="10" text-anchor="middle">implant</text></svg>
+      <p class="small">Off-axis loading magnifies the amount of force and converts it to bending → screw loosening, screw fracture, implant fracture or bone loss.</p></div>
+  </div>
+  <script>(function(){var r=document.getElementById('l2cl'),m=document.getElementById('l2cl-m'),n=document.getElementById('l2cl-n'),p=document.getElementById('l2clp'),o=document.getElementById('l2cl-o'),bar=document.getElementById('l2cl-b'),beam=document.getElementById('l2cl-beam'),f=document.getElementById('l2cl-f'),fh=document.getElementById('l2cl-fh');
+  function u(){var L=+r.value,pos=p.getAttribute('data-state')||'mes';document.getElementById('l2cl-v').textContent=L;var w=100+L*10;beam.setAttribute('width',w);var x=40+w-14;f.setAttribute('x1',x);f.setAttribute('x2',x);fh.setAttribute('d','M'+(x-7)+' 70 L'+(x+7)+' 70 L'+x+' 80Z');
+  var mom=L*(pos==='dis'?1.3:1)*(m.checked?1.4:1);bar.style.width=Math.min(100,mom*5.5)+'%';bar.style.background=mom>9?'var(--bad)':mom>6?'var(--warn)':'var(--good)';var issues=[];
+  if(L>9)issues.push('longer than ~9 mm (anecdotal limit)');if(m.checked&&L>0)issues.push('molars should not be cantilevered');if(n.checked&&L>0)issues.push('use a regular connection under a cantilever');if(pos==='dis'&&L>0)issues.push('distal cantilevers load more (closer to the TMJ) — prefer mesial where possible');
+  if(L===0){o.className='verdict good';o.textContent='No cantilever — axial loading over the implant.';}else if(!issues.length){o.className='verdict good';o.textContent='Within the lecturer\'s rules — keep the pontic smaller than the supporting crown.';}else{o.className='verdict '+(issues.length>1?'bad':'warn');o.textContent='Concerns: '+issues.join('; ')+'.';}}
+  [r,m,n].forEach(function(e){e.addEventListener('input',u);e.addEventListener('change',u);});p.addEventListener('state',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Cantilevers" data-title="Cantilever rules">
+  <h2>Clinical rules for cantilevers</h2>
+  <div class="grid2">
+    <div class="classify">
+      <p class="small">Follow the rules or break them? <span class="score"></span></p>
+      <div class="item" data-a="ok"><span class="txt">Mesial premolar cantilever, pontic slightly narrower than the supporting crown</span><button data-v="ok">Acceptable</button><button data-v="no">Avoid</button><span class="why">Mesial preferred; cantilever unit smaller than the abutment crown.</span></div>
+      <div class="item" data-a="no"><span class="txt">Lower 6 cantilevered off a lower 5 implant</span><button data-v="ok">Acceptable</button><button data-v="no">Avoid</button><span class="why">A molar should not be a cantilever.</span></div>
+      <div class="item" data-a="ok"><span class="txt">Upper lateral cantilevered distally off a central implant</span><button data-v="ok">Acceptable</button><button data-v="no">Avoid</button><span class="why">The exception to "prefer mesial" — laterals are small and lightly loaded.</span></div>
+      <div class="item" data-a="no"><span class="txt">Definitive central pontic cantilevered off the other central implant</span><button data-v="ok">Acceptable</button><button data-v="no">Avoid</button><span class="why">Same-size unit, rotational forces — destructive. Only as a short-term temporary, out of occlusion.</span></div>
+      <div class="item" data-a="no"><span class="txt">3.7 mm narrow-connection implant supporting a premolar cantilever</span><button data-v="ok">Acceptable</button><button data-v="no">Avoid</button><span class="why">Under cantilevers use a regular connection (e.g. 4.1 RC): wider connection, bigger screw.</span></div>
+      <div class="item" data-a="ok"><span class="txt">Wide, shallow cusps on the pontic to reduce lateral interferences</span><button data-v="ok">Acceptable</button><button data-v="no">Avoid</button><span class="why">Minimise lateral forces; reduce the buccolingual width of the pontic.</span></div>
+      <button class="btn reset">Reset</button>
+    </div>
+    <div class="card">
+      <h4>Summary</h4>
+      <ul><li>Avoid if possible; if not, <b>minimise length</b>.</li><li><b>Mesial over distal</b> (lateral off a central excepted).</li><li>~<b>9 mm</b> max (anecdotal) — i.e. never a molar.</li><li>Pontic <b>smaller</b> than the supporting crown mesiodistally and buccolingually.</li><li>Flat, wide, short cusps; occlusion mainly on the implant crown.</li><li><b>Regular connection</b> under cantilevers.</li><li>Optimise load distribution; a short implant under the cantilever if possible.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Cantilevers" data-title="Case: two missing premolars">
+  <h2>Case: 13 mm, two premolars, an inflamed sinus</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li><b>13 mm</b> mesiodistal space: two 3.7 mm implants won't fit properly.</li>
+        <li>Ideal: implant at the <b>5</b> with a mesial cantilever — but limited height and an <b>inflamed, obliterated sinus</b> on CBCT ruled out an internal lift.</li>
+        <li>Decision: implant at the <b>4</b>, accept a <b>distal</b> cantilever. ENT referral offered and declined — documented.</li>
+        <li>Within a month: <b>bridge loose</b>. Findings: high contact at the junction, oversized pontic, a big palatal <b>shelf</b> (another lab built it "for strength") trapping food.</li>
+        <li>Corrections: open buccal and palatal embrasures, reduce pontic dimensions, move occlusion onto the crown.</li>
+        <li>Plan: <b>6-monthly reviews</b>, consented that repeated technical problems or bone loss → remove the cantilever (denture/resin-bonded alternatives).</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 320 220" id="l2pm"><rect width="320" height="220" rx="10" fill="#0c1118"/><rect x="0" y="150" width="320" height="70" fill="#3a3226"/><path d="M0 0 L320 0 L320 70 Q160 110 0 70Z" fill="#1d2633"/><text x="200" y="40" fill="#e36a60" font-size="10">inflamed sinus</text><rect x="20" y="70" width="50" height="80" rx="10" fill="#efe8d8"/><text x="45" y="165" fill="#97a5b8" font-size="10" text-anchor="middle">3</text><rect x="102" y="140" width="36" height="80" rx="5" fill="#8e99a6"/><path id="l2pm-br" d="M80 70 L250 70 L250 132 Q230 140 200 140 L80 140Z" fill="#efe8d8"/><path id="l2pm-shelf" d="M150 140 L250 140 L250 150 L150 150Z" fill="#e36a60"/><circle id="l2pm-hc" cx="160" cy="70" r="8" fill="none" stroke="#e36a60" stroke-width="3"/><rect x="255" y="70" width="55" height="80" rx="10" fill="#efe8d8"/><text x="282" y="165" fill="#97a5b8" font-size="10" text-anchor="middle">6</text><text x="120" y="165" fill="#97a5b8" font-size="10" text-anchor="middle">4 (implant)</text><text x="210" y="165" fill="#97a5b8" font-size="10" text-anchor="middle">5 pontic</text></svg>
+    </div>
+  </div>
+  <script>(function(){var w=document.currentScript.parentElement.querySelector('.steps'),br=document.getElementById('l2pm-br'),sh=document.getElementById('l2pm-shelf'),hc=document.getElementById('l2pm-hc');w.addEventListener('step',function(e){var n=e.detail;sh.style.opacity=(n>=4&&n<5)?1:0;hc.style.opacity=(n>=4&&n<5)?1:0;br.setAttribute('d',n>=5?'M80 70 L235 70 L235 125 Q215 132 190 128 Q165 140 150 140 L80 140Z':'M80 70 L250 70 L250 132 Q230 140 200 140 L80 140Z');});})();</script>
+</section>
+
+<section class="slide" data-chapter="Cantilevers" data-title="Tooth–implant connections">
+  <h2>"Can't we just bridge it to the tooth?"</h2>
+  <div class="grid3">
+    <div class="flip" style="min-height:230px"><div class="in"><div class="fa"><h4>Connect implant to the 6?</h4></div><div class="fb">Not considered good practice. Tooth has a PDL and moves; the implant is rigid. The <b>tooth suffers</b>. Historic workaround: telescopic coping cemented permanently with the bridge on temporary cement — still not recommended.</div></div></div>
+    <div class="flip" style="min-height:230px"><div class="in"><div class="fa"><h4>Extract the heavily filled 6 pre-emptively?</h4></div><div class="fb">Clever idea, but: it's vital and not infected; roots in the sinus → little bone → external sinus graft in an inflamed sinus. <b>Elective extraction puts every consequence on you</b>; if it fails naturally, that's the disease.</div></div></div>
+    <div class="flip" style="min-height:230px"><div class="in"><div class="fa"><h4>Implant at 4 + conventional bridge to 6?</h4></div><div class="fb">Possible. The lecturer finds well-designed implant cantilevers work better than resin-bonded bridges for premolars. Placing the implant away from a doubtful 6 also protects it from neighbouring infection.</div></div></div>
+  </div>
+  <div class="callout" style="margin-top:14px">If the 6 later fails: an implant there and a conversion can be offered — as an option, documented as part of the compromise.</div>
+</section>
+
+<section class="slide" data-chapter="Cantilevers" data-title="Anterior cantilevers">
+  <h2>Anterior cantilevers: the central incisor rule</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Scenario</h4>
+      <p>An existing, healthy central incisor implant. The other central's post crown fails. Tempting: cantilever the new central off the old implant.</p>
+      <div class="callout bad">Same-sized unit → <b>rotational forces</b> on an implant that was doing well. If it fails, who pays to replace it? You intervened.</div>
+      <p><b>Exception:</b> as a <b>temporary</b> (≈3–6 months max), made as a shell <b>out of occlusion</b>, to keep a fixed provisional.</p>
+    </div>
+    <div>
+      <div class="qc" data-answer="2"><div class="q">Which is the better long-term option for the failed second central?</div><div class="opts"><button>Definitive cantilever off the existing implant</button><button>Resin-bonded to the implant crown</button><button>A second implant</button></div><div class="fb">Aesthetically and financially a pontic is attractive, but the forces jeopardise the existing implant.</div></div>
+      <div class="card" style="margin-top:12px"><h4>Two missing lower centrals</h4><p>Sometimes there's no choice but a <b>single midline implant</b>: two implants (or one under a central) would be too close to the neighbouring roots. Trade-offs: no midline papilla (warn about pink porcelain), small bilateral cantilevers — rarely visible in speech or smile.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Planning" data-title="Seven planning factors">
+  <h2>Seven factors — weighted differently for every patient</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Patient</label>
+      <select id="l2pf7"><option value="a">72-year-old mother, medically complex, wants minimal surgery</option><option value="b">39-year-old, high smile line, aesthetics-driven</option><option value="c">Heavy bruxist, premolar gap</option><option value="d">Perio history, limited dexterity</option></select>
+      <div id="l2pf7-bars" style="margin-top:12px"></div>
+      <div class="verdict" id="l2pf7-o"></div>
+    </div>
+    <div class="card">
+      <h4>"There is no right and wrong"</h4>
+      <p>Aesthetics · Hygiene · Mechanics · Anatomy · Biology · Motivation · Finance.</p>
+      <p>No cookbook: understand the reasons behind decisions, then build a plan for <i>that</i> patient. "Treating my mother is going to be different to treating my brother — I care about both."</p>
+      <div class="callout">A bruxist doesn't get a cantilever: "whatever I give is going to fail — so what's the point?"</div>
+    </div>
+  </div>
+  <script>(function(){var F=['Aesthetics','Hygiene','Mechanics','Anatomy','Biology','Motivation','Finance'];var P={a:[[2,3,2,3,5,2,3],'Minimise surgery: consider no graft / long crown or a cuff implant; simple, cleansable design.'],b:[[5,3,3,4,4,4,3],'Aesthetics leads: ideal 3D position, grafting, provisional tissue sculpting, CAD/CAM abutment.'],c:[[2,3,5,3,3,3,3],'Mechanics leads: avoid cantilevers, regular connections, flat cusps, night guard.'],d:[[2,5,3,3,5,3,3],'Hygiene and biology lead: perio stabilised first, open embrasures, consider overdenture designs where cleaning is easier.']};
+  var s=document.getElementById('l2pf7'),b=document.getElementById('l2pf7-bars'),o=document.getElementById('l2pf7-o');function u(){var p=P[s.value];b.innerHTML=F.map(function(f,i){return '<div class="small">'+f+'</div><div class="bar"><i style="width:'+p[0][i]*20+'%;background:'+(p[0][i]>=5?'var(--acc)':'var(--dim)')+'"></i></div>';}).join('');o.className='verdict good';o.textContent=p[1];}s.addEventListener('change',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Planning" data-title="Screws and cement-retained abutment basics">
+  <h2>Screws, and what a good cement-retained abutment looks like</h2>
+  <div class="grid2">
+    <div class="card"><h4>Screws differ between systems</h4><p>Designs and recommended torques vary; the goal of every design is the same — don't loosen, don't break. Always follow the system's recommended torque.</p>
+      <h4>The abutment's job</h4><p>Connect implant to crown, follow the natural tooth's emergence, support the restoration — via cement or screw retention.</p></div>
+    <div class="steps card">
+      <h4>Cement-retained abutment, done properly</h4>
+      <ol>
+        <li>Cement is a <b>space-filler</b>, not glue — there's no true chemical bond to rely on.</li>
+        <li>Retention is <b>mechanical</b>: near-parallel walls. Labs can design ~<b>8° taper</b> digitally — rarely achievable by hand prep.</li>
+        <li>Lab test: crown on abutment on the analogue, <b>held upside down</b>, should stay on <b>3–5 seconds</b> against gravity.</li>
+        <li>Too passive a fit tempts strong cement — instead, the lecturer always uses <b>retrievable</b> (temporary/implant-specific) cement.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Planning" data-title="Positioning check">
+  <h2>Put it together: is this plan sound?</h2>
+  <div class="classify">
+    <p class="small">Judge each plan. <span class="score"></span></p>
+    <div class="item" data-a="no"><span class="txt">Bridge 4–6: NC scan body used on the RC 6 implant "because it fitted"</span><button data-v="ok">Sound</button><button data-v="no">Flawed</button><span class="why">Narrow fits regular — unsupported abutment and recurrent loosening.</span></div>
+    <div class="item" data-a="ok"><span class="txt">Cheaper copy abutments refused; original components specified on the ticket</span><button data-v="ok">Sound</button><button data-v="no">Flawed</button><span class="why">Original connection tolerances preserve the seal.</span></div>
+    <div class="item" data-a="no"><span class="txt">Implant at the 4 for a distal premolar cantilever in a known bruxist</span><button data-v="ok">Sound</button><button data-v="no">Flawed</button><span class="why">Parafunction + cantilever = predictable failure.</span></div>
+    <div class="item" data-a="ok"><span class="txt">Elderly diabetic: no GBR, implant placed for a long crown after informed discussion</span><button data-v="ok">Sound</button><button data-v="no">Flawed</button><span class="why">Patient-centred rule-breaking, consented.</span></div>
+    <div class="item" data-a="no"><span class="txt">Implant connected to a natural molar to "share the load"</span><button data-v="ok">Sound</button><button data-v="no">Flawed</button><span class="why">Mobility mismatch — the tooth suffers.</span></div>
+    <div class="item" data-a="ok"><span class="txt">Single midline implant for two missing lower centrals, pink porcelain warned</span><button data-v="ok">Sound</button><button data-v="no">Flawed</button><span class="why">Accepted compromise where root proximity rules out two implants.</span></div>
+    <button class="btn reset">Reset</button>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Planning" data-title="Lecture 2 summary">
+  <h2>Lecture 2 — take-home messages</h2>
+  <div class="grid2">
+    <ul>
+      <li>Surfaces integrate; <b>connections decide</b> whether bone is maintained and whether parts crack.</li>
+      <li><b>External hex</b>: strong body, but preload stays in the screw and margins leak.</li>
+      <li><b>Conical</b>: load to the walls, passive screw, small microgap.</li>
+      <li><b>Taper</b>: 5° rigid but thin walls; 15° strong walls — add depth.</li>
+      <li><b>Rotational forces</b> (cantilevers, wide crowns) are the most destructive.</li>
+      <li>Use <b>original</b> components; replicas leak.</li>
+      <li>Platform switching helps; <b>rigidity</b> helps more.</li>
+      <li>Passive fit failures → misfit or stress → screw/implant/bone failure.</li>
+      <li>Check <b>NC vs RC</b> colour codes — narrow fits regular.</li>
+      <li>Cantilevers: short, mesial, smaller pontic, RC connection, never a molar, never a definitive central.</li>
+    </ul>
+    <div class="card"><h4>Self-test</h4>
+      <button class="reveal btn">Why might a deep 15° system have no 5 mm implant?</button><div class="reveal-body">The deep connection would leave no room — the implant would be "through and through".</div><br>
+      <button class="reveal btn">Name the micromovement cascade.</button><div class="reveal-body">Microgap → micro-pump → fretting/titanium particles → repeated oxide formation (corrosion) → marginal bone loss.</div><br>
+      <button class="reveal btn">Opposite of passive fit?</button><div class="reveal-body">Misfit, or fit with stress concentration.</div>
+      <div class="callout" style="margin-top:12px">Next: <b>Lecture 3 — Prescribing the Abutment</b>, then Quiz 2.</div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="bottom">
+    <button class="navbtn" id="prev" aria-label="Previous slide">‹ Prev</button>
+    <span class="counter">1 / 1</span>
+    <div class="prog"><i></i></div>
+    <span class="stitle"></span>
+    <span class="kbd">← → · F</span>
+    <button class="navbtn" id="next" aria-label="Next slide">Next ›</button>
+  </footer>
+</div>
+<script>
+/* BAIRD Module 7 — lecture engine (navigation, progress, generic interactives) */
+(function(){
+  var KEY = document.body.getAttribute('data-key') || 'baird-m7';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  store.seen = store.seen || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
+
+  /* chapter strip */
+  var chapWrap = document.querySelector('.chapters');
+  var chapters = [];
+  slides.forEach(function(s, idx){
+    var c = s.getAttribute('data-chapter') || 'Slides';
+    if (!chapters.length || chapters[chapters.length-1].name !== c) chapters.push({name:c, start:idx, end:idx});
+    else chapters[chapters.length-1].end = idx;
+  });
+  chapters.forEach(function(c){
+    var b = document.createElement('button');
+    b.textContent = c.name; b.onclick = function(){ go(c.start); };
+    c.btn = b; chapWrap.appendChild(b);
+  });
+
+  var cur = 0;
+  var counter = document.querySelector('.counter'), bar = document.querySelector('.prog i'),
+      stitle = document.querySelector('.stitle'), prev = document.getElementById('prev'), next = document.getElementById('next');
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length-1, n));
+    slides[cur].classList.remove('active');
+    cur = n;
+    var s = slides[cur];
+    s.classList.add('active'); s.scrollTop = 0;
+    store.seen[cur] = 1; store.last = cur; save();
+    counter.textContent = (cur+1) + ' / ' + slides.length;
+    bar.style.width = ((cur+1)/slides.length*100) + '%';
+    stitle.textContent = s.getAttribute('data-title') || '';
+    prev.disabled = cur === 0; next.disabled = cur === slides.length-1;
+    chapters.forEach(function(c){
+      c.btn.classList.toggle('on', cur >= c.start && cur <= c.end);
+      var all = true; for (var k=c.start;k<=c.end;k++) if(!store.seen[k]) all=false;
+      c.btn.classList.toggle('seen', all);
+    });
+    var on = chapters.filter(function(c){return c.btn.classList.contains('on');})[0];
+    if (on) { var b=on.btn; chapWrap.scrollLeft = b.offsetLeft - chapWrap.offsetLeft - (chapWrap.clientWidth - b.offsetWidth)/2; }
+    if (history.replaceState) history.replaceState(null,'','#'+(cur+1));
+    s.dispatchEvent(new CustomEvent('slideshow'));
+  }
+  prev.onclick = function(){ go(cur-1); };
+  next.onclick = function(){ go(cur+1); };
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(cur+1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(cur-1); e.preventDefault(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length-1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+  });
+  var tx=0, ty=0;
+  document.querySelector('.stage').addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+  document.querySelector('.stage').addEventListener('touchend', function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if (e.target.closest && e.target.closest('input,svg,.nosw')) return;
+    if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(cur + (dx<0?1:-1));
+  }, {passive:true});
+
+  /* ---------- generic interactives ---------- */
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  // flip cards
+  each('.flip', function(f){ f.addEventListener('click', function(){ f.classList.toggle('on'); }); });
+
+  // tabs: [data-tabs] > .tabbar button[data-t] + .tab[data-t]
+  each('[data-tabs]', function(w){
+    var bs = w.querySelectorAll(':scope > .tabbar button'), ps = w.querySelectorAll(':scope > .tab');
+    function show(t){
+      Array.prototype.forEach.call(bs, function(b){ b.classList.toggle('on', b.getAttribute('data-t')===t); });
+      Array.prototype.forEach.call(ps, function(p){ p.classList.toggle('on', p.getAttribute('data-t')===t); });
+    }
+    Array.prototype.forEach.call(bs, function(b){ b.onclick = function(){ show(b.getAttribute('data-t')); }; });
+    if (bs[0]) show(bs[0].getAttribute('data-t'));
+  });
+
+  // reveal: button.reveal -> next .reveal-body sibling (or data-target id)
+  each('button.reveal', function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-target');
+      var body = id ? document.getElementById(id) : b.nextElementSibling;
+      if (body) { body.classList.toggle('show'); b.classList.toggle('on'); }
+    });
+  });
+
+  // quick checks: .qc[data-answer="index"] .opts button ; .fb
+  each('.qc', function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var bs = q.querySelectorAll('.opts button');
+    Array.prototype.forEach.call(bs, function(b, i){
+      b.addEventListener('click', function(){
+        if (q.classList.contains('done')) return;
+        q.classList.add('done');
+        b.classList.add(i===ans ? 'ok' : 'no');
+        bs[ans].classList.add('ok');
+      });
+    });
+  });
+
+  // step-through: .steps with ol>li and .ctrl buttons [data-act=next|reset|all]
+  each('.steps', function(w){
+    var lis = w.querySelectorAll('li'), n = 0;
+    function upd(){ Array.prototype.forEach.call(lis, function(l,i){ l.classList.toggle('show', i<n); }); w.setAttribute('data-n', n); w.dispatchEvent(new CustomEvent('step',{detail:n})); }
+    w.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.getAttribute('data-act');
+        if (a==='next') n = Math.min(lis.length, n+1);
+        else if (a==='reset') n = 0;
+        else if (a==='all') n = lis.length;
+        upd();
+      });
+    });
+    upd();
+  });
+
+  // hotspots: elements with data-tip inside .hot ; tip shown in .tipbox within same .hot
+  each('.hot', function(w){
+    var box = w.querySelector('.tipbox');
+    w.querySelectorAll('[data-tip]').forEach(function(el){
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        w.querySelectorAll('.hot-sel').forEach(function(x){ x.classList.remove('hot-sel'); });
+        el.classList.add('hot-sel');
+        if (box) box.innerHTML = el.getAttribute('data-tip');
+      });
+    });
+  });
+
+  // classify: .classify .item[data-a] button[data-v]; .why ; .score
+  each('.classify', function(w){
+    var items = w.querySelectorAll('.item'), sc = w.querySelector('.score');
+    function score(){
+      var ok = w.querySelectorAll('.item.ok').length, done = w.querySelectorAll('.item.ok,.item.no').length;
+      if (sc) sc.textContent = ok + ' / ' + items.length + ' correct' + (done===items.length ? ' — complete' : '');
+    }
+    items.forEach(function(it){
+      it.querySelectorAll('button[data-v]').forEach(function(b){
+        b.addEventListener('click', function(){
+          if (it.classList.contains('ok') || it.classList.contains('no')) return;
+          var right = b.getAttribute('data-v') === it.getAttribute('data-a');
+          it.classList.add(right ? 'ok' : 'no');
+          b.classList.add('on');
+          score();
+        });
+      });
+    });
+    var r = w.querySelector('.reset');
+    if (r) r.onclick = function(){ items.forEach(function(it){ it.classList.remove('ok','no'); it.querySelectorAll('.on').forEach(function(x){x.classList.remove('on');}); }); score(); };
+    score();
+  });
+
+  // toggle groups: [data-toggle] buttons set data-state on a target, CSS/JS reacts
+  each('[data-toggle-group]', function(g){
+    var target = document.getElementById(g.getAttribute('data-toggle-group'));
+    var bs = g.querySelectorAll('button[data-state]');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      bs.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+      if (target) { target.setAttribute('data-state', b.getAttribute('data-state')); target.dispatchEvent(new CustomEvent('state',{detail:b.getAttribute('data-state')})); }
+    }); });
+    if (bs[0]) bs[0].click();
+  });
+
+  /* start */
+  var h = parseInt((location.hash||'').slice(1),10);
+  var start = (!isNaN(h) && h>=1 && h<=slides.length) ? h-1 : (store.last || 0);
+  slides[0].classList.add('active');
+  go(start);
+})();
+
+</script>
+</body>
+</html>

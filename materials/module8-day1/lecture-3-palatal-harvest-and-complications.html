@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft Tissue L3 - Harvest Build Close - Palatal Grafts Workshop and Complications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090d12;--bg2:#0f151d;--panel:#131b25;--panel2:#18222e;--line:#263241;--line2:#33435a;
+  --tx:#e8ebf0;--mu:#93a0b0;--dim:#5d6a7a;
+  --acc:#e3b35c;--acc2:#e8897d;
+  --ok:#5fd39a;--no:#ef6f6f;--warn:#f0c062;
+  --ging:#e9a0a0;--muc:#b84a5e;--bone:#d8c79f;--bone2:#b9a679;--tooth:#f2eee4;--imp:#9fb0c2;--imp2:#6f8193;--blood:#c0392b;--fat:#e8cf6a;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani',system-ui,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:19px;line-height:1.42;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(1200px 600px at 85% -10%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent 60%);pointer-events:none}
+button{font-family:var(--sans);font-size:16px;cursor:pointer}
+/* top strip */
+#top{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(9,13,18,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+#brand{font-family:var(--serif);font-size:20px;font-weight:600;white-space:nowrap;color:var(--tx)}
+#brand b{color:var(--acc);font-weight:700}
+#chs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+#chs::-webkit-scrollbar{display:none}
+#chs button{background:none;border:1px solid transparent;color:var(--mu);padding:5px 12px;border-radius:20px;white-space:nowrap;font-weight:600;font-size:15px}
+#chs button:hover{color:var(--tx);border-color:var(--line2)}
+#chs button.on{color:var(--bg);background:var(--acc);border-color:var(--acc)}
+#chs button.done:not(.on){color:var(--tx)}
+#chs button.done:not(.on):after{content:" ✓";color:var(--acc)}
+.tbtn{background:var(--panel);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:5px 10px}
+.tbtn:hover{border-color:var(--acc)}
+/* slides */
+#deck{position:fixed;top:52px;bottom:58px;left:0;right:0}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:30px 5vw 40px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility .35s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide>.in{max-width:1220px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0 0 .35em;line-height:1.1}
+h1{font-size:clamp(44px,6vw,78px)}
+h2{font-size:clamp(32px,3.6vw,48px)}
+h2 em,h1 em{color:var(--acc);font-style:italic}
+h3{font-size:26px;color:var(--acc)}
+p{margin:.35em 0 .7em}
+.lead{font-size:22px;color:var(--mu);max-width:900px}
+.mu{color:var(--mu)}.acc{color:var(--acc)}.ok{color:var(--ok)}.no{color:var(--no)}.wn{color:var(--warn)}
+.mono{font-family:var(--mono)}
+ul.clean{list-style:none;padding:0;margin:.4em 0}
+ul.clean li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
+ul.clean li:before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g23{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.g32{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
+@media(max-width:900px){.g2,.g3,.g4,.g23,.g32{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:20px;font-weight:700;color:var(--tx)}
+.pearl{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.pearl b{color:var(--acc)}
+.warnbox{border-left:3px solid var(--warn);background:rgba(240,192,98,.08);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.src{font-size:14px;color:var(--dim);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;border:1px solid var(--line2);font-size:15px;color:var(--mu);margin:2px 4px 2px 0}
+.big{font-family:var(--mono);font-size:44px;color:var(--acc);font-weight:600;line-height:1}
+.btn{background:var(--acc);color:#0b0f14;border:0;border-radius:9px;padding:8px 16px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.btn:hover{filter:brightness(1.1)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table.tb{width:100%;border-collapse:collapse;font-size:17px}
+table.tb th,table.tb td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tb th{color:var(--acc);font-weight:700;font-size:16px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--sans);fill:var(--tx)}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px}
+/* svg palette classes */
+.g-ging{fill:var(--ging)}.g-muc{fill:var(--muc)}.g-bone{fill:var(--bone)}.g-bone2{fill:var(--bone2)}.g-tooth{fill:var(--tooth)}.g-imp{fill:var(--imp)}.g-imp2{fill:var(--imp2)}.g-acc{fill:var(--acc)}.g-acc2{fill:var(--acc2)}.g-fat{fill:var(--fat)}
+.g-bg{fill:var(--bg2)}.g-pan{fill:var(--panel2)}.g-blood{fill:var(--blood)}
+.s-acc{stroke:var(--acc);fill:none}.s-acc2{stroke:var(--acc2);fill:none}.s-line{stroke:var(--line2);fill:none}.s-tx{stroke:var(--tx);fill:none}.s-mu{stroke:var(--mu);fill:none}.s-ok{stroke:var(--ok);fill:none}.s-no{stroke:var(--no);fill:none}.s-warn{stroke:var(--warn);fill:none}
+.t-mu{fill:var(--mu)!important}.t-acc{fill:var(--acc)!important}.t-ok{fill:var(--ok)!important}.t-no{fill:var(--no)!important}.t-dk{fill:#0b0f14!important}.t-wn{fill:var(--warn)!important}
+.dash{stroke-dasharray:6 5}
+/* interactive: flip */
+.flip{cursor:pointer;position:relative;min-height:120px;perspective:900px}
+.flip .fi{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .ff,.flip .fb2{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:14px 16px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.flip .ff{background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.flip .ff:after{content:"tap to reveal";position:absolute;right:12px;bottom:8px;font-size:13px;color:var(--dim)}
+.flip .fb2{background:color-mix(in srgb,var(--acc) 14%,var(--panel));border-color:var(--acc);transform:rotateY(180deg);font-size:17px}
+.flip .ff h4{font-size:22px;margin:0;font-family:var(--serif);font-weight:600}
+/* tabs */
+.tabs .tb-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs .tb-btns button{background:var(--panel);border:1px solid var(--line);color:var(--mu);border-radius:9px;padding:7px 14px;font-weight:600}
+.tabs .tb-btns button.on{background:var(--acc);color:#0b0f14;border-color:var(--acc)}
+.tabs .pane{display:none;animation:fade .3s}.tabs .pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+/* mcq */
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.mcq .qq{font-weight:700;margin-bottom:8px;font-size:19px}
+.mcq button.op{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:8px 12px;margin:5px 0;font-size:17px}
+.mcq button.op:hover{border-color:var(--acc)}
+.mcq button.op.r{border-color:var(--ok);background:rgba(95,211,154,.12)}
+.mcq button.op.w{border-color:var(--no);background:rgba(239,111,111,.12)}
+.mcq .fbk{margin-top:8px;font-size:17px;min-height:1px}
+/* reveal */
+.hid{display:none}.hid.show{display:block;animation:fade .3s}
+/* checklist */
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel);cursor:pointer}
+.checklist input{accent-color:var(--acc);width:18px;height:18px;margin-top:3px}
+.checklist label.ck{border-color:var(--acc)}
+.cl-bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 6px}.cl-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+/* sequence */
+.seq .pool,.seq .outl{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border:1px dashed var(--line2);border-radius:12px;margin:8px 0}
+.seq .it{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:7px 11px;color:var(--tx);font-size:16px}
+.seq .outl .it{border-color:var(--acc)}
+.seq .outl .it:before{content:attr(data-n)". ";color:var(--acc);font-family:var(--mono)}
+.seq .it.r{border-color:var(--ok)!important;background:rgba(95,211,154,.12)}.seq .it.w{border-color:var(--no)!important;background:rgba(239,111,111,.12)}
+/* sorter */
+.sorter .bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sorter .bin{border:1px dashed var(--line2);border-radius:12px;padding:10px;min-height:110px}
+.sorter .bin h5{margin:0 0 8px;font-size:16px;color:var(--acc)}
+.sorter .it{display:inline-block;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:6px 10px;margin:4px;font-size:16px;color:var(--tx)}
+.sorter .it.r{border-color:var(--ok);background:rgba(95,211,154,.12)}.sorter .it.w{border-color:var(--no);background:rgba(239,111,111,.12)}
+/* hotspots */
+[data-hot]{cursor:pointer;transition:opacity .2s,filter .2s}
+[data-hot]:hover{filter:drop-shadow(0 0 6px var(--acc))}
+[data-hot].sel{filter:drop-shadow(0 0 8px var(--acc))}
+.hot-info{min-height:90px}
+/* stage engine */
+.stg [data-on]{transition:opacity .4s}
+.stg [data-on].off{opacity:0;pointer-events:none}
+.stg-ctl{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.stg-ctl .dots{display:flex;gap:6px}
+.stg-ctl .dots i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.stg-ctl .dots i.on{background:var(--acc)}
+.stg-cap{min-height:60px}
+input[type=range]{accent-color:var(--acc);width:100%}
+.meter{height:12px;border-radius:8px;background:linear-gradient(90deg,var(--ok),var(--warn),var(--no));position:relative;margin:10px 0}
+.meter i{position:absolute;top:-5px;width:4px;height:22px;background:#fff;border-radius:2px;transition:left .3s}
+.verdict{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;margin-top:8px}
+.verdict.good{border-color:var(--ok);color:var(--ok)}.verdict.bad{border-color:var(--no);color:var(--no)}.verdict.mid{border-color:var(--warn);color:var(--warn)}
+/* cover */
+.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:calc(100vh - 190px)}
+@media(max-width:900px){.cover{grid-template-columns:1fr}}
+.cover .meta{color:var(--mu);font-size:18px;margin-top:14px}
+.cover .num{font-family:var(--mono);color:var(--acc);font-size:15px;letter-spacing:.04em}
+.prog-mini{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+/* bottom bar */
+#bot{position:fixed;bottom:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(9,13,18,.9);border-top:1px solid var(--line);z-index:20}
+#bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s}
+#ctr{font-family:var(--mono);color:var(--mu);font-size:14px;min-width:70px;text-align:center}
+#stitle{color:var(--mu);font-size:15px;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{background:var(--panel);border:1px solid var(--line);color:var(--tx);width:42px;height:38px;border-radius:9px;font-size:20px}
+.nav:hover{border-color:var(--acc);color:var(--acc)}
+/* overview */
+#ov{position:fixed;inset:52px 0 58px;background:rgba(9,13,18,.97);z-index:30;overflow:auto;padding:24px 5vw;display:none}
+#ov.show{display:block}
+#ov .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-width:1220px;margin:0 auto}
+#ov button{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px}
+#ov button small{display:block;color:var(--dim);font-family:var(--mono);font-size:12px}
+#ov button.cur{border-color:var(--acc)}#ov button.seen small:after{content:"  ✓ seen";color:var(--acc)}
+#help{color:var(--dim);font-size:13px}
+@media(max-width:700px){#brand{display:none}#stitle{display:none}html,body{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="top"><div id="brand">Soft Tissue · <b>L3</b> Harvest, Build, Close</div><div id="chs"></div><button class="tbtn" id="ovb" title="All slides (O)">☰ Slides</button></div>
+<main id="deck">
+<!-- L3 slides 1-10 -->
+<section class="slide" data-ch="Overview" data-t="Harvest, Build, Close"><div class="in">
+<div class="cover">
+ <div>
+  <div class="num">SOFT TISSUE MANAGEMENT AROUND IMPLANTS · LECTURE 3 OF 3</div>
+  <h1>Harvest, Build, <em>Close</em></h1>
+  <p class="lead">Palatal anatomy and harvesting, donor-site care, the immediate-implant workshop on pig jaws, and the lessons hidden in complications.</p>
+  <div class="meta">Dr Domniki, Professor of Periodontics · Leeds · 4 December<br><span style="color:var(--dim)">Built from recordings 35, 31 and 34. Anatomical percentages and distances are as presented on the day — verify against primary sources before teaching from them.</span></div>
+  <div class="row" style="margin-top:20px"><button class="btn" onclick="goSlide(1)">Begin lecture ›</button><span class="mu" style="font-size:15px">Tap a stage on the diagram.</span></div>
+ </div>
+ <div class="svgbox hotwrap">
+  <svg viewBox="0 0 400 380">
+   <path d="M60 360 Q30 170 120 80 Q200 30 280 80 Q370 170 340 360" class="s-line" stroke-width="2"/>
+   <path class="g-ging" d="M75 360 Q55 185 130 100 Q200 60 270 100 Q345 185 325 360 L290 360 Q305 200 255 130 Q200 100 145 130 Q95 200 110 360Z" opacity=".5"/>
+   <g data-hot="<h3>Harvest</h3>A 2–3 mm graft, no wider than 5 mm, 1–2 mm from the palatal margin of the premolars and molars."><rect x="262" y="185" width="20" height="100" rx="5" class="g-acc"/><circle cx="300" cy="170" r="14" class="g-acc"/><text x="300" y="175" text-anchor="middle" font-size="13" class="t-dk">1</text></g>
+   <g data-hot="<h3>Build</h3>Extraction, immediate implant, bone augmentation and a connective tissue graft fixed at the mucogingival junction."><rect x="170" y="290" width="60" height="50" rx="8" class="g-imp"/><circle cx="200" cy="270" r="14" class="g-acc"/><text x="200" y="275" text-anchor="middle" font-size="13" class="t-dk">2</text></g>
+   <g data-hot="<h3>Close</h3>Double interrupted sutures for primary closure, simple sutures over a haemostatic dressing on the palate."><path d="M140 140 l25 18 M165 140 l-25 18" stroke="#fff" stroke-width="3"/><circle cx="125" cy="128" r="14" class="g-acc"/><text x="125" y="133" text-anchor="middle" font-size="13" class="t-dk">3</text></g>
+   <circle cx="235" cy="330" r="6" fill="#ef6f6f"/><path d="M235 330 Q250 270 262 210" stroke="#ef6f6f" stroke-width="2.5" fill="none" class="dash"/>
+  </svg>
+  <div class="hot-info mu" style="min-height:60px;padding:6px 4px">Three stages, one afternoon.</div>
+ </div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Overview" data-t="Fear is an anatomy problem"><div class="in">
+<h2>Your fear of surgery is an <em>anatomy</em> problem</h2>
+<p class="lead">"What is your fear about doing surgery?" Pick one — then see the lecturer's answer.</p>
+<div class="tabs">
+ <div class="tb-btns"><button>Hitting a blood vessel</button><button>Making it worse</button><button>Damaging a nerve</button><button>"I'm not a surgeon"</button></div>
+ <div class="pane"><div class="card">Know where the greater palatine artery runs and how its position varies with palatal depth. The next three slides are exactly that — and Lecture 3 ends with what to do if it bleeds anyway.</div></div>
+ <div class="pane"><div class="card">Making it worse comes from not knowing what you will find when you raise a flap. Weak anatomical knowledge "holds you back a lot" and stops surgical development.</div></div>
+ <div class="pane"><div class="card">Keep the graft width ≤ 5 mm and close to the gingival margin; the statistics on the nerve's position give you a safety zone.</div></div>
+ <div class="pane"><div class="card">Even a periodontist with 30 years' experience hesitated about procedures beyond the pocket. The fix wasn't more courage — it was anatomy. The retromolar connective tissue harvest "everyone can do".</div></div>
+</div>
+<div class="g3" style="margin-top:16px">
+ <div class="card"><h4>1 · Anatomy</h4><span class="mu">What can I cut, and what must I avoid?</span></div>
+ <div class="card"><h4>2 · Patient experience</h4><span class="mu">Bleeding, infection, paraesthesia — what will it mean for them?</span></div>
+ <div class="card"><h4>3 · Quality</h4><span class="mu">Will this graft be enough to get the outcome I want?</span></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Measure the palatal thickness"><div class="in">
+<h2>Measure the palate <em>before</em> you cut it</h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 300">
+   <rect x="20" y="40" width="380" height="10" fill="#fbe9e6"/><rect x="20" y="50" width="380" height="90" class="g-ging"/>
+   <rect x="20" y="140" width="380" height="60" class="g-fat" opacity=".85"/><rect x="20" y="200" width="380" height="6" class="g-acc2"/><rect x="20" y="206" width="380" height="94" class="g-bone"/>
+   <g id="pp"><rect x="200" y="-160" width="8" height="200" class="g-imp"/><rect x="194" y="20" width="20" height="6" rx="2" fill="#ff8a65"/></g>
+   <text x="390" y="100" text-anchor="end" font-size="14" class="t-dk">connective tissue</text><text x="390" y="176" text-anchor="end" font-size="14" class="t-dk">fat / glands</text><text x="390" y="260" text-anchor="end" font-size="14" class="t-dk">bone</text>
+  </svg>
+  <label class="mu" style="font-size:15px">Advance the probe (with rubber stop)</label><input type="range" id="pp-r" min="0" max="100" value="0">
+ </div>
+ <div>
+  <ul class="clean"><li>You can't judge palatal thickness by looking.</li><li>Anaesthetise, then push a probe or endodontic file with a stop through to bone at the planned site.</li><li>The graft you want is the dense <b>connective tissue</b>; deeper you meet fatty, yellowish tissue.</li></ul>
+  <div class="card"><span class="mu">Reading</span> <span class="big" id="pp-v">0.0</span> <span class="mu">mm</span><div class="mu" id="pp-l" style="margin-top:6px"></div></div>
+ </div>
+</div>
+<script>(function(){const r=document.getElementById('pp-r');const up=()=>{const v=+r.value,y=Math.min(v*1.66,166);document.getElementById('pp').setAttribute('transform','translate(0,'+y+')');
+const tip=40+y,mm=Math.max(0,(tip-40)/40);document.getElementById('pp-v').textContent=mm.toFixed(1);
+document.getElementById('pp-l').textContent=tip<50?'epithelium (~0.3 mm)':tip<140?'in connective tissue — the graft layer':tip<200?'fat and glands — deeper than a graft should go':'periosteum / bone: total thickness measured';};r.oninput=up;up();})();</script>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Where the greater palatine foramen sits"><div class="in">
+<h2>Where does the <em>greater palatine</em> bundle emerge?</h2>
+<div class="g23 hotwrap">
+ <div class="svgbox"><svg viewBox="0 0 460 260">
+  <line x1="40" y1="220" x2="440" y2="220" class="s-line" stroke-width="2"/>
+  <g data-hot="<h3>Apical to the third molar — 57%</h3>The most common position. 'More or less, where the big branch comes out is around the third molar area.'"><rect x="70" y="220" width="80" height="0" class="g-acc" id="gb1"/><text x="110" y="245" text-anchor="middle" font-size="14">apical to 8</text></g>
+  <g data-hot="<h3>Between second and third molars — 21.3%</h3>A fifth of patients: the foramen lies further forward than you'd assume."><rect x="190" y="220" width="80" height="0" class="g-acc" id="gb2"/><text x="230" y="245" text-anchor="middle" font-size="14">between 7 and 8</text></g>
+  <g data-hot="<h3>Distal to the third molar — 13.5%</h3>Further back still."><rect x="310" y="220" width="80" height="0" class="g-acc" id="gb3"/><text x="350" y="245" text-anchor="middle" font-size="14">distal to 8</text></g>
+  <text x="110" y="70" text-anchor="middle" font-size="20" class="mono t-acc" id="gt1"></text><text x="230" y="70" text-anchor="middle" font-size="20" class="mono t-acc" id="gt2"></text><text x="350" y="70" text-anchor="middle" font-size="20" class="mono t-acc" id="gt3"></text>
+ </svg><div class="row"><button class="btn" id="gb-go">Show the statistics</button></div></div>
+ <div class="card hot-info"><h3>"This is gambling…"</h3>…but statistics give you a reasonable expectation. Then you still need a <b>safety zone</b> — next slide. Click a bar for detail.</div>
+</div>
+<p class="src">Percentages as presented in the lecture (the remainder not specified).</p>
+<script>(function(){const d=[57,21.3,13.5];document.getElementById('gb-go').onclick=()=>{d.forEach((v,i)=>{const b=document.getElementById('gb'+(i+1));b.style.transition='all .8s';b.setAttribute('y',220-v*2.6);b.setAttribute('height',v*2.6);
+document.getElementById('gt'+(i+1)).setAttribute('y',212-v*2.6);document.getElementById('gt'+(i+1)).textContent=v+'%';});};})();</script>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Palatal vault and the safety margin"><div class="in">
+<h2>Palatal depth sets your <em>safety margin</em></h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 300">
+   <path id="pv-bn" d="" style="fill:none;stroke:var(--bone);stroke-width:14"/><path id="pv-pal" d=""/><text x="210" y="262" text-anchor="middle" font-size="14" class="t-mu">cross-section: palatal mucosa (pink) over bone</text>
+   <rect x="30" y="0" width="34" height="62" rx="6" class="g-tooth"/><rect x="356" y="0" width="34" height="62" rx="6" class="g-tooth"/>
+   <circle id="pv-n" cx="100" cy="180" r="8" fill="#ef6f6f"/>
+   <path id="pv-g" d="" class="g-acc" opacity=".75"/>
+   <text id="pv-t" x="210" y="290" text-anchor="middle" font-size="15" class="t-mu"></text>
+  </svg>
+  <div class="row" style="justify-content:center"><button class="btn ghost" data-pv="17">High</button><button class="btn" data-pv="12">Average</button><button class="btn ghost" data-pv="7">Shallow</button></div>
+  <label class="mu" style="font-size:15px">Graft width: <b id="pv-wv" class="mono acc">5 mm</b> · gap from margin <b class="mono acc">1.5 mm</b></label><input type="range" id="pv-w" min="3" max="9" value="5">
+ </div>
+ <div>
+  <p>Distance from the premolar CEJ to the neurovascular bundle, as presented:</p>
+  <table class="tb"><tr><th>Palate</th><th>Distance</th></tr><tr><td>High</td><td class="mono">17 mm</td></tr><tr><td>Average</td><td class="mono">12 mm</td></tr><tr><td>Shallow</td><td class="mono">7 mm</td></tr></table>
+  <p>Keep 1–2 mm from the margin and a width of 4–5 mm, and even a shallow palate is survivable.</p>
+  <div class="verdict" id="pv-v"></div>
+ </div>
+</div>
+<p class="src">Site-by-site "safety zone" distances were also shown (roughly 7–11 mm across premolar and molar sites) with wide variation between individuals — the recording does not allow the exact tooth-by-tooth values to be attributed with confidence.</p>
+<script>(function(){let D=12;const w=document.getElementById('pv-w');const up=()=>{const W=+w.value,gap=1.5,px=11,depth=D*px;
+document.getElementById('pv-wv').textContent=W+' mm';
+const vy=60+Math.min(200,D*12);const pp=document.getElementById('pv-pal');pp.setAttribute('d','M64 60 Q210 '+(60+D*22)+' 356 60');pp.setAttribute('class','');pp.setAttribute('style','fill:none;stroke:var(--ging);stroke-width:30');
+document.getElementById('pv-bn').setAttribute('d','M50 52 Q210 '+(76+D*22)+' 370 52');
+const cy=60+D*22,pts=[[64,60]];let L=[0];for(let i=1;i<=200;i++){const t=i/200,x=(1-t)*(1-t)*64+2*t*(1-t)*210+t*t*356,y=(1-t)*(1-t)*60+2*t*(1-t)*cy+t*t*60;const p0=pts[pts.length-1];L.push(L[L.length-1]+Math.hypot(x-p0[0],y-p0[1]));pts.push([x,y]);}
+const P=s=>{s*=px;let i=L.findIndex(v=>v>=s);if(i<1)i=1;const a=pts[i-1],b=pts[i];const nx=-(b[1]-a[1]),ny=(b[0]-a[0]),nl=Math.hypot(nx,ny)||1;return [b[0],b[1],nx/nl,ny/nl];};
+const n=P(D);document.getElementById('pv-n').setAttribute('cx',n[0]+n[2]*9);document.getElementById('pv-n').setAttribute('cy',n[1]+n[3]*9);
+let d='';for(let s2=gap;s2<=gap+W+0.01;s2+=0.25){const q=P(s2);d+=(d?' L':'M')+(q[0]-q[2]*6)+' '+(q[1]-q[3]*6);}const g=document.getElementById('pv-g');g.setAttribute('d',d);g.setAttribute('class','s-acc');g.setAttribute('stroke-width','10');g.setAttribute('fill','none');
+const m=D-gap-W;document.getElementById('pv-t').textContent='margin left to the bundle: '+m.toFixed(1)+' mm';
+const o=document.getElementById('pv-v');if(m>=3){o.className='verdict good';o.textContent='Comfortable safety margin.';}else if(m>0){o.className='verdict mid';o.textContent='Tight but workable — exactly why the width must not exceed 5 mm.';}else{o.className='verdict bad';o.textContent='Graft reaches the bundle zone — reduce the width.';}
+document.querySelectorAll('[data-pv]').forEach(x=>x.className=+x.dataset.pv===D?'btn':'btn ghost');};
+document.querySelectorAll('[data-pv]').forEach(x=>x.onclick=()=>{D=+x.dataset.pv;up();});w.oninput=up;up();})();</script>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Where on the palate?"><div class="in">
+<h2>Where on the palate? <em>A compromise</em></h2>
+<div class="g23 hotwrap">
+ <div class="svgbox"><svg viewBox="0 0 400 360">
+  <path class="g-ging" d="M70 350 Q50 180 125 95 Q200 55 275 95 Q350 180 330 350 L290 350 Q305 195 255 125 Q200 95 145 125 Q95 195 110 350Z" opacity=".35"/>
+  <g data-hot="<h3 class=wn>Anterior: canine / first premolar</h3>Early in her career she sent students here to stay away from the nerve — but the graft quality is poor: more fat, and the rugae make it complicated."><path d="M262 120 Q290 150 300 190 L270 196 Q262 160 240 135Z" class="g-acc2" opacity=".8"/></g>
+  <g data-hot="<h3 class=ok>Premolar to first molar — the compromise</h3>Good collagen, a safe distance from the main branch. Typically from the 4 to the distal of the 6."><path d="M302 198 Q312 245 312 285 L282 285 Q282 245 272 204Z" class="g-acc" opacity=".9"/></g>
+  <g data-hot="<h3 class=no>Distal molars</h3>Better-quality graft than anteriorly — but close to the main branch of the bundle. If you damage it, the branch is bigger and the complications bigger. Only with experience."><path d="M314 292 Q316 320 316 345 L286 345 Q286 320 284 292Z" fill="#ef6f6f" opacity=".75"/></g>
+  <g data-hot="<h3>Retromolar / tuberosity</h3>An alternative for connective tissue: a wedge between two parallel incisions closes by primary intention."><circle cx="300" cy="352" r="0"/><rect x="180" y="325" width="40" height="25" rx="8" class="g-imp" opacity=".8"/><text x="200" y="320" text-anchor="middle" font-size="12" class="t-mu">retromolar (lower)</text></g>
+ </svg></div>
+ <div class="card hot-info"><h3>Click a zone</h3>Graft quality improves as you move distally; so does the risk. The answer is in the middle.</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Harvest" data-t="Graft dimension builder"><div class="in">
+<h2>Build a <em>safe, sufficient</em> graft</h2>
+<div class="g2">
+ <div class="card">
+  <label>Gap from palatal gingival margin: <b id="gd-a" class="mono acc"></b></label><input type="range" id="gd-ar" min="0" max="8" value="3">
+  <label>Width (short side): <b id="gd-b" class="mono acc"></b></label><input type="range" id="gd-br" min="2" max="10" value="5">
+  <label>Thickness: <b id="gd-c" class="mono acc"></b></label><input type="range" id="gd-cr" min="2" max="10" value="5">
+  <div id="gd-list" style="margin-top:10px"></div>
+ </div>
+ <div class="svgbox">
+  <svg viewBox="0 0 400 260">
+   <rect x="20" y="60" width="360" height="180" class="g-ging" opacity=".5"/>
+   <rect x="20" y="40" width="360" height="20" class="g-tooth"/>
+   <rect id="gd-g" x="60" y="80" width="280" height="40" class="g-acc"/>
+   <rect id="gd-th" x="60" y="200" width="280" height="10" class="g-acc2"/>
+   <text x="200" y="190" text-anchor="middle" font-size="14" class="t-mu">thickness (side view)</text>
+   <text x="200" y="30" text-anchor="middle" font-size="14" class="t-mu">palatal gingival margin of 4–6</text>
+  </svg>
+  <div class="verdict" id="gd-v"></div>
+ </div>
+</div>
+<script>(function(){const A=document.getElementById('gd-ar'),B=document.getElementById('gd-br'),C=document.getElementById('gd-cr');const up=()=>{const a=A.value/2,b=+B.value,c=C.value/2;
+document.getElementById('gd-a').textContent=a.toFixed(1)+' mm';document.getElementById('gd-b').textContent=b+' mm';document.getElementById('gd-c').textContent=c.toFixed(1)+' mm';
+const g=document.getElementById('gd-g');g.setAttribute('y',60+a*10);g.setAttribute('height',b*10);const t=document.getElementById('gd-th');t.setAttribute('height',c*8);t.setAttribute('y',214-c*8+8);
+const r=[[a>=1&&a<=2,'Gap 1–2 mm from the margin'],[b<=5&&b>=4,'Width 4–5 mm (≤ 5)'],[c>=2&&c<=3,'Thickness 2–3 mm (≈ one third of the blade)']];
+document.getElementById('gd-list').innerHTML=r.map(([ok,t])=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+t+'</div>').join('');
+const o=document.getElementById('gd-v');const n=r.filter(x=>x[0]).length;
+if(n===3){o.className='verdict good';o.textContent='Safe and sufficient. After de-epithelialising, trim to 1–2 mm for a connective tissue graft.';}
+else if(c>3){o.className='verdict bad';o.textContent='Too thick: more palatal trauma and harder to stabilise — the complication nobody talks about.';}
+else if(c<2){o.className='verdict bad';o.textContent='Too thin: the real disaster — a graft you cannot place.';}
+else{o.className='verdict mid';o.textContent='Adjust the red items.';}};A.oninput=B.oninput=C.oninput=up;up();})();</script>
+</div></section>
+
+<section class="slide" data-ch="Harvest" data-t="The incision sequence"><div class="in">
+<h2>The harvest in <em>seconds</em> — the sequence</h2>
+<div class="seq" data-order="a,b,c,d,e,f,g" data-e="One incision, a parallel incision, verticals through the corners, lift the corner, undermine with angulation, dissect free — then the graft goes into saline gauze and your attention returns to the palate.">
+ <div class="pool">
+  <span class="it" data-k="a">Horizontal incision 1–2 mm from the margins of the 4–7, ~2–3 mm deep, the length of the graft</span>
+  <span class="it" data-k="b">Parallel incision 5 mm palatally — the width</span>
+  <span class="it" data-k="c">Vertical incisions joining them, overrunning the corners</span>
+  <span class="it" data-k="d">Lift one corner with tweezers</span>
+  <span class="it" data-k="e">Back to the first incision: angle the blade (~45°) to undermine at 2–3 mm</span>
+  <span class="it" data-k="f">Dissect the graft free</span>
+  <span class="it" data-k="g">Graft into saline-soaked gauze; pressure on the palate</span>
+ </div><div class="outl"></div>
+ <div class="row"><button class="btn chk">Check order</button><button class="btn ghost rst">Reset</button></div><div class="fbk" style="margin-top:8px"></div>
+</div>
+<div class="pearl"><b>Straight incisions:</b> lay a long periodontal probe along the line and follow it with the blade — less than one third of the blade tip into the tissue.</div>
+</div></section>
+
+<section class="slide" data-ch="Harvest" data-t="The corner is the key"><div class="in">
+<h2>The <em>corner</em> is the key</h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 260">
+   <rect x="0" y="0" width="420" height="260" class="g-ging" opacity=".55"/>
+   <rect x="80" y="70" width="260" height="110" class="g-ging"/>
+   <g id="ck-cuts" stroke="#ff5a5a" stroke-width="3"><line id="ck-h1" x1="70" y1="70" x2="350" y2="70"/><line id="ck-h2" x1="70" y1="180" x2="350" y2="180"/><line id="ck-v1" x1="80" y1="60" x2="80" y2="190"/><line id="ck-v2" x1="340" y1="60" x2="340" y2="190"/></g>
+   <path id="ck-flap" d="M80 70 L130 70 L80 120Z" class="g-muc" style="transition:all .6s"/>
+   <circle id="ck-br" cx="80" cy="70" r="10" fill="none" stroke="#f0c062" stroke-width="3" opacity="0"/>
+   <text id="ck-t" x="210" y="230" text-anchor="middle" font-size="15" class="t-dk"></text>
+  </svg>
+  <div class="row" style="justify-content:center"><button class="btn" id="ck-ov">Overrun the corners</button><button class="btn ghost" id="ck-st">Stop short</button><button class="btn ghost" id="ck-lift">Lift the corner</button></div>
+ </div>
+ <div>
+  <ul class="clean"><li>The front or back corner of the graft is where the harvest succeeds or fails.</li><li>Make the vertical incisions <b>cross</b> the horizontal ones so the corner is completely free.</li><li>Test it with the tip of the blade; then lift it with tweezers and the rest follows.</li><li>"If you don't raise that corner, it's very difficult to take the graft."</li></ul>
+  <div class="verdict" id="ck-v"></div>
+ </div>
+</div>
+<script>(function(){let over=true;const set=()=>{const e=over?10:-6;['h1','h2'].forEach(k=>{const l=document.getElementById('ck-'+k);l.setAttribute('x1',80-e);l.setAttribute('x2',340+e);});
+['v1','v2'].forEach(k=>{const l=document.getElementById('ck-'+k);l.setAttribute('y1',70-e);l.setAttribute('y2',180+e);});
+document.getElementById('ck-br').setAttribute('opacity',over?0:1);document.getElementById('ck-flap').style.transform='';
+document.getElementById('ck-ov').className=over?'btn':'btn ghost';document.getElementById('ck-st').className=over?'btn ghost':'btn';
+document.getElementById('ck-v').className='verdict mid';document.getElementById('ck-v').textContent='Now try lifting the corner.';document.getElementById('ck-t').textContent='';};
+document.getElementById('ck-ov').onclick=()=>{over=true;set()};document.getElementById('ck-st').onclick=()=>{over=false;set()};
+document.getElementById('ck-lift').onclick=()=>{const v=document.getElementById('ck-v');if(over){document.getElementById('ck-flap').style.transform='translate(-18px,-22px) rotate(-12deg)';v.className='verdict good';v.textContent='Corner lifts cleanly — undermine and the graft comes away.';document.getElementById('ck-t').textContent='corner free';}
+else{v.className='verdict bad';v.textContent='A tissue bridge holds the corner (yellow). You tug, tear and lose your plane.';document.getElementById('ck-t').textContent='tissue bridge at the corner';}};set();})();</script>
+</div></section>
+
+<section class="slide" data-ch="Harvest" data-t="Blade angle controls thickness"><div class="in">
+<h2>Blade angle controls <em>graft thickness</em></h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 260">
+   <rect x="0" y="60" width="420" height="200" class="g-ging"/><rect x="0" y="200" width="420" height="60" class="g-fat" opacity=".8"/>
+   <path id="ba-gr" d="" class="g-acc" opacity=".55"/>
+   <g id="ba-bl"><path d="M0 -3 L300 -3 L325 0 L300 3 L0 3Z" class="g-imp"/></g>
+   <text x="400" y="50" text-anchor="end" font-size="14" class="t-mu">palatal surface</text>
+   <text id="ba-t" x="210" y="245" text-anchor="middle" font-size="15" class="t-dk"></text>
+  </svg>
+  <label class="mu" style="font-size:15px">Blade angle to the palatal surface: <b id="ba-v" class="mono acc"></b></label><input type="range" id="ba-r" min="2" max="30" value="15">
+ </div>
+ <div>
+  <ul class="clean"><li>Blade <b>parallel</b> to the surface → thinner graft.</li><li>Increase the angle away from the surface → deeper, thicker graft.</li><li>There is <b>no fixed angle</b>: it depends on the curve of that palate. "If people speak about a specific angulation, they don't know what they're speaking about."</li><li>Lift the graft and look; measure with the probe as you go.</li></ul>
+  <div class="verdict" id="ba-o"></div>
+ </div>
+</div>
+<script>(function(){const r=document.getElementById('ba-r');const up=()=>{const a=+r.value,rad=a*Math.PI/180,x0=40,y0=72,L=300;const x1=x0+L*Math.cos(rad),y1=y0+L*Math.sin(rad);
+document.getElementById('ba-bl').setAttribute('transform','translate('+(x0-20)+','+(y0-20*Math.tan(rad))+') rotate('+a+')');
+const mm=0.3+8*Math.sin(rad);document.getElementById('ba-gr').setAttribute('d','M'+x0+' 60 L'+x1+' 60 L'+x1+' '+Math.min(y1,198)+' L'+x0+' '+y0+'Z');
+document.getElementById('ba-v').textContent=a+'°';document.getElementById('ba-t').textContent='graft thickness at the far end ≈ '+mm.toFixed(1)+' mm';
+const o=document.getElementById('ba-o');if(mm<2){o.className='verdict bad';o.textContent='Too thin — you risk a graft you cannot place.';}else if(mm<=3.2){o.className='verdict good';o.textContent='2–3 mm: what you need.';}else{o.className='verdict bad';o.textContent='Too deep — fat, more palatal trauma, harder to stabilise.';}};r.oninput=up;up();})();</script>
+</div></section>
+
+<!-- L3 slides 11-20 -->
+<section class="slide" data-ch="Harvest" data-t="The complication nobody talks about"><div class="in">
+<h2>The complication <em>nobody talks about</em></h2>
+<div class="g2">
+ <div>
+  <p>Everyone discusses infection and bleeding. The real disaster is taking a graft <b>too thin to place</b>.</p>
+  <p>So, out of fear, people go deeper "just in case" — and take a graft that is absolutely unnecessarily thick.</p>
+  <div class="g2">
+   <div class="card"><h4>Thicker = security?</h4><span class="mu">You can always trim tissue off afterwards…</span></div>
+   <div class="card" style="border-color:var(--no)"><h4>…but at a cost</h4><span class="mu">More palatal trauma, a harder wound to heal, and a graft that is harder to stabilise.</span></div>
+  </div>
+  <div class="pearl"><b>Aim for about 3 mm and not thicker.</b> The first time, someone experienced should be beside you — nobody can teach the 2–3 mm feel from a slide.</div>
+ </div>
+ <div>
+  <div class="mcq" data-a="c" data-e="The blade angle was not kept constant from mesial to distal, so thickness varied. That's normal: flatten the inner surface so it adapts, and trim the thick parts."><div class="qq">In the demonstration video the graft was ~2–3 mm but not the same thickness mesially and distally. Why?</div><button class="op" data-k="a">The palate was infected</button><button class="op" data-k="b">The blade touched bone</button><button class="op" data-k="c">Blade angulation wasn't standardised along the incision</button><button class="op" data-k="d">The epithelium was too thick</button><div class="fbk"></div></div>
+  <div class="mcq" data-a="a" data-e="Experienced operators can't give you a reliable number either — the probe and a mentor are how you calibrate."><div class="qq">How do you know you are at 2–3 mm when starting out?</div><button class="op" data-k="a">Lift the graft and measure with the probe as you go</button><button class="op" data-k="b">Use a 45° angle exactly</button><button class="op" data-k="c">Go until you see yellow fat</button><button class="op" data-k="d">Go to bone, then come back 1 mm</button><div class="fbk"></div></div>
+ </div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Donor site" data-t="Palate first"><div class="in">
+<h2>Graft out? <em>Palate first.</em></h2>
+<div class="stg" data-n="4" data-caps='["<b>1 · Park the graft.</b> Straight into saline-soaked gauze — and forget about it for now.","<b>2 · Pressure.</b> A gauze already soaked in local anaesthetic with adrenaline, pressed onto the donor site by the nurse immediately.","<b>3 · Dress and suture.</b> Haemostatic dressing into the wound, held with two or three simple sutures.","<b>4 · Now the graft.</b> Bleeding controlled — de-epithelialise, trim and place it."]'>
+ <div class="g23">
+  <div class="svgbox"><svg viewBox="0 0 420 240">
+   <rect x="20" y="40" width="380" height="160" rx="20" class="g-ging" opacity=".5"/>
+   <rect x="120" y="90" width="180" height="50" rx="6" class="g-blood" opacity=".9"/>
+   <g data-on="1-3"><rect x="20" y="180" width="90" height="40" rx="6" fill="#e9f1f5"/><rect x="40" y="190" width="50" height="16" rx="4" class="g-acc"/><text x="65" y="234" text-anchor="middle" font-size="12" class="t-mu">saline gauze</text></g>
+   <rect data-on="2" x="110" y="80" width="200" height="70" rx="10" fill="#f6f2ea" opacity=".95"/>
+   <g data-on="3+"><rect x="120" y="90" width="180" height="50" rx="6" fill="#f0eadb"/><g stroke="#0b0f14" stroke-width="3"><path d="M140 80 L140 150 M280 80 L280 150"/></g></g>
+   <g data-on="4"><rect x="300" y="180" width="100" height="30" rx="8" class="g-acc"/><text x="350" y="232" text-anchor="middle" font-size="12" class="t-mu">graft prepared</text></g>
+  </svg></div>
+  <div class="stg-cap card"></div>
+ </div>
+ <div class="stg-ctl"></div>
+</div>
+<p class="mu">Some colleagues deal with the graft and recipient site first and return to the palate later. Her priority is always to stop the palatal bleeding.</p>
+</div></section>
+
+<section class="slide" data-ch="Donor site" data-t="Dressing and sutures"><div class="in">
+<h2>Haemostatic dressing + <em>simple</em> sutures</h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 260">
+   <rect x="0" y="0" width="420" height="40" class="g-tooth"/><text x="210" y="26" text-anchor="middle" font-size="14" class="t-dk">premolars / molars (buccal side beyond)</text>
+   <rect x="0" y="40" width="420" height="220" class="g-ging" opacity=".55"/>
+   <rect x="90" y="70" width="240" height="70" rx="6" fill="#f0eadb"/>
+   <g id="ds-simple" stroke="#0b0f14" stroke-width="3.5"><path d="M110 58 L110 152 M310 58 L310 152"/></g>
+   <g id="ds-cross" stroke="#0b0f14" stroke-width="3.5" opacity="0"><path d="M80 60 L340 150 M340 60 L80 150 M80 60 L340 60 M80 150 L340 150"/></g>
+   <text x="210" y="200" text-anchor="middle" font-size="15" class="t-dk" id="ds-t"></text>
+  </svg>
+  <div class="row" style="justify-content:center"><button class="btn" id="ds-a">Two simple sutures</button><button class="btn ghost" id="ds-b">Crisscross</button></div>
+ </div>
+ <div>
+  <ul class="clean"><li>Keep a haemostatic material in your cupboard for every implant surgery (oxidised cellulose such as Surgicel, a collagen fleece, or similar) — it also helps after extractions.</li><li>It attracts blood and stops the bleeding straight away; your only job is to <b>keep it in place</b>.</li><li>Two or three simple sutures are enough. A bigger graft: crisscross.</li><li>Keep the sutures on the <b>palatal</b> side — sutures slung around teeth to the buccal get disturbed by eating and brushing.</li></ul>
+  <div class="pearl"><b>Every extra suture delays the case.</b> Elaborate palatal suturing taught by some groups needs hours to learn — it isn't necessary to start.</div>
+ </div>
+</div>
+<script>(function(){const set=c=>{document.getElementById('ds-simple').setAttribute('opacity',c?0:1);document.getElementById('ds-cross').setAttribute('opacity',c?1:0);
+document.getElementById('ds-a').className=c?'btn ghost':'btn';document.getElementById('ds-b').className=c?'btn':'btn ghost';document.getElementById('ds-t').textContent=c?'crisscross: for a big dressing that must not move':'mesial + distal: enough for most grafts';};
+document.getElementById('ds-a').onclick=()=>set(0);document.getElementById('ds-b').onclick=()=>set(1);set(0);})();</script>
+</div></section>
+
+<section class="slide" data-ch="Donor site" data-t="Stents, composite and glue?"><div class="in">
+<h2>Composite stents and glue? <em>Keep it simple.</em></h2>
+<div class="tabs">
+ <div class="tb-btns"><button>Flowable composite / stents</button><button>Haemostatic matrix (Floseal)</button><button>Her approach</button></div>
+ <div class="pane"><div class="g2"><div><p>Some groups bond flowable composite or brackets over the donor site to protect it.</p><ul class="clean"><li>Can debond or be lost</li><li>Adds weight and complexity in the palate</li><li>Patients vary in what they tolerate and in following instructions</li></ul></div>
+ <div class="warnbox"><b>The aspiration story:</b> a colleague's ultrasonic scaler tip fractured during surgery and was swallowed — thankfully not inhaled. Now imagine a composite stent engaging undercuts that dislodges while the patient sleeps.</div></div></div>
+ <div class="pane"><p>A flowable haemostatic matrix that seals the whole wound — used by maxillofacial and orthopaedic surgeons, and tissues reportedly respond well.</p><div class="card"><h4>The catch</h4><span class="mu">Around £300–400 a tube. Would you open one for a single palatal graft? "Most probably not."</span></div></div>
+ <div class="pane"><div class="pearl"><b>"If you need to do a lot of things to recover from a surgery, something fundamentally is wrong."</b> Right depth + right technique + right post-operative care of the donor site → the bleeding stops and the patient heals without extra intervention.</div></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Donor site" data-t="If the palatal artery bleeds"><div class="in">
+<h2>If the palatal artery <em>bleeds</em></h2>
+<p class="lead">"It happened to me twice in my career — like a water fountain." In the practice, you have pressure, local anaesthetic and a suture.</p>
+<div class="stg" data-n="3" data-caps='["<b>1 · Pressure.</b> Apply firm pressure for 2–3 minutes — then again, and again. Pressure comes first.","<b>2 · Local anaesthetic with vasoconstrictor, distal to the site.</b> Inject behind the molar, away from the wound (she named Citanest, articaine or Lignospan — whatever is to hand). Then pressure again.","<b>3 · Ligate.</b> Still bleeding? Place a deep suture about 4–5 mm posterior (distal) to the wound to tie off the branch. Normally that controls it."]'>
+ <div class="g23">
+  <div class="svgbox"><svg viewBox="0 0 420 260">
+   <rect x="20" y="20" width="380" height="220" rx="30" class="g-ging" opacity=".45"/>
+   <path d="M330 230 Q300 160 240 120 Q180 90 100 80" stroke="#ef6f6f" stroke-width="6" fill="none"/>
+   <rect x="150" y="70" width="110" height="40" rx="6" class="g-blood"/>
+   <g data-on="1"><circle cx="205" cy="90" r="55" fill="#fff" opacity=".25"/><text x="205" y="170" text-anchor="middle" font-size="16" class="t-dk">pressure</text></g>
+   <g data-on="2"><path d="M330 205 l-30 -30" stroke="#fff" stroke-width="5"/><circle cx="330" cy="205" r="8" class="g-acc"/><text x="330" y="245" text-anchor="middle" font-size="14" class="t-dk">LA + vasoconstrictor</text></g>
+   <g data-on="3"><path d="M268 130 q12 -26 30 0" stroke="#0b0f14" stroke-width="4" fill="none"/><text x="300" y="110" font-size="14" class="t-dk">deep suture 4–5 mm distal</text></g>
+  </svg></div>
+  <div class="stg-cap card"></div>
+ </div>
+ <div class="stg-ctl"></div>
+</div>
+<p class="src">Clinical management as described by the lecturer for general practice; in theatre other options exist. Follow your local medical-emergency protocols.</p>
+</div></section>
+
+<section class="slide" data-ch="After-care" data-t="Healing timeline"><div class="in">
+<h2>How the donor site <em>heals</em></h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 440 200">
+   <line x1="30" y1="100" x2="410" y2="100" class="s-line" stroke-width="4"/>
+   <line id="ht-fill" x1="30" y1="100" x2="30" y2="100" class="s-acc" stroke-width="6"/>
+   <g font-size="14" class="t-mu"><circle cx="30" cy="100" r="6" class="g-acc"/><text x="30" y="130" text-anchor="middle">0</text>
+    <circle cx="56" cy="100" r="5" class="g-acc2"/><text x="56" y="80" text-anchor="middle">1 wk</text>
+    <circle cx="82" cy="100" r="5" class="g-acc2"/><text x="82" y="130" text-anchor="middle">2 wk</text>
+    <circle cx="186" cy="100" r="5" class="g-acc2"/><text x="186" y="80" text-anchor="middle">6 wk</text>
+    <circle cx="342" cy="100" r="5" class="g-acc2"/><text x="342" y="130" text-anchor="middle">3 mo</text>
+    <circle cx="410" cy="100" r="5" class="g-acc2"/><text x="410" y="80" text-anchor="middle">~6 mo</text></g>
+  </svg>
+  <label class="mu" style="font-size:15px">Weeks since surgery: <b id="ht-v" class="mono acc">0</b></label><input type="range" id="ht-r" min="0" max="26" value="0">
+ </div>
+ <div class="card" id="ht-o" style="min-height:180px"></div>
+</div>
+<div class="pearl"><b>Rule of thumb:</b> soft-tissue healing is complete in about 2–3 months; hard tissue about 6 months. To re-harvest, wait about 3 months — and usually take the other side instead.</div>
+<script>(function(){const r=document.getElementById('ht-r');const up=()=>{const w=+r.value;document.getElementById('ht-v').textContent=w;document.getElementById('ht-fill').setAttribute('x2',30+w*(380/26));
+let t;if(w<1)t='<h4>Day of surgery</h4>Dressing in place, two or three sutures. Analgesia and instructions given.';else if(w<2)t='<h4>Week 1</h4>Epithelium starts to cover the wound. Sutures out from about day 7.';else if(w<6)t='<h4>Weeks 2–5</h4>Review at about 2 weeks for suture removal; the dressing has fallen out or is removed.';else if(w<12)t='<h4>Weeks 6–11</h4>Collagen regenerating, epithelium maturing. Review at about 6 weeks.';else if(w<26)t='<h4>3 months</h4>Back to normal. Soft-tissue healing complete (2–3 months). Review at 3 months. Re-harvest possible but prefer the other side.';else t='<h4>~6 months</h4>The benchmark for hard-tissue healing.';document.getElementById('ht-o').innerHTML=t;};r.oninput=up;up();})();</script>
+</div></section>
+
+<section class="slide" data-ch="After-care" data-t="Post-operative instruction builder"><div class="in">
+<h2>Build the <em>post-op sheet</em></h2>
+<div class="g2">
+ <div class="checklist" id="po" data-msgs='[[0,""]]'>
+  <label><input type="checkbox" checked data-t="Avoid physical exercise for a couple of days."> No exercise for a couple of days</label>
+  <label><input type="checkbox" checked data-t="Use an ultra-soft toothbrush (e.g. Curaprox CS 5460) elsewhere in the mouth."> Ultra-soft brush (Curaprox 5460)</label>
+  <label><input type="checkbox" checked data-t="Do not brush the surgical areas for about two weeks; use the prescribed chlorhexidine mouthwash and gel instead."> No brushing at the sites ~2 weeks; chlorhexidine rinse and gel</label>
+  <label><input type="checkbox" checked data-t="Soft diet; expect some discomfort from the roof of the mouth."> Soft diet; expect palatal discomfort</label>
+  <label><input type="checkbox" checked data-t="Sleep propped up on a couple of pillows for the first nights."> Sleep on a couple of pillows</label>
+  <label><input type="checkbox" checked data-t="Take regular pain relief for the first couple of days as advised by your dentist (paracetamol and ibuprofen, if suitable for you)."> Regular analgesia for the first couple of days</label>
+  <label><input type="checkbox" checked data-t="If bleeding starts, press firmly on the area with a damp gauze for 20 minutes and call the practice if it does not stop."> What to do if it bleeds</label>
+  <label><input type="checkbox" checked data-t="Reviews: about 2 weeks (sutures out), about 6 weeks, and 3 months."> Review schedule</label>
+ </div>
+ <div class="card">
+  <h4>Patient sheet preview</h4>
+  <ol id="po-out" style="padding-left:20px;font-size:17px"></ol>
+  <button class="btn" id="po-copy">Copy text</button> <span id="po-ok" class="mu"></span>
+ </div>
+</div>
+<p class="src">Analgesia: the lecturer described paracetamol 1 g with ibuprofen on a regular 8-hourly schedule for the first couple of days. Check doses against the BNF and the patient's medical history; the bleeding instruction is a standard addition, not from the lecture.</p>
+<script>(function(){const ins=document.querySelectorAll('#po input');const up=()=>{document.getElementById('po-out').innerHTML=[...ins].filter(i=>i.checked).map(i=>'<li>'+i.dataset.t+'</li>').join('');};
+ins.forEach(i=>i.addEventListener('change',up));up();document.getElementById('po-copy').onclick=()=>{const t=[...ins].filter(i=>i.checked).map((i,k)=>(k+1)+'. '+i.dataset.t).join('\n');
+try{navigator.clipboard.writeText(t).then(()=>document.getElementById('po-ok').textContent='Copied.',()=>document.getElementById('po-ok').textContent='Select and copy the list manually.');}catch(e){document.getElementById('po-ok').textContent='Select and copy the list manually.';}};})();</script>
+</div></section>
+
+<section class="slide" data-ch="After-care" data-t="Autogenous vs substitute: the long view"><div class="in">
+<h2>"Is there a difference just using a <em>substitute?</em>"</h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 440 260">
+   <line x1="50" y1="220" x2="420" y2="220" class="s-line" stroke-width="2"/><line x1="50" y1="30" x2="50" y2="220" class="s-line" stroke-width="2"/>
+   <text x="235" y="250" text-anchor="middle" font-size="14" class="t-mu">years after grafting →</text><text x="20" y="125" font-size="14" class="t-mu" transform="rotate(-90 20 125)">tissue stability</text>
+   <g font-size="12" class="t-mu"><text x="50" y="236">0</text><text x="157" y="236">2</text><text x="264" y="236">4</text><text x="371" y="236">6</text></g>
+   <path id="lv-a" d="M50 60 C150 62 250 66 420 72" class="s-acc" stroke-width="4"/>
+   <path id="lv-b" d="M50 60 C150 64 250 96 420 140" class="s-acc2" stroke-width="4"/>
+   <rect id="lv-cov" x="160" y="25" width="270" height="200" class="g-bg"/>
+   <text x="300" y="62" font-size="14" class="t-acc">autogenous</text><text x="300" y="160" font-size="14" style="fill:var(--acc2)">substitute</text>
+  </svg>
+  <label class="mu" style="font-size:15px">Follow-up period</label><input type="range" id="lv-r" min="0" max="100" value="15">
+  <p class="src">Illustrative shape of the lecturer's statement — not plotted data.</p>
+ </div>
+ <div>
+  <ul class="clean"><li><b>Short term:</b> success rates are similar — 15–20 years of data on matrices, and guidelines accept similar outcomes.</li><li><b>Long term (5–7 years):</b> a correctly harvested connective tissue graft is more stable.</li><li>Biomaterials come from animals: batch-to-batch biological quality varies.</li><li>Much of the evidence — including her own research — is industry-supported. Read it with that in mind.</li></ul>
+  <div class="pearl"><b>Her preference, given a free choice:</b> autogenous. It remains the gold standard.</div>
+ </div>
+</div>
+<script>(function(){const r=document.getElementById('lv-r');const up=()=>{const v=+r.value;const x=60+v*3.7;const c=document.getElementById('lv-cov');c.setAttribute('x',x);c.setAttribute('width',Math.max(0,440-x));};r.oninput=up;up();})();</script>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="The workshop exercise"><div class="in">
+<h2>The workshop: <em>everything in one exercise</em></h2>
+<p class="lead">On a pig jaw: "the most difficult exercise in implant dentistry" — not about the extraction or implant, but about the soft-tissue augmentation around them.</p>
+<div class="stg" data-n="8" data-caps='["<b>1 · Identify the tooth</b> — a two-rooted posterior tooth (the second one).","<b>2 · Raise the flap</b> buccally, a little palatally, preserving the papillae if you can.","<b>3 · Section the tooth</b> with a fissure bur in a straight handpiece and remove the mesial root.","<b>4 · Place the implant</b> in the socket — any way you like; there must be space around it.","<b>5 · Augment</b> the gap and over-augment the buccal.","<b>6 · Harvest</b> a free gingival graft from the other side of the jaw and de-epithelialise it.","<b>7 · Fix the connective tissue graft</b> inside the flap at the level of the mucogingival junction.","<b>8 · Membrane, coronal advance, double interrupted closure.</b>"]'>
+ <div class="svgbox"><svg viewBox="0 0 960 120">
+  <g font-size="15">
+   <g data-on="1+"><rect x="5" y="30" width="105" height="60" rx="10" class="g-pan s-acc" stroke-width="2"/><text x="57" y="66" text-anchor="middle">Identify</text></g>
+   <g data-on="2+"><rect x="125" y="30" width="105" height="60" rx="10" class="g-pan s-acc" stroke-width="2"/><text x="177" y="66" text-anchor="middle">Flap</text></g>
+   <g data-on="3+"><rect x="245" y="30" width="105" height="60" rx="10" class="g-pan s-acc" stroke-width="2"/><text x="297" y="66" text-anchor="middle">Section</text></g>
+   <g data-on="4+"><rect x="365" y="30" width="105" height="60" rx="10" class="g-pan s-acc" stroke-width="2"/><text x="417" y="66" text-anchor="middle">Implant</text></g>
+   <g data-on="5+"><rect x="485" y="30" width="105" height="60" rx="10" class="g-pan s-acc" stroke-width="2"/><text x="537" y="66" text-anchor="middle">Bone</text></g>
+   <g data-on="6+"><rect x="605" y="30" width="105" height="60" rx="10" class="g-pan s-acc2" stroke-width="2"/><text x="657" y="66" text-anchor="middle">Harvest</text></g>
+   <g data-on="7+"><rect x="725" y="30" width="105" height="60" rx="10" class="g-pan s-acc2" stroke-width="2"/><text x="777" y="66" text-anchor="middle">CTG at MGJ</text></g>
+   <g data-on="8"><rect x="845" y="30" width="110" height="60" rx="10" class="g-pan s-ok" stroke-width="2"/><text x="900" y="66" text-anchor="middle">Close</text></g>
+  </g></svg></div>
+ <div class="stg-ctl"></div><div class="stg-cap card"></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="Flap and elevator"><div class="in">
+<h2>Flap for an immediate implant — <em>don't be afraid of size</em></h2>
+<div class="g23 hotwrap">
+ <div class="svgbox"><svg viewBox="0 0 420 220">
+  <rect x="80" y="100" width="260" height="18" rx="9" class="g-imp"/>
+  <g data-hot="<h3>Pointed end — the papillae</h3>Use the pointed end of the Buser elevator to lift the papillae."><path d="M80 100 L30 109 L80 118Z" class="g-imp2"/><circle cx="40" cy="80" r="14" class="g-acc"/><text x="40" y="85" text-anchor="middle" font-size="13" class="t-dk">1</text></g>
+  <g data-hot="<h3>Round end — mid-buccal and mid-palatal</h3>The broad rounded end reflects the body of the flap."><path d="M340 100 Q385 109 340 118Z" class="g-imp2"/><circle cx="380" cy="80" r="14" class="g-acc"/><text x="380" y="85" text-anchor="middle" font-size="13" class="t-dk">2</text></g>
+  <text x="210" y="160" text-anchor="middle" font-size="15" class="t-mu">Buser periosteal elevator</text>
+ </svg></div>
+ <div class="card hot-info"><h3>Click each end of the elevator</h3>Then read the flap rules below.</div>
+</div>
+<div class="g3">
+ <div class="card"><h4>Extent</h4><span class="mu">At least one to one and a half teeth mesially and distally for access to one tooth.</span></div>
+ <div class="card"><h4>Palatal side</h4><span class="mu">Immediate placement sits under minimally invasive techniques — you often don't need a full palatal flap.</span></div>
+ <div class="card"><h4>Depth of reflection</h4><span class="mu">Just past the bone crest to remove the tooth. Go beyond the MGJ only when you need coronal advance.</span></div>
+</div>
+<div class="pearl"><b>Training your eye:</b> as you cut, lift the tissue with the blade so you can see the thickness inside the flap.</div>
+</div></section>
+
+<!-- L3 slides 21-30 -->
+<section class="slide" data-ch="Workshop" data-t="Section the tooth, keep stability"><div class="in">
+<h2>Section the tooth, <em>keep the stability</em></h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 300">
+   <rect x="0" y="120" width="420" height="180" class="g-bone"/>
+   <g id="hs-m"><path d="M140 60 L208 60 L208 110 L196 250 Q178 270 160 250 L150 110Z" class="g-tooth"/></g>
+   <g id="hs-d"><path d="M212 60 L280 60 L270 110 L262 250 Q244 270 226 250 L212 110Z" class="g-tooth"/></g>
+   <path id="hs-sock" d="M152 120 L160 250 Q178 270 196 250 L204 120Z" class="g-blood" opacity="0"/>
+   <line id="hs-cut" x1="210" y1="40" x2="210" y2="160" stroke="#ff5a5a" stroke-width="3" class="dash" opacity="0"/>
+   <text x="175" y="45" text-anchor="middle" font-size="14" class="t-mu">mesial</text><text x="245" y="45" text-anchor="middle" font-size="14" class="t-mu">distal</text>
+  </svg>
+  <div class="row" style="justify-content:center"><button class="btn" id="hs-1">Section</button><button class="btn ghost" id="hs-2">Remove mesial root</button><button class="btn ghost" id="hs-0">Reset</button></div>
+ </div>
+ <div>
+  <ul class="clean"><li>A fissure bur in a straight handpiece divides the two-rooted tooth.</li><li>Remove one root only. In her original video (one of the first implants of its kind) removing the whole tooth would have made primary stability very difficult — one socket gives the implant something to engage.</li><li>Clean and irrigate the socket, inspect all walls and remove every trace of soft tissue and granulation tissue.</li><li>Check the buccal bone — you want a couple of millimetres.</li></ul>
+  <div class="verdict" id="hs-v">Section the tooth first.</div>
+ </div>
+</div>
+<script>(function(){const $=i=>document.getElementById(i);$('hs-1').onclick=()=>{$('hs-cut').setAttribute('opacity',1);$('hs-v').className='verdict mid';$('hs-v').textContent='Sectioned through the furcation. Now remove one root.';};
+$('hs-2').onclick=()=>{if($('hs-cut').getAttribute('opacity')!=='1'){$('hs-v').className='verdict bad';$('hs-v').textContent='Section first — elevate the two parts in the path you created.';return;}$('hs-m').style.transition='transform .8s,opacity .8s';$('hs-m').style.transform='translate(-60px,-90px)';$('hs-m').style.opacity=.25;$('hs-sock').setAttribute('opacity',.8);$('hs-v').className='verdict good';$('hs-v').textContent='Mesial socket ready: debride, irrigate, check the buccal wall.';};
+$('hs-0').onclick=()=>{$('hs-m').style.transform='';$('hs-m').style.opacity=1;$('hs-sock').setAttribute('opacity',0);$('hs-cut').setAttribute('opacity',0);$('hs-v').className='verdict';$('hs-v').textContent='Section the tooth first.';};})();</script>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="Implant into the socket"><div class="in">
+<h2>Implant into the <em>socket</em></h2>
+<div class="g2">
+ <div>
+  <ul class="clean"><li>Test the implant in the socket first. If it doesn't fit, a small osteotomy lets it go deeper.</li><li>A narrow socket may need preparation for length; if both roots are out the socket may already be wide enough.</li><li>Primary stability comes from width <b>and</b> length.</li><li>Cover as much of the rough surface as you can.</li><li>A carrier makes handling easier — and shows you the space left around the implant to graft.</li></ul>
+ </div>
+ <div>
+  <div class="mcq" data-a="b" data-e="The exercise is about augmentation; the implant only needs to be in place with space around it to graft."><div class="qq">In the workshop, what is being assessed at the implant stage?</div><button class="op" data-k="a">Drilling protocol and torque</button><button class="op" data-k="b">Only that an implant is in place with space around it to augment</button><button class="op" data-k="c">Prosthetic position</button><button class="op" data-k="d">Implant brand selection</button><div class="fbk"></div></div>
+  <div class="mcq" data-a="c" data-e="She noted the socket was narrow in the video, so preparation was needed to gain length for stability."><div class="qq">Why did she prepare the socket in the demonstration?</div><button class="op" data-k="a">To remove the buccal plate</button><button class="op" data-k="b">To create a wider gap for bone graft</button><button class="op" data-k="c">The socket was narrow — she wanted a good length for stability</button><button class="op" data-k="d">It is mandatory for every immediate implant</button><div class="fbk"></div></div>
+ </div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="Augment around and buccal"><div class="in">
+<h2>Augment around — and <em>over-augment buccally</em></h2>
+<div class="stg" data-n="4" data-caps='["<b>1 · Protect the implant interior.</b> Cover screw, carrier or gauze — but a carrier or healing abutment can take space and block the granules. She often grafts without a carrier while keeping the centre protected.","<b>2 · Sticky bone.</b> Mix the xenograft granules with blood if you have it, otherwise saline; squeeze out excess so it handles as a sticky ball.","<b>3 · Fill the gap</b> between implant and socket wall, pushing granules all around.","<b>4 · Build the buccal.</b> Continue onto the buccal surface for an over-augmentation that rebuilds anatomy and aesthetics. Then either membrane, or graft first — depending on bleeding and stability."]'>
+ <div class="g23">
+  <div class="svgbox"><svg viewBox="0 0 420 300">
+   <path class="g-bone" d="M60 300 L60 140 L150 140 L150 300Z M360 300 L360 140 L270 140 L270 300Z"/><path class="g-bone" d="M150 280 H270 V300 H150Z"/>
+   <rect class="g-imp" x="180" y="120" width="60" height="155" rx="6"/>
+   <rect data-on="1+" x="182" y="110" width="56" height="14" rx="3" class="g-imp2"/>
+   <g data-on="3+"><rect x="152" y="140" width="26" height="138" fill="#cfbf95"/><rect x="242" y="140" width="26" height="138" fill="#cfbf95"/><g fill="#a8976c">
+    <circle cx="160" cy="160" r="3"/><circle cx="170" cy="200" r="3"/><circle cx="160" cy="240" r="3"/><circle cx="255" cy="170" r="3"/><circle cx="260" cy="220" r="3"/><circle cx="250" cy="260" r="3"/></g></g>
+   <g data-on="2"><circle cx="330" cy="60" r="26" fill="#cfbf95"/><text x="330" y="105" text-anchor="middle" font-size="14" class="t-mu">sticky ball</text></g>
+   <path data-on="4" d="M60 140 Q20 170 30 300 L60 300Z" fill="#cfbf95"/>
+   <text data-on="4" x="20" y="130" font-size="14" class="t-acc">buccal over-augmentation</text>
+  </svg></div>
+  <div class="stg-cap card"></div>
+ </div>
+ <div class="stg-ctl"></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="Release for coronal advance"><div class="in">
+<h2>Release the flap for <em>coronal advance</em></h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 420 280">
+   <path class="g-bone" d="M200 280 L200 120 Q240 100 280 120 L280 280Z"/><rect x="215" y="80" width="50" height="40" rx="4" class="g-imp2"/>
+   <path d="M200 280 L200 120 Q170 140 160 280Z" fill="#cfbf95"/>
+   <g id="rl-f"><path class="g-ging" d="M40 280 L60 160 Q80 120 130 100 L140 112 Q96 132 78 170 L60 280Z"/></g>
+   <line id="rl-i1" x1="70" y1="250" x2="90" y2="235" stroke="#ff5a5a" stroke-width="3" opacity="0"/>
+   <line id="rl-i2" x1="85" y1="160" x2="105" y2="150" stroke="#ff5a5a" stroke-width="3" opacity="0"/>
+   <text id="rl-t" x="210" y="30" text-anchor="middle" font-size="16" class="t-mu"></text>
+  </svg>
+  <label class="mu" style="font-size:15px">Release incisions</label><input type="range" id="rl-r" min="0" max="100" value="0">
+ </div>
+ <div>
+  <ul class="clean"><li>One releasing incision <b>parallel to the bone</b> inside the flap — careful: go too deep and you meet other anatomical structures and more bleeding.</li><li>A second incision <b>angled against the flap</b> to free it and lift the papilla.</li><li>Test the flexibility: it must close over the implant <b>without tension</b>.</li></ul>
+  <div class="verdict" id="rl-v"></div>
+ </div>
+</div>
+<script>(function(){const r=document.getElementById('rl-r');const up=()=>{const v=+r.value;document.getElementById('rl-f').setAttribute('transform','translate('+(v*1.0)+','+(-v*.15)+')');
+document.getElementById('rl-i1').setAttribute('opacity',v>15?1:0);document.getElementById('rl-i2').setAttribute('opacity',v>50?1:0);
+const o=document.getElementById('rl-v'),t=document.getElementById('rl-t');if(v<40){o.className='verdict bad';o.textContent='Not reaching: closing now would be under tension.';t.textContent='';}
+else if(v<80){o.className='verdict mid';o.textContent='Better — add the angled incision to free the papilla.';t.textContent='periosteal release';}
+else{o.className='verdict good';o.textContent='Passive: the flap rests over the implant without pulling.';t.textContent='tension-free coverage';}};r.oninput=up;up();})();</script>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="Fixing the graft at the MGJ"><div class="in">
+<h2>Fix the graft at the <em>mucogingival junction</em></h2>
+<div class="stg" data-n="5" data-caps='["<b>1 · Size and site.</b> A graft longer than an implant and a half. It goes on the inner surface of the flap at the level of the MGJ — because the flap will move up, the graft must end up buccal, not on top of the implant.","<b>2 · First bite, outside-in</b> through the flap at the base of the MGJ on one side.","<b>3 · Engage the graft</b> at its top edge, then its bottom edge on the same side.","<b>4 · Back out</b> through the flap very close to your first bite, and tie. One side stabilised — the easy side.","<b>5 · Repeat</b> at the other end of the graft. That is enough. 5-0 (Serelon or Prolene). Knots: three throws, then two, then one."]'>
+ <div class="g23">
+  <div class="svgbox"><svg viewBox="0 0 420 260">
+   <rect x="20" y="30" width="380" height="200" rx="14" class="g-ging" opacity=".8"/>
+   <line x1="20" y1="140" x2="400" y2="140" class="s-acc dash" stroke-width="2"/><text x="395" y="134" text-anchor="end" font-size="13" class="t-acc">MGJ level (inner flap)</text>
+   <rect data-on="1+" x="100" y="112" width="220" height="50" rx="10" class="g-muc" opacity=".9"/>
+   <g data-on="2+"><circle cx="80" cy="150" r="5" fill="#fff"/></g>
+   <path data-on="3+" d="M80 150 Q95 100 112 118 Q96 150 112 156" stroke="#fff" stroke-width="2.5" fill="none"/>
+   <g data-on="4+"><path d="M112 156 Q100 170 86 154" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="83" cy="152" r="7" fill="none" stroke="#fff" stroke-width="3"/></g>
+   <g data-on="5"><circle cx="340" cy="150" r="5" fill="#fff"/><path d="M340 150 Q325 100 308 118 Q324 150 308 156 Q320 170 334 154" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="337" cy="152" r="7" fill="none" stroke="#fff" stroke-width="3"/></g>
+  </svg></div>
+  <div class="stg-cap card"></div>
+ </div>
+ <div class="stg-ctl"></div>
+</div>
+<p class="mu">Then trim and place the membrane around the implant and close.</p>
+</div></section>
+
+<section class="slide" data-ch="Workshop" data-t="The double interrupted suture"><div class="in">
+<h2>The <em>double interrupted</em> suture</h2>
+<div class="stg" data-n="5" data-caps='["<b>1 · Base of the papilla, buccal</b> — the deeper bite.","<b>2 · Base of the papilla, palatal.</b>","<b>3 · Tip of the papilla, palatal</b> — coming back, more superficially.","<b>4 · Tip of the papilla, buccal.</b> Tie: three throws, two, one.","<b>5 · Two levels of closure.</b> Not a vertical mattress (that works on one side only). Finish the rest with simple interrupted sutures."]'>
+ <div class="g23">
+  <div class="svgbox"><svg viewBox="0 0 420 280">
+   <text x="105" y="22" text-anchor="middle" font-size="14" class="t-mu">buccal flap</text><text x="315" y="22" text-anchor="middle" font-size="14" class="t-mu">palatal flap</text>
+   <path class="g-ging" d="M20 260 L20 120 Q90 60 200 70 L200 260Z"/><path class="g-ging" d="M400 260 L400 120 Q330 60 220 70 L220 260Z"/>
+   <g fill="#fff"><circle data-on="1+" cx="150" cy="200" r="6"/><circle data-on="2+" cx="270" cy="200" r="6"/><circle data-on="3+" cx="250" cy="100" r="5"/><circle data-on="4+" cx="170" cy="100" r="5"/></g>
+   <path data-on="2+" d="M150 200 Q210 240 270 200" stroke="#fff" stroke-width="3" fill="none"/>
+   <path data-on="3+" d="M270 200 Q285 150 250 100" stroke="#fff" stroke-width="3" fill="none"/>
+   <path data-on="4+" d="M250 100 Q210 80 170 100" stroke="#fff" stroke-width="3" fill="none"/>
+   <path data-on="4+" d="M170 100 Q135 150 150 200" stroke="#fff" stroke-width="3" fill="none" class="dash"/>
+   <g data-on="5"><text x="210" y="160" text-anchor="middle" font-size="15" class="t-dk">deep + superficial</text></g>
+  </svg></div>
+  <div class="stg-cap card"></div>
+ </div>
+ <div class="stg-ctl"></div>
+</div>
+<div class="pearl"><b>A delegate's verdict:</b> when stressed it did not tear — the tension is shared across four entry points. More time per suture, "but worthwhile the time it takes".</div>
+</div></section>
+
+<section class="slide" data-ch="Cases" data-t="Case: the pouch that wasn't enough"><div class="in">
+<h2>Case 1 — <em>what did we not check?</em></h2>
+<div class="g2">
+ <div>
+  <p>Implant with a lot of augmentation; frenum away from the area. At second stage the student reports: good papillae, a good band of keratinised tissue. Decision: a <b>pouch</b> — remove a little tissue over the implant, healing abutment, provisional. No paracrestal.</p>
+  <p>The provisional looks fine (low smile line) — but "that is not going to be stable": the thickness left after the excision wasn't good enough, and no tissue was transferred buccally.</p>
+ </div>
+ <div class="mcq" data-a="d" data-e="Plenty of keratinised tissue, but it was too thin. Had thickness been measured, a paracrestal incision moving everything buccally would have been chosen.">
+  <div class="qq">Which checklist item was missed?</div>
+  <button class="op" data-k="a">Position of the MGJ</button><button class="op" data-k="b">Position of the papillae</button><button class="op" data-k="c">Width of keratinised tissue</button><button class="op" data-k="d">Soft-tissue thickness</button><div class="fbk"></div></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Cases" data-t="Case: vertical incisions too close"><div class="in">
+<h2>Case 2 — <em>where the verticals should have gone</em></h2>
+<div class="g23">
+ <div class="svgbox">
+  <svg viewBox="0 0 440 240">
+   <rect x="0" y="40" width="440" height="160" class="g-ging" opacity=".6"/>
+   <g class="g-tooth"><rect x="10" y="160" width="70" height="70" rx="10"/><rect x="90" y="160" width="70" height="70" rx="10"/><rect x="280" y="160" width="70" height="70" rx="10"/><rect x="360" y="160" width="70" height="70" rx="10"/></g>
+   <rect x="180" y="150" width="80" height="20" rx="4" class="g-imp2"/>
+   <rect x="170" y="70" width="100" height="80" rx="10" fill="#ef6f6f" opacity=".35"/><text x="220" y="115" text-anchor="middle" font-size="13" class="t-dk">buccal graft lost</text>
+   <line x1="40" y1="150" x2="400" y2="150" stroke="#ff5a5a" stroke-width="3" class="dash" id="c2-h" opacity="0"/>
+   <line id="c2-v" x1="170" y1="150" x2="160" y2="50" stroke="#ff5a5a" stroke-width="4"/>
+   <line id="c2-v2" x1="270" y1="150" x2="280" y2="50" stroke="#ff5a5a" stroke-width="4"/>
+  </svg>
+  <div class="row" style="justify-content:center"><button class="btn" data-c2="0">What was done</button><button class="btn ghost" data-c2="1">Posterior, 1–1.5 teeth away</button><button class="btn ghost" data-c2="2">Anterior, 1–1.5 teeth away</button></div>
+ </div>
+ <div>
+  <p>Exposure ~3 months after placement with heavy augmentation. Fluid at the incision → verticals added → threads exposed → verticals flared to find the edge. The whole buccal graft had gone, though the other side (same anatomy, same day) was fine. Re-augmented with a double membrane.</p>
+  <div class="verdict" id="c2-o"></div>
+ </div>
+</div>
+<script>(function(){const T=[['bad','Verticals right next to the problem: if that closure fails or is contaminated, the new augmentation fails with it.',170,270,0],
+['good','Her answer: extend the paracrestal horizontal incision and place the vertical about one to one and a half teeth away — she prefers posteriorly.',85,0,1],
+['mid','Also acceptable distance-wise, but she prefers the posterior vertical.',355,0,1]];
+document.querySelectorAll('[data-c2]').forEach(b=>b.onclick=()=>{const t=T[+b.dataset.c2];document.querySelectorAll('[data-c2]').forEach(x=>x.className=x===b?'btn':'btn ghost');
+const v=document.getElementById('c2-v'),v2=document.getElementById('c2-v2');v.setAttribute('x1',t[2]);v.setAttribute('x2',t[2]-10);v2.setAttribute('opacity',t[3]?1:0);
+document.getElementById('c2-h').setAttribute('opacity',t[4]);const o=document.getElementById('c2-o');o.className='verdict '+t[0];o.textContent=t[1];});document.querySelector('[data-c2="0"]').click();})();</script>
+<p class="src">Why it was missed: the buccal plate cannot be seen on a radiograph at that stage, and a new CT is not taken. A flap design with distance from the site protects you from what you cannot see.</p>
+</div></section>
+
+<section class="slide" data-ch="Cases" data-t="Frenectomy in the aesthetic zone"><div class="in">
+<h2>Frenectomy in the <em>aesthetic zone</em> — revisited</h2>
+<div class="tabs">
+ <div class="tb-btns"><button>Why not a V-excision?</button><button>Blade or elevator?</button><button>Zucchelli's refinements</button></div>
+ <div class="pane"><div class="g2"><div><p>With a smile line that isn't very low (even if not very high), a classic V-shape excision leaves a <b>scar on the most important aesthetic area</b>.</p><p>Instead: find the MGJ, cut there, open towards the lip and decide from there. The white scar ends up high in the vestibule — "who cares about the scar over there? No one is going to see that."</p></div><div class="card"><h4>Low frenum near planned restorations</h4><span class="mu">Leave the frenal tissue near the margin as it is, cut at the MGJ and suture away from the area of interest — height gained, no scar where you work.</span></div></div></div>
+ <div class="pane"><div class="g2"><div class="card"><h4>Blade</h4><span class="mu">Cut the fibres higher up, leaving tissue and periosteum on the bone as a future graft bed — but more bleeding. Be pragmatic about how much you cut.</span></div><div class="card"><h4>Elevator</h4><span class="mu">Detach the muscle attachments pulling via the frenum without the trauma of cutting, so less bleeding to arrest.</span></div></div><p class="mu">Either way: deep sutures first (horizontal), superficial non-resorbable sutures last, then allow regeneration to increase the attached tissue.</p></div>
+ <div class="pane"><ul class="clean"><li>Coronally advanced flap: undermining and releasing incisions at two levels, done from inside the flap while watching the <b>outside</b> — a very superficial blade.</li><li>Recession + 1 mm sets the vertical incisions — but his current advice is <b>not to add the 1 mm on lower teeth</b>.</li></ul></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Cases" data-t="Take-home and self-check"><div class="in">
+<h2>Take-home — and <em>one last check</em></h2>
+<div class="g2">
+ <div>
+  <ul class="clean"><li>Anatomy first: the bundle sits around the third molar; palate depth 7–17 mm; graft ≤ 5 mm wide, 1–2 mm from the margin.</li><li>Corner + angled undermining = a graft in seconds; ~3 mm, not thicker.</li><li>Palate first: pressure, haemostatic dressing, two simple sutures.</li><li>Bleeding artery: pressure → LA distal → deep suture 4–5 mm behind.</li><li>Graft fixed at the MGJ; close with double interrupted sutures.</li><li>Check thickness before choosing an exposure; keep verticals 1–1.5 teeth from trouble.</li></ul>
+  <div class="pearl"><b>The soft tissues are where the risk is.</b> Hard tissue "either you've got or you don't"; soft tissue has elasticity and many parameters — a good assessment controls your risks.</div>
+ </div>
+ <div>
+  <div class="mcq" data-a="b" data-e="Pressure is always first, then local anaesthetic with vasoconstrictor distal to the site, then a deep ligating suture."><div class="qq">First action for a brisk palatal bleed?</div><button class="op" data-k="a">Deep suture immediately</button><button class="op" data-k="b">Firm pressure for 2–3 minutes, repeated</button><button class="op" data-k="c">Flowable composite over the site</button><button class="op" data-k="d">Refer to A&amp;E</button><div class="fbk"></div></div>
+  <div class="mcq" data-a="c" data-e="It sits at the level of the MGJ on the inner flap so that, once the flap is advanced, it ends up buccal rather than over the implant."><div class="qq">Where is the connective tissue graft stabilised in the workshop?</div><button class="op" data-k="a">Over the cover screw</button><button class="op" data-k="b">On the palatal flap</button><button class="op" data-k="c">Inner buccal flap at the level of the MGJ</button><button class="op" data-k="d">Under the membrane</button><div class="fbk"></div></div>
+  <p class="mu">Now try the three quizzes.</p>
+ </div>
+</div>
+</div></section>
+
+</main>
+<div id="ov"><div class="grid"></div></div>
+<div id="bot"><button class="nav" id="pv" aria-label="Previous">‹</button><div id="ctr"></div><div id="bar"><i></i></div><div id="stitle"></div><span id="help">← → keys · swipe · O overview</span><button class="nav" id="nx" aria-label="Next">›</button></div>
+<script>
+(function(){
+const KEY='st4dec_L3';
+const S=[...document.querySelectorAll('.slide')];
+let cur=0,seen=new Set();
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');cur=Math.min(d.cur||0,S.length-1);(d.seen||[]).forEach(x=>seen.add(x));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,seen:[...seen]}));
+  const g=JSON.parse(localStorage.getItem('st4dec_suite')||'{}');g[KEY]=Math.round(seen.size/S.length*100);localStorage.setItem('st4dec_suite',JSON.stringify(g));}catch(e){}};
+// chapters
+const chs=[];S.forEach((s,i)=>{const c=s.dataset.ch||'';if(!chs.length||chs[chs.length-1].n!==c)chs.push({n:c,i});});
+const chWrap=document.getElementById('chs');
+chs.forEach((c,k)=>{const b=document.createElement('button');b.textContent=c.n;b.onclick=()=>go(c.i);chWrap.appendChild(b);c.b=b;});
+// overview
+const ov=document.getElementById('ov'),og=ov.querySelector('.grid');
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<small>'+String(i+1).padStart(2,'0')+' · '+(s.dataset.ch||'')+'</small>'+(s.dataset.t||'Slide');b.onclick=()=>{ov.classList.remove('show');go(i)};og.appendChild(b);});
+document.getElementById('ovb').onclick=()=>ov.classList.toggle('show');
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('active');cur=i;S[cur].classList.add('active');S[cur].scrollTop=0;seen.add(cur);
+  document.getElementById('ctr').textContent=(cur+1)+' / '+S.length;
+  document.querySelector('#bar i').style.width=((cur+1)/S.length*100)+'%';
+  document.getElementById('stitle').textContent=S[cur].dataset.t||'';
+  let ci=0;chs.forEach((c,k)=>{if(c.i<=cur)ci=k;});
+  chs.forEach((c,k)=>{c.b.classList.toggle('on',k===ci);const end=k<chs.length-1?chs[k+1].i:S.length;let all=true;for(let j=c.i;j<end;j++)if(!seen.has(j))all=false;c.b.classList.toggle('done',all);});
+  chs[ci].b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  [...og.children].forEach((b,k)=>{b.classList.toggle('cur',k===cur);b.classList.toggle('seen',seen.has(k));});
+  save();document.dispatchEvent(new CustomEvent('slidechange',{detail:cur}));}
+window.goSlide=go;
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='o'||e.key==='O')ov.classList.toggle('show');else if(e.key==='Escape')ov.classList.remove('show');});
+let tx=null,ty=null;document.addEventListener('touchstart',e=>{if(e.target.closest('input,svg,.sorter,.seq'))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));tx=null;});
+
+/* ---------- components ---------- */
+document.querySelectorAll('.flip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+document.querySelectorAll('.tabs').forEach(t=>{const bs=t.querySelectorAll(':scope>.tb-btns>button'),ps=t.querySelectorAll(':scope>.pane');
+  bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));ps.forEach(x=>x.classList.remove('on'));b.classList.add('on');if(ps[i])ps[i].classList.add('on');});
+  if(bs[0]&&!t.querySelector('.tb-btns .on'))bs[0].click();});
+document.querySelectorAll('.mcq').forEach(m=>{const a=m.dataset.a,fb=m.querySelector('.fbk');m.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{
+  m.querySelectorAll('button.op').forEach(x=>x.classList.remove('r','w'));const ok=b.dataset.k===a;b.classList.add(ok?'r':'w');
+  if(ok)m.querySelector('button.op[data-k="'+a+'"]').classList.add('r');
+  if(fb)fb.innerHTML=(ok?'<b class="ok">Correct.</b> ':'<b class="no">Not quite.</b> ')+(b.dataset.f||m.dataset.e||'');});});
+document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.reveal);if(el)el.classList.toggle('show');}));
+document.querySelectorAll('.checklist').forEach(c=>{const ins=c.querySelectorAll('input'),bar=c.querySelector('.cl-bar i'),out=c.querySelector('.cl-out');
+  const msgs=JSON.parse(c.dataset.msgs||'[]');const up=()=>{let n=0;ins.forEach(i=>{i.closest('label').classList.toggle('ck',i.checked);if(i.checked)n++;});
+  if(bar)bar.style.width=(n/ins.length*100)+'%';if(out&&msgs.length){let m=msgs[0][1];msgs.forEach(([th,t])=>{if(n>=th)m=t;});out.innerHTML=m.replace('{n}',n).replace('{t}',ins.length);}};
+  ins.forEach(i=>i.onchange=up);up();});
+document.querySelectorAll('.seq').forEach(q=>{const pool=q.querySelector('.pool'),out=q.querySelector('.outl'),fb=q.querySelector('.fbk');const order=q.dataset.order.split(',');
+  const items=[...pool.children];items.sort(()=>Math.random()-.5).forEach(x=>pool.appendChild(x));
+  const ren=()=>[...out.children].forEach((x,i)=>x.dataset.n=i+1);
+  items.forEach(it=>it.onclick=()=>{it.classList.remove('r','w');(it.parentNode===pool?out:pool).appendChild(it);ren();});
+  q.querySelector('.chk').onclick=()=>{const got=[...out.children];let ok=0;got.forEach((x,i)=>{const r=x.dataset.k===order[i];x.classList.toggle('r',r);x.classList.toggle('w',!r);if(r)ok++;});
+    if(fb)fb.innerHTML=(ok===order.length&&got.length===order.length)?'<b class="ok">Perfect sequence.</b> '+(q.dataset.e||''):'<b class="wn">'+ok+' of '+order.length+' in the right place.</b> Click items to move them back and try again.';};
+  const rs=q.querySelector('.rst');if(rs)rs.onclick=()=>{items.forEach(x=>{x.classList.remove('r','w');pool.appendChild(x)});if(fb)fb.innerHTML='';};});
+document.querySelectorAll('.sorter').forEach(s=>{const pool=s.querySelector('.pool2'),bins=s.querySelectorAll('.bin'),fb=s.querySelector('.fbk');
+  s.querySelectorAll('.it').forEach(it=>it.onclick=()=>{it.classList.remove('r','w');const p=it.parentNode;if(p===pool)bins[0].appendChild(it);else if(p===bins[0])bins[1].appendChild(it);else pool.appendChild(it);});
+  s.querySelector('.chk').onclick=()=>{let ok=0,tot=0;s.querySelectorAll('.it').forEach(it=>{tot++;const b=it.parentNode.dataset.bin;if(!b){it.classList.remove('r','w');return;}const r=b===it.dataset.bin;it.classList.toggle('r',r);it.classList.toggle('w',!r);if(r)ok++;});
+    if(fb)fb.innerHTML='<b class="'+(ok===tot?'ok':'wn')+'">'+ok+' / '+tot+' correctly placed.</b> '+(ok===tot?(s.dataset.e||''):'Click an item to move it: pool → left → right → pool.');};});
+document.querySelectorAll('.hotwrap').forEach(w=>{const info=w.querySelector('.hot-info');w.querySelectorAll('[data-hot]').forEach(h=>h.addEventListener('click',e=>{e.stopPropagation();
+  w.querySelectorAll('[data-hot]').forEach(x=>x.classList.remove('sel'));h.classList.add('sel');if(info)info.innerHTML=h.dataset.hot;}));});
+document.querySelectorAll('.stg').forEach(g=>{const n=+g.dataset.n,cap=g.querySelector('.stg-cap'),caps=JSON.parse(g.dataset.caps||'[]');let s=1;
+  const ctl=g.querySelector('.stg-ctl');let dots='';for(let i=1;i<=n;i++)dots+='<i></i>';
+  if(ctl)ctl.innerHTML='<button class="btn ghost sp">‹ Back</button><button class="btn sn">Next step ›</button><div class="dots">'+dots+'</div><span class="mu mono" style="font-size:14px"></span>';
+  const set=v=>{s=Math.max(1,Math.min(n,v));g.dataset.s=s;g.querySelectorAll('[data-on]').forEach(el=>{const on=el.dataset.on.split(',').some(r=>{const [a,b]=r.split('-').map(Number);return b?s>=a&&s<=b:(r.endsWith('+')?s>=parseInt(r):s===a);});el.classList.toggle('off',!on);});
+    if(cap)cap.innerHTML=caps[s-1]||'';if(ctl){ctl.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i<s));ctl.querySelector('span').textContent='Step '+s+' / '+n;}
+    if(g._cb)g._cb(s);};
+  g.setStage=set;if(ctl){ctl.querySelector('.sp').onclick=()=>set(s-1);ctl.querySelector('.sn').onclick=()=>set(s+1);}set(1);});
+go(cur);
+})();
+</script>
+</body>
+</html>

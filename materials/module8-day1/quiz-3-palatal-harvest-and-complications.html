@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft Tissue Quiz 3 - Palatal Harvest Workshop and Complications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d12;--bg2:#0f151d;--panel:#131b25;--panel2:#18222e;--line:#263241;--line2:#33435a;--tx:#e8ebf0;--mu:#93a0b0;--dim:#5d6a7a;--acc:#e3b35c;--acc2:#e8897d;--ok:#5fd39a;--no:#ef6f6f;--warn:#f0c062;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani',system-ui,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:19px;line-height:1.42;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(1000px 520px at 85% -10%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),radial-gradient(800px 480px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%);pointer-events:none;z-index:-1}
+button{font-family:var(--sans);cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,54px);margin:0;line-height:1.05}
+header h1 em{color:var(--acc)}
+header p{color:var(--mu);margin:8px 0 0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
+.stat{font-family:var(--mono);font-size:14px;color:var(--mu);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.stat b{color:var(--acc)}
+.btn{background:var(--acc);color:#0b0f14;border:0;border-radius:9px;padding:9px 16px;font-weight:700;font-size:16px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.btn:disabled{opacity:.35;cursor:default}
+#dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:8px 0 18px}
+#dots button{height:26px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-family:var(--mono);font-size:11px;padding:0}
+#dots button.cur{border-color:var(--acc);color:var(--tx)}
+#dots button.r{background:rgba(95,211,154,.22);border-color:var(--ok);color:var(--tx)}
+#dots button.w{background:rgba(239,111,111,.2);border-color:var(--no);color:var(--tx)}
+@media(max-width:600px){#dots{grid-template-columns:repeat(10,1fr)}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.topic{font-family:var(--mono);font-size:13px;color:var(--acc);margin-bottom:6px}
+.q{font-size:23px;font-weight:600;margin-bottom:16px;line-height:1.3}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:11px;padding:11px 14px;margin:8px 0;font-size:18px;transition:border-color .2s,background .2s}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op .k{font-family:var(--mono);color:var(--acc);font-size:14px;border:1px solid var(--line2);border-radius:6px;padding:1px 7px;flex:none;margin-top:2px}
+.op.r{border-color:var(--ok);background:rgba(95,211,154,.12)}
+.op.w{border-color:var(--no);background:rgba(239,111,111,.12)}
+.op:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 16px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:0 10px 10px 0;display:none}
+.exp.show{display:block}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px;flex-wrap:wrap}
+#res{display:none}
+.score{font-family:var(--mono);font-size:64px;color:var(--acc);line-height:1}
+.tp{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:16px}
+.tp .tr{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.tp .tr i{display:block;height:100%;background:var(--acc)}
+.rv{border-bottom:1px solid var(--line);padding:10px 0;font-size:17px}
+.rv b{color:var(--no)}.rv .ca{color:var(--ok)}
+.hint{color:var(--dim);font-size:14px;margin-top:20px}
+label.sw{display:flex;gap:6px;align-items:center;color:var(--mu);font-size:15px}
+label.sw input{accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Quiz 3 · <em>Harvest, Build, Close</em></h1><p>30 questions on Lecture 3 — palatal anatomy, harvesting technique, donor-site care, the immediate-implant workshop and lessons from complications.</p></header>
+<div class="bar"><span class="stat">Answered <b id="sa">0</b>/<span id="st">0</span></span><span class="stat">Score <b id="ss">0</b></span>
+<label class="sw"><input type="checkbox" id="shuf"> Shuffle options</label>
+<span style="flex:1"></span><button class="btn ghost" id="rw">Retry wrong</button><button class="btn ghost" id="rs">Reset</button></div>
+<div id="dots"></div>
+<div id="qa" class="card"></div>
+<div id="res" class="card"></div>
+<p class="hint">Keys: 1–4 to answer · ← → to move · Enter for next. Progress is saved in this browser.</p>
+</div>
+<script>
+const QZ=[{"t": "Anatomy", "q": "According to the lecturer, most clinicians' fear of surgery comes from…", "o": ["Weak knowledge of anatomy", "Too little time in the appointment", "Lack of expensive instruments", "Poor suturing materials"], "a": 0, "e": "'Your fear stems from the fact that you don't know anatomy' — and it holds back surgical development."}, {"t": "Anatomy", "q": "How do you measure palatal soft-tissue thickness before harvesting?", "o": ["A bitewing radiograph", "Anaesthetise, then push a probe or endodontic file with a stop through to bone", "Palpate with a finger", "Look at the colour"], "a": 1, "e": "It isn't easy to judge by looking at the palate — measure it at the planned site."}, {"t": "Anatomy", "q": "Harvest too deep in the palate and the tissue becomes…", "o": ["Periodontal ligament", "Yellowish fatty and glandular tissue", "Pure dense collagen", "Thicker epithelium"], "a": 1, "e": "Fatty tissue appears with depth — poorer graft quality and a larger donor wound."}, {"t": "Anatomy", "q": "Where is the greater palatine foramen most commonly located, according to the statistics presented?", "o": ["Between the first and second molars", "Between the canine and first premolar", "Distal to the third molar in over 80%", "Apical to the third molar (about 57%)"], "a": 3, "e": "57% apical to the third molar, 21.3% between the second and third, 13.5% distal to the third — 'around the third molar area'."}, {"t": "Anatomy", "q": "In a shallow palate, the distance from the premolar CEJ to the neurovascular bundle was given as…", "o": ["7 mm", "12 mm", "17 mm", "25 mm"], "a": 0, "e": "High 17 mm, average 12 mm, shallow 7 mm — a 1–2 mm gap plus ≤ 5 mm width still fits."}, {"t": "Anatomy", "q": "Why is a graft from the canine/first-premolar region of the palate often poorer?", "o": ["It has no epithelium", "It is too close to the main artery", "More fat, and the rugae complicate it", "It is always too thin to use"], "a": 2, "e": "It is safe from the nerve, which is why she once sent students there — but quality is poor."}, {"t": "Anatomy", "q": "Why should an inexperienced operator avoid harvesting far distally in the molar region?", "o": ["It is close to the main branch of the bundle, so complications are bigger", "It heals by primary intention only", "Rugae make it impossible", "The tissue there is too thin"], "a": 0, "e": "Distal collagen is good, but a damaged branch there is bigger. The compromise is the premolar–first molar region."}, {"t": "Harvest", "q": "How far from the palatal gingival margin should the first horizontal incision be?", "o": ["At the midline", "On the margin itself", "10 mm", "About 1–2 mm"], "a": 3, "e": "Not on the margin, not much further — the palatal margins are thick there."}, {"t": "Harvest", "q": "How deep should the blade go for a free gingival graft harvest?", "o": ["Down to bone", "The full length of the blade", "Less than 0.5 mm", "About one third of the blade — roughly 2–3 mm"], "a": 3, "e": "You don't want very thick tissue and you never need to touch bone."}, {"t": "Harvest", "q": "Which part of the harvest did the lecturer call the key?", "o": ["The suture placement", "The saline gauze", "The corner, where the incisions overlap", "The midpoint of the long incision"], "a": 2, "e": "Overrun the incisions so a corner can be lifted with tweezers; the rest follows."}, {"t": "Harvest", "q": "Keeping the blade parallel to the palatal surface while undermining gives…", "o": ["A deeper wound", "A thinner graft", "No difference", "A thicker graft"], "a": 1, "e": "Increase the angle away from the surface and the graft gets thicker. There is no fixed 'correct' angle."}, {"t": "Harvest", "q": "What is 'the complication nobody talks about'?", "o": ["Suture allergy", "Infection of the donor site", "A graft too thin to place — which pushes people to harvest far too thick", "Post-operative swelling"], "a": 2, "e": "Fear of a thin graft leads to deep, unnecessarily thick harvests — more trauma, harder stabilisation. Aim for ~3 mm."}, {"t": "Harvest", "q": "In the second-stage pouch case, what had not been checked?", "o": ["Soft-tissue thickness", "Width of keratinised tissue", "Position of the papillae", "Position of the MGJ"], "a": 0, "e": "Plenty of keratinised tissue and good papillae — but too thin. A paracrestal incision moving tissue buccally would have been chosen."}, {"t": "Harvest", "q": "What simple trick helps make a straight palatal incision?", "o": ["Cut freehand quickly", "Lay a long periodontal probe along the line and follow it", "Mark with a pen", "Use a laser guide"], "a": 1, "e": "Follow the probe with the blade, less than a third of the tip in."}, {"t": "Donor site", "q": "Once the graft is out, what is the lecturer's immediate priority?", "o": ["Take a photograph", "Suture the graft at the recipient site", "Trim and de-epithelialise the graft", "Stop the palatal bleeding — graft into saline gauze, pressure with an LA-and-adrenaline gauze"], "a": 3, "e": "Some colleagues deal with the graft first; she deals with the palate first."}, {"t": "Donor site", "q": "How is the haemostatic dressing held on the palate?", "o": ["Cyanoacrylate glue only", "It isn't — it is left free", "A sling suture around the molars to the buccal", "Two or three simple sutures (crisscross for a large one)"], "a": 3, "e": "The material stops bleeding by attracting blood; your only job is to keep it in place."}, {"t": "Donor site", "q": "Why does she prefer to keep palatal sutures on the palatal side?", "o": ["Palatal sutures dissolve faster", "Sutures slung to the buccal are disturbed by eating and brushing", "It is faster", "Buccal sutures cause recession"], "a": 1, "e": "More difficult, but the sutures stay put and don't affect function."}, {"t": "Donor site", "q": "Her main concern about flowable composite stents over a donor site is that they…", "o": ["Delay epithelialisation by months", "Can debond, add complexity and risk being aspirated", "Are radiolucent", "Cause tooth sensitivity"], "a": 1, "e": "Illustrated by a fractured, swallowed ultrasonic tip: keep the donor site simple."}, {"t": "Donor site", "q": "What is the main drawback of a flowable haemostatic matrix such as Floseal for a single graft?", "o": ["It doesn't stop bleeding", "Cost — around £300–400 a tube", "It must be removed after 24 hours", "Tissues react badly to it"], "a": 1, "e": "Maxillofacial surgeons use it; for one palatal graft it is rarely justified."}, {"t": "Donor site", "q": "A palatal artery is bleeding briskly. The correct sequence is…", "o": ["Refer immediately without intervention", "Pressure → local anaesthetic with vasoconstrictor distal to the site → deep suture 4–5 mm posterior", "Composite dressing, then pressure", "Deep suture first, then pressure"], "a": 1, "e": "Pressure is always first; then anaesthetic distally; then ligate with a deep suture behind the site."}, {"t": "After-care", "q": "When are donor-site sutures typically removed?", "o": ["At 7–14 days", "At 48 hours", "They are never removed", "At 6 weeks"], "a": 0, "e": "She removes sutures after 7 days; the routine review is at about 2 weeks, then about 6 weeks and 3 months."}, {"t": "After-care", "q": "When is soft-tissue healing considered complete?", "o": ["About 12 months", "About 6 months", "About 2–3 months", "About 1 week"], "a": 2, "e": "Soft tissue about 2–3 months; hard tissue about 6 months."}, {"t": "After-care", "q": "If you need another palatal graft, what is the advice?", "o": ["Wait about 3 months — and usually use the other side", "Harvest anterior to the canine", "Re-harvest the same site after 1 week", "Never harvest twice from one patient"], "a": 0, "e": "Ideally wait 3 months; normally go to the other side of the mouth."}, {"t": "After-care", "q": "How do autogenous grafts compare with collagen substitutes, according to the lecturer?", "o": ["Autogenous grafts fail more often", "There is no evidence either way", "Similar short-term success, but autogenous is more stable long term (5–7 years)", "Substitutes are better in every respect"], "a": 2, "e": "Much of the evidence is industry-supported; her preference remains autogenous — the gold standard."}, {"t": "Workshop", "q": "For access to a single tooth for an immediate implant, how far should the flap extend?", "o": ["Only the width of the tooth", "Only palatally", "Three teeth each side", "At least one to one and a half teeth mesially and distally"], "a": 3, "e": "'Don't be afraid to make flaps when you place implants.'"}, {"t": "Workshop", "q": "Which end of the Buser elevator is used on the papillae?", "o": ["Either", "Neither — use a blade", "The round end", "The pointed end"], "a": 3, "e": "Pointed end for papillae, round end for mid-buccal and mid-palatal."}, {"t": "Workshop", "q": "In the demonstration, why was only one root removed from the two-rooted tooth?", "o": ["To leave a socket that gives the implant primary stability", "Because the other root was ankylosed", "To save time", "To keep a natural tooth"], "a": 0, "e": "Removing the whole tooth would have made primary stability very difficult."}, {"t": "Workshop", "q": "Where is the connective tissue graft stabilised before the flap is advanced?", "o": ["On the palatal flap", "Over the implant cover screw", "On the inner flap at the level of the mucogingival junction", "Under the bone graft"], "a": 2, "e": "Once the flap moves coronally, the graft ends up buccal — not on top of the implant."}, {"t": "Workshop", "q": "What is the bite sequence of the double interrupted suture?", "o": ["Base buccal → base palatal → tip palatal → tip buccal, then tie", "Around the tooth twice", "Tip buccal → tip palatal → tie", "Buccal only, two bites"], "a": 0, "e": "Two levels of closure; not a vertical mattress, which works on one side only."}, {"t": "Cases", "q": "In the case where the buccal graft was lost, what was the flap-design lesson?", "o": ["Always use a pouch instead", "Never use vertical incisions", "Place vertical incisions one to one and a half teeth away from the area being augmented", "Place verticals directly over the defect"], "a": 2, "e": "Extend the paracrestal incision and place the vertical away from trouble — she prefers posteriorly."}];
+const KEY='st4dec_Q3';
+let st={i:0,ans:{},ord:{},shuf:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));const g=JSON.parse(localStorage.getItem('st4dec_suite')||'{}');g[KEY]=score()+'/'+QZ.length;localStorage.setItem('st4dec_suite',JSON.stringify(g));}catch(e){}};
+const score=()=>Object.entries(st.ans).filter(([i,a])=>QZ[i].a===a).length;
+function order(i){if(!st.shuf)return [0,1,2,3].slice(0,QZ[i].o.length);if(!st.ord[i]){st.ord[i]=QZ[i].o.map((_,k)=>k).sort(()=>Math.random()-.5);}return st.ord[i];}
+function dots(){$('dots').innerHTML='';QZ.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;if(i===st.i)b.classList.add('cur');
+  if(st.ans[i]!==undefined)b.classList.add(st.ans[i]===q.a?'r':'w');b.onclick=()=>{st.i=i;render()};$('dots').appendChild(b);});
+  $('sa').textContent=Object.keys(st.ans).length;$('st').textContent=QZ.length;$('ss').textContent=score();}
+function render(){$('res').style.display='none';$('qa').style.display='block';const i=st.i,q=QZ[i],o=order(i),done=st.ans[i]!==undefined;
+  let h='<div class="topic">Q'+(i+1)+' · '+q.t+'</div><div class="q">'+q.q+'</div>';
+  o.forEach((k,n)=>{let c='';if(done){if(k===q.a)c='r';else if(k===st.ans[i])c='w';}
+    h+='<button class="op '+c+'" data-k="'+k+'" '+(done?'disabled':'')+'><span class="k">'+(n+1)+'</span><span>'+q.o[k]+'</span></button>';});
+  h+='<div class="exp '+(done?'show':'')+'">'+(done?(st.ans[i]===q.a?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--no)">Incorrect.</b> '):'')+q.e+'</div>';
+  const all=Object.keys(st.ans).length===QZ.length;
+  h+='<div class="nav"><button class="btn ghost" id="pb" '+(i===0?'disabled':'')+'>‹ Previous</button>'+(all?'<button class="btn" id="fin">See results</button>':'')+'<button class="btn" id="nb" '+(i===QZ.length-1?'disabled':'')+'>Next ›</button></div>';
+  $('qa').innerHTML=h;
+  $('qa').querySelectorAll('.op').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('pb').onclick=()=>{st.i--;render()};$('nb').onclick=()=>{st.i++;render()};if($('fin'))$('fin').onclick=results;
+  dots();save();}
+function answer(k){if(st.ans[st.i]!==undefined)return;st.ans[st.i]=k;render();}
+function results(){$('qa').style.display='none';const r=$('res');r.style.display='block';const s=score(),n=QZ.length,p=Math.round(s/n*100);
+  const tp={};QZ.forEach((q,i)=>{tp[q.t]=tp[q.t]||[0,0];tp[q.t][1]++;if(st.ans[i]===q.a)tp[q.t][0]++;});
+  let h='<div class="topic">Results</div><div class="score">'+s+'/'+n+'</div><p style="color:var(--mu)">'+p+'% — '+(p>=85?'excellent command of this lecture.':p>=70?'solid; revisit the topics below that dipped.':'worth re-watching the lecture and retrying the wrong answers.')+'</p><h3 style="font-family:var(--serif);font-size:26px;margin:18px 0 6px">By topic</h3>';
+  Object.entries(tp).forEach(([t,[a,b]])=>{h+='<div class="tp"><span>'+t+'</span><span class="tr"><i style="width:'+(a/b*100)+'%"></i></span><span class="mono" style="font-family:var(--mono);font-size:14px">'+a+'/'+b+'</span></div>';});
+  const wr=QZ.map((q,i)=>[q,i]).filter(([q,i])=>st.ans[i]!==q.a);
+  if(wr.length){h+='<h3 style="font-family:var(--serif);font-size:26px;margin:18px 0 6px">Review</h3>';wr.forEach(([q,i])=>{h+='<div class="rv"><b>Q'+(i+1)+'.</b> '+q.q+'<br><span class="ca">✓ '+q.o[q.a]+'</span><br><span style="color:var(--mu)">'+q.e+'</span></div>';});}
+  h+='<div class="nav"><button class="btn ghost" id="bk">Back to questions</button><button class="btn" id="rw2">Retry wrong answers</button></div>';
+  r.innerHTML=h;$('bk').onclick=render;$('rw2').onclick=retryWrong;dots();}
+function retryWrong(){Object.keys(st.ans).forEach(i=>{if(st.ans[i]!==QZ[i].a)delete st.ans[i];});const f=QZ.findIndex((q,i)=>st.ans[i]===undefined);st.i=f<0?0:f;render();}
+$('rw').onclick=retryWrong;
+$('rs').onclick=()=>{if(confirmReset()){st={i:0,ans:{},ord:{},shuf:st.shuf};render();}};
+function confirmReset(){const b=$('rs');if(b.dataset.c){delete b.dataset.c;b.textContent='Reset';return true;}b.dataset.c=1;b.textContent='Click again to reset';setTimeout(()=>{delete b.dataset.c;b.textContent='Reset'},2500);return false;}
+$('shuf').checked=st.shuf;$('shuf').onchange=e=>{st.shuf=e.target.checked;st.ord={};render();};
+document.addEventListener('keydown',e=>{if($('qa').style.display==='none')return;const k=e.key;
+  if(['1','2','3','4'].includes(k)){const b=$('qa').querySelectorAll('.op')[+k-1];if(b&&!b.disabled)b.click();}
+  else if(k==='ArrowRight'||k==='Enter'){if(st.i<QZ.length-1){st.i++;render();}else if(Object.keys(st.ans).length===QZ.length)results();}
+  else if(k==='ArrowLeft'&&st.i>0){st.i--;render();}});
+render();
+</script>
+</body>
+</html>

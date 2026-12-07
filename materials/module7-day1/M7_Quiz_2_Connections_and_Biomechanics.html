@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 2 · Connections, Biomechanics & Positioning · BAIRD Module 7 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#e0955f;--accent2:#d4a857}
+/* BAIRD Module 7 — shared dark clinical-luxury design system */
+:root{
+  --bg:#0a0d12;--bg2:#0f141b;--panel:#141b25;--panel2:#1a2330;--line:#26334a;
+  --ink:#e9eef4;--mute:#97a5b8;--dim:#5f6d80;
+  --acc:var(--accent,#5ec8c0);--acc2:var(--accent2,#d4a857);
+  --good:#4fbf8f;--bad:#e36a60;--warn:#e9b94e;--info:#6aa8e8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Rajdhani','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%),var(--bg)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0 0 .4em}
+h2{font-size:2.15rem;line-height:1.1}
+h3{font-size:1.35rem;color:var(--acc)}
+p{margin:.35em 0 .7em}
+b,strong{color:#fff}
+em{color:var(--acc2);font-style:normal}
+code,.mono{font-family:var(--mono);font-size:.85em}
+small,.small{font-size:.82rem;color:var(--mute)}
+ul{margin:.3em 0 .7em;padding-left:1.15em}
+li{margin:.2em 0}
+li::marker{color:var(--acc)}
+
+/* ---------- App frame ---------- */
+.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.75);backdrop-filter:blur(8px)}
+.brand{font-family:var(--serif);font-size:1.15rem;white-space:nowrap;color:var(--mute)}
+.brand b{color:var(--acc)}
+.chapters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-behavior:smooth}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{background:none;border:1px solid transparent;border-radius:999px;padding:4px 13px;color:var(--mute);cursor:pointer;white-space:nowrap;font-size:.9rem;font-weight:600}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:#0a0d12;background:var(--acc);border-color:var(--acc)}
+.chapters button.seen:not(.on){color:var(--ink)}
+.stage{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:34px max(28px,calc((100vw - 1240px)/2)) 40px;display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom{display:flex;align-items:center;gap:14px;padding:8px 22px;border-top:1px solid var(--line);background:rgba(10,13,18,.8)}
+.navbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px;cursor:pointer;font-weight:600}
+.navbtn:hover{border-color:var(--acc);color:var(--acc)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--mono);font-size:.8rem;color:var(--mute);min-width:70px;text-align:center}
+.prog{flex:1;height:4px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.stitle{font-size:.85rem;color:var(--mute);max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbd{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ---------- Layout helpers ---------- */
+.lead{font-size:1.15rem;color:#cfd8e3;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.g-60{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2,.grid3,.grid4,.grid5,.g-60{grid-template-columns:minmax(0,1fr)}.stitle{display:none}h2{font-size:1.7rem}html,body{font-size:17px}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h4{margin:0 0 .35em;font-size:1.05rem;color:var(--acc2);font-weight:700}
+.callout{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.callout.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.callout.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--mute);margin:2px 4px 2px 0}
+.pill.acc{border-color:var(--acc);color:var(--acc)}
+.big{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--acc)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--acc2);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.svgbox svg{width:100%;height:auto;display:block;max-height:54vh}
+.cap{font-size:.8rem;color:var(--mute);margin-top:6px}
+.note{font-size:.78rem;color:var(--dim);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+
+/* ---------- Interactive components ---------- */
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;margin:3px 4px 3px 0}
+.btn:hover,.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.hidden{display:none!important}
+.reveal-body{display:none;margin-top:8px}
+.reveal-body.show{display:block;animation:fade .3s}
+
+/* flip cards */
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:auto}
+.flip .fa{display:flex;flex-direction:column;justify-content:center}
+.flip .fa h4{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin:0}
+.flip .fa::after{content:'tap to flip ↻';position:absolute;bottom:8px;right:12px;font-size:.7rem;color:var(--dim)}
+.flip .fb{transform:rotateY(180deg);border-color:var(--acc);font-size:.92rem}
+
+/* tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabbar button.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tab{display:none}
+.tab.on{display:block;animation:fade .3s}
+
+/* quick check */
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
+.qc .q{font-weight:700;margin-bottom:8px}
+.qc .q::before{content:'QUICK CHECK  ';font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:1px}
+.qc .opts{display:grid;gap:6px}
+.qc .opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.qc .opts button:hover{border-color:var(--acc)}
+.qc .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.qc .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.qc .fb{display:none;margin-top:8px;font-size:.92rem;color:#cfd8e3}
+.qc.done .fb{display:block}
+
+/* step-through */
+.steps ol{padding-left:1.3em;margin:0}
+.steps li{display:none;margin:.45em 0}
+.steps li.show{display:list-item;animation:fade .35s}
+.steps .ctrl{margin-top:10px}
+
+/* hotspots */
+[data-tip]{cursor:pointer}
+svg [data-tip]:hover{filter:brightness(1.35)}
+.hot-sel{filter:drop-shadow(0 0 6px var(--acc))}
+.tipbox{min-height:64px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:.95rem;margin-top:10px}
+.tipbox:empty::before{content:'Click a highlighted element to learn more.';color:var(--dim)}
+
+/* classify */
+.classify .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg2)}
+.classify .item .txt{flex:1 1 260px}
+.classify .item button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.85rem;font-weight:600}
+.classify .item.ok{border-color:var(--good)}
+.classify .item.no{border-color:var(--bad)}
+.classify .item .why{flex-basis:100%;font-size:.85rem;color:var(--mute);display:none}
+.classify .item.ok .why,.classify .item.no .why{display:block}
+.classify .score{font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+
+/* sliders / readouts */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--panel2);border-radius:6px;outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+.readout{font-family:var(--mono);font-size:.9rem;color:var(--acc)}
+.verdict{padding:8px 12px;border-radius:10px;font-weight:700;margin-top:8px;border:1px solid var(--line)}
+.verdict.good{color:var(--good);border-color:var(--good)}
+.verdict.warn{color:var(--warn);border-color:var(--warn)}
+.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s,background .25s}
+select{max-width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.95rem}
+label.chk{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}
+
+/* cover */
+.cover{display:flex!important;flex-direction:column;justify-content:center;min-height:100%}
+.slide.cover:not(.active){display:none!important}
+.cover .kicker{font-family:var(--mono);font-size:.8rem;color:var(--acc);letter-spacing:2px}
+.cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0}
+.cover .sub{font-size:1.25rem;color:var(--mute);max-width:60ch}
+.cover .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.cover .art{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(40vw,460px);opacity:.9;pointer-events:none}
+@media(max-width:900px){.cover .art{position:static;transform:none;width:100%;max-width:340px;margin-top:20px}}
+.disclaimer{font-size:.75rem;color:var(--dim);max-width:70ch;margin-top:26px}
+
+body{overflow-y:auto}
+.wrap{max-width:880px;margin:0 auto;padding:34px 22px 60px}
+.kicker{font-family:var(--mono);font-size:.78rem;color:var(--acc);letter-spacing:2px}
+.qcard{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-top:14px}
+.qcard.intro h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:.2em 0}
+.qcard h2{font-size:1.6rem;line-height:1.2;margin-bottom:16px}
+.sub{color:var(--mute);font-size:1.15rem}
+.topics{margin:12px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.nav{justify-content:space-between}
+.cta{background:var(--acc);color:#0a0d12;border:0;border-radius:10px;padding:8px 20px;font-weight:700;cursor:pointer}
+.cta:disabled{opacity:.35;cursor:default}
+.btn:disabled{opacity:.35;cursor:default}
+.qhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qhead .sc{margin-left:auto;color:var(--mute)}
+.qbar{height:4px;background:var(--panel2);border-radius:4px;margin-top:10px;overflow:hidden}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;font-size:1.02rem}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt .lt{font-family:var(--mono);font-size:.8rem;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-top:2px}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.expl{margin-top:16px;padding:12px 16px;border-radius:12px;border-left:3px solid;font-size:.98rem}
+.expl.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,transparent)}
+.expl.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.bigscore{font-family:var(--serif);font-size:5rem;color:var(--acc);line-height:1}
+.bigscore small{font-size:2rem}
+.trow{display:grid;grid-template-columns:1.4fr 2fr 50px;gap:10px;align-items:center;font-size:.95rem}
+.rev{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.good-t{color:var(--good)} .bad-t{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap" id="quiz"></div>
+<script>
+var QUIZ = {"title": "Quiz 2 · Connections, Biomechanics & Positioning", "sub": "Connection design, microgap, passive fit, platform switching, cantilevers and positioning.", "key": "baird-m7-Q2", "questions": [{"t": "Classification", "q": "What is a key advantage of one-piece implants (abutment integrated)?", "o": ["Screw-retained restorations are easy", "No microgap and no hollow components — rigid and strong, useful in narrow ridges", "Ideal emergence profile", "Easy angle correction"], "a": 1, "e": "Downsides: cement retention only and a poor 'potato on a stick' emergence."}, {"t": "Classification", "q": "Fixed implant restorations can be classified by retention and by:", "o": ["Implant surface", "Whether the restoration goes directly onto the implant or onto an abutment", "Bone density", "Healing protocol"], "a": 1, "e": "Two axes: cement vs screw, and implant-level vs abutment-level."}, {"t": "History", "q": "What change mainly allowed short implants, maxillary implants and smokers to be treated more successfully than in Brånemark's era?", "o": ["Internal hex connections", "Roughened implant surfaces", "Platform switching", "Zirconia abutments"], "a": 1, "e": "Brånemark's machined surface needed long healing; sandblasting, acid-etching and coatings changed outcomes."}, {"t": "External connection", "q": "Why did external hex connections show more screw loosening?", "o": ["The screws were too short", "Flat-to-flat surfaces separate at the edges on tightening, leaving preload in the screw under unfavourable forces", "Titanium alloy was weaker", "The hex was too deep"], "a": 1, "e": "Edges deform/open, the screw carries the energy and releases it; the open margin also leaks bacteria."}, {"t": "External connection", "q": "A genuine advantage of external connections is:", "o": ["Minimal microgap", "No hollow internal chamber, so the implant body is rigid and strong", "Excellent anti-rotation", "Self-locking cone"], "a": 1, "e": "That's why a narrow external implant can be used even in molar sites for full arch, per the lecture."}, {"t": "Conical connection", "q": "In an internal conical connection, where does the tightening load mainly go?", "o": ["It stays in the screw", "Through the abutment walls into the implant walls, leaving the screw relatively passive", "Into the bone directly", "Into the crown"], "a": 1, "e": "Less retained preload energy means less loosening; chewing seats the cone further."}, {"t": "Taper", "q": "Comparing a 5° and 15° internal taper (same implant diameter), which is true?", "o": ["5° gives thicker walls", "15° gives thicker walls but less rigidity, often compensated by greater depth", "Both are equally rigid", "15° is always shallower"], "a": 1, "e": "5° = rigid but thin walls (implant fracture). 15° = stronger walls; depth restores rigidity."}, {"t": "Taper", "q": "Why might a system with a deep 15° connection not offer a 5 mm implant?", "o": ["Regulatory limits", "The deep connection would leave no room — the implant would be 'through and through'", "Short implants always fail", "15° tapers can't be short"], "a": 1, "e": "Trade-off: strength and rigidity at the cost of a ~7 mm (labelled) minimum length."}, {"t": "Forces", "q": "Which force type does the lecturer describe as the most destructive?", "o": ["Compressive", "Lateral", "Rotational/bending, e.g. from cantilevers", "Tensile"], "a": 2, "e": "Rotational forces load the screw, then implant, then bone; compressive forces are favourable."}, {"t": "Forces", "q": "Even a single molar crown with a perfect emergence experiences a 'cantilever' component because:", "o": ["Molars are always splinted", "The crown is wider than the implant, so off-axis loads on cusps create bending", "Abutments are always angled", "Molars have no contacts"], "a": 1, "e": "Forces over the implant are compressive; those on overhanging cusps are rotational — hence anti-rotation features."}, {"t": "Components", "q": "Which part of an abutment is made by the implant manufacturer regardless of stock, Ti-base or CAD/CAM design?", "o": ["The retentive part", "The emergence part", "The connection base (cone, index, locking features)", "The crown"], "a": 2, "e": "Labs mill CAD/CAM abutments from original blanks; the connection is pre-machined."}, {"t": "Components", "q": "What is the main problem with reverse-engineered (replica) abutments?", "o": ["They are made of zirconia", "Microscopic mismatch in taper/tolerances → more leakage and micromotion", "They can't be screwed in", "They require cement"], "a": 1, "e": "Macroscopically identical, microscopically not. 'Like buying a Ferrari and fitting cheap tyres.'"}, {"t": "Connection depth", "q": "A shallower connection tends to:", "o": ["Improve rigidity and seal", "Ease passive fit for multiple implants but reduce rigidity and increase leakage", "Prevent screw loosening", "Allow no platform switching"], "a": 1, "e": "Deep connections are rigid and stable but make multi-unit passivity harder."}, {"t": "Connection depth", "q": "A practical chairside advantage of a deep conical connection is:", "o": ["No screw needed", "The abutment clicks in and stays stable before the screw is tightened", "It can't be over-torqued", "It needs no index"], "a": 1, "e": "Shallow tissue-level connections are fiddly — the crown can drop off as you reach for the driver."}, {"t": "Microgap", "q": "What is the 'micro-pump' effect?", "o": ["Saliva flow under a pontic", "Micromovement pumping bacteria-laden fluid out of the microgap towards crestal bone", "A suction device for cement", "Blood flow in the B zone"], "a": 1, "e": "A larger gap plus wobble sprays more bacteria at the crestal zone."}, {"t": "Platform switching", "q": "How was platform switching discovered, according to the lecture?", "o": ["A planned clinical trial", "By accident — narrower abutments were fitted to new 5 mm implants because matching abutments weren't available, and bone stayed more stable", "From animal histology", "From finite-element modelling"], "a": 1, "e": "The explanation: bacteria leaking at the junction are diluted travelling the horizontal offset."}, {"t": "Platform switching", "q": "In the study described, implants with a rigid conical connection with and without platform switching showed:", "o": ["Much less bone loss with switching", "No difference in bone loss", "More bone loss with switching", "Implant fracture without switching"], "a": 1, "e": "Connection rigidity and microgap control matter more than the switch itself."}, {"t": "Platform switching", "q": "In the 'house analogy', what does a rigid connection represent?", "o": ["Moving to a house further from the noisy neighbours", "Going next door and limiting the students and parties — tackling the source", "Soundproofing your own house", "Selling the house"], "a": 1, "e": "Platform switching = moving further away; a rigid connection = reducing the source of bacteria."}, {"t": "Passive fit", "q": "What is the opposite of a passive fit?", "o": ["Overcontour", "Either a misfit or a fit with stress concentration", "An indexed abutment", "Platform switching"], "a": 1, "e": "Both lead to mechanical failure: loosening, screw fracture, implant fracture or bone loss."}, {"t": "Passive fit", "q": "A crown repeatedly loosened because an NC scan body was used on an RC implant. Why could this happen undetected?", "o": ["Regular components fit into narrow connections", "Narrow components fit into regular connections, and subgingivally the gap isn't visible", "Scan bodies don't need matching", "The lab changed it"], "a": 1, "e": "NC fits into RC but is unsupported; colour codes exist to prevent this mix-up."}, {"t": "Connection sizing", "q": "Why does the lecturer prefer two connection sizes (narrow/regular) over one size for all diameters?", "o": ["Cheaper inventory", "Wide implants in high-load sites deserve wider connections and screws, while two sizes are still easy to distinguish", "Single sizes don't platform switch", "Regulations require it"], "a": 1, "e": "A 6 mm molar implant with a lateral-sized connection makes little mechanical sense; four sizes raise mix-up risk."}, {"t": "Connection features", "q": "Which of the following is NOT one of the seven connection features listed?", "o": ["Taper", "Position of the interface (bone/tissue level)", "Implant surface roughness", "Additional locking features"], "a": 2, "e": "The seven: size, depth, taper, platform switching, interface position, index shape, extra locking features."}, {"t": "Tissue level", "q": "Why can a tissue-level implant be described as a 'vertical' platform switch?", "o": ["It has a wider abutment", "The microgap is moved up, away from bone, rather than inwards", "It uses a vertical screw", "It has no microgap"], "a": 1, "e": "The trade-off is a fixed collar in soft tissue with less room to shape the emergence."}, {"t": "Patient factors", "q": "For a vertically deficient lower 6 in a medically complex older patient, which option was presented as a newer 'third way' — with limited long-term data?", "o": ["GBR", "Placing deeper and accepting a long crown", "A cuff implant with a polished collar in soft tissue and threads in basal bone", "Zygomatic implant"], "a": 2, "e": "Around a year on the UK market at the time — consent must reflect the limited evidence."}, {"t": "Micromovement", "q": "Put simply, how does micromovement lead to marginal bone loss?", "o": ["It causes overheating of bone", "Microgap → bacterial pumping → fretting with titanium particles → repeated oxide reformation (corrosion) → inflammation and bone loss", "It makes the crown chip", "It loosens the healing abutment"], "a": 1, "e": "Biological and chemical challenges at the crest, hence the emphasis on rigid connections."}, {"t": "Cantilevers", "q": "Which cantilever plan follows the lecturer's rules?", "o": ["Lower 6 cantilevered off a 5 implant", "A mesial premolar pontic slightly smaller than the supporting crown on a regular-connection implant", "Definitive central pontic off the other central implant", "A 12 mm distal cantilever"], "a": 1, "e": "Mesial preferred; ~9 mm max (anecdotal); never a molar; pontic smaller; RC connection under cantilevers."}, {"t": "Cantilevers", "q": "Which distal cantilever is acceptable as an exception?", "o": ["Molar off a premolar", "Upper lateral off a central incisor implant", "Canine off a lateral", "Premolar off a canine in a bruxist"], "a": 1, "e": "Laterals are small and lightly loaded; otherwise prefer mesial cantilevers."}, {"t": "Cantilevers", "q": "In the two-missing-premolars case, which was NOT a correction made after the bridge loosened?", "o": ["Opening buccal and palatal embrasures", "Reducing pontic dimensions", "Moving occlusion onto the implant crown", "Adding a larger palatal shelf for strength"], "a": 3, "e": "The palatal shelf (added by another lab) trapped food — it was part of the problem."}, {"t": "Tooth–implant", "q": "Why is connecting an implant to a natural tooth not considered good practice?", "o": ["Teeth are stronger", "The tooth moves on its PDL while the implant is rigid — the tooth suffers", "Cement doesn't bond to teeth", "It is impossible to scan"], "a": 1, "e": "Historically telescopic copings were used, but it's still avoided."}, {"t": "Planning", "q": "Which list matches the seven planning factors named in the lecture?", "o": ["Age, sex, smoking, diabetes, bone, budget, time", "Aesthetics, hygiene, mechanics, anatomy, biology, motivation, finance", "Torque, depth, diameter, length, surface, connection, abutment", "Occlusion, phonetics, aesthetics, hygiene, finance, time, anatomy"], "a": 1, "e": "Different patients weight them differently — 'one size does not fit all'."}]};
+/* BAIRD Module 7 — quiz engine. Expects global QUIZ = {title, key, questions:[{t,q,o:[],a,e}]} */
+(function(){
+  var Q = QUIZ.questions, KEY = QUIZ.key, root = document.getElementById('quiz');
+  var st;
+  function fresh(order){ return {order: order || Q.map(function(_,i){return i;}), pos:0, ans:{}, shuf:{}}; }
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)||'null'); } catch(e){ return null; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function optOrder(qi){
+    if (!st.shuf[qi]) st.shuf[qi] = QUIZ.shuffleOptions === false ? Q[qi].o.map(function(_,i){return i;}) : shuffle(Q[qi].o.map(function(_,i){return i;}));
+    return st.shuf[qi];
+  }
+  function score(){ var s=0,n=0; st.order.forEach(function(qi){ if(st.ans[qi]!==undefined){ n++; if(st.ans[qi]===Q[qi].a) s++; } }); return {s:s,n:n}; }
+
+  function intro(){
+    var saved = load();
+    var topics = {}; Q.forEach(function(q){ topics[q.t]=1; });
+    root.innerHTML = '<div class="qcard intro"><div class="kicker">BAIRD · MODULE 7 · SELF-ASSESSMENT</div><h1>'+esc(QUIZ.title)+'</h1>'+
+      '<p class="sub">'+esc(QUIZ.sub||'')+'</p><p>'+Q.length+' questions · instant feedback with explanations · progress saved in this browser.</p>'+
+      '<div class="topics">'+Object.keys(topics).map(function(t){return '<span class="pill acc">'+esc(t)+'</span>';}).join('')+'</div>'+
+      '<div class="row"><button class="cta" id="b-start">Start in order</button><button class="btn" id="b-shuf">Shuffle questions</button>'+
+      (saved && Object.keys(saved.ans).length && Object.keys(saved.ans).length < saved.order.length ? '<button class="btn" id="b-resume">Resume ('+Object.keys(saved.ans).length+' answered)</button>' : '')+'</div>'+
+      '<p class="disclaimer">Based on a lightly edited lecture transcript. Figures, product references and clinical opinions are the lecturer\'s — check against manufacturer IFUs and current evidence before applying clinically.</p></div>';
+    document.getElementById('b-start').onclick = function(){ st = fresh(); save(); render(); };
+    document.getElementById('b-shuf').onclick = function(){ st = fresh(shuffle(Q.map(function(_,i){return i;}))); save(); render(); };
+    var r = document.getElementById('b-resume'); if (r) r.onclick = function(){ st = saved; render(); };
+  }
+
+  function render(){
+    if (st.pos >= st.order.length) return results();
+    var qi = st.order[st.pos], q = Q[qi], ord = optOrder(qi), answered = st.ans[qi] !== undefined;
+    var sc = score();
+    var html = '<div class="qhead"><span class="mono">Q'+(st.pos+1)+' / '+st.order.length+'</span><span class="pill acc">'+esc(q.t)+'</span><span class="mono sc">Score '+sc.s+' / '+sc.n+'</span></div>'+
+      '<div class="qbar"><i style="width:'+(st.pos/st.order.length*100)+'%"></i></div>'+
+      '<div class="qcard"><h2>'+q.q+'</h2><div class="opts">';
+    ord.forEach(function(oi, k){
+      var cls = '';
+      if (answered) { if (oi===q.a) cls='ok'; else if (oi===st.ans[qi]) cls='no'; else cls='dim'; }
+      html += '<button class="opt '+cls+'" data-oi="'+oi+'"'+(answered?' disabled':'')+'><span class="lt">'+'ABCDE'[k]+'</span><span>'+q.o[oi]+'</span></button>';
+    });
+    html += '</div>';
+    if (answered) html += '<div class="expl '+(st.ans[qi]===q.a?'good':'bad')+'"><b>'+(st.ans[qi]===q.a?'Correct.':'Not quite.')+'</b> '+q.e+'</div>';
+    html += '</div><div class="row nav"><button class="btn" id="b-prev"'+(st.pos===0?' disabled':'')+'>‹ Back</button><button class="btn" id="b-home">Menu</button>'+
+      '<button class="cta" id="b-next"'+(answered?'':' disabled')+'>'+(st.pos===st.order.length-1?'See results':'Next ›')+'</button></div>';
+    root.innerHTML = html;
+    root.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ st.ans[qi] = parseInt(b.getAttribute('data-oi'),10); save(); render(); }; });
+    document.getElementById('b-prev').onclick = function(){ st.pos--; save(); render(); };
+    document.getElementById('b-next').onclick = function(){ st.pos++; save(); render(); };
+    document.getElementById('b-home').onclick = intro;
+    window.scrollTo(0,0);
+  }
+
+  function results(){
+    var sc = score(), pct = Math.round(sc.s/st.order.length*100), byT = {};
+    st.order.forEach(function(qi){ var t=Q[qi].t; byT[t]=byT[t]||{s:0,n:0}; byT[t].n++; if(st.ans[qi]===Q[qi].a) byT[t].s++; });
+    var wrong = st.order.filter(function(qi){ return st.ans[qi]!==Q[qi].a; });
+    var band = pct>=85?'Excellent — ready to write that lab ticket.':pct>=70?'Solid. Review the flagged topics.':pct>=50?'Getting there — revisit the lecture sections below.':'Worth another pass through the lecture before retrying.';
+    var html = '<div class="qcard"><div class="kicker">RESULTS</div><div class="bigscore">'+pct+'<small>%</small></div><p>'+sc.s+' of '+st.order.length+' correct. '+band+'</p><h3>By topic</h3>';
+    Object.keys(byT).forEach(function(t){ var p=Math.round(byT[t].s/byT[t].n*100);
+      html += '<div class="trow"><span>'+esc(t)+'</span><div class="bar"><i style="width:'+p+'%;background:'+(p>=70?'var(--good)':p>=50?'var(--warn)':'var(--bad)')+'"></i></div><span class="mono">'+byT[t].s+'/'+byT[t].n+'</span></div>'; });
+    html += '<div class="row"><button class="cta" id="b-again">Retake all</button>'+(wrong.length?'<button class="btn" id="b-wrong">Retry the '+wrong.length+' missed</button>':'')+'<button class="btn" id="b-home">Menu</button></div>';
+    if (wrong.length){ html += '<h3>Review missed questions</h3>';
+      wrong.forEach(function(qi){ var q=Q[qi]; html += '<div class="rev"><p><b>'+q.q+'</b></p><p class="good-t">✓ '+q.o[q.a]+'</p>'+(st.ans[qi]!==undefined?'<p class="bad-t">✗ You chose: '+q.o[st.ans[qi]]+'</p>':'')+'<p class="small">'+q.e+'</p></div>'; }); }
+    html += '</div>';
+    root.innerHTML = html;
+    document.getElementById('b-again').onclick = function(){ st = fresh(); save(); render(); };
+    var w = document.getElementById('b-wrong'); if (w) w.onclick = function(){ st = fresh(wrong); save(); render(); };
+    document.getElementById('b-home').onclick = intro;
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('keydown', function(e){
+    if (!st || !document.querySelector('.opt')) return;
+    var k = e.key.toUpperCase(), idx = 'ABCDE'.indexOf(k);
+    if (idx < 0 && /^[1-5]$/.test(e.key)) idx = parseInt(e.key,10)-1;
+    var bs = document.querySelectorAll('.opt:not([disabled])');
+    if (idx>=0 && bs[idx]) bs[idx].click();
+    else if (e.key==='Enter' || e.key==='ArrowRight') { var n=document.getElementById('b-next'); if(n && !n.disabled) n.click(); }
+    else if (e.key==='ArrowLeft') { var p=document.getElementById('b-prev'); if(p && !p.disabled) p.click(); }
+  });
+  intro();
+})();
+
+</script>
+</body>
+</html>

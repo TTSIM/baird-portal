@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 3 · Prescribing the Abutment · BAIRD Module 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#a990ec;--accent2:#d4a857}
+/* BAIRD Module 7 — shared dark clinical-luxury design system */
+:root{
+  --bg:#0a0d12;--bg2:#0f141b;--panel:#141b25;--panel2:#1a2330;--line:#26334a;
+  --ink:#e9eef4;--mute:#97a5b8;--dim:#5f6d80;
+  --acc:var(--accent,#5ec8c0);--acc2:var(--accent2,#d4a857);
+  --good:#4fbf8f;--bad:#e36a60;--warn:#e9b94e;--info:#6aa8e8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Rajdhani','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%),var(--bg)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0 0 .4em}
+h2{font-size:2.15rem;line-height:1.1}
+h3{font-size:1.35rem;color:var(--acc)}
+p{margin:.35em 0 .7em}
+b,strong{color:#fff}
+em{color:var(--acc2);font-style:normal}
+code,.mono{font-family:var(--mono);font-size:.85em}
+small,.small{font-size:.82rem;color:var(--mute)}
+ul{margin:.3em 0 .7em;padding-left:1.15em}
+li{margin:.2em 0}
+li::marker{color:var(--acc)}
+
+/* ---------- App frame ---------- */
+.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.75);backdrop-filter:blur(8px)}
+.brand{font-family:var(--serif);font-size:1.15rem;white-space:nowrap;color:var(--mute)}
+.brand b{color:var(--acc)}
+.chapters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-behavior:smooth}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{background:none;border:1px solid transparent;border-radius:999px;padding:4px 13px;color:var(--mute);cursor:pointer;white-space:nowrap;font-size:.9rem;font-weight:600}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:#0a0d12;background:var(--acc);border-color:var(--acc)}
+.chapters button.seen:not(.on){color:var(--ink)}
+.stage{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:34px max(28px,calc((100vw - 1240px)/2)) 40px;display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom{display:flex;align-items:center;gap:14px;padding:8px 22px;border-top:1px solid var(--line);background:rgba(10,13,18,.8)}
+.navbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px;cursor:pointer;font-weight:600}
+.navbtn:hover{border-color:var(--acc);color:var(--acc)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--mono);font-size:.8rem;color:var(--mute);min-width:70px;text-align:center}
+.prog{flex:1;height:4px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.stitle{font-size:.85rem;color:var(--mute);max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbd{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ---------- Layout helpers ---------- */
+.lead{font-size:1.15rem;color:#cfd8e3;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.g-60{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2,.grid3,.grid4,.grid5,.g-60{grid-template-columns:minmax(0,1fr)}.stitle{display:none}h2{font-size:1.7rem}html,body{font-size:17px}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h4{margin:0 0 .35em;font-size:1.05rem;color:var(--acc2);font-weight:700}
+.callout{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.callout.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.callout.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--mute);margin:2px 4px 2px 0}
+.pill.acc{border-color:var(--acc);color:var(--acc)}
+.big{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--acc)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--acc2);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.svgbox svg{width:100%;height:auto;display:block;max-height:54vh}
+.cap{font-size:.8rem;color:var(--mute);margin-top:6px}
+.note{font-size:.78rem;color:var(--dim);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+
+/* ---------- Interactive components ---------- */
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;margin:3px 4px 3px 0}
+.btn:hover,.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.hidden{display:none!important}
+.reveal-body{display:none;margin-top:8px}
+.reveal-body.show{display:block;animation:fade .3s}
+
+/* flip cards */
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:auto}
+.flip .fa{display:flex;flex-direction:column;justify-content:center}
+.flip .fa h4{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin:0}
+.flip .fa::after{content:'tap to flip ↻';position:absolute;bottom:8px;right:12px;font-size:.7rem;color:var(--dim)}
+.flip .fb{transform:rotateY(180deg);border-color:var(--acc);font-size:.92rem}
+
+/* tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabbar button.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tab{display:none}
+.tab.on{display:block;animation:fade .3s}
+
+/* quick check */
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
+.qc .q{font-weight:700;margin-bottom:8px}
+.qc .q::before{content:'QUICK CHECK  ';font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:1px}
+.qc .opts{display:grid;gap:6px}
+.qc .opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.qc .opts button:hover{border-color:var(--acc)}
+.qc .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.qc .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.qc .fb{display:none;margin-top:8px;font-size:.92rem;color:#cfd8e3}
+.qc.done .fb{display:block}
+
+/* step-through */
+.steps ol{padding-left:1.3em;margin:0}
+.steps li{display:none;margin:.45em 0}
+.steps li.show{display:list-item;animation:fade .35s}
+.steps .ctrl{margin-top:10px}
+
+/* hotspots */
+[data-tip]{cursor:pointer}
+svg [data-tip]:hover{filter:brightness(1.35)}
+.hot-sel{filter:drop-shadow(0 0 6px var(--acc))}
+.tipbox{min-height:64px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:.95rem;margin-top:10px}
+.tipbox:empty::before{content:'Click a highlighted element to learn more.';color:var(--dim)}
+
+/* classify */
+.classify .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg2)}
+.classify .item .txt{flex:1 1 260px}
+.classify .item button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.85rem;font-weight:600}
+.classify .item.ok{border-color:var(--good)}
+.classify .item.no{border-color:var(--bad)}
+.classify .item .why{flex-basis:100%;font-size:.85rem;color:var(--mute);display:none}
+.classify .item.ok .why,.classify .item.no .why{display:block}
+.classify .score{font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+
+/* sliders / readouts */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--panel2);border-radius:6px;outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+.readout{font-family:var(--mono);font-size:.9rem;color:var(--acc)}
+.verdict{padding:8px 12px;border-radius:10px;font-weight:700;margin-top:8px;border:1px solid var(--line)}
+.verdict.good{color:var(--good);border-color:var(--good)}
+.verdict.warn{color:var(--warn);border-color:var(--warn)}
+.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s,background .25s}
+select{max-width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.95rem}
+label.chk{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}
+
+/* cover */
+.cover{display:flex!important;flex-direction:column;justify-content:center;min-height:100%}
+.slide.cover:not(.active){display:none!important}
+.cover .kicker{font-family:var(--mono);font-size:.8rem;color:var(--acc);letter-spacing:2px}
+.cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0}
+.cover .sub{font-size:1.25rem;color:var(--mute);max-width:60ch}
+.cover .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.cover .art{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(40vw,460px);opacity:.9;pointer-events:none}
+@media(max-width:900px){.cover .art{position:static;transform:none;width:100%;max-width:340px;margin-top:20px}}
+.disclaimer{font-size:.75rem;color:var(--dim);max-width:70ch;margin-top:26px}
+
+</style>
+</head>
+<body data-key="baird-m7-L3">
+<div class="app">
+  <header class="top">
+    <div class="brand">BAIRD · <b>M7</b> · Abutments & Lab Ticket</div>
+    <nav class="chapters" aria-label="Chapters"></nav>
+  </header>
+  <main class="stage">
+<!-- L3 slides 1-10 -->
+<section class="slide cover" data-chapter="Opening" data-title="Cover">
+  <div class="kicker">BAIRD ACADEMY · MODULE 7 · RESTORATIVE DAY 2 · LECTURE 3 OF 3</div>
+  <h1>Prescribing<br>the <em>Abutment</em></h1>
+  <p class="sub">Retention, indexing, material and manufacture — plus retrieving failures, cementing safely, and writing a lab ticket that leaves no room for the lab to guess.</p>
+  <div class="meta"><span class="pill acc">Screw vs cement</span><span class="pill acc">Index / non-index</span><span class="pill acc">Materials</span><span class="pill acc">Ti-base vs CAD/CAM</span><span class="pill acc">Lab ticket builder</span></div>
+  <p class="disclaimer">Built from a lightly edited lecture transcript. Prices, fracture figures and product names reflect the lecturer's experience and practice; verify with manufacturers and current literature. ← → or swipe · F for full screen.</p>
+  <svg class="art" viewBox="0 0 300 380" aria-hidden="true">
+    <rect x="40" y="30" width="220" height="300" rx="14" fill="#f4efe4"/>
+    <rect x="40" y="30" width="220" height="46" rx="14" fill="#a990ec"/><text x="150" y="60" text-anchor="middle" font-family="monospace" font-size="15" fill="#0a0d12">LAB PRESCRIPTION</text>
+    <g font-family="monospace" font-size="12" fill="#3a3226">
+      <text x="60" y="106">Tooth: UR6 implant crown</text><text x="60" y="134">Retention: screw-retained</text><text x="60" y="162">Index: indexed (engaging)</text><text x="60" y="190">Material: titanium</text><text x="60" y="218">Manufacture: CAD/CAM</text><text x="60" y="246">Original components only</text><text x="60" y="274">Support tissue, no displacement</text>
+    </g>
+    <g stroke="#a990ec" stroke-width="3" fill="none"><path d="M60 296 l8 8 l14 -16"/></g>
+    <text x="90" y="306" font-family="Georgia,serif" font-size="18" fill="#3a3226" font-style="italic">— signed, clinician</text>
+  </svg>
+</section>
+
+<section class="slide" data-chapter="Retention" data-title="Four criteria for an abutment">
+  <h2>Every abutment prescription answers four questions</h2>
+  <p class="lead">Plus the obvious one first: <b>which tooth, and what prosthesis</b> (single crown, short bridge, full arch)?</p>
+  <div class="grid4">
+    <div class="flip" style="min-height:210px"><div class="in"><div class="fa"><span class="pill acc">1</span><h4>Method of retention</h4></div><div class="fb">Cement-retained or screw-retained? (And implant- or abutment-level.)</div></div></div>
+    <div class="flip" style="min-height:210px"><div class="in"><div class="fa"><span class="pill acc">2</span><h4>Precision of the connection</h4></div><div class="fb">Indexed (engaging) or non-indexed (non-engaging) — or a mix across a bridge?</div></div></div>
+    <div class="flip" style="min-height:210px"><div class="in"><div class="fa"><span class="pill acc">3</span><h4>Material</h4></div><div class="fb">Titanium, zirconia, cobalt-chrome, gold, hybrid (Ti base + zirconia)…</div></div></div>
+    <div class="flip" style="min-height:210px"><div class="in"><div class="fa"><span class="pill acc">4</span><h4>Method of manufacture</h4></div><div class="fb">Stock/ready-made (e.g. Ti-base) or customised CAD/CAM — and if CAD/CAM, <b>how</b> it should support the tissue.</div></div></div>
+  </div>
+  <div class="callout" style="margin-top:16px">By the end of this lecture you'll build a ticket from these five fields — and on fit day you write it yourself. <b>Never let your nurse write your lab ticket.</b></div>
+</section>
+
+<section class="slide" data-chapter="Retention" data-title="Retention hierarchy">
+  <h2>Option A, B, C</h2>
+  <div class="grid2">
+    <div>
+      <div data-toggle-group="l3abc"><button class="btn" data-state="a">A · Perfect screw-retained</button><button class="btn" data-state="b">B · Angle-corrected screw</button><button class="btn" data-state="c">C · Cement-retained</button></div>
+      <div id="l3abc" class="card" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h4>Even a cemented crown has a screw</h4>
+      <p>With cement retention, the <b>abutment</b> is still screwed into the implant — you still need the system torque (35, 30, 25…). If that abutment loosens under a cemented crown, you must get the crown off without damaging it, re-torque, and re-cement.</p>
+    </div>
+  </div>
+  <script>(function(){var t=document.getElementById('l3abc');var C={a:'<h4>Option A — perfect screw-retained</h4><p>Implant placed so the access hole emerges through the cingulum/central fossa. Retrievable, no residual cement, hygienic (no abutment–crown microgap). Requires <b>excellent positioning</b>.</p>',b:'<h4>Option B — "bad day in the office": angle correction</h4><p>Access channel shifted up to ~25°. Still retrievable, but bigger access holes, more screw loosening and weaker abutment retention (C-shaped abutment).</p>',c:'<h4>Option C — cement-retained</h4><p>Masks poor angulation, cheaper historically — but residual cement risk and poor retrievability. Reserve for situations A and B can\'t solve.</p>'};t.addEventListener('state',function(e){t.innerHTML=C[e.detail];});})();</script>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="The loose implant crown">
+  <h2>"It's a bit loose" — never "leave it to work its way out"</h2>
+  <div class="grid2">
+    <div>
+      <div class="callout bad">A course patient's NHS dentist advised leaving a loose central incisor implant crown. He bit on it, the <b>screw fractured</b> — a far harder job. Meanwhile, mobility means no seal: bacteria and inflamed mucosa.</div>
+      <div class="card"><h4>Before you touch it</h4><ol style="padding-left:1.2em"><li>Take a <b>periapical</b> — you may see an unseated screw/abutment (harder in unfamiliar systems).</li><li>Identify the <b>implant system</b>.</li><li><b>Warn</b> of the five possibilities and that they might leave with nothing today. Offer a temporary option (scan for a quick denture / provisional).</li></ol></div>
+    </div>
+    <div class="grid2">
+      <div class="flip"><div class="in"><div class="fa"><span class="pill acc">1</span><h4>Loose screw</h4></div><div class="fb">Best case: retighten (after finding the cause) — possibly today.</div></div></div>
+      <div class="flip"><div class="in"><div class="fa"><span class="pill acc">2</span><h4>Broken screw</h4></div><div class="fb">Crown removal; fragment retrieval may need a separate long visit.</div></div></div>
+      <div class="flip"><div class="in"><div class="fa"><span class="pill acc">3</span><h4>Broken abutment</h4></div><div class="fb">Bigger job than a screw — new components, new crown.</div></div></div>
+      <div class="flip"><div class="in"><div class="fa"><span class="pill acc">4</span><h4>Fractured implant</h4></div><div class="fb">Implant removal and re-planning.</div></div></div>
+      <div class="flip"><div class="in"><div class="fa"><span class="pill acc">5</span><h4>Loss of integration</h4></div><div class="fb">Mobile implant — removal, healing, re-assessment.</div></div></div>
+      <div class="card"><p class="small">Warning first avoids "I'd have come tomorrow if I'd known" — and a complaint.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="Retrieving a cemented crown">
+  <h2>Retrieving a loose cement-retained crown (unknown cement)</h2>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="1">Pull</button><button data-t="2">Vibrate</button><button data-t="3">Laser</button><button data-t="4">Section?</button><button data-t="5">Lecturer's method</button></div>
+    <div class="tab" data-t="1"><div class="card"><p>Forceps over gauze (don't scratch it). Pull along the <b>long axis</b> of the abutment — a buccolingual pull won't release it. Soft cement: one or two pulls. Permanent cement: stop before you break something below.</p></div></div>
+    <div class="tab" data-t="2"><div class="card"><p>Ultrasonic vibration around the margins may break the cement lute. Try again.</p></div></div>
+    <div class="tab" data-t="3"><div class="card"><p><b>Erbium</b> lasers can heat and break down cement (even resin under veneers). A <b>CO₂ soft-tissue laser won't</b> do this, per the lecturer.</p></div></div>
+    <div class="tab" data-t="4"><div class="card"><p>Cutting a buccal slot through the crown sacrifices it to save the abutment — but you don't know the abutment's <b>angle</b> or shape. Drill in the middle of an angulated abutment and you cut the abutment itself; heat is another risk.</p></div></div>
+    <div class="tab" data-t="5"><div class="steps card"><ol>
+      <li>It's loose — what stops it spinning out? <b>The contact points.</b></li>
+      <li>Cut the contacts (far from bone) → the crown + abutment unscrew as one.</li>
+      <li>Fit a <b>healing abutment</b> (know the system first) — or re-tighten if none available.</li>
+      <li>Send crown + abutment to the lab: a few minutes in the <b>furnace</b> burns off the cement and separates them.</li>
+      <li>Refit the (possibly obsolete, expensive) abutment; take an implant-level impression or a conventional impression of the abutment → new crown only.</li>
+      <li>A <b>universal screwdriver kit</b> (~24 drivers) helps with unfamiliar systems.</li>
+    </ol><div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div></div></div>
+  </div>
+  <div class="qc" data-answer="1"><div class="q">Why cut the contact points rather than section the crown?</div><div class="opts"><button>It's quicker to repair the crown afterwards</button><button>It avoids drilling blind into an abutment of unknown angle, and the loose unit can then unscrew whole</button><button>It removes the cement</button></div><div class="fb">Contacts are what prevent the loose unit from rotating out. Cutting there keeps you away from the abutment and bone.</div></div>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="Screw-retained: old vs new">
+  <h2>Screw-retained designs: two screws vs one piece</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 320 260" id="l3sr">
+        <rect width="320" height="260" rx="10" fill="#0c1118"/>
+        <rect x="0" y="180" width="320" height="80" fill="#3a3226"/><rect x="136" y="170" width="48" height="90" rx="5" fill="#8e99a6"/>
+        <g class="old"><rect x="146" y="110" width="28" height="62" fill="#c8ced6"/><rect x="154" y="120" width="12" height="100" fill="#e9b94e"/><path d="M146 112 L174 112 L170 80 L150 80Z" fill="#c8ced6"/><path d="M90 116 Q80 40 160 30 Q240 40 230 116Z" fill="#efe8d8" opacity=".92"/><rect x="155" y="40" width="10" height="70" fill="#e36a60"/><text x="245" y="60" fill="#e36a60" font-size="10">prosthetic screw ~15 Ncm</text><text x="245" y="150" fill="#e9b94e" font-size="10">abutment screw ~35</text><text x="245" y="105" fill="#97a5b8" font-size="10">2 microgaps</text></g>
+        <g class="new"><path d="M140 172 Q126 140 96 116 L224 116 Q194 140 180 172Z" fill="#c8ced6"/><path d="M90 116 Q80 40 160 30 Q240 40 230 116Z" fill="#efe8d8"/><rect x="154" y="34" width="12" height="190" fill="#e9b94e"/><text x="245" y="80" fill="#a990ec" font-size="10">crown bonded to</text><text x="245" y="94" fill="#a990ec" font-size="10">abutment in the lab</text><text x="245" y="150" fill="#e9b94e" font-size="10">one screw, system torque</text></g>
+      </svg>
+      <div data-toggle-group="l3sr"><button class="btn" data-state="old">Older: abutment + crown screw</button><button class="btn" data-state="new">Modern: one-piece</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Older two-screw single crowns</h4><p>Common &gt;15 years ago: abutment at high torque, crown onto it with a small screw (~15 Ncm, "finger tight"). Two microgaps, two screws, a tiny screw that loosens — and sometimes a small abutment supporting a whole molar.</p></div>
+      <div class="card" style="margin-top:10px"><h4>Modern one-piece</h4><p>Crown bonded (or fused/welded) to the abutment in the lab; delivered as one unit; one large screw torqued per the system. Good labs inspect the bond line under a microscope.</p></div>
+      <p class="small">Q: "Can the crown debond from the abutment?" — Yes. Covered under Ti-base vs CAD/CAM.</p>
+    </div>
+  </div>
+  <style>#l3sr .old,#l3sr .new{transition:opacity .35s}#l3sr[data-state=old] .new,#l3sr[data-state=new] .old{opacity:0}</style>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="Loose screw: find the cause">
+  <h2>Retightening isn't treatment — find out why it loosened</h2>
+  <div class="grid2">
+    <div class="classify">
+      <p class="small">Plausible cause of a loose screw-retained restoration? <span class="score"></span></p>
+      <div class="item" data-a="y"><span class="txt">Occlusion changed since last year — teeth moved, the implant didn't</span><button data-v="y">Cause</button><button data-v="n">Unlikely</button><span class="why">Re-check occlusion every time; last year's perfect bite may now be heavy.</span></div>
+      <div class="item" data-a="y"><span class="txt">Bridge screwed in under tension (non-passive fit)</span><button data-v="y">Cause</button><button data-v="n">Unlikely</button><span class="why">Especially bridges — stresses release as loosening.</span></div>
+      <div class="item" data-a="y"><span class="txt">Faulty screw</span><button data-v="y">Cause</button><button data-v="n">Unlikely</button><span class="why">Inspect; the lecturer tends to replace loosened screws with new ones.</span></div>
+      <div class="item" data-a="y"><span class="txt">Screw never torqued to the system value at fit</span><button data-v="y">Cause</button><button data-v="n">Unlikely</button><span class="why">Easy to forget with an unfamiliar system.</span></div>
+      <div class="item" data-a="n"><span class="txt">The patient flosses daily</span><button data-v="y">Cause</button><button data-v="n">Unlikely</button><span class="why">Hygiene doesn't loosen screws.</span></div>
+      <button class="btn reset">Reset</button>
+    </div>
+    <div class="card"><h4>Protocol</h4><ol style="padding-left:1.2em"><li>Warn (five scenarios), PA.</li><li>Remove; inspect screw and abutment.</li><li>Check occlusion and passive fit.</li><li>Replace the screw; torque to the system value.</li><li>Fill access with PTFE + composite; warn that this "filling" is the weakest point and may come out.</li></ol></div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="Broken screws">
+  <h2>Broken screws: two very different situations</h2>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="a">Loosened, then broke</button><button data-t="b">Fully torqued, then broke</button><button data-t="c">Retrieval kits</button></div>
+    <div class="tab" data-t="a"><div class="grid2"><div class="card"><p>The fragment is <b>not under preload</b>. Good light, good vision, an ultrasonic tip and a sharp probe turning <b>anti-clockwise</b> usually bring it out.</p></div><div class="callout good">Older ~15 Ncm prosthetic screws are superficial and lightly torqued — easier to retrieve than a deep 35 Ncm abutment screw.</div></div></div>
+    <div class="tab" data-t="b"><div class="grid2"><div class="card"><p>Screw at 35 Ncm but <b>non-passive</b> fit → the stresses snapped it. The embedded fragment is still wedged under full preload — no probe will move it.</p></div><div class="callout bad">This is why passive fit matters.</div></div></div>
+    <div class="tab" data-t="c"><div class="grid2"><div class="card"><p>Systems sell kits: a sleeve protects the implant, you drill a centred hole in the ~1.2 mm fragment and reverse it out with a cork-screw-like tool. "Looks so nice on YouTube" — the lecturer has <b>never</b> succeeded with this.</p></div><div class="card"><p>A comprehensive removal kit (e.g. MegaGen "MacGyver": implant, screw and abutment removal) worked in one case by engaging the <b>abutment</b> and unscrewing abutment + fragment together at ~35 Ncm — with the worry of unscrewing the implant instead.</p></div></div></div>
+  </div>
+  <div class="qc" data-answer="0"><div class="q">Which broken screw is the easier retrieval?</div><div class="opts"><button>One that loosened first and then fractured</button><button>One that fractured at full torque under a non-passive bridge</button><button>They're equally difficult</button></div><div class="fb">A loose fragment carries no preload and can be teased out; a fragment wedged at full torque usually can't.</div></div>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="Screw-retained trade-offs and splinting">
+  <h2>Screw-retained: pros, cons — and why we splint</h2>
+  <div class="grid2">
+    <div class="card"><h4>Advantages</h4><ul><li>Retrievability</li><li>Hygiene — no abutment–crown microgap</li><li>No residual cement</li></ul><h4>Disadvantages</h4><ul><li>Demands accurate implant positioning</li><li>Access-hole filling may be lost</li><li>Thin ceramic around a badly placed access hole may fracture</li></ul></div>
+    <div>
+      <p class="small">Reasons to splint adjacent implant crowns — flip each:</p>
+      <div class="grid2">
+        <div class="flip"><div class="in"><div class="fa"><h4>Short implants</h4></div><div class="fb">Share load across units (more in the maxilla than the mandible).</div></div></div>
+        <div class="flip"><div class="in"><div class="fa"><h4>High forces</h4></div><div class="fb">Heavy occlusal/mechanical load.</div></div></div>
+        <div class="flip"><div class="in"><div class="fa"><h4>Long clinical crowns</h4></div><div class="fb">≈15 mm+ crowns raise single-unit screw-loosening risk.</div></div></div>
+        <div class="flip"><div class="in"><div class="fa"><h4>Malposition</h4></div><div class="fb">A too-distal access hole leaves a thin wall; splinting gives the ceramic/zirconia much more support.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Retrieval" data-title="Mucositis and retrievability">
+  <h2>Why retrievability pays off: bleeding at the annual review</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Two implants (one immediate with buccal-wall loss → flap + graft), screw-retained.</li>
+        <li>Years later, bleeding at review. <b>Don't ignore it — remove the restoration</b> (two minutes with screw retention).</li>
+        <li>Compare tissue: pink with pinpoint bleeding (ruptured hemidesmosomes) vs red, granulomatous-looking mucosa.</li>
+        <li>Probe for <b>attachment/bone loss</b> around the implant. None → peri-implant <b>mucositis</b>.</li>
+        <li>Irrigate with saline; chlorhexidine gel on a cotton roll held for ~5 minutes; chlorhexidine rinse.</li>
+        <li>Clean the crown, refit, torque; oral hygiene instruction.</li>
+        <li>Check the design: open embrasures if needed — <b>cut and polish</b> (zirconia polishers), under irrigation.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="callout warn">Rough, unpolished ceramic after adjustment traps more biofilm. Every practice adjusting zirconia should own <b>zirconia finishing/polishing</b> wheels.</div>
+      <div class="qc" data-answer="1"><div class="q">Crown removed: tissue bleeds but probing shows no bone loss. Diagnosis?</div><div class="opts"><button>Peri-implantitis</button><button>Peri-implant mucositis</button><button>Healthy tissue</button></div><div class="fb">Inflammation confined to the mucosa without bone loss = mucositis — reversible with debridement, antiseptic and a hygienic design.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- L3 slides 11-20 -->
+<section class="slide" data-chapter="Cement" data-title="The evidence on excess cement">
+  <h2>Excess cement: why the profession moved to screws</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="grid2"><div><div class="big">~80%</div><p class="small">of cement-retained cases with excess cement showed signs of peri-implant disease (2009 study cited)</p></div><div><div class="big">¾</div><p class="small">resolved within ~30 days of cement removal — if caught early</p></div></div>
+      <p>Around 2010 practice shifted towards screw retention.</p>
+      <h4>Systematic review findings presented</h4>
+      <table class="tbl"><tr><th>Complication</th><th>Higher with</th></tr><tr><td>Loss of retention</td><td>Cement</td></tr><tr><td>Fracture / chipping</td><td>Screw</td></tr><tr><td>Abutment loosening (at the time)</td><td>Cement</td></tr><tr><td>Biological (suppuration, fistula)</td><td>Cement</td></tr></table>
+    </div>
+    <div>
+      <div class="card"><h4>Cases</h4><p><b>University case:</b> bone loss blamed on a high cusp and adjusted; two years later, too late — excess cement found.</p><p><b>"One of my victims":</b> two silent years of bone loss, then pus. Excess cement usually hides <b>buccally</b> — mesiodistal is easier to clean.</p></div>
+      <div class="qc" data-answer="2"><div class="q">Where is residual cement most often missed?</div><div class="opts"><button>Mesially</button><button>Distally</button><button>Buccally</button></div><div class="fb">Interproximal areas are relatively easy to check and floss; buccal subgingival cement is the problem.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Cement" data-title="If you must cement">
+  <h2>If you must cement: the minimum standard is a custom CAD/CAM abutment</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 320 260" id="l3cm">
+        <rect width="320" height="260" rx="10" fill="#0c1118"/>
+        <rect x="0" y="200" width="320" height="60" fill="#3a3226"/><rect x="138" y="196" width="44" height="64" rx="4" fill="#8e99a6"/>
+        <path d="M0 200 L0 130 Q40 112 92 110 L92 200Z M320 200 L320 130 Q280 112 228 110 L228 200Z" fill="#c9737b" opacity=".85"/>
+        <path id="l3cm-ab" d="" fill="#c8ced6"/>
+        <line x1="92" y1="128" x2="108" y2="128" stroke="#e9b94e" stroke-width="4" data-tip="<b>Labial margin ~1 mm subgingival</b> — hidden aesthetically but still reachable for cement removal."/>
+        <line x1="212" y1="112" x2="228" y2="112" stroke="#5ec8c0" stroke-width="4" data-tip="<b>Lingual/palatal margin equigingival</b> — easiest to clean."/>
+        <circle cx="160" cy="118" r="7" fill="#a990ec" data-tip="<b>Mesiodistal margins ~0.5 mm subgingival</b>, following the scalloped tissue and supporting the papillae."/>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div class="card">
+      <label>Retentive (core) height: <span class="readout" id="l3cm-v">6</span> mm</label><input type="range" id="l3cm-r" min="2" max="9" value="6">
+      <div class="verdict" id="l3cm-o"></div>
+      <h4 style="margin-top:12px">Why CAD/CAM for cement</h4><ul><li>Wide base supports soft tissue and is easier to clean.</li><li>You <b>control margin depth</b> — so how deep cement can go.</li><li>Parallel walls, grooves if needed → cement as a space-filler.</li></ul>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l3cm-r'),ab=document.getElementById('l3cm-ab'),o=document.getElementById('l3cm-o');function u(){var h=+r.value;document.getElementById('l3cm-v').textContent=h;var top=118-h*11;
+  ab.setAttribute('d','M142 198 Q130 160 100 130 L108 128 Q140 122 140 118 L146 '+top+' L174 '+top+' L180 118 Q188 116 212 112 L220 114 Q192 150 178 198Z');
+  if(h<=5){o.className='verdict bad';o.textContent='≤5 mm: like an over-prepared tooth — crowns keep coming off even with permanent cement. Go screw-retained.';}else{o.className='verdict good';o.textContent='>5 mm with near-parallel walls: cement retention is mechanically viable.';}}r.addEventListener('input',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Cement" data-title="Vertical space and implant depth">
+  <h2>Case: the crown that kept falling off</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Three implants placed by a maxillofacial surgeon at <b>bone crest level</b>, without reference to a wax-up.</li>
+        <li>Cemented crown kept debonding — temporary, then permanent cement. Retentive part &lt;5–7 mm.</li>
+        <li>Within 24 h of a crown coming out, <b>mucosa creeps</b> over the abutment; the crown no longer seats fully.</li>
+        <li>Fix: laser the tissue, re-impress and convert to <b>screw-retained</b> — the only option with limited vertical space.</li>
+        <li>Prevention: plan from the wax-up and place slightly deeper to suit the planned finish line.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Back to module 1: the fourth dimension</h4><p>Follow the <b>emergence profile of a screw-retained option</b>, not the bone. Apical perforations can be grafted.</p><ul><li>Bonus: staying off the labial plate enlarges the jumping gap.</li><li>Too lingual: palatal bone &lt;1 mm disappears → exposed threads; overcontoured palatal cusp → bite, phonetics, ridge-lap.</li><li><b>Never the double mistake</b>: too palatal <i>and</i> too shallow → a near-90° "container" design = practically guaranteed peri-implantitis.</li></ul></div>
+      <div class="callout">Rule: limited vertical space → screw-retained.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Cement" data-title="Angulated abutments">
+  <h2>Angulated abutments — yesterday's "eureka"</h2>
+  <p class="lead">Around 2000 they promised parallelism, nerve avoidance, fewer grafts and shorter treatment: place in the bone, correct the path with an angled abutment, cement the crown. Flip to see the costs.</p>
+  <div class="grid4">
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">1</span><h4>Bulky cervical contour</h4></div><div class="fb">Labial overcontour presses on the mucosa → recession.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">2</span><h4>Shorter retentive part</h4></div><div class="fb">Angle correction uses up height at the finish line → less retention, more loosening.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">3</span><h4>Off-axis stress</h4></div><div class="fb">More stress on screw, abutment and bone → more technical complications.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">4</span><h4>Splinting doesn't fix it</h4></div><div class="fb">The screw itself is still loaded off-axis. (Mesiodistal non-parallelism in an arch is a different issue.)</div></div></div>
+  </div>
+  <div class="callout warn" style="margin-top:14px">Screw-retained "angulated" two-piece abutments also existed — but the small upper screw had high loosening rates.</div>
+</section>
+
+<section class="slide" data-chapter="Cement" data-title="Angle correction">
+  <h2>Angled screw channels: up to ~25°, with strings attached</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Correction needed: <span class="readout" id="l3ac-v">15</span>°</label><input type="range" id="l3ac-r" min="0" max="40" value="15">
+      <svg viewBox="0 0 300 220" style="width:100%"><rect width="300" height="220" rx="10" fill="#0c1118"/><path d="M110 210 L190 210 L196 120 Q150 40 104 120Z" fill="#efe8d8"/><g id="l3ac-g"><rect x="140" y="150" width="20" height="70" fill="#8e99a6"/><line id="l3ac-ax" x1="150" y1="150" x2="150" y2="10" stroke="#5f6d80" stroke-dasharray="4 4"/></g><line id="l3ac-ch" x1="150" y1="150" x2="150" y2="60" stroke="#a990ec" stroke-width="10" stroke-linecap="round" opacity=".8"/><text x="10" y="20" fill="#97a5b8" font-size="10">incisal / labial →</text></svg>
+      <div class="verdict" id="l3ac-o"></div>
+    </div>
+    <div>
+      <div class="card"><h4>Limitations</h4><ul><li>Implant is usually malpositioned → <b>lower pink aesthetic scores</b>.</li><li><b>Larger access hole</b> → bigger composite, more debonding.</li><li>Ball-and-socket driver <b>slips</b>: "35 Ncm" may not be 35 → more <b>screw loosening</b>. Warn: "any clicking — come straight back."</li><li>Abutment must be <b>C-shaped</b> (one wall removed) → less retentive, risk of debonding.</li><li>Inner chamber must be bigger → <b>cervical overcontour</b>.</li></ul></div>
+      <div class="callout">Uses: move the hole from the incisal edge to the cingulum; away from the lower incisors' contact; thicken ceramic support. Not: from mid-labial to palatal.</div>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l3ac-r'),ch=document.getElementById('l3ac-ch'),g=document.getElementById('l3ac-g'),o=document.getElementById('l3ac-o');function u(){var a=+r.value;document.getElementById('l3ac-v').textContent=a;g.setAttribute('transform','rotate('+(-a*.9)+' 150 215)');
+  if(a===0){o.className='verdict good';o.textContent='Ideal axis — Option A, straight screw channel.';ch.setAttribute('opacity',.8);}else if(a<=25){o.className='verdict warn';o.textContent='Correctable (≤25°): Option B — accept bigger access, loosening risk and a C-shaped abutment.';}else{o.className='verdict bad';o.textContent='>25°: beyond angle correction — cement-retained on a custom abutment, or re-think the implant position.';}}r.addEventListener('input',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Cement" data-title="Case: two-unit cantilever off a central">
+  <h2>Case: a central implant for a two-unit cantilever bridge</h2>
+  <div class="grid2">
+    <div class="card">
+      <p>Dentist prescribes a two-unit bridge from a central incisor implant. The implant angulation would put the access hole through the <b>labial surface</b>.</p>
+      <div class="classify">
+        <p class="small">Evaluate the options: <span class="score"></span></p>
+        <div class="item" data-a="n"><span class="txt">Straight CAD/CAM screw-retained, labial access hole</span><button data-v="y">Choose</button><button data-v="n">Reject</button><span class="why">Unacceptable aesthetics.</span></div>
+        <div class="item" data-a="n"><span class="txt">Angle-corrected screw-retained two-unit cantilever</span><button data-v="y">Choose</button><button data-v="n">Reject</button><span class="why">C-shaped abutment + cantilever rotational forces — even single crowns on these debond "50/50".</span></div>
+        <div class="item" data-a="y"><span class="txt">Custom CAD/CAM abutment + cemented two-unit bridge</span><button data-v="y">Choose</button><button data-v="n">Reject</button><span class="why">Full-circle, retentive abutment resists rotation; careful cementation protocol.</span></div>
+      </div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 300 200"><rect width="300" height="200" rx="10" fill="#0c1118"/>
+        <g transform="translate(40 30)"><circle cx="50" cy="60" r="45" fill="none" stroke="#c8ced6" stroke-width="16"/><text x="50" y="135" fill="#4fbf8f" font-size="11" text-anchor="middle">full circle: retentive</text></g>
+        <g transform="translate(170 30)"><path d="M50 15 A45 45 0 1 0 95 60" fill="none" stroke="#c8ced6" stroke-width="16"/><line x1="60" y1="60" x2="110" y2="5" stroke="#a990ec" stroke-width="6"/><text x="50" y="135" fill="#e36a60" font-size="11" text-anchor="middle">C-shape: wall removed</text></g>
+      </svg>
+      <div class="cap">Top view of the abutment's retentive part: angle correction removes a wall so the driver can enter at an angle.</div>
+      <div class="callout" style="margin-top:10px">Here, the lab advised the dentist to go cemented — cement retention is Option C, but sometimes C is right.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Cement" data-title="Cementation technique">
+  <h2>Cementing without the mess</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Start with design: a <b>CAD/CAM</b> abutment, not too small, walls near-parallel, finish line not too deep; retentive grooves if needed.</li>
+        <li>Lab: <b>extra space coronally</b>, tight fit cervically — excess flows up, not down.</li>
+        <li>Screw channel: PTFE, but <b>don't fill it completely</b> — leave a reservoir for excess cement.</li>
+        <li>Minimal cement: <b>paint</b> the fitting surface rather than filling the crown.</li>
+        <li>Optional: a <b>copy/jig</b> of the abutment — seat the loaded crown on it first to extrude excess.</li>
+        <li>Retrievable cement: stronger than Temp-Bond, weaker than resin — a modified-resin implant cement.</li>
+        <li>Clean meticulously; give local anaesthetic for deep cleaning if needed. Radiograph.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="svgbox"><svg viewBox="0 0 280 200"><rect width="280" height="200" rx="10" fill="#0c1118"/><rect x="120" y="150" width="40" height="50" fill="#8e99a6"/><path d="M118 150 L162 150 L156 70 L124 70Z" fill="#c8ced6"/><rect x="134" y="70" width="12" height="80" fill="#5f6d80"/><rect x="134" y="105" width="12" height="45" fill="#f2f2f2"/><rect x="134" y="80" width="12" height="25" fill="#e9b94e" opacity=".6"/><path d="M100 152 Q90 60 140 50 Q190 60 180 152 L162 152 L156 66 L124 66 L118 152Z" fill="#efe8d8" opacity=".85"/><text x="190" y="95" fill="#e9b94e" font-size="10">reservoir for excess</text><text x="190" y="130" fill="#f2f2f2" font-size="10">PTFE (partial)</text></svg></div>
+      <div class="callout warn">Excess cement → mucositis → implant failure. Use the minimum.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Indexing" data-title="Index vs non-index">
+  <h2>Indexed vs non-indexed: two compartments of a connection</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 320 270" id="l3ix">
+        <rect width="320" height="270" rx="10" fill="#0c1118"/>
+        <path d="M60 60 L260 60 L245 265 L75 265Z" fill="#7f8a98"/>
+        <path d="M120 60 L200 60 L186 160 L134 160Z" fill="#0c1118"/><rect x="138" y="160" width="44" height="40" fill="#0c1118"/>
+        <path d="M122 62 L198 62 L186 150 L134 150Z" fill="#c8ced6" data-tip="<b>Coronal compartment — the seal</b>. The cone/circle that gives a tight fit and minimal microgap. Present on both indexed and non-indexed abutments."/>
+        <rect class="idx" x="140" y="150" width="40" height="48" fill="#a990ec" data-tip="<b>Apical compartment — the index</b> (hex, octagon, star…). Jobs: (1) anti-rotation, (2) rigidity — deeper = more rigid, (3) fills the apical space, reducing the bacterial reservoir."/>
+        <path d="M100 60 Q110 30 96 5 L224 5 Q210 30 220 60Z" fill="#b9c2cc"/>
+        <text x="270" y="110" fill="#97a5b8" font-size="11">seal</text><text class="idx" x="270" y="180" fill="#a990ec" font-size="11">index</text>
+        <text class="gap" x="160" y="190" fill="#e36a60" font-size="10" text-anchor="middle">empty space</text>
+      </svg>
+      <div data-toggle-group="l3ix"><button class="btn" data-state="i">Indexed (engaging)</button><button class="btn" data-state="n">Non-indexed</button></div>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <div class="card"><h4>Why the index exists</h4><p>A circle-only connection on a single crown would <b>rotate</b> as you tighten and as the patient chews. The index is primarily an <b>anti-rotational feature</b> — and adds rigidity and fills dead space.</p></div>
+      <div class="card" style="margin-top:10px"><h4>Why remove it</h4><p>In a bridge, several indexes must engage simultaneously. Three hex implants = <b>18 flat surfaces</b> that must align passively — while a non-indexed abutment is just a shallow circle sitting in a circle.</p></div>
+    </div>
+  </div>
+  <style>#l3ix .idx,#l3ix .gap{transition:opacity .3s}#l3ix[data-state=i] .gap,#l3ix[data-state=n] .idx{opacity:0}</style>
+</section>
+
+
+<section class="slide" data-chapter="Indexing" data-title="Bridges: which index to keep?">
+  <h2>Bridges: keep as many indexes as passive fit allows</h2>
+  <div class="grid2">
+    <div class="card">
+      <p class="small">Three-unit bridge, implants at 4 and 6, pontic at 5 — plus an optional distal cantilever. Click the implants to toggle indexed/non-indexed.</p>
+      <label class="chk"><input type="checkbox" id="l3br-c"> Add a distal cantilever pontic (7)</label>
+      <label class="chk"><input type="checkbox" id="l3br-p" checked> Lab confirms both-indexed bridge won't seat passively</label>
+      <svg viewBox="0 0 340 170" style="width:100%" id="l3br">
+        <rect width="340" height="170" rx="10" fill="#0c1118"/><rect x="0" y="110" width="340" height="60" fill="#3a3226"/>
+        <rect x="20" y="40" width="220" height="60" rx="16" fill="#efe8d8" id="l3br-b"/>
+        <g class="imp" data-k="a" style="cursor:pointer"><rect x="40" y="100" width="40" height="70" rx="5" fill="#8e99a6"/><rect class="ix" x="52" y="96" width="16" height="16" fill="#a990ec"/><text x="60" y="165" text-anchor="middle" fill="#0c1118" font-size="11">4</text></g>
+        <g class="imp" data-k="b" style="cursor:pointer"><rect x="180" y="100" width="40" height="70" rx="5" fill="#8e99a6"/><rect class="ix" x="192" y="96" width="16" height="16" fill="#a990ec"/><text x="200" y="165" text-anchor="middle" fill="#0c1118" font-size="11">6</text></g>
+        <text x="130" y="75" fill="#97a5b8" font-size="11" text-anchor="middle">5 pontic</text>
+      </svg>
+      <div class="verdict" id="l3br-o"></div>
+    </div>
+    <div>
+      <div class="card"><h4>The rules</h4><ul><li>Old-school default: remove <b>all</b> indexes on bridges — helps passivity but turns a deep connection into a <b>shallow</b> one (micromotion, bigger apical reservoir).</li><li>Better: lab <b>tests the fit</b>; adjust one or two flats before chopping the index off.</li><li>If one must go, <b>keep the index nearest the pontic/cantilever</b> (most rotational force) — or the very back one.</li><li>Order a <b>non-indexed abutment</b> rather than cutting an indexed one at the wrong level.</li><li>"I rarely fit a bridge with no index at all."</li></ul></div>
+    </div>
+  </div>
+  <script>(function(){var st={a:true,b:true},c=document.getElementById('l3br-c'),p=document.getElementById('l3br-p'),o=document.getElementById('l3br-o'),br=document.getElementById('l3br-b');
+  document.querySelectorAll('#l3br .imp').forEach(function(g){g.addEventListener('click',function(){var k=g.getAttribute('data-k');st[k]=!st[k];u();});});
+  function u(){document.querySelectorAll('#l3br .imp').forEach(function(g){g.querySelector('.ix').style.opacity=st[g.getAttribute('data-k')]?1:.12;});br.setAttribute('width',c.checked?300:220);
+  var n=(st.a?1:0)+(st.b?1:0);
+  if(n===2&&p.checked){o.className='verdict bad';o.textContent='Both indexed but the lab says it won\'t seat passively → misfit or stress. Remove one.';}
+  else if(n===2){o.className='verdict good';o.textContent='Both indexed and passive — ideal: maximum rigidity and anti-rotation.';}
+  else if(n===1){var keep=st.a?'a':'b';if(c.checked&&keep==='a'){o.className='verdict warn';o.textContent='One index kept — but with a distal cantilever, keep the index on the 6 (next to the cantilever).';}else{o.className='verdict good';o.textContent='One index kept'+(c.checked?' next to the cantilever':'')+' — a good compromise between passivity and rigidity.';}}
+  else{o.className='verdict '+(c.checked?'bad':'warn');o.textContent=c.checked?'No index under a cantilever bridge — nothing resists rotation. Keep at least one.':'No indexes: last resort for severe divergence (or very rigid systems). Accept shallower, leakier connections.';}}
+  [c,p].forEach(function(e){e.addEventListener('change',u);});u();})();</script>
+</section>
+
+<!-- L3 slides 21-30 -->
+<section class="slide" data-chapter="Indexing" data-title="Index rules: singles, costs and cases">
+  <h2>Index rules: single units, costs of removal, real cases</h2>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="s">Single units</button><button data-t="a">Non-index downsides</button><button data-t="b">Case: misfit fixed</button><button data-t="c">Case: star connection</button><button data-t="d">Rule</button></div>
+    <div class="tab" data-t="s"><div class="grid2"><div class="card"><ul><li>Every <b>single crown</b>, cement- or screw-retained, titanium or zirconia: <b>indexed</b>.</li><li>Single-unit <b>impression copings</b>: indexed, or the lab can't orient the analogue.</li><li><b>Scan bodies</b>: indexed so they don't spin as you tighten.</li></ul></div><div class="qc" data-answer="1"><div class="q">Single molar crown on a non-indexed abutment — likely outcome?</div><div class="opts"><button>Easier passive fit, no downside</button><button>Rotation in tightening and function → loosening, inflamed mucosa</button><button>Better soft-tissue seal</button></div><div class="fb">Nothing resists rotation of a single unit without an index. (The index itself is machined by the manufacturer into the original blank — labs only mill the upper part.)</div></div></div></div>
+    <div class="tab" data-t="a"><div class="grid2"><div class="card"><ul><li>No anti-rotation (in a bridge, one implant restrains the other).</li><li>Shallower engagement → <b>micromotion</b>; the system's designed rigidity is lost.</li><li>Empty apical space → larger <b>bacterial reservoir</b> (even a fraction of a micron gap admits saliva): more odour and inflammation.</li></ul></div><div class="callout">Sometimes you accept the microscopic compromise to solve a macroscopic misfit you can see on the radiograph.</div></div></div>
+    <div class="tab" data-t="b"><div class="card"><p>Bridge radiograph showed one abutment <b>not fully seated</b>. Returned to the lab to remove the index → perfect fit. Redesigned with one indexed and one non-indexed abutment.</p></div></div>
+    <div class="tab" data-t="c"><div class="card"><p>Straumann BLX: a <b>star</b>-shaped, deep, ~5° connection. Fitting two stars together is "a nightmare" — even one index wouldn't seat, so both were removed. The more rigid the system, the more likely you'll need to.</p></div></div>
+    <div class="tab" data-t="d"><div class="card"><p><b>Every single crown: indexed.</b><br><b>Bridge:</b> ideally all indexed; worst case one index; very worst case none. Don't jump to removing indexes "because it's a bridge".</p><p class="small">Curved arches (e.g. canine–premolar–molar) make true parallelism impossible: implants placed correctly for each tooth won't be parallel — parallel on a radiograph doesn't mean well placed.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Materials" data-title="Abutment materials">
+  <h2>Abutment materials compared</h2>
+  <table class="tbl">
+    <tr><th>Material</th><th>Soft tissue</th><th>Mechanics / fit</th><th>Other points</th></tr>
+    <tr><td><b>Gold</b></td><td>Surprisingly poor — more inflammatory cells</td><td>Cast; shrinkage on casting</td><td>Expensive; obsolete</td></tr>
+    <tr><td><b>Cobalt-chrome</b></td><td>Fibroblasts less viable in vitro; no clinically significant difference at 5 years cited; milled CoCr cleaner than old cast</td><td>Dissimilar metal to the implant → fretting/galvanic concerns</td><td>Porcelain can be <b>fired directly</b> on it — one piece, no bonded joint (titanium can't take firing temperatures)</td></tr>
+    <tr><td><b>Titanium</b></td><td>Good attachment; no clinically significant difference vs zirconia in 5-year data presented</td><td>Ti-on-Ti: no fretting, same modulus; strong; cheaper</td><td>Grey shadow through thin mucosa — can be <b>anodised</b> gold/pink</td></tr>
+    <tr><td><b>Zirconia</b></td><td>Better colour; lower plaque in some studies, not others</td><td>Harder than Ti → wears the connection; fracture risk; must be milled, not adjusted with heat</td><td>Shades available; aesthetic with thin tissue</td></tr>
+  </table>
+  <div class="qc" data-answer="2"><div class="q">Why can CoCr crowns be "one piece" with porcelain but titanium ones are usually bonded?</div><div class="opts"><button>Titanium is too expensive to fire</button><button>Porcelain doesn't bond chemically to anything</button><button>Firing temperatures destabilise titanium's oxide layer (fracture, dark areas), so zirconia/porcelain is made separately and bonded</button></div><div class="fb">CoCr accepts fired porcelain; with titanium the lab bonds a separately made crown (e.g. resin cement after sandblasting, then light/oven curing).</div></div>
+</section>
+
+<section class="slide" data-chapter="Materials" data-title="Fretting, zirconia and anodising">
+  <h2>Fretting: why all-zirconia abutments fell out of favour</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Two different materials rubbing under function → <b>fretting</b> wear.</li>
+        <li>Zirconia is <b>harder</b> than titanium: it abrades the implant's internal connection — the black lines seen on removed zirconia abutments are titanium.</li>
+        <li>The perfect match becomes a looser fit: bigger microgap, more leakage, more motion.</li>
+        <li>Eventually something breaks — the <b>zirconia</b>: harder but weaker in tension, typically fracturing at the connection.</li>
+        <li>Lecturer's experience: after a conference claim that zirconia molar abutments "never break", <b>6 of 24</b> fractured within a year (25%).</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="flip" style="min-height:170px"><div class="in"><div class="fa"><span class="pill acc">Extra ~£45</span><h4>Anodised titanium</h4></div><div class="fb">Electrolytic colouring (gold/yellow, pink…). Two benefits: (1) better <b>pink</b> through thin mucosa; (2) better <b>white</b> where the implant is slightly buccal and the ceramic is thin.</div></div></div>
+      <div class="flip" style="min-height:150px;margin-top:12px"><div class="in"><div class="fa"><h4>Read research carefully</h4></div><div class="fb">Lab (in vitro) differences often vanish clinically. Always ask: was it measured in cells or in patients?</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Materials" data-title="Hybrid abutments and glaze">
+  <h2>Hybrid abutments: titanium base, zirconia above</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 320 270" id="l3hy">
+        <rect width="320" height="270" rx="10" fill="#0c1118"/>
+        <rect x="0" y="210" width="320" height="60" fill="#3a3226"/><rect x="138" y="206" width="44" height="64" rx="4" fill="#8e99a6"/>
+        <path d="M0 210 L0 130 Q40 112 92 110 L92 210Z M320 210 L320 130 Q280 112 228 110 L228 210Z" fill="#c9737b" opacity=".85"/>
+        <rect x="146" y="150" width="28" height="60" fill="#b9c2cc"/>
+        <path d="M146 208 L146 150 Q120 140 100 112 L220 112 Q200 140 174 150 L174 208 L182 208 Q190 160 226 112 Q236 60 210 30 L110 30 Q84 60 94 112 Q130 160 138 208Z" fill="#efe8d8"/>
+        <path id="l3hy-gl" d="" fill="#5ec8c0" opacity=".45"/>
+        <g id="l3hy-pk" opacity="0"><path d="M98 118 L92 150 L100 150Z M222 118 L228 150 L220 150Z" fill="#e36a60"/><text x="160" y="250" fill="#e36a60" font-size="11" text-anchor="middle">glazed subgingivally → no attachment, pocketing</text></g>
+        <text x="250" y="190" fill="#b9c2cc" font-size="10">Ti base</text>
+      </svg>
+      <div data-toggle-group="l3hy"><button class="btn" data-state="ok">Glaze to gingival level, polish below</button><button class="btn" data-state="bad">Glazed all the way down</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>The idea (~10 years ago)</h4><p>Ti-on-Ti connection and a polished titanium C zone next to bone; zirconia from the B zone upward for aesthetics. "Best of both worlds."</p></div>
+      <div class="card" style="margin-top:10px"><h4>Surface rule for the lab</h4><p><b>Glaze supragingivally only; polish everything subgingival.</b> Hemidesmosomal attachment needs a little roughness (~0.2 µm); a glazed surface is too smooth → pockets.</p></div>
+      <div class="callout bad">Narrow Ti-base + "perfect" emergence = <b>thin zirconia</b> at the neck → micro-cracks and mobility with an intact screw. Labs bulk it up instead → overcontour pressing on tissue.</div>
+    </div>
+  </div>
+  <script>(function(){var s=document.getElementById('l3hy'),g=document.getElementById('l3hy-gl'),pk=document.getElementById('l3hy-pk');s.addEventListener('state',function(e){if(e.detail==='ok'){g.setAttribute('d','M94 112 Q84 60 110 30 L210 30 Q236 60 226 112Z');pk.setAttribute('opacity',0);}else{g.setAttribute('d','M94 112 Q84 60 110 30 L210 30 Q236 60 226 112 Q190 160 182 208 L174 208 L174 150 Q200 140 220 112 L100 112 Q120 140 146 150 L146 208 L138 208 Q130 160 94 112Z');pk.setAttribute('opacity',1);}});})();</script>
+</section>
+
+<section class="slide" data-chapter="Manufacture" data-title="Ti-base vs CAD/CAM">
+  <h2>Ti-base vs CAD/CAM — and which teeth get which</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Tooth to restore</label>
+      <div data-toggle-group="l3tb-t"><button class="btn" data-state="m">Molar</button><button class="btn" data-state="ci">Central</button><button class="btn" data-state="c">Canine</button><button class="btn" data-state="l">Lateral</button><button class="btn" data-state="pm">Premolar</button><button class="btn" data-state="br">Bridge / cantilever</button></div>
+      <div class="verdict" id="l3tb-o"></div>
+      <table class="tbl" style="margin-top:10px"><tr><th></th><th>Ti-base</th><th>CAD/CAM</th></tr><tr><td>Strength</td><td>Small chimney; debonding, zirconia fractures</td><td>Wide support; less fracture</td></tr><tr><td>Ceramic support</td><td>Thin around chimney</td><td>Even support everywhere</td></tr><tr><td>Soft tissue</td><td>Narrow neck, glazed ceramic subgingivally</td><td>Titanium emergence; papillae supported</td></tr><tr><td>Deep implants</td><td>Retentive part may not even emerge</td><td>Built to any height</td></tr><tr><td>Cost (lab)</td><td>Lower</td><td>~£100 more</td></tr></table>
+    </div>
+    <div>
+      <div class="card"><h4>Failure stories</h4><p><b>2014 → 2019:</b> Ti-base hybrid crown mobile; radiograph showed <b>debonding</b> between crown and Ti-base. Remade on CAD/CAM; stable 5+ years.</p><p><b>2018 → 2023:</b> bridge loose — came out in one piece, debonded. Patient chose a re-glue.</p><p><b>Lecturer's own:</b> molar + paracrestal cantilever on a Ti-base fractured in 2 years — remade free on CAD/CAM. A "BioBase" central also remade.</p></div>
+      <div class="callout warn">Zirconia quality varies: a disc can cost ~£25 or ~£250. You rarely know what your lab used.</div>
+    </div>
+  </div>
+  <span id="l3tb-t"></span>
+  <script>(function(){var s=document.getElementById('l3tb-t'),o=document.getElementById('l3tb-o'),M={m:['bad','CAD/CAM — molars always (lecturer\'s rule since ~7 years ago).'],ci:['bad','CAD/CAM — centrals always: papilla support and aesthetics.'],c:['bad','CAD/CAM — canines too in the lecturer\'s practice.'],l:['good','Ti-base acceptable ("I can live with it"), though CAD/CAM still preferred.'],pm:['warn','Ti-base acceptable; CAD/CAM preferred.'],br:['bad','CAD/CAM — a small chimney under a bridge or cantilever is asking for fracture/debonding.']};
+  s.addEventListener('state',function(e){var m=M[e.detail];o.className='verdict '+(m[0]==='bad'?'warn':'good');o.textContent=m[1];});})();</script>
+</section>
+
+<section class="slide" data-chapter="Manufacture" data-title="How CAD/CAM abutments are made">
+  <h2>How a CAD/CAM abutment is made</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Lab buys an <b>original pre-milled blank</b> from the implant company — connection and index already machined.</li>
+        <li>Crown designed first in software (e.g. Exocad); abutment designed to <b>support that crown and the mucosa</b>: margin depth, emergence, angle, access hole.</li>
+        <li>Clinician <b>approves the design</b>.</li>
+        <li><b>Titanium</b> milled at a large milling centre (manufacturer's or industrial) — larger machines are more accurate and stable; metal milling wears burs and ties up in-house mills.</li>
+        <li><b>Zirconia</b> crown milled in-house from a disc (many units per disc, overnight), stained/layered, sintered.</li>
+        <li>Abutment arrives (~3 days); crown bonded to it in ~2 hours → screw-retained unit that looks like one piece.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Combinations possible</h4><ul><li>Milled zirconia body bonded to a CAD/CAM base</li><li>Milled zirconia body bonded to a Ti-base</li><li>Milled crown bonded to a Ti-base</li><li>Milled crown bonded to a CAD/CAM abutment ✔ (lecturer's default)</li></ul></div>
+      <div class="card" style="margin-top:10px"><h4>History</h4><p class="small">Before digital: "UCLA" castable abutments — wax/plastic chimney on a gold base, cast in gold, porcelain on top. Shrinkage, cost, gold's poor tissue response → obsolete.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Manufacture" data-title="CAD/CAM must be specified">
+  <h2>"CAD/CAM" means nothing without instructions</h2>
+  <p class="lead">Like a tailor-made suit: if the tailor takes the wrong measurements, you pay double for something that doesn't fit. The lecturer once received a CAD/CAM abutment that looked exactly like a stock one — narrow neck, no papilla support. Tell the lab which of four designs you want:</p>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="1">1 · Within healing-abutment channel</button><button data-t="2">2 · Support, no displacement</button><button data-t="3">3 · Contour the tissue</button><button data-t="4">4 · Full-dimensional support</button></div>
+    <div class="tab" data-t="1"><div class="card"><p>Same size as (or narrower than) the healing abutment, no tissue displacement. Little point paying for CAD/CAM — fine for a lateral only.</p></div></div>
+    <div class="tab" data-t="2"><div class="card"><p><b>Copy what you've built.</b> After shaping with a provisional or anatomical healing abutment (weeks of work), ask for an abutment supporting the tissue <b>without</b> extra displacement. Send photos and a radiograph. Also suits thin phenotypes where pressure risks necrosis/recession. <b>Lecturer's usual choice.</b></p></div></div>
+    <div class="tab" data-t="3"><div class="card"><p>Round healing abutment, no provisional phase: "ignore the current profile, give me a properly contoured emergence". Expect pain (use LA), blanching, and less predictable tissue response — acceptable for a molar, riskier for a central.</p></div></div>
+    <div class="tab" data-t="4"><div class="card"><p>Large crown, wide support wanted. Often needs LA and sometimes a small release incision so the circle becomes a half-circle and heals around the abutment. Painful; heavy blanching; recession risk.</p></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h4>Seating a displacing abutment</h4><p>Have the restoration <b>clean and ready</b> before removing the healing abutment (tissue collapses fast); nurse hands it over immediately; tighten a few turns, pause, continue — gradual pressure. LA only if you've deliberately overcontoured; pressure sensation persists despite LA.</p></div>
+</section>
+
+<section class="slide" data-chapter="Manufacture" data-title="Capturing the emergence profile">
+  <h2>Showing the lab the emergence profile you created</h2>
+  <div data-tabs>
+    <div class="tabbar"><button data-t="a">Conventional impression</button><button data-t="b">Intraoral scan</button><button data-t="c">Don't shave the tissue</button></div>
+    <div class="tab" data-t="a"><div class="grid2"><div class="card"><p><b>Customise the impression coping</b>: remove the restoration, seat the coping, quickly fill the sulcus with flowable composite and light-cure; it bonds to the coping and records the profile.</p><p class="small">Even ~30 s of collapse causes some shrinkage — fine for molars.</p></div><div class="card"><p>For anteriors: copy the <b>provisional's subgingival shape</b> onto the coping outside the mouth for an exact replica (technique to be demonstrated next module).</p></div></div></div>
+    <div class="tab" data-t="b"><div class="grid2"><div class="card"><p>Scan bodies can't be customised. Scan the arch, then remove the healing abutment and scan the emergence <b>immediately</b>, then seat the scan body, radiograph to confirm seating, scan it.</p></div><div class="card"><p>Or scan the <b>provisional</b> including its subgingival profile — or tell the lab "design the ideal profile" and check pressure on the virtual mucosa in the software.</p></div></div></div>
+    <div class="tab" data-t="c"><div class="grid2"><div class="card"><p>Delegate's question: prep the mucosa with a bur to create an emergence before scanning? For implants — <b>never</b>. Every millimetre of mucosa is precious, and bleeding ruins scans.</p></div><div class="callout">Provisionals <b>displace</b> tissue gradually; they don't remove it. A big crown forced into a narrow circle gives unpredictable results and possible recession.</div></div></div>
+  </div>
+  <div class="qc" data-answer="1"><div class="q">Best way to communicate a provisional-shaped anterior emergence profile via conventional impression?</div><div class="opts"><button>Standard coping; the lab guesses</button><button>A coping customised to replicate the provisional's subgingival form</button><button>Shave the tissue to match the coping</button></div><div class="fb">A customised coping transfers what you spent weeks building.</div></div>
+</section>
+
+<section class="slide" data-chapter="Prescription" data-title="Multi-unit abutments and splinting">
+  <h2>Multi-unit abutments — and to splint or not to splint</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Multi-unit (conical) abutments</h4>
+      <p>For full arches, or to avoid removing indexes on divergent implants: a straight MUA on one, an <b>angled</b> MUA on the other → near-parallel platforms; the bridge screws on top.</p>
+      <ul><li>MUA fully indexed and seated → no apical gap; abutment screw ~35 Ncm; prosthetic screw ~15 Ncm.</li><li>Heights available — keep ~1 mm subgingival for easier passive fit.</li><li>Small screws loosen more — but are easy to retrieve and replace.</li></ul>
+      <div class="callout warn">Costs: <b>vertical height</b> (metal on the occlusal table in one case), a <b>narrow neck</b>, and price (~£120+ each).</div>
+    </div>
+    <div>
+      <div class="flip" style="min-height:170px"><div class="in"><div class="fa"><h4>When to splint</h4></div><div class="fb">Short implants (mainly maxilla), malalignment needing thicker ceramic support, very long crowns, high forces.</div></div></div>
+      <div class="flip" style="min-height:190px;margin-top:12px"><div class="in"><div class="fa"><h4>Why the lecturer avoids it</h4></div><div class="fb">Short implants don't usually need splinting; passive fit becomes harder; indexes get removed; one failure or chip means a costlier repair; patients can't floss between units.</div></div></div>
+      <div class="card" style="margin-top:12px"><p class="small"><b>Tissue-level or MUA to help passivity?</b> Possible, but both impose a fixed, narrow emergence with little vertical room to shape it under a molar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Prescription" data-title="Lab ticket builder">
+  <h2>Build your lab ticket</h2>
+  <div class="grid2">
+    <div class="card" id="l3lt"><style>#l3lt select{width:100%}</style>
+      <label>Tooth / prosthesis</label><br><input id="lt-t" value="Upper right 6 implant crown" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 8px;font-family:inherit;font-size:.95rem">
+      <div class="grid2" style="margin-top:8px">
+        <div><label>Prosthesis</label><br><select id="lt-p"><option>Single crown</option><option>Short-span bridge</option><option>Cantilever bridge</option><option>Full arch</option></select></div>
+        <div><label>Retention</label><br><select id="lt-r"><option>Screw-retained</option><option>Screw-retained with angle correction</option><option>Cement-retained</option></select></div>
+        <div><label>Index</label><br><select id="lt-i"><option>Indexed (engaging)</option><option>Index all; remove one only if not passive (keep index next to pontic)</option><option>Non-indexed (non-engaging)</option></select></div>
+        <div><label>Abutment material</label><br><select id="lt-m"><option>Titanium</option><option>Anodised titanium (gold)</option><option>Zirconia</option><option>Cobalt-chrome</option></select></div>
+        <div><label>Manufacture</label><br><select id="lt-f"><option>CAD/CAM custom abutment</option><option>Stock / Ti-base</option></select></div>
+        <div><label>Tissue support</label><br><select id="lt-s"><option>Copy existing profile, support without displacement</option><option>Same as healing abutment, no displacement</option><option>Contour the soft tissue (LA planned)</option><option>Full-dimensional support</option></select></div>
+        <div><label>Crown</label><br><select id="lt-c"><option>Monolithic zirconia, stained</option><option>Layered zirconia</option></select></div>
+        <div><label>Finish lines (if cemented)</label><br><select id="lt-fl"><option>1 mm labial, 0.5 mm interproximal, equigingival lingual</option><option>n/a — screw-retained</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="lt-o" checked> Original manufacturer components only</label>
+      <label class="chk"><input type="checkbox" id="lt-g" checked> Glaze supragingival only; polish subgingival; subgingival concavity, convex last 1 mm</label>
+    </div>
+    <div>
+      <pre id="lt-out" class="card mono" style="white-space:pre-wrap;font-size:.8rem;line-height:1.5;margin:0"></pre>
+      <div class="verdict" id="lt-w"></div>
+      <button class="btn" id="lt-copy">Copy ticket</button>
+    </div>
+  </div>
+  <script>(function(){var ids=['t','p','r','i','m','f','s','c','fl'],out=document.getElementById('lt-out'),w=document.getElementById('lt-w');function v(k){return document.getElementById('lt-'+k).value;}
+  function u(){var r=v('r'),f=v('f'),m=v('m'),p=v('p'),i=v('i'),t=v('t').toLowerCase(),warn=[];
+  var txt='IMPLANT LAB PRESCRIPTION\n------------------------\nTooth: '+v('t')+'\nProsthesis: '+p+'\nRetention: '+r+'\nConnection: '+i+'\nAbutment material: '+m+'\nManufacture: '+f+'\nSoft-tissue support: '+v('s')+'\nCrown: '+v('c')+'\n'+(r.indexOf('Cement')===0?'Finish lines: '+v('fl')+'; retentive height >5 mm; cement space coronally\n':'')+(document.getElementById('lt-o').checked?'Original manufacturer components only — no replicas\n':'')+(document.getElementById('lt-g').checked?'Glaze supragingival only, polish subgingival; concave subgingival, convex final 1 mm\n':'')+'Radiograph + photos enclosed. Please send design for approval before milling.\nSigned: ____________ (clinician)';
+  out.textContent=txt;
+  if(p==='Single crown'&&i.indexOf('Non')===0)warn.push('Single crowns must be indexed.');
+  if(f.indexOf('Stock')===0&&/(6|7|molar|central|1\b|canine|3\b)/.test(t))warn.push('Lecturer\'s rule: molars, centrals and canines get CAD/CAM.');
+  if(f.indexOf('Stock')===0&&p!=='Single crown')warn.push('Avoid Ti-base chimneys under bridges/cantilevers.');
+  if(m==='Zirconia')warn.push('All-zirconia abutment: fretting/fracture risk — consider titanium base (hybrid) or anodised titanium.');
+  if(r.indexOf('angle')>0&&p==='Cantilever bridge')warn.push('Angle-corrected (C-shaped) abutment under a cantilever — consider cemented on custom CAD/CAM.');
+  if(r.indexOf('Cement')===0&&f.indexOf('Stock')===0)warn.push('If cementing, the minimum is a custom CAD/CAM abutment.');
+  if(r.indexOf('Cement')===0&&v('fl').indexOf('n/a')===0)warn.push('Specify finish-line depths for a cemented restoration.');
+  if(!document.getElementById('lt-o').checked)warn.push('Specify original components.');
+  if(warn.length){w.className='verdict warn';w.textContent='Check: '+warn.join(' ');}else{w.className='verdict good';w.textContent='Complete, consistent prescription.';}}
+  ids.forEach(function(k){var e=document.getElementById('lt-'+k);e.addEventListener('change',u);e.addEventListener('input',u);});['lt-o','lt-g'].forEach(function(k){document.getElementById(k).addEventListener('change',u);});
+  document.getElementById('lt-copy').onclick=function(){try{navigator.clipboard.writeText(out.textContent);this.textContent='Copied ✓';}catch(e){}};u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Prescription" data-title="Lecture 3 summary">
+  <h2>Lecture 3 — take-home messages</h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li>Prescribe five things: <b>tooth/prosthesis, retention, index, material, manufacture</b> — plus tissue support.</li>
+        <li>Option A screw-retained → B angle correction (≤25°, with caveats) → C cement on custom CAD/CAM.</li>
+        <li>Loose restorations: PA, warn of five scenarios, find the cause, replace the screw.</li>
+        <li>Cement: CAD/CAM, &gt;5 mm core, margins 1 / 0.5 / equigingival, minimal cement, reservoir.</li>
+        <li>Single units always <b>indexed</b>; bridges keep as many indexes as passivity allows.</li>
+        <li><b>Titanium</b> (or Ti base + zirconia) over all-zirconia; glaze above, polish below.</li>
+        <li><b>CAD/CAM</b> for molars, centrals, canines, bridges — and tell the lab how to shape it.</li>
+      </ul>
+      <div class="callout warn"><b>Medico-legal aside from the day:</b> a GDC complaint arose after a mentored session where the plan was changed (appropriately) on the day and explained with drawings. Lesson: <b>get the patient to sign every drawing</b> and record the discussion — even when it seems unnecessary.</div>
+    </div>
+    <div class="card"><h4>Self-test</h4>
+      <button class="reveal btn">Which index do you keep if only one can stay?</button><div class="reveal-body">The one next to the pontic/cantilever (most rotational force) — or the very back one.</div><br>
+      <button class="reveal btn">Why does all-zirconia fracture?</button><div class="reveal-body">It wears the titanium connection (fretting), the fit loosens, and the zirconia — strong in compression, weak in tension — breaks at the connection.</div><br>
+      <button class="reveal btn">Retentive height below which cement fails?</button><div class="reveal-body">About 5 mm — go screw-retained.</div><br>
+      <button class="reveal btn">On Sunday, who writes the ticket?</button><div class="reveal-body">You — never your nurse.</div>
+      <div class="callout" style="margin-top:12px">Now try <b>Quiz 3</b>.</div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="bottom">
+    <button class="navbtn" id="prev" aria-label="Previous slide">‹ Prev</button>
+    <span class="counter">1 / 1</span>
+    <div class="prog"><i></i></div>
+    <span class="stitle"></span>
+    <span class="kbd">← → · F</span>
+    <button class="navbtn" id="next" aria-label="Next slide">Next ›</button>
+  </footer>
+</div>
+<script>
+/* BAIRD Module 7 — lecture engine (navigation, progress, generic interactives) */
+(function(){
+  var KEY = document.body.getAttribute('data-key') || 'baird-m7';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  store.seen = store.seen || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
+
+  /* chapter strip */
+  var chapWrap = document.querySelector('.chapters');
+  var chapters = [];
+  slides.forEach(function(s, idx){
+    var c = s.getAttribute('data-chapter') || 'Slides';
+    if (!chapters.length || chapters[chapters.length-1].name !== c) chapters.push({name:c, start:idx, end:idx});
+    else chapters[chapters.length-1].end = idx;
+  });
+  chapters.forEach(function(c){
+    var b = document.createElement('button');
+    b.textContent = c.name; b.onclick = function(){ go(c.start); };
+    c.btn = b; chapWrap.appendChild(b);
+  });
+
+  var cur = 0;
+  var counter = document.querySelector('.counter'), bar = document.querySelector('.prog i'),
+      stitle = document.querySelector('.stitle'), prev = document.getElementById('prev'), next = document.getElementById('next');
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length-1, n));
+    slides[cur].classList.remove('active');
+    cur = n;
+    var s = slides[cur];
+    s.classList.add('active'); s.scrollTop = 0;
+    store.seen[cur] = 1; store.last = cur; save();
+    counter.textContent = (cur+1) + ' / ' + slides.length;
+    bar.style.width = ((cur+1)/slides.length*100) + '%';
+    stitle.textContent = s.getAttribute('data-title') || '';
+    prev.disabled = cur === 0; next.disabled = cur === slides.length-1;
+    chapters.forEach(function(c){
+      c.btn.classList.toggle('on', cur >= c.start && cur <= c.end);
+      var all = true; for (var k=c.start;k<=c.end;k++) if(!store.seen[k]) all=false;
+      c.btn.classList.toggle('seen', all);
+    });
+    var on = chapters.filter(function(c){return c.btn.classList.contains('on');})[0];
+    if (on) { var b=on.btn; chapWrap.scrollLeft = b.offsetLeft - chapWrap.offsetLeft - (chapWrap.clientWidth - b.offsetWidth)/2; }
+    if (history.replaceState) history.replaceState(null,'','#'+(cur+1));
+    s.dispatchEvent(new CustomEvent('slideshow'));
+  }
+  prev.onclick = function(){ go(cur-1); };
+  next.onclick = function(){ go(cur+1); };
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(cur+1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(cur-1); e.preventDefault(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length-1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+  });
+  var tx=0, ty=0;
+  document.querySelector('.stage').addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+  document.querySelector('.stage').addEventListener('touchend', function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if (e.target.closest && e.target.closest('input,svg,.nosw')) return;
+    if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(cur + (dx<0?1:-1));
+  }, {passive:true});
+
+  /* ---------- generic interactives ---------- */
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  // flip cards
+  each('.flip', function(f){ f.addEventListener('click', function(){ f.classList.toggle('on'); }); });
+
+  // tabs: [data-tabs] > .tabbar button[data-t] + .tab[data-t]
+  each('[data-tabs]', function(w){
+    var bs = w.querySelectorAll(':scope > .tabbar button'), ps = w.querySelectorAll(':scope > .tab');
+    function show(t){
+      Array.prototype.forEach.call(bs, function(b){ b.classList.toggle('on', b.getAttribute('data-t')===t); });
+      Array.prototype.forEach.call(ps, function(p){ p.classList.toggle('on', p.getAttribute('data-t')===t); });
+    }
+    Array.prototype.forEach.call(bs, function(b){ b.onclick = function(){ show(b.getAttribute('data-t')); }; });
+    if (bs[0]) show(bs[0].getAttribute('data-t'));
+  });
+
+  // reveal: button.reveal -> next .reveal-body sibling (or data-target id)
+  each('button.reveal', function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-target');
+      var body = id ? document.getElementById(id) : b.nextElementSibling;
+      if (body) { body.classList.toggle('show'); b.classList.toggle('on'); }
+    });
+  });
+
+  // quick checks: .qc[data-answer="index"] .opts button ; .fb
+  each('.qc', function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var bs = q.querySelectorAll('.opts button');
+    Array.prototype.forEach.call(bs, function(b, i){
+      b.addEventListener('click', function(){
+        if (q.classList.contains('done')) return;
+        q.classList.add('done');
+        b.classList.add(i===ans ? 'ok' : 'no');
+        bs[ans].classList.add('ok');
+      });
+    });
+  });
+
+  // step-through: .steps with ol>li and .ctrl buttons [data-act=next|reset|all]
+  each('.steps', function(w){
+    var lis = w.querySelectorAll('li'), n = 0;
+    function upd(){ Array.prototype.forEach.call(lis, function(l,i){ l.classList.toggle('show', i<n); }); w.setAttribute('data-n', n); w.dispatchEvent(new CustomEvent('step',{detail:n})); }
+    w.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.getAttribute('data-act');
+        if (a==='next') n = Math.min(lis.length, n+1);
+        else if (a==='reset') n = 0;
+        else if (a==='all') n = lis.length;
+        upd();
+      });
+    });
+    upd();
+  });
+
+  // hotspots: elements with data-tip inside .hot ; tip shown in .tipbox within same .hot
+  each('.hot', function(w){
+    var box = w.querySelector('.tipbox');
+    w.querySelectorAll('[data-tip]').forEach(function(el){
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        w.querySelectorAll('.hot-sel').forEach(function(x){ x.classList.remove('hot-sel'); });
+        el.classList.add('hot-sel');
+        if (box) box.innerHTML = el.getAttribute('data-tip');
+      });
+    });
+  });
+
+  // classify: .classify .item[data-a] button[data-v]; .why ; .score
+  each('.classify', function(w){
+    var items = w.querySelectorAll('.item'), sc = w.querySelector('.score');
+    function score(){
+      var ok = w.querySelectorAll('.item.ok').length, done = w.querySelectorAll('.item.ok,.item.no').length;
+      if (sc) sc.textContent = ok + ' / ' + items.length + ' correct' + (done===items.length ? ' — complete' : '');
+    }
+    items.forEach(function(it){
+      it.querySelectorAll('button[data-v]').forEach(function(b){
+        b.addEventListener('click', function(){
+          if (it.classList.contains('ok') || it.classList.contains('no')) return;
+          var right = b.getAttribute('data-v') === it.getAttribute('data-a');
+          it.classList.add(right ? 'ok' : 'no');
+          b.classList.add('on');
+          score();
+        });
+      });
+    });
+    var r = w.querySelector('.reset');
+    if (r) r.onclick = function(){ items.forEach(function(it){ it.classList.remove('ok','no'); it.querySelectorAll('.on').forEach(function(x){x.classList.remove('on');}); }); score(); };
+    score();
+  });
+
+  // toggle groups: [data-toggle] buttons set data-state on a target, CSS/JS reacts
+  each('[data-toggle-group]', function(g){
+    var target = document.getElementById(g.getAttribute('data-toggle-group'));
+    var bs = g.querySelectorAll('button[data-state]');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      bs.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+      if (target) { target.setAttribute('data-state', b.getAttribute('data-state')); target.dispatchEvent(new CustomEvent('state',{detail:b.getAttribute('data-state')})); }
+    }); });
+    if (bs[0]) bs[0].click();
+  });
+
+  /* start */
+  var h = parseInt((location.hash||'').slice(1),10);
+  var start = (!isNaN(h) && h>=1 && h<=slides.length) ? h-1 : (store.last || 0);
+  slides[0].classList.add('active');
+  go(start);
+})();
+
+</script>
+</body>
+</html>

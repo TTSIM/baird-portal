@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 3 · Scanning & Restorative Materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121922;--panel2:#18212c;--line:#253142;--ink:#ece7dc;--muted:#98a4b1;--gold:#c9a45c;--acc:#9d8cf0;--ok:#5cc08f;--bad:#e2706a;--warn:#e5b55a;--r:14px;
+--serif:'Cormorant Garamond',Georgia,serif;--ui:Rajdhani,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 18.5px/1.5 var(--ui)}
+body{background:radial-gradient(1100px 560px at 85% -12%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.brand{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--gold);flex:1}
+.brand small{color:var(--muted);font-family:var(--ui);font-size:.8rem;margin-left:8px;font-weight:600}
+.hs{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 22px 60px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.12}
+h1{font-size:2.8rem}h1 em{color:var(--acc)}
+h2{font-size:1.75rem;margin-bottom:10px}
+h3{font-size:1.3rem;color:var(--gold);margin-bottom:6px}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;transition:.18s;margin:4px 8px 4px 0}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.p:hover{filter:brightness(1.1);color:var(--bg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.bar{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.92rem;font-weight:600}
+.topic{color:var(--acc)}
+.qtext{font-size:1.32rem;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel2);transition:.15s}
+.opt:hover{border-color:var(--acc)}
+.opt b{font-family:var(--mono);min-width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font-size:.85rem;flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.right b{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.wrong b{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.locked .opt{cursor:default}
+.exp{display:none;margin-top:14px;padding:14px 16px;border-left:3px solid var(--acc);background:var(--panel2);border-radius:0 10px 10px 0}
+.locked .exp{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dots span{width:22px;height:22px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font:600 .65rem var(--mono);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.dots span.c{background:color-mix(in srgb,var(--ok) 30%,transparent);border-color:var(--ok);color:var(--ink)}
+.dots span.w{background:color-mix(in srgb,var(--bad) 30%,transparent);border-color:var(--bad);color:var(--ink)}
+.dots span.cur{outline:2px solid var(--acc)}
+.trow{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.trow .tb{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--acc)}
+.trow .v{font-family:var(--mono);font-size:.85rem;text-align:right}
+@media(max-width:640px){.trow{grid-template-columns:1fr 60px}.trow .tb{grid-column:1/-1;order:3}h1{font-size:2.1rem}}
+.rv{border-bottom:1px solid var(--line);padding:12px 0}.rv:last-child{border:0}
+.rv .a{font-size:.95rem;margin-top:4px}
+.ring{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--panel2);border:1px solid var(--line);margin:3px 4px 3px 0}
+label.sw{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;margin-right:14px}
+input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
+kbd{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel2)}
+</style>
+</head>
+<body>
+<header><div class="brand">BAIRD Academy<small>5 December · Full-arch prosthetics, scanning &amp; materials</small></div><span class="hs" id="hs"></span></header>
+<div class="wrap" id="app"></div>
+<script>
+const QUIZ={"h1": "Quiz 3 · <em>Scanning</em> &amp; restorative materials", "intro": "Accuracy, stitching, file formats, scan protocols, zirconia science, chipping evidence, connector design and material selection — from Lecture 3.", "questions": [{"t": "Accuracy", "q": "Accuracy of a scan or impression is the product of which two parameters?", "o": ["Speed and resolution", "Trueness and precision", "Colour and texture", "Span and depth"], "a": 1, "e": "Trueness: how closely it reflects the real mouth. Precision: how repeatable it is. Reported as deviation — lower is better."}, {"t": "Accuracy", "q": "Repeated full-arch scans agree closely with each other but are all displaced from the true implant positions. This is…", "o": ["true but not precise", "neither true nor precise", "precise but not true — consistently wrong", "accurate"], "a": 2, "e": "The trap: repeat scans look reassuring but share the same error, commonly from full-arch stitching."}, {"t": "How IOS works", "q": "Which steps of intraoral scanning are mainly <b>software</b> jobs?", "o": ["Stitching frames together and building the mesh", "Projecting light onto the teeth", "Recording points with the camera", "Warming the scanner tip"], "a": 0, "e": "Light projection and point capture are hardware; stitching and meshing are software. Full-arch stitching error is chiefly a software problem."}, {"t": "How IOS works", "q": "In a confocal scanner, how is the surface position determined?", "o": ["From the colour of each point", "From a fixed projector-camera triangle", "From the scanner's movement speed", "From the depth at which each point is in sharpest focus"], "a": 3, "e": "Triangulation uses a known projector-camera geometry; confocal finds the depth of sharpest focus. Both produce a point cloud."}, {"t": "How IOS works", "q": "What is the advantage of a scanner with a wider capture field?", "o": ["Higher colour fidelity", "Fewer frames to cover the arch, so it's faster with fewer stitching joins", "It can scan bone", "It needs no calibration"], "a": 1, "e": "Fewer joins means less opportunity for cumulative error — though claims for the newest wide-field scanners are still manufacturer data."}, {"t": "How IOS works", "q": "Which situation produces the most stitching error?", "o": ["A single implant between two teeth", "A quadrant with a scan body", "A long edentulous span with flat, mobile mucosa", "An anterior crown preparation"], "a": 2, "e": "Error accumulates with span length, and featureless or movable tissue gives the software nothing reliable to match."}, {"t": "How IOS works", "q": "Which file format carries geometry only and is the lightest, fastest option for implant work?", "o": ["STL", "PLY", "OBJ", "DCM"], "a": 0, "e": "STL (standard tessellation language). PLY adds colour for finish lines; OBJ adds texture; DCM opens only in its own software."}, {"t": "How IOS works", "q": "You want the technician to see a deep finish line on a crown preparation. Which export is most useful?", "o": ["STL", "PLY (or OBJ) — they carry colour", "A screenshot", "Any format; colour is never exported"], "a": 1, "e": "Colour helps the technician see margins; most current scanners can export PLY."}, {"t": "How IOS works", "q": "A deep implant leaves only a sliver of scan body above the tissue. Which is <b>not</b> one of the suggested solutions?", "o": ["Use a longer scan body", "Scan at MUA (prosthetic) level", "Take a conventional impression", "Let the software fill in the missing scan body"], "a": 3, "e": "Never let the software fill a scan body — it has no idea what belongs there."}, {"t": "How IOS works", "q": "What did Dr Aziz say about ambient light?", "o": ["Always scan in complete darkness", "It never matters", "With his Primescan it was a real problem (switch the light off); with other scanners much less so", "Chair light improves full-arch scans"], "a": 2, "e": "For full arches the recommendation was room light rather than the operating light."}, {"t": "How IOS works", "q": "As quoted, in how many of 15 full-arch studies in a 2025 review was photogrammetry more accurate than intraoral scanning?", "o": ["10", "3", "15", "7"], "a": 0, "e": "Ten of fifteen. The largest IOS angular error reported was 1.74°, against a passivity target of about 1°."}, {"t": "Clinical scanning", "q": "After removing the healing abutment on a single implant, what should you scan straight away?", "o": ["The opposing arch", "The emergence profile, before the tissue collapses", "The scan body", "The bite"], "a": 1, "e": "A flat emergence profile in the scan means the tissue collapsed — scan it immediately."}, {"t": "Clinical scanning", "q": "Two molar implant crowns on regular-connection implants: one fits, one doesn't, though it fits the lab model. Most likely cause?", "o": ["Bone over the platform", "Stitching error", "Soft tissue not captured", "A narrow-connection scan body was used on a regular-connection implant"], "a": 3, "e": "The pack and lot number showed an NC scan body. Scan body selection is the first suspect when a crown fits the model but not the mouth."}, {"t": "Clinical scanning", "q": "The scan shows steps or double surfaces. What does this indicate?", "o": ["Saliva", "A stitching error — repeat the scan", "A wrong bite", "Fogging"], "a": 1, "e": "Noisy glossy patches suggest saliva or reflection; steps or double surfaces are stitching errors."}, {"t": "Clinical scanning", "q": "Does clinician experience change scan accuracy, according to the studies cited?", "o": ["Yes — ten years' experience is far more accurate", "Only for full arches", "No — provided both operators have been properly trained", "Only with older scanners"], "a": 2, "e": "Training mattered, not years. Following the manufacturer's scanning path consistently reduces stitching problems."}, {"t": "Materials science", "q": "A veneered implant crown has had two porcelain chip repairs and the patient is unhappy, but it is still in function. It is best described as…", "o": ["a success", "a survival, not a success", "a failure", "a complication-free restoration"], "a": 1, "e": "Survival = still there and functioning. Success = no problems at all. Most published rates are survival."}, {"t": "Materials science", "q": "Where do implant-supported multi-unit restorations most commonly fail, and why?", "o": ["At the connectors — implants have no PDL or proprioception, so more stress goes into the restoration", "At the occlusal surface, because zirconia is soft", "At the margin, because of cement", "At the screw head, because of corrosion"], "a": 0, "e": "Teeth act as shock absorbers; implants don't. Stress concentrates at the connectors."}, {"t": "Materials science", "q": "Which ceramic family is the most aesthetic and translucent but the weakest?", "o": ["Polycrystalline (zirconia)", "Lithium disilicate", "Alumina", "Feldspathic porcelain"], "a": 3, "e": "Feldspathic is used for high-aesthetic veneers and as layering ceramic; zirconia sits at the strong, opaque end."}, {"t": "Materials science", "q": "How does the yttria content change zirconia from 3Y to 5Y?", "o": ["Stronger and more opaque", "No change in properties, only colour", "More translucent (more cubic phase, larger grains) but weaker", "Etchable"], "a": 2, "e": "So know what your lab mills — if you receive 5Y or 6Y when you chose zirconia for strength, e.max might have been the better choice."}, {"t": "Materials science", "q": "What happens in transformation toughening?", "o": ["Tetragonal grains at a crack tip transform to the larger monoclinic form and squeeze the crack", "The crown absorbs water and swells", "The veneer melts into the core", "Cubic grains dissolve"], "a": 0, "e": "Over long use, low-temperature degradation spreads the transformation until the crack runs through — zirconia tends to fail catastrophically."}, {"t": "Evidence", "q": "Why do zirconia crowns debond more readily than glass ceramics?", "o": ["They are too heavy", "They expand in the mouth", "Zirconia cannot be etched", "Their margins are always thicker"], "a": 2, "e": "Without mechanical retention, resin won't rescue it; Dr Aziz would lute with GIC and avoid zirconia onlays."}, {"t": "Evidence", "q": "What instruction should you give the lab for a <b>micro-veneered</b> zirconia anterior crown?", "o": ["Veneer the whole crown including the incisal edge", "Labial window cut-back only, leaving about 1–1.5 mm of incisal zirconia unveneered", "Use 6Y zirconia", "Glaze only, no layering"], "a": 1, "e": "Ask for 'veneer' and the lab veneers everything. The functional edge stays zirconia, so the veneer isn't in the stress zone."}, {"t": "Evidence", "q": "Which is a <b>material</b> cause of veneer chipping rather than a design or patient cause?", "o": ["Bruxism without a splint", "Implant opposing implant", "Excess veneer thickness", "Mismatch in coefficient of thermal expansion between core and veneer"], "a": 3, "e": "CTE mismatch and residual firing stress leave a permanent stress zone at the interface."}, {"t": "Evidence", "q": "As quoted from Pjetursson 2021, how did structural complications compare for implant crowns?", "o": ["Monolithic ~0.39%/year vs veneered ~1.65%/year", "Identical", "Veneered lower than monolithic", "Monolithic ~5%/year"], "a": 0, "e": "Survival was similar (~96%) — but veneered crowns chipped far more."}, {"t": "Evidence", "q": "Which surface caused the most antagonist tooth wear over longer follow-up in the studies quoted?", "o": ["Polished zirconia", "Glazed zirconia beyond six months — but porcelain remains the most abrasive overall", "Lithium disilicate", "Composite"], "a": 1, "e": "Zirconia wore antagonists less than porcelain (2021); polished and glazed were similar at 6 months, then glazed wore more (2023). Use polished monolithic zirconia."}, {"t": "Selection", "q": "Which prosthetic-space minimums were given?", "o": ["Screw-retained crown 12 mm; cement-retained 4 mm", "All restorations need 5 mm", "Screw-retained crown ~4–5 mm; cement-retained ~7–8 mm; monolithic zirconia arch ~12 mm; hybrid 15–17 mm", "Hybrid 8 mm; zirconia arch 20 mm"], "a": 2, "e": "Many material failures are space failures. The screw-retained figure was transcribed as '45 mm' — interpreted as 4–5 mm."}, {"t": "Selection", "q": "For a zirconia bridge connector, which change increases strength most?", "o": ["Increasing width", "Making it rectangular with sharp embrasures", "Glazing it", "Increasing height — strength rises with height squared"], "a": 3, "e": "Height beats width; an oval shape with a larger embrasure radius is stronger than a sharp rectangle."}, {"t": "Selection", "q": "Which zirconia grade is appropriate for a four-unit implant bridge?", "o": ["3Y", "5Y", "6Y", "Any grade if polished"], "a": 0, "e": "4Y/5Y were limited to 2–3-unit spans (5Y only short anterior/premolar spans). 3Y for longer spans, with larger connector areas."}, {"t": "Selection", "q": "What was recommended for Helen's lower-right first molar implant opposing a natural tooth?", "o": ["Veneered zirconia for aesthetics", "Feldspathic porcelain", "Monolithic polished zirconia (any grade for a single unit), ideally on a custom CAD/CAM abutment", "Metal-acrylic"], "a": 2, "e": "No veneer to chip, low antagonist wear, high strength; custom abutments avoid a 'lollipop' emergence."}, {"t": "Selection", "q": "Where do full-arch monolithic zirconia frameworks most often fracture?", "o": ["Over the anterior implants", "At the distal cantilever connector", "At the midline", "Inside the screw channel of the MUA"], "a": 1, "e": "Limit cantilevers and respect connector thickness. Metal-acrylic hybrids, by contrast, showed high failure rates (29–32%, and 100% at 6 months in one study as quoted)."}]};
+(function(){
+const KEY='baird-5dec-Q3';const Q=QUIZ.questions;const app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L='ABCDEF';
+let st=store.get(KEY+':state',null);
+const best=()=>store.get(KEY+':best',null);
+function save(){store.set(KEY+':state',st)}
+function hs(){const b=best();document.getElementById('hs').textContent=b!=null?'Best: '+b+' / '+Q.length:''}
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function newRun(ids,shuf){st={order:shuf?shuffle(ids.slice()):ids.slice(),ans:{},cur:0,done:false};save();render()}
+function topics(){const m={};Q.forEach(q=>{m[q.t]=(m[q.t]||0)+1});return m}
+function start(){hs();const tp=topics();const inprog=st&&!st.done&&Object.keys(st.ans).length>0;
+app.innerHTML=`<h1>${QUIZ.h1}</h1><p class="muted" style="font-size:1.1rem;margin-top:10px">${QUIZ.intro}</p>
+<div class="card"><h3>${Q.length} questions · instant feedback · explanations</h3><div>${Object.keys(tp).map(t=>`<span class="pill">${esc(t)} · ${tp[t]}</span>`).join('')}</div>
+<p class="muted" style="margin-top:12px">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>Enter</kbd>/<kbd>→</kbd> next · <kbd>←</kbd> back. Progress is saved on this device.</p>
+<label class="sw"><input type="checkbox" id="shuf"> Shuffle question order</label></div>
+${inprog?`<button class="btn p" id="resume">Resume (${Object.keys(st.ans).length} / ${st.order.length} answered)</button>`:''}
+<button class="btn ${inprog?'':'p'}" id="go">${inprog?'Start again':'Start quiz'}</button>`;
+const g=document.getElementById('go');g.onclick=()=>newRun(Q.map((_,k)=>k),document.getElementById('shuf').checked);
+const r=document.getElementById('resume');if(r)r.onclick=render;}
+function render(){if(!st)return start();if(st.done)return results();
+const qi=st.order[st.cur],q=Q[qi],a=st.ans[qi];const n=st.order.length;const answered=Object.keys(st.ans).length;
+app.innerHTML=`<div class="qmeta"><span>Question ${st.cur+1} of ${n}</span><span class="topic">${esc(q.t)}</span></div>
+<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+<div class="card ${a!=null?'locked':''}" id="qc"><div class="qtext">${q.q}</div>
+${q.o.map((o,k)=>`<button class="opt ${a!=null?(k===q.a?'right':(k===a?'wrong':'')):''}" data-k="${k}"><b>${L[k]}</b><span>${o}</span></button>`).join('')}
+<div class="exp">${a!=null?(a===q.a?'<b class="ok">Correct. </b>':'<b class="bad">Incorrect — the answer is '+L[q.a]+'. </b>'):''}${q.e}</div></div>
+<div class="nav"><div><button class="btn" id="bk" ${st.cur===0?'disabled':''}>‹ Back</button><button class="btn" id="home">Menu</button></div>
+<div><button class="btn p" id="nx" ${a==null?'disabled':''}>${st.cur===n-1?'See results':'Next ›'}</button></div></div>
+<div class="dots">${st.order.map((x,k)=>`<span data-j="${k}" class="${st.ans[x]!=null?(st.ans[x]===Q[x].a?'c':'w'):''} ${k===st.cur?'cur':''}">${k+1}</span>`).join('')}</div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+app.querySelectorAll('.dots span').forEach(d=>d.onclick=()=>{st.cur=+d.dataset.j;save();render()});
+document.getElementById('bk').onclick=()=>{st.cur--;save();render()};
+document.getElementById('home').onclick=start;
+document.getElementById('nx').onclick=next;window.scrollTo({top:0,behavior:'smooth'})}
+function pick(k){const qi=st.order[st.cur];if(st.ans[qi]!=null)return;st.ans[qi]=k;save();render()}
+function next(){const qi=st.order[st.cur];if(st.ans[qi]==null)return;if(st.cur<st.order.length-1){st.cur++;save();render()}else{finish()}}
+function finish(){const un=st.order.filter(x=>st.ans[x]==null);if(un.length){st.cur=st.order.indexOf(un[0]);save();render();return}
+st.done=true;save();if(st.order.length===Q.length){const sc=st.order.filter(x=>st.ans[x]===Q[x].a).length;const b=best();if(b==null||sc>b)store.set(KEY+':best',sc)}results()}
+function results(){hs();const ids=st.order;const sc=ids.filter(x=>st.ans[x]===Q[x].a).length;const pct=Math.round(sc/ids.length*100);
+const tp={};ids.forEach(x=>{const t=Q[x].t;tp[t]=tp[t]||[0,0];tp[t][1]++;if(st.ans[x]===Q[x].a)tp[t][0]++});
+const wrong=ids.filter(x=>st.ans[x]!==Q[x].a);const C=2*Math.PI*52;
+const msg=pct>=90?'Excellent — ready to teach this.':pct>=75?'Strong. Review the topics below the bar.':pct>=55?'Solid start — revisit the lecture chapters flagged below.':'Worth another pass through the lecture before retrying.';
+app.innerHTML=`<h2>Results</h2><div class="card ring"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="52" fill="none" stroke="#18212c" stroke-width="12"/>
+<circle cx="65" cy="65" r="52" fill="none" style="stroke:var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 65 65)"/>
+<text x="65" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="26" font-weight="600" fill="#ece7dc">${pct}%</text></svg>
+<div><div style="font-family:var(--serif);font-size:2rem">${sc} / ${ids.length}</div><p class="muted">${msg}</p>
+${wrong.length?'<button class="btn p" id="rw">Retry the '+wrong.length+' missed</button>':''}<button class="btn" id="ra">Restart all</button><button class="btn" id="mn">Menu</button></div></div>
+<div class="card"><h3>By topic</h3>${Object.keys(tp).map(t=>`<div class="trow"><span>${esc(t)}</span><span class="tb"><i style="width:${tp[t][0]/tp[t][1]*100}%"></i></span><span class="v">${tp[t][0]}/${tp[t][1]}</span></div>`).join('')}</div>
+<div class="card"><h3>Review</h3>${ids.map((x,k)=>{const q=Q[x],a=st.ans[x],r=a===q.a;return `<div class="rv"><b class="${r?'ok':'bad'}">${r?'✓':'✗'} ${k+1}.</b> ${q.q}
+<div class="a">${r?'':`<span class="bad">Your answer: ${L[a]}. ${q.o[a]}</span><br>`}<span class="ok">Answer: ${L[q.a]}. ${q.o[q.a]}</span></div><div class="a muted">${q.e}</div></div>`}).join('')}</div>`;
+const rw=document.getElementById('rw');if(rw)rw.onclick=()=>newRun(wrong,true);
+document.getElementById('ra').onclick=()=>newRun(Q.map((_,k)=>k),false);document.getElementById('mn').onclick=()=>{start()}}
+document.addEventListener('keydown',e=>{if(!st||st.done||!document.getElementById('qc'))return;const k=e.key.toUpperCase();
+let idx='1234'.indexOf(k);if(idx<0)idx='ABCD'.indexOf(k);if(idx>=0&&idx<Q[st.order[st.cur]].o.length){pick(idx);return}
+if(e.key==='Enter'||e.key==='ArrowRight')next();else if(e.key==='ArrowLeft'&&st.cur>0){st.cur--;save();render()}});
+start();
+})();
+</script>
+</body>
+</html>

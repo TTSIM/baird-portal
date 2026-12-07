@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 3 · Implant Overdentures: Attachments, Planning, Surgery & Pick-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--bg2:#0e141b;--panel:#121a24;--panel2:#17212d;--line:#243244;--tx:#ebe6dc;--mu:#98a4b1;--gold:#c9a961;--ac:#a78bfa;--ac2:#c9b6ff;--ok:#5fd39a;--bad:#ef6f6c;--warn:#f0b35a;
+--fh:'Cormorant Garamond',Georgia,'Times New Roman',serif;--fb:'Rajdhani','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:19px;font-weight:500;line-height:1.42;overflow:hidden}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(201,169,97,.07),transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+/* ---------- chrome ---------- */
+#top{position:fixed;inset:0 0 auto 0;height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(180deg,rgba(10,14,19,.96),rgba(10,14,19,.82));border-bottom:1px solid var(--line);z-index:20;backdrop-filter:blur(6px)}
+.brand{font-family:var(--fh);font-size:1.15rem;white-space:nowrap;color:var(--gold)}
+.brand b{color:var(--tx);font-weight:600}
+#chapters{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+#chapters::-webkit-scrollbar{display:none}
+#chapters button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 10px;color:var(--mu);font-size:.86rem;font-weight:600;white-space:nowrap;letter-spacing:.02em}
+#chapters button.on{color:var(--tx);border-color:var(--ac)}
+#chapters button.done{color:color-mix(in srgb,var(--ac) 70%,var(--mu))}
+.tools{display:flex;gap:8px;align-items:center}
+#count{font-family:var(--fm);font-size:.8rem;color:var(--mu);min-width:62px;text-align:right}
+.tbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.82rem;font-weight:600;color:var(--mu)}
+.tbtn:hover,.tbtn.on{color:var(--tx);border-color:var(--ac)}
+#deck{position:fixed;inset:58px 0 54px 0}
+.slide{position:absolute;inset:0;overflow-y:auto;display:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.slide.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 40px 40px}
+footer{position:fixed;inset:auto 0 0 0;height:54px;display:flex;align-items:center;gap:14px;padding:0 18px;border-top:1px solid var(--line);background:rgba(10,14,19,.92);z-index:20}
+footer .nb{width:42px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:1.2rem;line-height:1}
+footer .nb:hover{border-color:var(--ac)}
+#bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .3s}
+#stitle{font-size:.85rem;color:var(--mu);max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notes{position:fixed;right:0;top:58px;bottom:54px;width:min(380px,92vw);background:var(--bg2);border-left:1px solid var(--line);padding:18px 20px;transform:translateX(105%);transition:transform .3s;z-index:25;overflow-y:auto}
+#notes.open{transform:none}
+#notes h4{margin:0 0 10px;font-family:var(--fh);font-size:1.35rem;color:var(--gold);font-weight:600}
+#notesBody{font-size:.95rem;color:var(--tx)}
+#notesBody p{margin:0 0 .7em}
+#grid{position:fixed;inset:58px 0 54px 0;background:rgba(8,11,15,.97);z-index:30;display:none;overflow-y:auto;padding:26px}
+#grid.open{display:block}
+#grid .gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-width:1200px;margin:0 auto}
+#grid button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem}
+#grid button span{display:block;font-family:var(--fm);font-size:.72rem;color:var(--mu)}
+#grid button.v{border-color:color-mix(in srgb,var(--ac) 45%,var(--line))}
+#grid button.cur{outline:2px solid var(--ac)}
+#grid h3{max-width:1200px;margin:0 auto 14px;font-family:var(--fh);font-size:1.6rem;font-weight:600}
+.note{display:none}
+/* ---------- typography ---------- */
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.08;margin:0}
+h2{font-size:2.55rem;margin:2px 0 6px}
+h3{font-size:1.45rem;margin:0 0 6px}
+h4{margin:0 0 4px;font-size:1.02rem;font-weight:700;color:var(--ac)}
+.kick{font-family:var(--fh);font-style:italic;color:var(--ac);font-size:1.12rem}
+.lead{color:var(--mu);font-size:1.08rem;max-width:880px;margin:4px 0 18px}
+p{margin:0 0 .6em}
+.mu{color:var(--mu)}.ac{color:var(--ac)}.gd{color:var(--gold)}.okc{color:var(--ok)}.badc{color:var(--bad)}
+.mono{font-family:var(--fm);font-size:.88em}
+ul.tight{margin:4px 0 0;padding-left:1.1em}ul.tight li{margin:2px 0}
+.small{font-size:.88rem}
+/* ---------- layout ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g23{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.g32{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:14px}.mt2{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card.hl{border-color:color-mix(in srgb,var(--ac) 55%,var(--line))}
+.pearl{border-left:3px solid var(--gold);background:rgba(201,169,97,.07);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px}
+.pearl::before{content:'Clinical pearl';display:block;font-family:var(--fh);font-style:italic;color:var(--gold);font-size:1.02rem}
+.caution{border-left:3px solid var(--warn);background:rgba(240,179,90,.07);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:.95rem}
+.caution::before{content:'Check before use';display:block;font-family:var(--fh);font-style:italic;color:var(--warn);font-size:1.02rem}
+.quote{font-family:var(--fh);font-style:italic;font-size:1.3rem;color:var(--tx);border-left:2px solid var(--ac);padding-left:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:.82rem;font-weight:600;color:var(--mu)}
+.pill.ac{border-color:var(--ac);color:var(--ac)}
+.kpi{font-family:var(--fh);font-size:2.6rem;color:var(--ac);line-height:1}
+.btn{background:var(--panel2);border:1px solid color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:99px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.btn:hover,.btn.on{background:color-mix(in srgb,var(--ac) 22%,var(--panel2))}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:6px 14px;font-weight:600;font-size:.9rem;color:var(--mu)}
+.seg button.on{background:color-mix(in srgb,var(--ac) 28%,var(--panel));color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.out{font-family:var(--fm);color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--gold);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--fb);fill:var(--tx);font-weight:600}
+svg .mu{fill:var(--mu)}svg .fa{fill:var(--ac)}svg .sa{stroke:var(--ac)}svg .fg{fill:var(--gold)}svg .sg{stroke:var(--gold)}svg .sl{stroke:var(--line)}svg .fp{fill:var(--panel2)}
+.meter{height:12px;background:var(--line);border-radius:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:50%;background:var(--ac);transition:width .3s,background .3s}
+/* ---------- cover ---------- */
+.cover .wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:clamp(2.6rem,5.4vw,4.4rem);font-weight:600;max-width:900px}
+.cover .sub{font-size:1.2rem;color:var(--mu);max-width:760px;margin:12px 0 22px}
+.cover .meta{font-family:var(--fm);font-size:.8rem;color:var(--gold);margin-bottom:14px}
+/* ---------- components ---------- */
+.flip{perspective:900px;cursor:pointer;min-height:130px}
+.flip .in{position:relative;height:100%;min-height:inherit;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fr,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto}
+.flip .fr::after{content:'tap to turn';position:absolute;right:12px;bottom:8px;font-size:.72rem;color:var(--mu)}
+.flip .bk{transform:rotateY(180deg);border-color:var(--ac);background:var(--panel2);font-size:.95rem}
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:.9rem;color:var(--mu)}
+.tabbar button.on{border-color:var(--ac);color:var(--tx);background:color-mix(in srgb,var(--ac) 18%,var(--panel))}
+.tabpane{display:none}.tabpane.on{display:block;animation:fade .3s}
+.qc{background:var(--panel);border:1px dashed color-mix(in srgb,var(--ac) 50%,var(--line));border-radius:14px;padding:12px 14px}
+.qc>p:first-child::before{content:'Quick check · ';color:var(--ac);font-family:var(--fh);font-style:italic}
+.qc .opts{display:flex;flex-direction:column;gap:6px}
+.qc .opts button{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:.95rem}
+.qc .opts button.ok{border-color:var(--ok);background:rgba(95,211,154,.12)}
+.qc .opts button.no{border-color:var(--bad);background:rgba(239,111,108,.1);opacity:.75}
+.fb{margin-top:8px;font-size:.95rem;min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.rvb{display:none;margin-top:8px}.rvb.on{display:block;animation:fade .3s}
+.chk{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.chk li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 38px;position:relative;cursor:pointer;font-size:.97rem}
+.chk li::before{content:'';position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--mu);border-radius:5px}
+.chk li.on{border-color:color-mix(in srgb,var(--ac) 60%,var(--line))}
+.chk li.on::before{background:var(--ac);border-color:var(--ac)}
+.seq-items{display:flex;flex-direction:column;gap:6px}
+.seq-items button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 44px;position:relative;font-size:.95rem}
+.seq-items button b{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1px solid var(--mu);font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--fm)}
+.seq-items button.set b{background:var(--ac);color:#0a0e13;border-color:var(--ac)}
+.seq-items button.ok{border-color:var(--ok)}.seq-items button.no{border-color:var(--bad)}
+.ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sorter .pool{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:8px;border:1px dashed var(--line);border-radius:12px;margin-bottom:10px}
+.sorter .item{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.9rem}
+.sorter .item.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,169,97,.3)}
+.sorter .item.ok{border-color:var(--ok)}.sorter .item.no{border-color:var(--bad)}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sorter .bin{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer}
+.sorter .bin:hover{border-color:var(--ac)}
+.sorter .bin h5{margin:0 0 6px;font-size:.92rem;color:var(--ac)}
+.sorter .drop{display:flex;flex-wrap:wrap;gap:5px}
+.hotpanel{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:0 12px 12px 0;padding:12px 14px;min-height:96px}
+.hotpanel b{color:var(--ac);display:block;margin-bottom:3px}
+[data-hot]{cursor:pointer;transition:opacity .2s}
+[data-hot]:hover{opacity:.8}
+[data-hot].hon{filter:drop-shadow(0 0 6px var(--ac))}
+.stepper .st{display:none}.stepper .st.on{display:block;animation:fade .3s}
+.stnav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.stnav .cnt{font-family:var(--fm);font-size:.8rem;color:var(--mu)}
+.stbar{display:flex;gap:4px;margin-bottom:12px}
+.stbar i{flex:1;height:4px;border-radius:3px;background:var(--line)}
+.stbar i.on{background:var(--ac)}
+.wiz .wq{font-family:var(--fh);font-size:1.45rem;margin-bottom:10px}
+.wiz .wa{display:flex;gap:8px;flex-wrap:wrap}
+.wiz .wr{border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--panel));border-radius:12px;padding:12px 14px}
+.wiz .crumbs{font-size:.82rem;color:var(--mu);margin-bottom:8px;min-height:1em}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.recap button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.recap button:hover{border-color:var(--ac)}
+.recap button span{display:block;font-family:var(--fm);font-size:.72rem;color:var(--ac);margin-bottom:2px}
+@media (max-width:860px){
+ html,body{font-size:17px}.wrap{padding:20px 16px 34px}
+ .g2,.g3,.g4,.g23,.g32{grid-template-columns:1fr}
+ h2{font-size:2rem}.brand{display:none}#stitle{display:none}
+}
+@media print{#top,footer,#notes,#grid{display:none}#deck{position:static}.slide{display:block!important;position:static;page-break-after:always;overflow:visible}html,body{overflow:visible}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="brand"><b>24 October</b> · Lecture 3</div>
+ <nav id="chapters" aria-label="Chapters"></nav>
+ <div class="tools"><span id="count"></span><button class="tbtn" id="bNotes" title="Teaching notes (N)">Notes</button><button class="tbtn" id="bGrid" title="All slides (O)">Slides</button></div>
+</header>
+<main id="deck">
+<section class="slide cover" data-ch="Attachments" data-t="Cover"><div class="wrap">
+<div class="g23">
+<div>
+ <div class="meta">BAIRD implant course · 24 October · Lecture 3 of 3</div>
+ <h1>Implant Overdentures</h1>
+ <p class="sub">Attachments and space, implant numbers and planning, positioning and depth, guided surgery, chairside Locator pick-up — and the splinted, digital end of the spectrum.</p>
+ <div class="row"><button class="btn" data-go="2">Attachments</button><button class="btn" data-go="10">Numbers &amp; planning</button><button class="btn" data-go="16">Positioning</button><button class="btn" data-go="21">Surgery &amp; guides</button><button class="btn" data-go="26">Pick-up</button><button class="btn" data-go="28">Splinted &amp; digital</button></div>
+ <p class="mu small mt2">Aim of the day: leave able to place implants and convert a denture you already know how to make into a Locator-retained overdenture.</p>
+</div>
+<div class="card" style="padding:10px">
+ <svg viewBox="0 0 400 320">
+  <path d="M60 280 C60 120 130 50 200 50 C270 50 340 120 340 280" fill="none" stroke="#c76b7a" stroke-width="46" opacity=".45"/>
+  <path d="M60 280 C60 120 130 50 200 50 C270 50 340 120 340 280" fill="none" stroke="#e7d7b4" stroke-width="20" opacity=".45"/>
+  <g data-hot="A gold-coloured abutment screwed into the implant. Its cuff height is chosen to match soft-tissue height." data-ht="Locator abutment"><circle cx="96" cy="170" r="13" fill="#c9a961"/><circle cx="96" cy="170" r="5" fill="#0a0e13"/></g>
+  <g data-hot="Anterior implants in the canine or lateral region, chosen by arch form (U or V)." data-ht="Anterior Locator"><circle cx="160" cy="80" r="13" fill="#c9a961"/><circle cx="160" cy="80" r="5" fill="#0a0e13"/></g>
+  <g data-hot="Anterior implants in the canine or lateral region, chosen by arch form (U or V)." data-ht="Anterior Locator"><circle cx="240" cy="80" r="13" fill="#c9a961"/><circle cx="240" cy="80" r="5" fill="#0a0e13"/></g>
+  <g data-hot="Posterior implants stop the anteroposterior rock; keep them parallel to the anterior pair." data-ht="Posterior Locator"><circle cx="304" cy="170" r="13" fill="#c9a961"/><circle cx="304" cy="170" r="5" fill="#0a0e13"/></g>
+  <text x="200" y="305" text-anchor="middle" class="mu" font-size="13">tap an attachment</text>
+ </svg>
+ <div class="hotpanel small"><b>Four unsplinted Locators</b>The lecture’s default for the edentulous mandible.</div>
+</div>
+</div>
+<aside class="note"><p>Sources: end of Recording 2 (attachments), Recordings 3–5. Products named are those used on the course (MegaGen); check compatibility, torque and timing against manufacturer instructions.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Bars versus freestanding"><div class="wrap">
+<div class="kick">Why the course teaches Locators first</div><h2>Freestanding now; bars later</h2>
+<div class="g2">
+<div class="card hl"><h4>Locators (unsplinted) — day-one skill</h4><ul class="tight"><li>More positional flexibility than a single crown — inserts tolerate some divergence</li><li>Surgery can stay simple: place slightly deeper to avoid grafting; cuff implants help</li><li>Prosthetically you already make dentures — you only need to learn the conversion</li></ul></div>
+<div class="card"><h4>Bars (splinted) — advanced</h4><ul class="tight"><li>Linking implants = the same problems as a fixed full arch</li><li>Passivity: if the framework isn’t fully seated on one implant, peri-implantitis follows</li><li>Lab bills, space requirements and complications closer to fixed work</li></ul></div>
+</div>
+<div class="g2 mt">
+ <div class="flip" style="min-height:130px"><div class="in"><div class="fr"><h4>“What is a fixed full arch?”</h4><p>The lecturer’s one-line definition</p></div><div class="bk">“A bar shaped like teeth.” A bar overdenture is the same framework with a denture on top — so the steps are equally complex.</div></div></div>
+ <div class="qc" data-e="As soon as implants are splinted, passive fit becomes critical — the same discipline as fixed full-arch work."><p>The main reason bar overdentures are taught last is…</p><div class="opts"><button>They need more implants</button><button data-c="1">Splinting introduces passive-fit demands like a fixed full arch</button><button>They can’t be used in the maxilla</button></div><div class="fb"></div></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Two kinds of bar"><div class="wrap">
+<div class="kick">Where does the denture clip?</div><h2>Direct-retained bar or bar with secondary attachments</h2>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l3s3seg"><button class="on" data-v="d">Direct-retained</button><button data-v="s">Secondary attachments</button></div>
+ <svg viewBox="0 0 440 230" class="mt"><path d="M10 210 Q220 190 430 210 L430 230 L10 230Z" fill="#e7d7b4" opacity=".4"/><g fill="#9fb0c2"><rect x="90" y="150" width="18" height="70" rx="3"/><rect x="330" y="150" width="18" height="70" rx="3"/></g><rect x="70" y="128" width="300" height="20" rx="6" fill="#aab4c0"/><g id="l3s3a"></g><path d="M40 120 L40 70 Q220 40 400 70 L400 120 Q220 96 40 120Z" fill="#d88b97" opacity=".55"/><text x="220" y="24" text-anchor="middle" font-size="13" class="mu" id="l3s3c"></text></svg>
+</div>
+<div class="card hl" id="l3s3t"></div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const A={d:'<g fill="#a78bfa"><rect x="150" y="120" width="40" height="14" rx="4"/><rect x="250" y="120" width="40" height="14" rx="4"/></g>',s:'<g fill="#c9a961"><rect x="140" y="112" width="20" height="16" rx="4"/><rect x="280" y="112" width="20" height="16" rx="4"/></g><g fill="#a78bfa"><rect x="136" y="98" width="28" height="12" rx="3"/><rect x="276" y="98" width="28" height="12" rx="3"/></g>'},T={d:'<h4>Clips in the denture grip the bar itself</h4><p>When the bar wears, the clips no longer fit — the bar needs replacement.</p><p class="small mu">Replacing clips means removing the bar: open-tray impression with guide pins through the tray; the bar comes out in the impression; the lab re-casts and re-makes the clips. The patient goes back to healing caps or an interim denture meanwhile.</p>',s:'<h4>Locators screwed into the bar</h4><p>The denture clips onto the Locators; they wear, not the bar, and can be changed without replacing it. Channels are milled into the bar — so Locators can be placed where you choose and made parallel even if the implants aren’t.</p>'},C={d:'clips act directly on the bar',s:'secondary attachments on the bar'};
+function d(v){s.querySelector('#l3s3a').innerHTML=A[v];s.querySelector('#l3s3t').innerHTML=T[v];s.querySelector('#l3s3c').textContent=C[v];s.querySelectorAll('#l3s3seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l3s3seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('d')})();</script>
+<aside class="note"><p>Technician comment (Claudio): bar clips tend to lose retention faster than Locator-type attachments, which retain both externally and internally on the abutment. Sleeves can be titanium or PEEK.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Bar advantages and disadvantages"><div class="wrap">
+<div class="kick">Weigh it up</div><h2>Sort the bar’s pros and cons</h2>
+<div class="sorter card" data-e="Bars buy support, rigidity and angle correction — at the price of cost, space, hygiene and harder complications.">
+ <div class="pool">
+  <button class="item" data-b="p">More implant support, all round the arch</button>
+  <button class="item" data-b="p">Less anteroposterior rocking</button>
+  <button class="item" data-b="p">Distal extension gives support beyond the last implant</button>
+  <button class="item" data-b="p">Secondary attachments can be parallel even if implants aren’t</button>
+  <button class="item" data-b="p">Usable when implants are deeper than 6 mm below the mucosa</button>
+  <button class="item" data-b="p">Components wear less often</button>
+  <button class="item" data-b="c">Lab bill and fee comparable to a fixed full arch</button>
+  <button class="item" data-b="c">Needs more prosthetic space — bulkier, may need bone removal</button>
+  <button class="item" data-b="c">Hyperplasia if less than ~3 mm under the bar</button>
+  <button class="item" data-b="c">When it fails it’s catastrophic — fractured bar or denture</button>
+  <button class="item" data-b="c">More force transmitted to the implants</button>
+  <button class="item" data-b="c">Needs more dexterity to clean</button>
+ </div>
+ <div class="bins"><div class="bin" data-b="p"><h5>Advantage</h5><div class="drop"></div></div><div class="bin" data-b="c"><h5>Disadvantage</h5><div class="drop"></div></div></div>
+ <div class="ctl"><button class="btn sort-check">Check</button><button class="btn sort-show">Show answers</button></div><div class="fb"></div>
+</div>
+<aside class="note"><p>If making a bar, the lecturer would make it rigid and thick, provide two dentures, and ensure the lab keeps the milling file so a replacement bar can simply be re-milled.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Prosthetic space requirements"><div class="wrap">
+<div class="kick">From implant platform to opposing teeth</div><h2>How much vertical space?</h2>
+<div class="g23">
+<div class="card"><svg viewBox="0 0 460 260">
+ <g font-size="13">
+  <rect x="60" y="102" width="80" height="108" rx="6" fill="#a78bfa" opacity=".85" data-hot="About 8–9 mm. The Locator sits ~1.5 mm above the gum; the rest is housing, acrylic and teeth." data-ht="Locator overdenture"/>
+  <rect x="190" y="42" width="80" height="168" rx="6" fill="#c9a961" opacity=".85" data-hot="About 14 mm for a bar with clips retaining directly on it — including ~3 mm clearance under the bar." data-ht="Bar, direct-retained"/>
+  <rect x="320" y="6" width="80" height="204" rx="6" fill="#ef6f6c" opacity=".7" data-hot="About 16–18 mm with secondary attachments (e.g. Locators) on the bar." data-ht="Bar + secondary attachments"/>
+  <text x="100" y="230">8–9 mm</text><text x="230" y="230" text-anchor="middle">~14 mm</text><text x="360" y="230" text-anchor="middle">16–18 mm</text>
+  <text x="100" y="250" text-anchor="middle" class="mu">Locator</text><text x="230" y="250" text-anchor="middle" class="mu">bar, direct</text><text x="360" y="250" text-anchor="middle" class="mu">bar + Locators</text>
+  <line x1="40" y1="210" x2="430" y2="210" stroke="#98a4b1"/>
+ </g>
+</svg></div>
+<div>
+ <div class="hotpanel"><b>Tap a bar</b>Working figures from the course.</div>
+ <div class="card mt noswipe"><h4>Case: Hassan’s first bar</h4><label class="small mu">Clearance under the bar: <span class="out" id="l3s5v"></span></label><input type="range" min="0" max="4" step=".5" value="1" id="l3s5r"><p class="small mt" id="l3s5t"></p></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),r=s.querySelector('#l3s5r');function u(){const v=+r.value;s.querySelector('#l3s5v').textContent=v+' mm';s.querySelector('#l3s5t').innerHTML=v<3?'<b class="badc">Hyperplasia.</b> Not enough interarch space to hold the bar 3 mm off the gum, so it sat close — and the tissue overgrew it within a year or two. The bar was removed and Locators fitted.':'<b class="okc">Cleansable clearance.</b> Tissue stays healthy under the bar — if the space was planned.'}r.oninput=u;u()})();</script>
+<aside class="note"><p>Delegate clarification: these measurements run from the implant platform to the opposing teeth.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Locator anatomy"><div class="wrap">
+<div class="kick">Zest’s design, now widely copied</div><h2>Three parts: abutment, housing, insert</h2>
+<p class="lead">Zest introduced Locators (brought to the UK around 2010). Once the patent expired, many companies made their own — MegaGen’s is DocLocs — with essentially the same head design.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 420 300" id="l3s6svg">
+  <g id="l3s6h" style="transition:transform .5s"><path d="M150 40 L270 40 L280 88 L140 88Z" fill="#9aa7b4" data-hot="Stays in the denture — picked up in the lab or chairside." data-ht="Metal housing (cap)"/></g>
+  <g id="l3s6i" style="transition:transform .5s"><path d="M168 56 L252 56 L256 84 L164 84Z" fill="#a78bfa" data-hot="Nylon or PEEK. Wears preferentially by design and is swapped every 1–2 years. Colours indicate retention strength." data-ht="Replaceable insert"/></g>
+  <g id="l3s6a" style="transition:transform .5s"><rect x="176" y="96" width="68" height="20" rx="4" fill="#c9a961" data-hot="The retentive head — gold coloured. Wears if implants are divergent; costs more to replace than inserts." data-ht="Abutment head"/><rect x="186" y="116" width="48" height="40" fill="#b8954f" data-hot="Cuff height chosen to match the tallest point of the soft tissue." data-ht="Abutment cuff"/></g>
+  <path d="M60 170 Q210 150 360 170 L360 186 Q210 166 60 186Z" fill="#c76b7a" opacity=".8"/>
+  <path d="M60 186 Q210 166 360 186 L360 300 L60 300Z" fill="#e7d7b4" opacity=".4"/>
+  <rect x="188" y="156" width="44" height="110" rx="6" fill="#8c96a3" data-hot="The implant fixture — the Locator abutment screws into it (course torque 35 Ncm)." data-ht="Implant"/>
+ </svg>
+ <div class="row mt"><button class="btn" id="l3s6b">Explode</button></div>
+</div>
+<div>
+ <div class="hotpanel"><b>Tap a component</b>“Like a shock absorber” — the resilient insert spreads load between implants and mucosa.</div>
+ <div class="pearl">PEEK inserts outlast nylon in the lecturer’s experience; the MegaGen representative added that PEEK is also less prone to plaque.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');let e=0;s.querySelector('#l3s6b').onclick=function(){e^=1;s.querySelector('#l3s6h').style.transform=e?'translateY(-30px)':'';s.querySelector('#l3s6i').style.transform=e?'translate(140px,10px)':'';s.querySelector('#l3s6a').style.transform='';this.textContent=e?'Assemble':'Explode'}})();</script>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Divergence and inserts"><div class="wrap">
+<div class="kick">Keep them parallel — but know your limits</div><h2>How much divergence can Locators take?</h2>
+<p class="lead">Set the angle of each implant. The path of insertion is taken as the average; each implant’s deviation from it decides what you need.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 440 220"><path d="M20 200 Q220 180 420 200 L420 220 L20 220Z" fill="#e7d7b4" opacity=".4"/><line id="l3s7path" x1="220" y1="10" x2="220" y2="190" stroke="#98a4b1" stroke-dasharray="5 5"/><g id="l3s7a"><rect x="-9" y="-80" width="18" height="80" rx="3" fill="#8c96a3"/><rect x="-11" y="-96" width="22" height="16" rx="3" fill="#c9a961"/></g><g id="l3s7b"><rect x="-9" y="-80" width="18" height="80" rx="3" fill="#8c96a3"/><rect x="-11" y="-96" width="22" height="16" rx="3" fill="#c9a961"/></g><text id="l3s7tot" x="220" y="30" text-anchor="middle" font-size="16" class="fa"></text></svg>
+ <div class="g2"><div><label class="small mu">Left implant tilt</label><input type="range" min="-40" max="40" value="-6" id="l3s7r1"></div><div><label class="small mu">Right implant tilt</label><input type="range" min="-40" max="40" value="8" id="l3s7r2"></div></div>
+</div>
+<div>
+ <div class="card hl"><div class="mu small">Recommendation</div><p id="l3s7t"></p><div class="mu small">Expected component wear</div><div class="meter"><i id="l3s7m"></i></div></div>
+ <div class="card mt small"><table class="t"><tr><th>Insert range</th><th>Total divergence</th><th>Colours (high → light)</th></tr><tr><td>Standard</td><td>up to 20° (10° each)</td><td>clear · pink · blue</td></tr><tr><td>Extended range</td><td>up to 40° (20° each)</td><td>green · orange · red</td></tr><tr><td>18° angled abutments + ER</td><td>≈ 75° (lecturer’s sum)</td><td>—</td></tr></table></div>
+ <div class="caution">Colour conventions shown are Zest’s; the transcript’s colour list is garbled and other brands differ. Start with a medium or light insert — never the strongest first, or there is nowhere to go.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);function u(){const a=+q('#l3s7r1').value,b=+q('#l3s7r2').value,m=(a+b)/2,d=Math.max(Math.abs(a-m),Math.abs(b-m)),tot=Math.abs(a-b);q('#l3s7a').setAttribute('transform',`translate(140 200) rotate(${a})`);q('#l3s7b').setAttribute('transform',`translate(300 200) rotate(${b})`);q('#l3s7path').setAttribute('transform',`rotate(${m} 220 190)`);q('#l3s7tot').textContent=tot+'° between implants';
+let t,w;if(d<=10){t='<b class="okc">Standard inserts.</b> Within 10° each of the path of insertion.';w=20+tot}else if(d<=20){t='<b style="color:#f0b35a">Extended-range inserts.</b> Up to 20° each; slightly less retention.';w=45+tot}else if(d<=38){t='<b style="color:#f0b35a">Angled (18°) abutments plus extended-range inserts.</b> Possible — but expect faster wear.';w=70+tot/2}else{t='<b class="badc">Beyond freestanding correction.</b> Consider a bar with parallel secondary attachments — or re-plan.';w=100}q('#l3s7t').innerHTML=t;const mm=q('#l3s7m');mm.style.width=Math.min(100,w)+'%';mm.style.background=w<45?'#5fd39a':w<75?'#f0b35a':'#ef6f6c'}['r1','r2'].forEach(k=>q('#l3s7'+k).oninput=u);u()})();</script>
+<aside class="note"><p>“Two implants each off angle: 18° angled abutments correct 36° between them; extended-range inserts correct about 20° each — 40 + 36 is ~75. Quick maths.” The more divergent the implants, the faster the gold heads and inserts wear.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Choosing abutment height"><div class="wrap">
+<div class="kick">The commonest Locator mistake</div><h2>Measure the tallest soft tissue — and order that</h2>
+<p class="lead">Probe from the implant platform (not into the implant) to the highest point of the gum around it. Set the tissue heights.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 420 260" id="l3s8svg"></svg>
+ <div class="g2"><div><label class="small mu">Tissue height, buccal: <span class="out" id="l3s8va"></span></label><input type="range" min="1" max="8" step=".5" value="3" id="l3s8a"></div><div><label class="small mu">Tissue height, lingual: <span class="out" id="l3s8vb"></span></label><input type="range" min="1" max="8" step=".5" value="2" id="l3s8b"></div></div>
+</div>
+<div>
+ <div class="card hl"><div class="mu small">Order this cuff height</div><div class="kpi" id="l3s8k"></div><p class="small mt" id="l3s8t"></p></div>
+ <div class="flip mt" style="min-height:140px"><div class="in"><div class="fr"><h4>“Taller is more stable, surely?”</h4><p>Hassan’s old belief</p></div><div class="bk">Wrong. Acrylic can’t engage all the way down, so a tall abutment just leaves a gap and a pivot — more rocking, less prosthetic space, and the denture fractures over it.</div></div></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);function u(){const a=+q('#l3s8a').value,b=+q('#l3s8b').value,mx=Math.max(a,b),sc=18,base=220;q('#l3s8va').textContent=a+' mm';q('#l3s8vb').textContent=b+' mm';const ord=Math.ceil(mx);
+q('#l3s8svg').innerHTML=`<rect x="0" y="${base}" width="420" height="40" fill="#e7d7b4" opacity=".4"/><rect x="190" y="${base-10}" width="40" height="50" fill="#8c96a3"/><path d="M40 ${base} L40 ${base-a*sc} Q120 ${base-a*sc-6} 186 ${base-a*sc} L186 ${base}Z" fill="#c76b7a" opacity=".8"/><path d="M234 ${base} L234 ${base-b*sc} Q300 ${base-b*sc-6} 380 ${base-b*sc} L380 ${base}Z" fill="#c76b7a" opacity=".8"/>${ord<=6?`<rect x="194" y="${base-10-ord*sc}" width="32" height="${ord*sc}" fill="#b8954f"/><rect x="188" y="${base-10-ord*sc-26}" width="44" height="26" rx="4" fill="#c9a961"/><text x="210" y="${base-10-ord*sc-34}" text-anchor="middle" font-size="12">head ~1.5 mm above tissue</text>`:''}<line x1="170" y1="${base-10}" x2="170" y2="${base-10-mx*sc}" stroke="#a78bfa" stroke-width="3"/><text x="100" y="${base-mx*sc-14}" font-size="12" class="fa">probe ${mx} mm</text><text x="80" y="${base+28}" font-size="12" class="mu">buccal</text><text x="300" y="${base+28}" font-size="12" class="mu">lingual</text>`;
+const k=q('#l3s8k');if(mx>6){k.textContent='—';k.style.color='#ef6f6c';q('#l3s8t').innerHTML='<b class="badc">Over 6 mm.</b> Locators top out at about 6 mm — the head would sit below the gum. Consider a bar, or prevent it with a cuff implant (BD Cuff) at placement.'}else{k.textContent=ord+' mm';k.style.color='';q('#l3s8t').innerHTML=`Tallest point is ${mx} mm → order ${ord} mm. <b>Don’t add 1.5 mm</b> — the manufacturer has already built the retentive head above the cuff.`}}q('#l3s8a').oninput=u;q('#l3s8b').oninput=u;u()})();</script>
+<aside class="note"><p>Use a Williams or UNC-15 probe. Cuff heights in whole millimetres are assumed here for teaching; check your system’s range.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Attachments" data-t="Freestanding attachments compared"><div class="wrap">
+<div class="kick">Locators, balls — and the economics</div><h2>Why freestanding attachments win most cases</h2>
+<div class="tabs">
+ <div class="tabbar"><button class="on" data-t="p">Advantages</button><button data-t="c">Disadvantages</button><button data-t="b">Ball attachments</button><button data-t="m">Costs</button></div>
+ <div class="tabpane on" data-t="p"><div class="g3"><div class="card"><h4>Simple</h4>Low complexity for clinician and lab — the lab makes a normal denture.</div><div class="card"><h4>Space</h4>Only ~8–9 mm needed; less bulky prosthesis.</div><div class="card"><h4>Hygiene</h4>Easy to clean; suits reduced dexterity.</div><div class="card"><h4>Load</h4>Resilient inserts share load with the mucosa — less force on implants.</div><div class="card"><h4>Chosen failure</h4>The insert is designed to wear first: “If I’m picking a complication, I’m picking this one.”</div><div class="card"><h4>Angles</h4>Accommodate considerable divergence (ER inserts, angled abutments).</div></div></div>
+ <div class="tabpane" data-t="c"><div class="g3"><div class="card"><h4>Wear</h4>Inserts and abutments wear, especially if implants are poorly positioned.</div><div class="card"><h4>Maintenance</h4>More frequent visits to change inserts (about every 1–2 years).</div><div class="card"><h4>Support</h4>No implant support behind the last implant — mucosa-borne there.</div><div class="card"><h4>Depth</h4>Not usable if platform-to-mucosa exceeds ~6 mm.</div></div></div>
+ <div class="tabpane" data-t="b"><div class="g2"><div class="card"><h4>Ball-and-socket</h4><p>Pre-dates Locators. Needs more vertical but less buccolingual space; impressions arguably easier.</p></div><div class="card"><h4>But…</h4><p>Components in the denture are harder to change and need more frequent maintenance. Largely superseded by Locators.</p></div></div></div>
+ <div class="tabpane" data-t="m"><div class="card"><table class="t"><tr><th>Item</th><th>Course figure</th></tr><tr><td>Locator abutment cost to the clinician</td><td>≈ £45–60</td></tr><tr><td>Lecturer’s fee per abutment (incl. fitting, wear)</td><td>£250</td></tr><tr><td>Housing with insert</td><td>£75 each</td></tr><tr><td>Insert change</td><td>~2 minutes chairside; ~£50 per PEEK insert</td></tr></table><p class="small mu mt">Practice figures quoted in the lecture, not recommendations. Fees are broken down item by item for the patient.</p></div></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Numbers &amp; planning" data-t="How many in the maxilla?"><div class="wrap">
+<div class="kick">Softer bone, less resilient mucosa</div><h2>Maxilla: four, minimum</h2>
+<p class="lead">With fewer than four implants the maxillary failure rate is roughly triple. Tap sites to place implants.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 440 300" id="l3s10svg"></svg>
+</div>
+<div>
+ <div class="card hl"><div class="mu small">Implants placed</div><div class="kpi" id="l3s10n">0</div><p class="mt" id="l3s10t"></p></div>
+ <div class="pearl">Placing six when bone quality is poor: the two extra stay buried under cover screws — spares “so you can sleep at night” for little extra time and cost.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),svg=s.querySelector('#l3s10svg');const sites=[['2',192,60],['3',150,78],['4',120,112],['5',102,150],['6',92,192]];let on=new Set();
+function draw(){let h='<path d="M70 280 C60 120 140 40 220 40 C300 40 380 120 370 280" fill="none" stroke="#e7d7b4" stroke-width="40" opacity=".35"/><ellipse cx="90" cy="236" rx="40" ry="34" fill="#4fa3d1" opacity=".18"/><ellipse cx="350" cy="236" rx="40" ry="34" fill="#4fa3d1" opacity=".18"/><text x="90" y="290" text-anchor="middle" font-size="11" class="mu">sinus</text><text x="350" y="290" text-anchor="middle" font-size="11" class="mu">sinus</text>';
+sites.forEach(([n,x,y],i)=>{[['L',x],['R',440-x]].forEach(([sd,xx])=>{const k=sd+n,o=on.has(k);h+=`<g data-k="${k}" style="cursor:pointer"><circle cx="${xx}" cy="${y}" r="15" fill="${o?'#a78bfa':'#17212d'}" stroke="${n==='6'?'#4fa3d1':'#a78bfa'}" stroke-width="2"/><text x="${xx}" y="${y+5}" text-anchor="middle" font-size="12" fill="${o?'#0a0e13':'#98a4b1'}">${n}</text></g>`})});svg.innerHTML=h;
+const c=on.size;s.querySelector('#l3s10n').textContent=c;const six=[...on].some(k=>k.endsWith('6'));const ideal=['L2','R2','L5','R5'].every(k=>on.has(k));let t;if(c<4)t='<b class="badc">Fewer than four.</b> Significantly higher implant loss in the maxilla — not acceptable for an overdenture.';else if(six)t='<b style="color:#f0b35a">Site 6 is likely to need a sinus lift.</b> These patients are often older with comorbidities — keep surgery simple; stay anterior to the sinus.';else if(ideal)t='<b class="okc">Lecturer’s pattern:</b> lateral/canine region and the 5 region just anterior to the sinus — the same sites as an All-on-4, keeping a future fixed option open.';else t='<b class="okc">Four or more.</b> Check spread and parallelism.';s.querySelector('#l3s10t').innerHTML=t}
+svg.addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(!g)return;const k=g.dataset.k;on.has(k)?on.delete(k):on.add(k);draw()});draw()})();</script>
+</div></section>
+
+<section class="slide" data-ch="Numbers &amp; planning" data-t="Mandible: arch form"><div class="wrap">
+<div class="kick">Two minimum, four preferred — but where?</div><h2>U-shaped or V-shaped arch?</h2>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l3s11seg"><button class="on" data-v="u">U-shaped</button><button data-v="v">V-shaped</button></div>
+ <div class="seg mt" id="l3s11pos"><button class="on" data-v="3">Implants at canines</button><button data-v="2">Implants at laterals</button></div>
+ <svg viewBox="0 0 420 260" class="mt" id="l3s11svg"></svg>
+</div>
+<div>
+ <div class="card hl" id="l3s11t"></div>
+ <div class="rv btn mt">Case: the V-shaped arch from Doncaster</div>
+ <div class="rvb card small"><p>Two implants in the 4 region of a V arch: the overdenture see-sawed, wearing inserts and abutments. Two more anterior implants were declined on cost, so one midline implant was added with the Locator free, reusing the existing denture — enough to stop the forward rock.</p><p class="mu">Single-implant (“cyclops”) overdentures have little evidence. If implants fail down to one, keep using it palliatively, then reline to a conventional denture.</p></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');let a='u',p='3';const AR={u:'M70 250 C60 120 120 60 210 60 C300 60 360 120 350 250',v:'M90 250 C110 160 170 70 210 50 C250 70 310 160 330 250'},PT={u:{3:[[118,104],[302,104]],2:[[160,72],[260,72]]},v:{3:[[140,140],[280,140]],2:[[176,92],[244,92]]}},TIP={u:60,v:50};
+function d(){const P=PT[a][p],my=P[0][1],cant=my-TIP[a];s.querySelector('#l3s11svg').innerHTML=`<path d="${AR[a]}" fill="none" stroke="#e7d7b4" stroke-width="36" opacity=".4"/><line x1="${P[0][0]}" y1="${my}" x2="${P[1][0]}" y2="${my}" stroke="#ef6f6c" stroke-dasharray="5 4"/><line x1="210" y1="${my}" x2="210" y2="${TIP[a]}" stroke="#a78bfa" stroke-width="3"/><text x="218" y="${(my+TIP[a])/2+4}" font-size="12" class="fa">anterior cantilever</text>${P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="12" fill="#c9a961"/>`).join('')}<text x="210" y="${my+24}" text-anchor="middle" font-size="11" fill="#ef6f6c">fulcrum line</text>`;
+const good=(a==='u'&&p==='3')||(a==='v'&&p==='2');s.querySelector('#l3s11t').innerHTML=(good?'<h4 class="okc">Good choice</h4>':'<h4 class="badc">Long anterior cantilever</h4>')+(a==='u'?'<p>In a U-shaped arch the canines sit well forward, so the anterior cantilever is short — canine sites are best.</p>':'<p>In a V-shaped arch, canine implants leave the incisors cantilevered well in front of the fulcrum — use the lateral incisor sites.</p>')}
+s.querySelectorAll('#l3s11seg button').forEach(b=>b.onclick=()=>{a=b.dataset.v;s.querySelectorAll('#l3s11seg button').forEach(x=>x.classList.toggle('on',x===b));d()});s.querySelectorAll('#l3s11pos button').forEach(b=>b.onclick=()=>{p=b.dataset.v;s.querySelectorAll('#l3s11pos button').forEach(x=>x.classList.toggle('on',x===b));d()});d()})();</script>
+</div></section>
+
+<section class="slide" data-ch="Numbers &amp; planning" data-t="Misch overdenture options and the evidence"><div class="wrap">
+<div class="kick">A classification the lecturer doesn’t rate</div><h2>Misch’s options — versus what the evidence says</h2>
+<div class="g2">
+<div>
+ <div class="card"><h4>Misch’s overdenture options (as summarised)</h4>
+  <ol class="small" style="margin:4px 0 0;padding-left:1.2em"><li>Two unsplinted implants (B and D positions) — minimal needs, mainly retention, cost-sensitive</li><li>More budget → put them on a bar</li><li>Space and budget → three implants on a bar</li><li>Good space and budget → five implants on a bar</li></ol>
+  <p class="small mu mt">“Doesn’t really make sense and doesn’t guide you” — prompting the Baird flowcharts.</p></div>
+ <div class="qc mt" data-e="Across eight RCTs (~1,000 implants, ~400 patients), splinted and unsplinted designs showed no significant differences in bone loss, complications, implant survival or prosthetic complications."><p>Splinted (bar) versus unsplinted (Locator) overdentures — the ITI consensus found…</p><div class="opts"><button>Bars had significantly better implant survival</button><button data-c="1">No significant differences in key outcomes</button><button>Locators had more marginal bone loss</button></div><div class="fb"></div></div>
+</div>
+<div class="g2" style="align-content:start">
+ <div class="flip" style="min-height:150px"><div class="in"><div class="fr"><h4>Maxillary satisfaction</h4><p>Does design matter with four implants?</p></div><div class="bk">A systematic review found satisfaction with 4-implant maxillary overdentures was not influenced by design; splinted and unsplinted groups did not differ.</div></div></div>
+ <div class="flip" style="min-height:150px"><div class="in"><div class="fr"><h4>Five-year survival</h4><p>Overdenture implants vs other implants?</p></div><div class="bk">Good and comparable — but lower implant numbers mean more implant loss.</div></div></div>
+ <div class="flip" style="min-height:150px"><div class="in"><div class="fr"><h4>Maxilla, fewer than four</h4><p>How much worse?</p></div><div class="bk">Implant loss roughly triples — hence a minimum of four.</div></div></div>
+ <div class="flip" style="min-height:150px"><div class="in"><div class="fr"><h4>So what?</h4><p>The practical conclusion</p></div><div class="bk">Locators are “not a bad shout”: equivalent outcomes, simpler, cheaper — and four in the mandible where possible.</div></div></div>
+</div>
+</div>
+<aside class="note"><p>The lecturer described the classification as “RP5 classification”; the summary of options above follows the transcript. Verify against Misch’s original text before teaching it formally.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Numbers &amp; planning" data-t="Mandibular planning flowchart"><div class="wrap">
+<div class="kick">The Baird flowchart · mandible</div><h2>Four Locators, two Locators, or a bar?</h2>
+<p class="lead">Work through the lecturer’s questions for an edentulous mandible.</p>
+<div class="g23">
+<div class="card wiz"><script type="application/json">{"start":"q1","nodes":{
+"q1":{"q":"Is there enough bone for a four-implant overdenture?","a":[["Yes","q2"],["No","q3"]]},
+"q2":{"q":"Can all four be well positioned?","d":"Distribution and angulation, depth under 6 mm, and within the prosthetic envelope.","a":[["Yes, all","r4"],["No — at least one fails","q3"]]},
+"q3":{"q":"Is the patient willing to accept some anteroposterior rocking?","a":[["Yes","r2"],["No","rb"]]},
+"r4":{"r":"<b>Four-implant Locator overdenture.</b> The course default: stable, simple, economical, with easy-to-manage maintenance."},
+"r2":{"r":"<b>Two implants in the canine or lateral incisor region with Locators.</b> Good retention and a big quality-of-life gain over a conventional denture — with some rock."},
+"rb":{"r":"<b>Bar on two implants.</b> Tell the patient at the start: bulkier prosthesis, higher initial cost (roughly £15–20k rather than £7–8k in the lecturer’s practice), and bone removal may be needed to create prosthetic space."}}}</script></div>
+<div class="card"><svg viewBox="0 0 300 240"><g font-size="12"><rect x="80" y="8" width="140" height="34" rx="8" fill="#17212d" stroke="#a78bfa"/><text x="150" y="30" text-anchor="middle">Bone for 4?</text><rect x="80" y="70" width="140" height="34" rx="8" fill="#17212d" stroke="#a78bfa"/><text x="150" y="92" text-anchor="middle">All 4 well placed?</text><rect x="80" y="132" width="140" height="34" rx="8" fill="#17212d" stroke="#a78bfa"/><text x="150" y="154" text-anchor="middle">Accept A–P rock?</text><rect x="230" y="70" width="64" height="34" rx="8" fill="#5fd39a" opacity=".8"/><text x="262" y="92" text-anchor="middle" fill="#0a0e13">4 Loc</text><rect x="20" y="196" width="110" height="34" rx="8" fill="#c9a961" opacity=".85"/><text x="75" y="218" text-anchor="middle" fill="#0a0e13">2 Locators</text><rect x="170" y="196" width="110" height="34" rx="8" fill="#ef6f6c" opacity=".75"/><text x="225" y="218" text-anchor="middle" fill="#0a0e13">Bar</text></g><g stroke="#98a4b1" fill="none"><path d="M150 42 V70"/><path d="M220 87 H230"/><path d="M150 104 V132"/><path d="M110 166 L75 196"/><path d="M190 166 L225 196"/><path d="M80 25 Q40 25 40 120 Q40 149 80 149"/></g><text x="30" y="90" font-size="11" class="mu">no</text></svg></div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Numbers &amp; planning" data-t="Maxillary planning flowchart"><div class="wrap">
+<div class="kick">The Baird flowchart · maxilla</div><h2>When four can’t be spread out</h2>
+<div class="g23">
+<div class="card wiz"><script type="application/json">{"start":"q1","nodes":{
+"q1":{"q":"Is there bone for four well-distributed, well-positioned implants?","d":"Distribution, angulation and depth, within the prosthetic envelope.","a":[["Yes","r4"],["No","q2"]]},
+"q2":{"q":"Is the patient willing (and suitable) for sinus augmentation?","d":"Many overdenture patients are older and want surgery kept simple.","a":[["Yes","rs"],["No","q3"]]},
+"q3":{"q":"Will they accept more palatal coverage?","a":[["Yes","rp"],["No","rb"]]},
+"r4":{"r":"<b>Four-implant Locator overdenture</b> with minimal palatal coverage (horseshoe) if the spread is good."},
+"rs":{"r":"<b>Sinus graft, then four distributed implants</b> — Locators with reduced palatal coverage."},
+"rp":{"r":"<b>Four implants anterior to the sinuses + more palatal coverage.</b> A reasonable compromise: the palate shares the load (remember the dental-tourist case)."},
+"rb":{"r":"<b>Four anterior implants on a bar.</b> Warn about bulk, higher initial and maintenance cost, and likely bone removal for prosthetic space."}}}</script></div>
+<div>
+ <div class="card hl"><h4>The maxillary trade-off</h4><p>Palatal coverage is the cheap, safe way to make up for poor implant spread. A bar is the expensive way. A sinus graft changes the spread itself.</p></div>
+ <div class="qc mt" data-e="The palate is the primary support area; extending coverage spreads load away from anteriorly concentrated implants."><p>Four implants anterior to the sinuses; patient declines grafting and a bar. The design should…</p><div class="opts"><button>Be a horseshoe to maximise comfort</button><button data-c="1">Include more palatal coverage</button><button>Use the strongest Locator inserts</button></div><div class="fb"></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Numbers &amp; planning" data-t="Fees and laboratory bills"><div class="wrap">
+<div class="kick">The lecturer’s practice figures</div><h2>Fee builder</h2>
+<p class="lead">Build a quote the way the lecturer breaks it down. Implant placement is charged separately and not included.</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l3s15d"><button class="on" data-v="metal">New metal-based overdenture</button><button data-v="acr">New acrylic</button><button data-v="conv">Convert existing denture</button></div>
+ <label class="small mu mt" style="display:block">Arches: <span class="out" id="l3s15av"></span></label><input type="range" min="1" max="2" value="1" id="l3s15a">
+ <label class="small mu">Locators per arch: <span class="out" id="l3s15nv"></span></label><input type="range" min="2" max="6" value="4" id="l3s15n">
+ <table class="t mt" id="l3s15tab"></table>
+</div>
+<div>
+ <div class="card hl"><div class="mu small">Prosthetic fee (excl. implants)</div><div class="kpi" id="l3s15k"></div><div class="mu small mt">Lab bill (per course)</div><div class="out" id="l3s15lab"></div></div>
+ <div class="card mt small"><b>Compare:</b> titanium bar overdenture — about £8.5–9k for the denture alone, multi-units and implants on top: ≈ £15–16k per arch. Lab bill ≈ £2.5k vs ≈ £600 for a milled-framework Locator overdenture with chairside pick-up.</div>
+ <div class="pearl">Offered acrylic (£2,100, full palate) versus metal (£2,500, thinner, stronger, less palate), patients almost always choose metal.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let d='metal';function u(){const a=+q('#l3s15a').value,n=+q('#l3s15n').value;q('#l3s15av').textContent=a;q('#l3s15nv').textContent=n;const rows=[];let tot=0;const add=(k,v)=>{rows.push([k,v]);tot+=v};
+if(d==='metal')add('Metal-based overdenture ×'+a,2500*a);if(d==='acr')add('Acrylic overdenture ×'+a,2100*a);if(d==='conv'){add('Conversion fee ×'+a,500*a);add('Housings ('+n*a+' × £75)',75*n*a)}add('Locator abutments ('+n*a+' × £250)',250*n*a);
+q('#l3s15tab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td style="text-align:right">£${r[1].toLocaleString()}</td></tr>`).join('')+(d!=='conv'?'<tr><td class="mu small" colspan="2">Housings included in the new-denture fee</td></tr>':'');q('#l3s15k').textContent='£'+tot.toLocaleString();q('#l3s15lab').textContent=d==='conv'?'chairside pick-up — no denture lab bill':'≈ £600 per arch (milled framework, chairside pick-up)'}
+s.querySelectorAll('#l3s15d button').forEach(b=>b.onclick=()=>{d=b.dataset.v;s.querySelectorAll('#l3s15d button').forEach(x=>x.classList.toggle('on',x===b));u()});q('#l3s15a').oninput=u;q('#l3s15n').oninput=u;u()})();</script>
+<aside class="note"><p>Figures are the lecturer’s own practice fees and lab costs at the time of the course — illustrative, not recommendations.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Positioning" data-t="What really matters"><div class="wrap">
+<div class="kick">“The best bit of the whole day”</div><h2>Four things that decide an overdenture</h2>
+<div class="g4">
+ <div class="flip" style="min-height:190px"><div class="in"><div class="fr"><h4>1 · Parallel</h4><p>Why does it matter?</p></div><div class="bk">Divergent implants make the gold heads and inserts wear faster — more maintenance, more cost.</div></div></div>
+ <div class="flip" style="min-height:190px"><div class="in"><div class="fr"><h4>2 · Bony envelope</h4><p>How much buccal bone?</p></div><div class="bk">Ideally 1.8–2 mm buccal to the fixture. If it isn’t there and you don’t want to graft, pick a different site.</div></div></div>
+ <div class="flip" style="min-height:190px"><div class="in"><div class="fr"><h4>3 · Prosthetic envelope</h4><p>Where should the axis exit?</p></div><div class="bk">About 2 mm lingual/palatal to the cingulum — not at it — giving the components more bulk of denture around them.</div></div></div>
+ <div class="flip" style="min-height:190px"><div class="in"><div class="fr"><h4>4 · Depth</h4><p>Why not at bone level?</p></div><div class="bk">Thin mucosa: the biologic width (3–4 mm) re-establishes by resorbing bone. Plan depth from the mucosa — and keep it under 6 mm for Locators.</div></div></div>
+</div>
+<div class="pearl">Then measure the prosthetic vertical space: 8–9 mm is fine for Locators; a bar usually means bone removal — which is why unplanned bar cases fail.</div>
+</div></section>
+
+<section class="slide" data-ch="Positioning" data-t="Getting implants parallel"><div class="wrap">
+<div class="kick">Freehand technique</div><h2>Use the first implant as your guide</h2>
+<p class="lead">Drill the second osteotomy with and without a direction indicator in the first implant. Try to match the angle.</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l3s17seg"><button class="on" data-v="0">No indicator</button><button data-v="1">Direction indicator in place</button></div>
+ <svg viewBox="0 0 440 240" class="mt"><path d="M20 200 Q220 180 420 200 L420 240 L20 240Z" fill="#e7d7b4" opacity=".4"/><g transform="translate(140 200) rotate(4)"><rect x="-9" y="-70" width="18" height="70" rx="3" fill="#8c96a3"/><rect id="l3s17ind" x="-3" y="-190" width="6" height="120" fill="#a78bfa" opacity="0"/></g><g id="l3s17drill"><rect x="-6" y="-170" width="12" height="170" rx="3" fill="#c9a961"/></g><text id="l3s17x" x="220" y="30" text-anchor="middle" font-size="15"></text></svg>
+ <input type="range" min="-20" max="20" step=".5" value="-9" id="l3s17r"><div class="row"><button class="btn" id="l3s17b">Drill</button></div>
+</div>
+<div>
+ <div class="card hl" id="l3s17t"><p>Set your angle, then drill.</p></div>
+ <div class="card mt small"><h4>Positioning yourself</h4><p>As for lower incisor root canal access: patient reclined 30–45° and low; operator standing high, looking down the long axis — mesiodistal and labiolingual both visible. In the lower anterior, follow the labial plate slope; avoid a lingual exit (vessels).</p></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let ind=0;const target=4;function pos(){q('#l3s17drill').setAttribute('transform',`translate(300 200) rotate(${+q('#l3s17r').value})`)}
+s.querySelectorAll('#l3s17seg button').forEach(b=>b.onclick=()=>{ind=+b.dataset.v;q('#l3s17ind').setAttribute('opacity',ind?.9:0);s.querySelectorAll('#l3s17seg button').forEach(x=>x.classList.toggle('on',x===b))});
+q('#l3s17r').oninput=pos;q('#l3s17b').onclick=()=>{const a=+q('#l3s17r').value,jit=ind?0:(Math.random()*8-4),fin=a+jit,d=Math.abs(fin-target);q('#l3s17drill').setAttribute('transform',`translate(300 200) rotate(${fin})`);q('#l3s17x').textContent=d.toFixed(1)+'° off parallel';q('#l3s17x').setAttribute('fill',d<5?'#5fd39a':d<10?'#f0b35a':'#ef6f6c');q('#l3s17t').innerHTML=(ind?'<p>With the indicator screwed into the first fixture you can sight the drill against it — the error is just your own alignment.</p>':'<p>Freehand without a reference, hand drift and visual error add up (simulated here as random jitter).</p>')+'<p class="small mu">MegaGen kits include direction indicators that screw into the fixture.</p>'};pos()})();</script>
+</div></section>
+
+<section class="slide" data-ch="Positioning" data-t="The prosthetic envelope"><div class="wrap">
+<div class="kick">Crown thinking doesn’t apply</div><h2>Aim 2 mm lingual to the cingulum</h2>
+<p class="lead">For a screw-retained anterior crown you’d aim the access at the cingulum. For an overdenture, move it about 2 mm further lingual/palatal so the components sit in more prosthetic bulk. Slide the implant axis.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 420 280"><path d="M120 280 L130 170 Q160 140 200 140 Q250 140 280 170 L300 280Z" fill="#e7d7b4" opacity=".45"/><path d="M110 168 Q200 120 300 168 L300 150 Q200 100 110 150Z" fill="#d88b97" opacity=".9"/><path d="M150 152 Q160 40 210 20 L232 24 Q224 70 232 150Z" fill="#f3efe6"/><circle cx="222" cy="112" r="4" fill="#c9a961"/><text x="236" y="112" font-size="11" class="mu">cingulum</text><g id="l3s18imp"><rect x="-9" y="0" width="18" height="90" rx="3" fill="#8c96a3"/><line x1="0" y1="0" x2="0" y2="-150" stroke="#a78bfa" stroke-dasharray="5 4" stroke-width="2"/></g><text x="130" y="270" font-size="12" class="mu">labial</text><text x="270" y="270" font-size="12" class="mu">lingual</text></svg>
+ <input type="range" min="-6" max="6" step=".5" value="-2" id="l3s18r">
+</div>
+<div>
+ <div class="card hl" id="l3s18t"></div>
+ <div class="pearl">This is why the denture STL is overlaid on the CBCT: you can see exactly where the axis exits relative to the teeth.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),r=s.querySelector('#l3s18r');function u(){const v=+r.value,x=212+v*6;s.querySelector('#l3s18imp').setAttribute('transform',`translate(${x} 170)`);const off=v-0;let t;if(v<-1.5)t='<h4 class="badc">Labial to the cingulum</h4><p>Components sit in thin acrylic behind the labial face — fracture risk and possible show-through.</p>';else if(v<1.5)t='<h4 style="color:#f0b35a">At the cingulum</h4><p>Right for a screw-retained crown, but an overdenture needs more bulk around the housing.</p>';else if(v<=3)t='<h4 class="okc">About 2 mm lingual to the cingulum</h4><p>The housing sits within the thickest part of the denture — less risk of fracture.</p>';else t='<h4 class="badc">Too far lingual</h4><p>Encroaches on tongue space and risks leaving the bony envelope; in the lower anterior, lingual perforation risks vessels.</p>';s.querySelector('#l3s18t').innerHTML=t}r.oninput=u;u()})();</script>
+</div></section>
+
+<section class="slide" data-ch="Positioning" data-t="Depth and biologic width"><div class="wrap">
+<div class="kick">The biggest planning mistake</div><h2>Plan depth from the mucosa, not the bone</h2>
+<p class="lead">Once an implant communicates with the mouth, a 3–4 mm soft-tissue attachment re-establishes. In thin edentulous mucosa it does so by resorbing bone. Set the mucosal thickness.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 420 280" id="l3s19svg"></svg>
+ <label class="small mu">Mucosal thickness: <span class="out" id="l3s19v"></span></label><input type="range" min="1" max="5" step=".5" value="1" id="l3s19r">
+ <div class="seg mt" id="l3s19seg"><button class="on" data-v="b">Place at bone level</button><button data-v="p">Plan 3–4 mm below mucosa</button></div>
+</div>
+<div>
+ <div class="card hl" id="l3s19t"></div>
+ <div class="card mt small"><b>Limits:</b> the lecturer avoids placing standard implants more than ~2 mm subcrestal (components become hard to seat) and needs platform-to-mucosa ≤ 6 mm for a Locator. If both can’t be met, reduce bone locally or use a cuff implant.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let m='b';function u(){const t=+q('#l3s19r').value,sc=18,crest=120,need=3.5,sub=m==='p'?Math.max(0,need-t):0,loss=m==='b'?Math.max(0,need-t):0;q('#l3s19v').textContent=t+' mm';
+const top=crest-t*sc,plat=crest+sub*sc;q('#l3s19svg').innerHTML=`<rect x="0" y="${top}" width="420" height="${t*sc}" fill="#c76b7a" opacity=".75"/><rect x="0" y="${crest}" width="420" height="${280-crest}" fill="#e7d7b4" opacity=".45"/>${loss?`<path d="M150 ${crest} L270 ${crest} L248 ${crest+loss*sc} L172 ${crest+loss*sc}Z" fill="#ef6f6c" opacity=".55"/><text x="20" y="${crest+loss*sc+16}" font-size="12" fill="#ef6f6c">≈${loss.toFixed(1)} mm bone lost</text>`:''}<rect x="192" y="${plat}" width="36" height="120" rx="4" fill="#8c96a3"/><line x1="120" y1="${top}" x2="120" y2="${top+need*sc}" stroke="#a78bfa" stroke-width="3"/><text x="126" y="${top+need*sc+14}" font-size="12" class="fa">3–4 mm attachment zone</text><text x="300" y="${top-6}" font-size="12" class="mu">mucosa surface</text><text x="300" y="${crest+16}" font-size="12" class="mu">bone crest</text>`;
+q('#l3s19t').innerHTML=m==='b'?(t>=3.5?'<h4 class="okc">Thick enough</h4><p>Bone level works: the attachment fits in the existing soft tissue.</p>':`<h4 class="badc">Remodelling ahead</h4><p>With ${t} mm mucosa the bone remodels by ~${(need-t).toFixed(1)} mm after exposure. (Left under a cover screw it probably won’t.)</p>`):(sub>2?`<h4 style="color:#f0b35a">${sub.toFixed(1)} mm subcrestal</h4><p>Over the ~2 mm comfort limit for component seating: remove a little bone at the site, or choose a cuff implant.</p>`:`<h4 class="okc">${sub.toFixed(1)} mm subcrestal</h4><p>Rough surface protected; components still seat.</p>`)}
+s.querySelectorAll('#l3s19seg button').forEach(b=>b.onclick=()=>{m=b.dataset.v;s.querySelectorAll('#l3s19seg button').forEach(x=>x.classList.toggle('on',x===b));u()});q('#l3s19r').oninput=u;u()})();</script>
+<aside class="note"><p>Delegate: “Why not keep it at bone level?” — because 1 mm mucosa will become 3–4 mm of attachment, and the implant ends with 2–3 mm bone loss by the time it’s integrated. Bone removal is localised to the site, not the whole ridge.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Positioning" data-t="Cuff implants"><div class="wrap">
+<div class="kick">MegaGen BD Cuff</div><h2>Rough part deep, connection high</h2>
+<p class="lead">A machined collar lets the rough surface sit protected in bone while the connection stays high enough for components to seat — avoiding grafting where the ridge narrows coronally.</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l3s20seg"><button data-v="s">Standard implant placed deep</button><button class="on" data-v="c">Cuff implant</button></div>
+ <svg viewBox="0 0 420 280" class="mt" id="l3s20svg">
+  <rect x="0" y="70" width="420" height="40" fill="#c76b7a" opacity=".75"/><path d="M0 110 L150 110 Q170 130 175 160 L245 160 Q250 130 270 110 L420 110 L420 280 L0 280Z" fill="#e7d7b4" opacity=".45"/>
+  <g id="l3s20g"></g>
+  <text x="330" y="64" font-size="12" class="mu">mucosa</text><text x="330" y="130" font-size="12" class="mu">narrow crest</text>
+ </svg>
+</div>
+<div>
+ <div class="card hl" id="l3s20t"></div>
+ <div class="card mt small"><ul class="tight"><li>Rough part ≥ 1 mm below the crest, with ~1.5 mm bone buccally and lingually</li><li>Top of the cuff ~2 mm submucosal — not at gingival level</li><li>Collar can sit in bone on one side and soft tissue on the other</li><li>Contour augmentation optional — the implant’s health doesn’t rely on it</li></ul></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const G={s:'<rect x="190" y="150" width="40" height="110" rx="4" fill="#8c96a3"/><rect x="194" y="104" width="32" height="46" fill="#ef6f6c" opacity=".45"/><text x="240" y="130" font-size="12" fill="#ef6f6c">components must reach down</text>',c:'<rect x="190" y="160" width="40" height="100" rx="4" fill="#8c96a3"/><rect x="194" y="86" width="32" height="74" fill="#d6dde5"/><text x="240" y="100" font-size="12">machined collar</text><text x="240" y="210" font-size="12">rough surface</text><line x1="185" y1="86" x2="185" y2="70" stroke="#a78bfa" stroke-width="3"/><text x="70" y="82" font-size="11" class="fa">≈2 mm submucosal</text>'},T={s:'<h4 class="badc">Deep connection</h4><p>Placing a standard implant deep protects the rough surface but buries the connection — prosthetic components struggle to seat. The alternative is grafting the narrow crest.</p>',c:'<h4 class="okc">Best of both</h4><p>The collar absorbs the soft-tissue depth; the connection stays high; normal-height Locators work. Unlike a Straumann tissue-level implant (collar designed to sit above bone), the cuff can sit crestal or partly in bone.</p>'};function d(v){s.querySelector('#l3s20g').innerHTML=G[v];s.querySelector('#l3s20t').innerHTML=T[v];s.querySelectorAll('#l3s20seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l3s20seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('c')})();</script>
+<aside class="note"><p>Delegate: “Could you thicken the mucosa with a collagen matrix instead?” — Possible, but less predictable and adds complexity; the aim is to keep surgery simple. Guided kits include a bone profiler (e.g. 5 mm drill for a 4 mm implant) to clear crestal bone locally.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Surgery &amp; guides" data-t="Freehand surgery and flap design"><div class="wrap">
+<div class="kick">Before digital guides</div><h2>Prosthetic guide, a 3–3 flap and a mattress suture</h2>
+<div class="g23">
+<div class="card stepper" id="l3s21">
+ <div class="st"><h4>Prosthetic guide</h4><p>A clear replica of the denture (copy-denture technique or printed from a scan), with the lingual side over the ridge cut away so it seats with the flap raised and shows the tooth zone.</p></div>
+ <div class="st"><h4>Crestal incision</h4><p>Canine to canine along the crest.</p></div>
+ <div class="st"><h4>Single midline relief</h4><p>One vertical release in the midline (a max-fac technique from genioplasty). Raise labial and lingual flaps to see both plates.</p></div>
+ <div class="st"><h4>Close</h4><p>A horizontal mattress brings all four corners together neatly.</p></div>
+ <div class="st"><h4>Immediate placement case</h4><p>Lower anteriors extracted, both flaps raised, implants placed parallel with direction indicators, following the labial plate. Jumping gap packed with autogenous chips — thick labial plate, so no membrane. Restored at 8 weeks.</p></div>
+</div>
+<div class="card"><svg viewBox="0 0 360 240"><path d="M40 210 C40 100 110 40 180 40 C250 40 320 100 320 210" fill="none" stroke="#c76b7a" stroke-width="44" opacity=".5"/><path id="l3s21c" d="M92 116 C120 66 150 50 180 50 C210 50 240 66 268 116" fill="none" stroke="#a78bfa" stroke-width="4" opacity="0"/><line id="l3s21m" x1="180" y1="50" x2="180" y2="10" stroke="#a78bfa" stroke-width="4" opacity="0"/><g id="l3s21s" opacity="0" stroke="#c9a961" stroke-width="3" fill="none"><path d="M165 22 L195 22 L195 56 L165 56Z"/></g><text id="l3s21x" x="180" y="232" text-anchor="middle" font-size="13" class="mu"></text></svg></div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);const C=['denture replica guide','crestal incision 3–3','midline relieving incision','horizontal mattress','immediate implants + jumping-gap graft'];q('#l3s21').addEventListener('step',e=>{const k=e.detail;q('#l3s21c').setAttribute('opacity',k>=1?1:0);q('#l3s21m').setAttribute('opacity',k>=2?1:0);q('#l3s21s').setAttribute('opacity',k>=3?1:0);q('#l3s21x').textContent=C[k]})})();</script>
+<aside class="note"><p>For two mandibular implants alone the lecturer uses a crestal incision with one midline relieving incision.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Surgery &amp; guides" data-t="Digital planning without teeth"><div class="wrap">
+<div class="kick">Making your own reference points</div><h2>Aligning a denture to the CBCT</h2>
+<p class="lead">Teeth are radiopaque reference points; a denture is radiolucent. So add markers — cheaply.</p>
+<div class="g23">
+<div class="card stepper" id="l3s22">
+ <div class="st"><h4>1 · Composite spots</h4><p>Flowable composite on the denture in four places, buccal and lingual — not on the occlusal surfaces.</p></div>
+ <div class="st"><h4>2 · CBCT biting together</h4><p>Because the markers aren’t occlusal, the patient can bite into the denture during the scan — so it’s fully seated.</p></div>
+ <div class="st"><h4>3 · Scan the denture</h4><p>Intraoral scan of the same denture (360°).</p></div>
+ <div class="st"><h4>4 · Align on the spots</h4><p>Match scan to CBCT using the four markers.</p></div>
+ <div class="st"><h4>5 · Invert the fitting surface</h4><p>The software turns the denture’s fitting surface into the soft-tissue surface.</p></div>
+ <div class="st"><h4>6 · Measure from the mucosa</h4><p>Plan the rough surface 3–4 mm below the mucosa; works for overdentures, All-on-4 and fixed full arch alike.</p></div>
+</div>
+<div>
+ <div class="card"><svg viewBox="0 0 320 200"><path d="M40 170 Q160 60 280 170" fill="none" stroke="#d88b97" stroke-width="30" opacity=".7"/><g id="l3s22dots" fill="#c9a961" opacity="0"><circle cx="70" cy="128" r="7"/><circle cx="250" cy="128" r="7"/><circle cx="110" cy="104" r="7"/><circle cx="210" cy="104" r="7"/></g><path id="l3s22ct" d="M44 176 Q160 70 276 176" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="6 5" opacity="0"/><text id="l3s22x" x="160" y="196" text-anchor="middle" font-size="12" class="mu"></text></svg></div>
+ <div class="card mt small"><b>Alternatives heard in the room:</b> composite markers on the palate (Shiv and Hassan) for scatter-prone cases; a Lego brick bonded to the teeth (aligned on the scan); stickers — didn’t stick well.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);const C=['markers buccal + lingual','CBCT in occlusion','scan the denture','align on markers','soft tissue from fitting surface','plan 3–4 mm below mucosa'];q('#l3s22').addEventListener('step',e=>{const k=e.detail;q('#l3s22dots').setAttribute('opacity',1);q('#l3s22ct').setAttribute('opacity',k>=1?1:0);q('#l3s22ct').setAttribute('transform',k>=3?'':'translate(8 -10) rotate(3 160 120)');q('#l3s22x').textContent=C[k]})})();</script>
+</div></section>
+
+<section class="slide" data-ch="Surgery &amp; guides" data-t="Guide evolution"><div class="wrap">
+<div class="kick">Four generations of edentulous guides</div><h2>From hand-held to pinned and tooth-supported</h2>
+<p class="lead">Tap each generation.</p>
+<div class="g23">
+<div class="card"><svg viewBox="0 0 440 200">
+ <line x1="40" y1="100" x2="400" y2="100" stroke="#243244" stroke-width="4"/>
+ <g data-hot="Shaped like the denture, seated on three marker spots. Required two small flaps around the sites and had to be held down while drilling — not ideal, and it prevented the preferred flap." data-ht="1 · Mucosa-borne, hand-held"><circle cx="70" cy="100" r="22" fill="#17212d" stroke="#a78bfa" stroke-width="3"/><text x="70" y="106" text-anchor="middle" font-size="16">1</text></g>
+ <g data-hot="Soft tissue digitally removed anteriorly so the guide clips onto bone at the front and rests on mucosa behind. Fits well and allows the 3–3 flap, but still hand-held." data-ht="2 · Bone anteriorly, mucosa posteriorly"><circle cx="170" cy="100" r="22" fill="#17212d" stroke="#a78bfa" stroke-width="3"/><text x="170" y="106" text-anchor="middle" font-size="16">2</text></g>
+ <g data-hot="A clear exact replica of the denture with 3–4 fixation-pin holes (designed in MegaGen R2Gate). Patient bites into it (CBCT was taken in occlusion), pinholes drilled, flap raised, guide re-pinned, osteotomies drilled." data-ht="3 · Denture-replica guide with pins"><circle cx="270" cy="100" r="22" fill="#17212d" stroke="#a78bfa" stroke-width="3"/><text x="270" y="106" text-anchor="middle" font-size="16">3</text></g>
+ <g data-hot="Keep a couple of teeth (often canines) for the surgery: the guide is tooth-supported anteriorly with posterior mucosal support — the most secure and simplest. The teeth also align the scan to the CBCT and retain a transitional partial while tissues heal." data-ht="4 · Tooth-supported"><circle cx="370" cy="100" r="24" fill="#a78bfa"/><text x="370" y="106" text-anchor="middle" font-size="16" fill="#0a0e13">4</text></g>
+ <text x="220" y="170" text-anchor="middle" font-size="13" class="mu">more stable →</text>
+</svg></div>
+<div>
+ <div class="hotpanel"><b>Tap a generation</b>Each solved a problem with the one before.</div>
+ <div class="pearl">“The best guides — the most secure and the most simple — are tooth-supported.” Plan to keep a few teeth until the implants are in.</div>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Surgery &amp; guides" data-t="Guided drilling sequence"><div class="wrap">
+<div class="kick">Think about the physics</div><h2>Which implants first?</h2>
+<p class="lead">A tooth-supported guide with two retained teeth anteriorly; four implants planned. Put the steps in order — then test what happens if you start posteriorly.</p>
+<div class="g2">
+<div class="seq card" data-e="Between two teeth the guide can’t move. Implants there become anchors: fixation pins through the guide into them make it rigid before the unsupported posterior sites are drilled.">
+ <div class="seq-items">
+  <button data-n="1">Seat the tooth-supported guide</button>
+  <button data-n="2">Drill and place the two implants between the retained teeth</button>
+  <button data-n="3">Pass fixation pins through the guide into those implants</button>
+  <button data-n="4">Drill the posterior implants (flapless)</button>
+  <button data-n="5">Remove the guide; graft sockets near implants when teeth are later extracted</button>
+ </div>
+ <div class="ctl"><button class="btn seq-check">Check</button><button class="btn seq-show">Show order</button><button class="btn seq-reset">Reset</button></div><div class="fb"></div>
+</div>
+<div class="card noswipe">
+ <div class="seg" id="l3s24seg"><button class="on" data-v="a">Anterior first</button><button data-v="p">Posterior first</button></div>
+ <svg viewBox="0 0 400 180" class="mt"><path d="M10 160 Q200 140 390 160" fill="#e7d7b4" opacity=".3" stroke="#c76b7a" stroke-width="6"/><g id="l3s24g" style="transform-origin:200px 120px;transition:transform .4s"><rect x="40" y="100" width="320" height="22" rx="6" fill="#a78bfa" opacity=".6"/><rect x="170" y="80" width="18" height="44" rx="5" fill="#f3efe6"/><rect x="222" y="80" width="18" height="44" rx="5" fill="#f3efe6"/></g><text id="l3s24x" x="200" y="40" text-anchor="middle" font-size="14"></text></svg>
+ <button class="btn" id="l3s24b">Apply drilling force</button>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let v='a';s.querySelectorAll('#l3s24seg button').forEach(b=>b.onclick=()=>{v=b.dataset.v;s.querySelectorAll('#l3s24seg button').forEach(x=>x.classList.toggle('on',x===b));q('#l3s24x').textContent=''});
+q('#l3s24b').onclick=()=>{const g=q('#l3s24g');g.style.transformOrigin=v==='a'?'205px 110px':'205px 110px';g.style.transform=v==='a'?'rotate(0.3deg)':'rotate(-4deg)';q('#l3s24x').textContent=v==='a'?'braced between teeth — no movement':'no posterior stop — the guide rocks';q('#l3s24x').setAttribute('fill',v==='a'?'#5fd39a':'#ef6f6c');setTimeout(()=>g.style.transform='',900)}})();</script>
+<aside class="note"><p>Fully guided MegaGen protocol for Blue Diamond implants on the course. The flap was raised in this case because it was immediate and needed grafting; flapless would otherwise have been possible.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Surgery &amp; guides" data-t="Transitional prostheses and materials"><div class="wrap">
+<div class="kick">While the implants heal</div><h2>The transitional denture becomes the spare</h2>
+<p class="lead">At implant surgery the denture is scanned; a printed replica, a wash and an alginate pick-up give the lab mucosa, Locators and bite — an immediate denture in one visit, with space left for the housings.</p>
+<div class="g2">
+<div class="card noswipe">
+ <h4>How should the transitional denture grip?</h4>
+ <div class="seg" id="l3s25seg"><button class="on" data-v="s">Soft liner</button><button data-v="l">Locator pick-up</button></div>
+ <p class="mt" id="l3s25t"></p>
+ <div class="pearl">“Like a spare tyre in the car.” Wearing a full transitional denture also gives a proven occlusion and fit surface to copy for the definitive via the reference-denture protocol.</div>
+</div>
+<div>
+ <div class="tabs card">
+  <div class="tabbar"><button class="on" data-t="m">Metal framework</button><button data-t="a">Acrylic only</button></div>
+  <div class="tabpane on" data-t="m"><p>Cobalt-chrome or titanium plate: stronger, thinner, less palate needed; patients like it. Coverage set by implant spread — minimal with good AP distribution, more when implants are anterior.</p></div>
+  <div class="tabpane" data-t="a"><p>In the lecturer’s experience the overdentures that fracture are the acrylic ones. Acrylic needs full palatal coverage — usually enough to steer patients to metal. Reserve for temporaries.</p></div>
+ </div>
+ <div class="card mt small"><b>Also:</b> keep the posterior occlusal table smaller to limit force, and consider what the denture opposes — natural teeth favour a metal framework.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const T={s:'<b>Soft liner:</b> grips the Locators to an extent. Most patients choose this while they wait for the definitive overdenture.',l:'<b>Locator pick-up:</b> the lecturer converts it for an extra fee (£500 plus housings in his practice) — then the patient has a fully retained spare.'};s.querySelectorAll('#l3s25seg button').forEach(b=>b.onclick=()=>{s.querySelectorAll('#l3s25seg button').forEach(x=>x.classList.toggle('on',x===b));s.querySelector('#l3s25t').innerHTML=T[b.dataset.v]});s.querySelector('#l3s25t').innerHTML=T.s})();</script>
+<aside class="note"><p>Delegate concern: will a moving denture disturb new implants? The lecturer reports good primary stability (under-drilling, depth) and no problems so far — even with a patient using fixative over a membrane.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Pick-up" data-t="Lab or chairside pick-up?"><div class="wrap">
+<div class="kick">Two ways to get housings into the denture</div><h2>Technique 1 (lab) vs technique 2 (chairside)</h2>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l3s26seg"><button class="on" data-v="1">Lab pick-up</button><button data-v="2">Chairside pick-up</button></div>
+ <svg viewBox="0 0 440 210" class="mt"><path d="M20 190 Q220 170 420 190 L420 210 L20 210Z" fill="#e7d7b4" opacity=".4"/><path id="l3s26muc" d="M20 186 Q220 166 420 186" fill="none" stroke="#c76b7a" stroke-width="10"/><g fill="#c9a961"><rect x="140" y="150" width="16" height="30"/><rect x="290" y="150" width="16" height="30"/></g><g id="l3s26d" style="transform-origin:150px 140px;transition:transform .45s"><path d="M30 182 Q220 160 410 182 L410 130 Q220 108 30 130Z" fill="#d88b97" opacity=".85"/><g fill="#f3efe6"><rect x="60" y="96" width="40" height="34" rx="8"/><rect x="330" y="96" width="40" height="34" rx="8"/><rect x="190" y="88" width="36" height="40" rx="8"/></g></g><g fill="#f3efe6" opacity=".5"><rect x="186" y="40" width="44" height="40" rx="8"/></g><text x="208" y="32" text-anchor="middle" font-size="11" class="mu">opposing natural teeth</text><text id="l3s26x" x="220" y="20" text-anchor="middle" font-size="13"></text></svg>
+ <button class="btn" id="l3s26b">Patient bites hard anteriorly</button>
+</div>
+<div class="tabs card">
+ <div class="tabbar"><button class="on" data-t="1">Lab</button><button data-t="2">Chairside</button></div>
+ <div class="tabpane on" data-t="1"><ul class="tight small"><li><b>+</b> Housings in from the rim and try-in stages — everything steady</li><li><b>+</b> Short fit appointment; heat-cured, potentially stronger bond</li><li><b>−</b> Lab charge (~£120 per arch); impression copings (“champagne cups”) and analogues needed</li><li><b>−</b> Stone doesn’t compress like mucosa: with four implants opposing natural teeth, biting hard anteriorly can unclip the back</li></ul></div>
+ <div class="tabpane" data-t="2"><ul class="tight small"><li><b>+</b> Cured with the mucosa compressed in the biting position</li><li><b>+</b> Cheaper lab; fewer components</li><li><b>−</b> Acrylic can flow into undercuts and lock the denture on — follow timings precisely</li><li><b>−</b> Longer fit: book at least an hour</li></ul></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let v='1';s.querySelectorAll('#l3s26seg button').forEach(b=>b.onclick=()=>{v=b.dataset.v;s.querySelectorAll('#l3s26seg button').forEach(x=>x.classList.toggle('on',x===b));q('#l3s26x').textContent=''});
+q('#l3s26b').onclick=()=>{const d=q('#l3s26d');q('#l3s26muc').setAttribute('d','M20 192 Q220 174 420 192');d.style.transform=v==='1'?'rotate(-2.5deg)':'translateY(3px)';q('#l3s26x').textContent=v==='1'?'mucosa compresses anteriorly → denture tips, posterior housings unclip':'housings cured in this loaded position → stays clipped';q('#l3s26x').setAttribute('fill',v==='1'?'#ef6f6c':'#5fd39a');setTimeout(()=>{d.style.transform='';q('#l3s26muc').setAttribute('d','M20 186 Q220 166 420 186')},1100)}})();</script>
+<aside class="note"><p>The lecturer now mostly uses chairside pick-up. In the lab technique the abutments are torqued, impression copings placed, a closed-tray secondary impression taken, analogues attached by the lab, then bite, try-in and heat-cured housings as normal.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Pick-up" data-t="Chairside pick-up protocol"><div class="wrap">
+<div class="kick">Quick Up (VOCO) chairside protocol, as taught</div><h2>Pick up the housings without locking the denture on</h2>
+<div class="g2">
+<div class="seq card" data-e="The critical moment is removal at 3½ minutes from starting to express the material — set a timer.">
+ <div class="seq-items">
+  <button data-n="1">Measure tissue height; screw in and torque the Locator (course: 35 Ncm)</button>
+  <button data-n="2">Housing on each abutment; white block-out ring(s) — or rubber dam — beneath</button>
+  <button data-n="3">Fit-checker in the recesses; seat, bite; mark and relieve any binding</button>
+  <button data-n="4">Escape vents; adhesive with a microbrush, air-dry</button>
+  <button data-n="5">Express resin into the recesses, seat; patient closes in RCP</button>
+  <button data-n="6">Remove at 3½ minutes from starting to express</button>
+  <button data-n="7">Trim excess with a No. 11 blade; light-cure resin into voids</button>
+  <button data-n="8">Pressure paste for sharp spots; swap in the chosen insert</button>
+ </div>
+ <div class="ctl"><button class="btn seq-check">Check</button><button class="btn seq-show">Show order</button><button class="btn seq-reset">Reset</button></div><div class="fb"></div>
+</div>
+<div>
+ <div class="card noswipe"><h4>Timer rehearsal</h4><div class="row" style="justify-content:space-between"><div class="kpi mono" id="l3s27c">0:00</div><div class="row"><button class="btn" id="l3s27s">Start expressing</button><button class="btn" id="l3s27r">Remove denture</button></div></div><div class="meter mt"><i id="l3s27m" style="width:0"></i></div><p class="small mt" id="l3s27t">Runs at 10× speed. Aim to remove as close to 3:30 as you can.</p></div>
+ <div class="card mt small"><h4>The three-part Locator tool</h4><p><b>Top:</b> removes inserts from housings. <b>Middle:</b> pushes new inserts in. <b>Gold end:</b> drives the abutment (a prosthetic driver fits in it for the torque wrench).</p></div>
+ <div class="caution">If it does lock on, the denture must be cut off with a handpiece. Verify setting times, torque and compatibility with current manufacturer instructions.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let t=null,sec=0;const f=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+q('#l3s27s').onclick=()=>{clearInterval(t);sec=0;q('#l3s27t').textContent='Patient biting in RCP…';t=setInterval(()=>{sec+=1;q('#l3s27c').textContent=f(sec);const m=q('#l3s27m');m.style.width=Math.min(100,sec/300*100)+'%';m.style.background=sec<180?'#a78bfa':sec<=225?'#f0b35a':'#ef6f6c';if(sec>=300){clearInterval(t);q('#l3s27t').innerHTML='<b class="badc">5:00 — locked in.</b> Time to cut the denture off.'}},100)};
+q('#l3s27r').onclick=()=>{if(!t)return;clearInterval(t);t=null;const d=sec-210;q('#l3s27t').innerHTML=Math.abs(d)<=15?'<b class="okc">'+f(sec)+' — spot on.</b> Set enough to hold, not locked into undercuts.':d<0?'<b style="color:#f0b35a">'+f(sec)+' — early.</b> Resin may distort or pull out of the housings.':'<b class="badc">'+f(sec)+' — late.</b> Risk of resin locking into undercuts.'}})();</script>
+<aside class="note"><p>Housings: the processing pack contains abutment, inserts, spacer/block-out ring, housing and impression coping — order the full pack, keep spares for reviews. Taking the secondary impression with housings seated tells the lab how much space to leave. Optional: sandblast housings for better retention.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Splinted &amp; digital" data-t="Multi-units and the bar workflow"><div class="wrap">
+<div class="kick">Splinting? Don’t work at fixture level</div><h2>Multi-unit abutments, verification, bar</h2>
+<div class="tabs">
+ <div class="tabbar"><button class="on" data-t="w">Why multi-units?</button><button data-t="b">Bar workflow</button></div>
+ <div class="tabpane on" data-t="w"><div class="g23">
+  <div class="card noswipe"><div class="seg" id="l3s28seg"><button class="on" data-v="f">Framework at fixture level</button><button data-v="m">On multi-unit abutments</button></div>
+  <svg viewBox="0 0 440 200" class="mt"><path d="M10 180 Q220 160 430 180 L430 200 L10 200Z" fill="#e7d7b4" opacity=".4"/><g transform="translate(120 180) rotate(-8)"><rect x="-10" y="-70" width="20" height="70" rx="3" fill="#8c96a3"/><path id="l3s28c1" d="M-8 -70 L8 -70 L4 -88 L-4 -88Z" fill="#c9a961"/></g><g transform="translate(320 180) rotate(10)"><rect x="-10" y="-70" width="20" height="70" rx="3" fill="#8c96a3"/><path id="l3s28c2" d="M-8 -70 L8 -70 L4 -88 L-4 -88Z" fill="#c9a961"/></g><rect id="l3s28bar" x="90" y="70" width="260" height="18" rx="5" fill="#a78bfa" opacity=".8"/><text id="l3s28x" x="220" y="40" text-anchor="middle" font-size="13"></text></svg></div>
+  <div class="card hl" id="l3s28t"></div>
+ </div></div>
+ <div class="tabpane" data-t="b"><div class="card stepper">
+  <div class="st"><h4>1 · Multi-units on, open-tray impression</h4><p>Records the implant positions at abutment level.</p></div>
+  <div class="st"><h4>2 · Verification jig</h4><p>A splinted acrylic (or resin, aluminium, zirconia) bar on the multi-units. It must screw in passively: radiographs at each implant, feel the screws, and the Sheffield one-screw test. Passive → the impression is accurate.</p></div>
+  <div class="st"><h4>3 · Bite registration</h4><p>As for any denture.</p></div>
+  <div class="st"><h4>4 · Tooth try-in</h4><p>Cosmetics and bite confirmed before any metal is made.</p></div>
+  <div class="st"><h4>5 · Mill the bar from the tooth position</h4><p>A specialist milling centre (e.g. Createc) makes the titanium bar — designed after the teeth are set, or the bar will be in the way of the teeth.</p></div>
+  <div class="st"><h4>6 · Bar try-in</h4><p>Check it seats passively.</p></div>
+  <div class="st"><h4>7 · Sleeve and denture</h4><p>The lab processes the sleeve (titanium or PEEK) into the denture on the model; bar and denture are fitted together.</p></div>
+ </div></div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);function d(v){const f=v==='f';q('#l3s28c1').setAttribute('d',f?'M-8 -70 L8 -70 L4 -88 L-4 -88Z':'M-10 -70 L10 -70 L10 -80 L-10 -80Z');q('#l3s28c2').setAttribute('d',f?'M-8 -70 L8 -70 L4 -88 L-4 -88Z':'M-10 -70 L10 -70 L10 -80 L-10 -80Z');q('#l3s28bar').setAttribute('y',f?60:86);q('#l3s28bar').setAttribute('transform',f?'rotate(-3 220 70)':'');q('#l3s28x').textContent=f?'tapered walls can’t all engage at once → strain':'flat seats → passive fit';q('#l3s28x').setAttribute('fill',f?'#ef6f6c':'#5fd39a');
+q('#l3s28t').innerHTML=f?'<h4>Tapered internal connections</h4><p>A crown screws into the fixture along its internal taper (15° for MegaGen Blue Diamond, as quoted). With several non-parallel fixtures, a one-piece framework can’t seat on every tapered wall together.</p>':'<h4>Multi-unit abutments</h4><p>A flat platform that the bar or bridge screws onto — flat surfaces can sit passively. Use whenever splinting more than two implants (two can sometimes engage internally).</p>';s.querySelectorAll('#l3s28seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l3s28seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('f')})();</script>
+</div></section>
+
+<section class="slide" data-ch="Splinted &amp; digital" data-t="Scan bodies and one-visit records"><div class="wrap">
+<div class="kick">Case: upper four-implant fixed bridge</div><h2>From five visits to one</h2>
+<p class="lead">The lecturer tested horizontal scan bodies, distrusted the result, and used the denture workflow instead.</p>
+<div class="g2">
+<div class="card noswipe">
+ <div class="seg" id="l3s29seg"><button class="on" data-v="v">Vertical scan bodies</button><button data-v="h">Horizontal scan bodies</button><button data-v="r">Denture + reverse scan bodies</button></div>
+ <svg viewBox="0 0 400 200" class="mt" id="l3s29svg"></svg>
+ <p class="small mt" id="l3s29t"></p>
+</div>
+<div class="card stepper">
+ <div class="st"><h4>1 · Impression in the denture</h4><p>Wash records the current soft tissue; photo of the patient wearing it. Lab refines the set-up and shares a preview.</p></div>
+ <div class="st"><h4>2 · Denture with holes</h4><p>The approved set-up is printed with holes over the multi-unit (ACTA) abutments.</p></div>
+ <div class="st"><h4>3 · Lock in the cylinders</h4><p>Cylinders (impression copings) on the abutments; low-shrinkage chairside composite (Stella) locks them into the denture holes. That is the impression — implants related to the teeth and bite.</p></div>
+ <div class="st"><h4>4 · Reverse scan bodies</h4><p>Screwed onto the cylinders — scannable analogues. Scan 360°: no cast, no stone error.</p></div>
+ <div class="st"><h4>5 · PMMA try-in bridge</h4><p>Tooth position, bite and implant positions in one hit — a try-in bridge from a single visit. Definitive only once she’s happy.</p></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');function d(v){let h='<path d="M40 180 Q200 60 360 180" fill="none" stroke="#c76b7a" stroke-width="26" opacity=".5"/>';const P=[[90,136],[150,100],[250,100],[310,136]];
+if(v==='v')h+=P.map(p=>`<rect x="${p[0]-7}" y="${p[1]-44}" width="14" height="44" fill="#9fb0c2"/>`).join('')+'<g fill="#f0b35a" opacity=".7"><circle cx="90" cy="100" r="16"/><circle cx="310" cy="100" r="20"/><circle cx="200" cy="80" r="14"/></g>';
+if(v==='h')h+=P.map(p=>`<rect x="${p[0]-6}" y="${p[1]-14}" width="34" height="12" rx="3" fill="#9fb0c2"/>`).join('')+'<g fill="#f0b35a" opacity=".7"><circle cx="300" cy="126" r="22"/><circle cx="96" cy="126" r="12"/></g>';
+if(v==='r')h+='<path d="M30 176 Q200 40 370 176 L370 150 Q200 20 30 150Z" fill="#d88b97" opacity=".85"/>'+P.map(p=>`<rect x="${p[0]-6}" y="${p[1]-52}" width="12" height="30" fill="#c9a961"/><circle cx="${p[0]}" cy="${p[1]-56}" r="8" fill="#a78bfa"/>`).join('');
+s.querySelector('#l3s29svg').innerHTML=h;s.querySelector('#l3s29t').innerHTML={v:'Scanning from a tall vertical body down to mucosa makes stitching hard and loses accuracy.',h:'Horizontal bodies keep the scan on one level — but in the lecturer’s experiment, repeat scans disagreed (yellow = 50 µm discrepancy). Not trusted for a passive framework. Longer versions are coming; photogrammetry is regarded as the gold standard.',r:'The denture carries the teeth, bite and implant positions together; reverse scan bodies let the lab scan it directly.'}[v];s.querySelectorAll('#l3s29seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l3s29seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('v')})();</script>
+<aside class="note"><p>Case background: large overjet/overbite, caries; two root-treated teeth retained at the patient’s request. Guided placement of four implants with pins; GBR (xenograft + autogenous, membrane with tacks) where needed; immediate load abandoned when one implant lacked stability.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Splinted &amp; digital" data-t="Lecture 3 summary and checklist"><div class="wrap">
+<div class="kick">Take-home messages</div><h2>Ready for Monday</h2>
+<div class="g2">
+<div class="recap" style="grid-template-columns:1fr 1fr">
+ <button data-go="5"><span>Space</span>Locator 8–9 mm; bar 14 to 16–18 mm.</button>
+ <button data-go="7"><span>Divergence</span>Parallel implants = less wear; know insert limits.</button>
+ <button data-go="8"><span>Height</span>Tallest tissue point = cuff height. No +1.5.</button>
+ <button data-go="10"><span>Maxilla</span>Four minimum; 2s and 5s; avoid the sinus.</button>
+ <button data-go="11"><span>Mandible</span>U arch → canines; V arch → laterals.</button>
+ <button data-go="13"><span>Flowcharts</span>Four Locators → two + rock → bar.</button>
+ <button data-go="19"><span>Depth</span>Rough surface 3–4 mm below mucosa.</button>
+ <button data-go="23"><span>Guides</span>Tooth-supported, pinned; anterior first.</button>
+ <button data-go="27"><span>Pick-up</span>Block out, check space, RCP, 3½ minutes.</button>
+ <button data-go="28"><span>Splinting</span>Multi-units, verify, try teeth before bar.</button>
+</div>
+<div class="card chkwrap">
+ <h4>Implementation checklist (from the course summaries)</h4>
+ <ul class="chk small">
+  <li>Denture-history questionnaire and complexity/referral assessment</li>
+  <li>Dedicated technician; tray prescriptions; photo feedback</li>
+  <li>Functional primaries, mouldable trays, rehearsal impressions</li>
+  <li>Record base, post-dam, Alma gauge, three-pillar rim and try-in checklists</li>
+  <li>Occlusion and posterior extent prescribed per case; neutral zone where needed</li>
+  <li>Immediate denture, partial flange, pick-up impression and review protocols</li>
+  <li>Five planning categories; tooth position, OVD and space before implants</li>
+  <li>Reference-denture workflow; documented try-in approval</li>
+  <li>Perio stabilisation, hygiene/dexterity; NHS criteria and consensus papers reviewed</li>
+  <li>Torque, setting times, compatibility verified against manufacturer instructions</li>
+ </ul>
+ <p class="small mu mt"><span class="chk-count"></span></p>
+</div>
+</div>
+</div></section>
+
+</main>
+<aside id="notes"><h4>Teaching notes</h4><div id="notesBody"></div></aside>
+<div id="grid"><h3>Lecture 3 · Implant Overdentures: Attachments, Planning, Surgery & Pick-up</h3><div class="gi"></div></div>
+<footer><button class="nb" id="prev" aria-label="Previous">&#8249;</button><span id="stitle"></span><div id="bar"><i></i></div><button class="nb" id="next" aria-label="Next">&#8250;</button></footer>
+<script>
+(function(){
+const KEY='oct24-L3';
+const S=[...document.querySelectorAll('#deck .slide')];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let st={i:0,v:[],notes:false};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)st=Object.assign(st,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* chapters */
+const chs=[];S.forEach((s,i)=>{const c=s.dataset.ch||'';if(!chs.length||chs[chs.length-1].n!==c)chs.push({n:c,i})});
+const nav=$('#chapters');
+chs.forEach((c,k)=>{const b=document.createElement('button');b.textContent=c.n;b.onclick=()=>go(c.i);nav.appendChild(b);c.b=b;c.end=(chs[k+1]?0:S.length)});
+chs.forEach((c,k)=>c.end=k+1<chs.length?chs[k+1].i:S.length);
+/* grid */
+const gi=$('#grid .gi');
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+' · '+(s.dataset.ch||'')+'</span>'+(s.dataset.t||'');b.onclick=()=>{go(i);toggleGrid(false)};gi.appendChild(b)});
+function toggleGrid(f){const g=$('#grid');g.classList.toggle('open',f===undefined?!g.classList.contains('open'):f);$('#bGrid').classList.toggle('on',g.classList.contains('open'))}
+function toggleNotes(f){st.notes=f===undefined?!st.notes:f;$('#notes').classList.toggle('open',st.notes);$('#bNotes').classList.toggle('on',st.notes);save()}
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i|0));
+ S.forEach((s,k)=>s.classList.toggle('active',k===i));
+ st.i=i;if(!st.v.includes(i))st.v.push(i);save();
+ const s=S[i];s.scrollTop=0;
+ $('#count').textContent=(i+1)+' / '+S.length;
+ $('#bar i').style.width=((i+1)/S.length*100)+'%';
+ $('#stitle').textContent=s.dataset.t||'';
+ chs.forEach(c=>{c.b.classList.toggle('on',i>=c.i&&i<c.end);c.b.classList.toggle('done',[...Array(c.end-c.i).keys()].every(k=>st.v.includes(c.i+k)))});
+ const on=nav.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+ $$('#grid .gi button').forEach((b,k)=>{b.classList.toggle('v',st.v.includes(k));b.classList.toggle('cur',k===i)});
+ const n=s.querySelector('.note');$('#notesBody').innerHTML=n?n.innerHTML:'<p class="mu">No extra notes for this slide.</p>';
+ if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+ s.dispatchEvent(new CustomEvent('enter'));
+}
+window.goSlide=n=>go(n-1);
+$('#prev').onclick=()=>go(st.i-1);$('#next').onclick=()=>go(st.i+1);
+$('#bGrid').onclick=()=>toggleGrid();$('#bNotes').onclick=()=>toggleNotes();
+document.addEventListener('keydown',e=>{
+ const t=e.target;if(t.matches&&t.matches('input,textarea,select'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!t.matches('button'))){e.preventDefault();go(st.i+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(st.i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+ else if(e.key==='n'||e.key==='N')toggleNotes();
+ else if(e.key==='o'||e.key==='O'||e.key==='g'||e.key==='G')toggleGrid();
+ else if(e.key==='Escape'){toggleGrid(false)}
+ else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+});
+let tx=null,ty=0;
+$('#deck').addEventListener('touchstart',e=>{if(e.target.closest('input,.noswipe,svg'))return tx=null;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(st.i+(dx<0?1:-1));tx=null},{passive:true});
+
+/* ---------- generic components ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const fl=t.closest('.flip');if(fl){fl.classList.toggle('on');return}
+ const tb=t.closest('.tabbar button');if(tb){const w=tb.closest('.tabs');$$('.tabbar button',w).forEach(b=>b.classList.toggle('on',b===tb));$$('.tabpane',w).forEach(p=>p.classList.toggle('on',p.dataset.t===tb.dataset.t));w.dispatchEvent(new CustomEvent('tab',{detail:tb.dataset.t,bubbles:true}));return}
+ const qb=t.closest('.qc .opts button');if(qb){const q=qb.closest('.qc');if(q.dataset.done)return;const fb=$('.fb',q);
+   if(qb.dataset.c){qb.classList.add('ok');q.dataset.done=1;fb.className='fb ok';fb.innerHTML='Correct. '+(q.dataset.e||'')}
+   else{qb.classList.add('no');q.dataset.tries=(+q.dataset.tries||0)+1;fb.className='fb no';
+     if(q.dataset.tries>=2){const c=$('.opts button[data-c]',q);c.classList.add('ok');q.dataset.done=1;fb.innerHTML='Answer shown. '+(q.dataset.e||'')}else fb.textContent='Not quite — try again.'}
+   return}
+ const rv=t.closest('.rv');if(rv){const b=rv.dataset.r?$(rv.dataset.r,rv.closest('.slide')):rv.nextElementSibling;if(b){b.classList.toggle('on');rv.classList.toggle('on')}return}
+ const li=t.closest('.chk li');if(li){li.classList.toggle('on');const w=li.closest('.chkwrap')||li.closest('.slide');const c=$('.chk-count',w);const all=$$('.chk li',w);if(c)c.textContent=all.filter(x=>x.classList.contains('on')).length+' / '+all.length;w.dispatchEvent(new CustomEvent('chk',{bubbles:true}));return}
+ const sb=t.closest('.seq-items button');if(sb){const w=sb.closest('.seq');if(sb.classList.contains('set'))return;const n=$$('.seq-items button.set',w).length+1;sb.classList.add('set');$('b',sb).textContent=n;sb.dataset.p=n;return}
+ const sc=t.closest('.seq-check');if(sc){const w=sc.closest('.seq');const its=$$('.seq-items button',w);let ok=0;its.forEach(b=>{const g=b.dataset.p==b.dataset.n;b.classList.toggle('ok',g);b.classList.toggle('no',!g);if(g)ok++});const fb=$('.fb',w);fb.className='fb '+(ok===its.length?'ok':'no');fb.innerHTML=(ok===its.length?'Perfect order. ':ok+' of '+its.length+' in the right place. ')+(ok===its.length?(w.dataset.e||''):'Use “Show order” or reset and try again.');return}
+ const sr=t.closest('.seq-reset');if(sr){const w=sr.closest('.seq');$$('.seq-items button',w).forEach(b=>{b.classList.remove('set','ok','no');$('b',b).textContent='';delete b.dataset.p});initSeq(w);$('.fb',w).textContent='';return}
+ const ss=t.closest('.seq-show');if(ss){const w=ss.closest('.seq');const box=$('.seq-items',w);$$('button',box).sort((a,b)=>a.dataset.n-b.dataset.n).forEach(b=>{box.appendChild(b);b.classList.add('set');b.classList.remove('no');b.classList.add('ok');$('b',b).textContent=b.dataset.n;b.dataset.p=b.dataset.n});const fb=$('.fb',w);fb.className='fb ok';fb.innerHTML=w.dataset.e||'';return}
+ const it=t.closest('.sorter .item');if(it){const w=it.closest('.sorter');if(it.parentElement.classList.contains('drop')){$('.pool',w).appendChild(it);it.classList.remove('ok','no');return}$$('.item',w).forEach(x=>x.classList.toggle('sel',x===it&&!x.classList.contains('sel')));return}
+ const bin=t.closest('.sorter .bin');if(bin){const w=bin.closest('.sorter');const sel=$('.item.sel',w);if(sel){sel.classList.remove('sel');$('.drop',bin).appendChild(sel)}return}
+ const sk=t.closest('.sort-check');if(sk){const w=sk.closest('.sorter');const its=$$('.item',w);let ok=0,placed=0;its.forEach(x=>{const b=x.closest('.bin');if(!b){x.classList.remove('ok','no');return}placed++;const g=b.dataset.b===x.dataset.b;x.classList.toggle('ok',g);x.classList.toggle('no',!g);if(g)ok++});const fb=$('.fb',w);fb.className='fb '+(ok===its.length?'ok':'no');fb.innerHTML=ok===its.length?'All sorted correctly. '+(w.dataset.e||''):ok+' correct of '+its.length+(placed<its.length?' (some still unplaced)':'')+'. Tap a misplaced item to return it.';return}
+ const sv=t.closest('.sort-show');if(sv){const w=sv.closest('.sorter');$$('.item',w).forEach(x=>{const b=$('.bin[data-b="'+x.dataset.b+'"] .drop',w);if(b)b.appendChild(x);x.classList.remove('no','sel');x.classList.add('ok')});const fb=$('.fb',w);fb.className='fb ok';fb.innerHTML=w.dataset.e||'';return}
+ const h=t.closest('[data-hot]');if(h){const s=h.closest('.slide');$$('[data-hot]',s).forEach(x=>x.classList.toggle('hon',x===h));const p=$('.hotpanel',s);if(p)p.innerHTML='<b>'+(h.dataset.ht||'')+'</b>'+h.dataset.hot;return}
+ const sn=t.closest('.stnav button');if(sn){const w=sn.closest('.stepper');stepTo(w,(+w.dataset.k||0)+(+sn.dataset.d));return}
+ const wa=t.closest('.wiz .wa button');if(wa){const w=wa.closest('.wiz');w._h.push(wa.textContent);wizShow(w,wa.dataset.to);return}
+ const wr=t.closest('.wiz .wrestart');if(wr){const w=wr.closest('.wiz');w._h=[];wizShow(w,w._t.start);return}
+ const rc=t.closest('[data-go]');if(rc){go(+rc.dataset.go-1);return}
+});
+function initSeq(w){const box=$('.seq-items',w);shuffle($$('button',box)).forEach(b=>box.appendChild(b))}
+$$('.seq').forEach(w=>{$$('.seq-items button',w).forEach(b=>{if(!$('b',b))b.insertAdjacentHTML('afterbegin','<b></b>')});initSeq(w)});
+$$('.sorter').forEach(w=>{const p=$('.pool',w);shuffle($$('.item',p)).forEach(x=>p.appendChild(x))});
+function stepTo(w,k){const s=$$('.st',w);k=Math.max(0,Math.min(s.length-1,k));w.dataset.k=k;s.forEach((x,i)=>x.classList.toggle('on',i===k));const c=$('.cnt',w);if(c)c.textContent='Step '+(k+1)+' of '+s.length;$$('.stbar i',w).forEach((x,i)=>x.classList.toggle('on',i<=k));const bs=$$('.stnav button',w);if(bs[0])bs[0].disabled=k===0;if(bs[1])bs[1].disabled=k===s.length-1;w.dispatchEvent(new CustomEvent('step',{detail:k,bubbles:true}))}
+$$('.stepper').forEach(w=>{const n=$$('.st',w).length;if(!$('.stbar',w)){const b=document.createElement('div');b.className='stbar';b.innerHTML='<i></i>'.repeat(n);w.prepend(b)}if(!$('.stnav',w))w.insertAdjacentHTML('beforeend','<div class="stnav"><button class="btn" data-d="-1">&#8592; Back</button><button class="btn" data-d="1">Next &#8594;</button><span class="cnt"></span></div>');stepTo(w,0)});
+function wizShow(w,id){const n=w._t.nodes[id];const b=$('.wbody',w);$('.crumbs',w).textContent=w._h.join(' → ');
+ if(n.r!==undefined){b.innerHTML='<div class="wr">'+n.r+'</div><div class="ctl"><button class="btn wrestart">Start again</button></div>'}
+ else{b.innerHTML='<div class="wq">'+n.q+'</div>'+(n.d?'<p class="mu small">'+n.d+'</p>':'')+'<div class="wa">'+n.a.map(a=>'<button class="btn" data-to="'+a[1]+'">'+a[0]+'</button>').join('')+'</div>'+(w._h.length?'<div class="ctl"><button class="btn wrestart">Start again</button></div>':'')}}
+$$('.wiz').forEach(w=>{w._t=JSON.parse($('script[type="application/json"]',w).textContent);w._h=[];if(!$('.crumbs',w))w.insertAdjacentHTML('beforeend','<div class="crumbs"></div><div class="wbody"></div>');wizShow(w,w._t.start)});
+$$('.chkwrap,.slide').forEach(w=>{const c=$(':scope .chk-count',w);if(c&&!c.textContent)c.textContent='0 / '+$$('.chk li',w).length});
+
+/* start */
+const h=parseInt(location.hash.slice(1));
+toggleNotes(!!st.notes);
+go(h>0&&h<=S.length?h-1:st.i||0);
+})();
+</script>
+</body>
+</html>

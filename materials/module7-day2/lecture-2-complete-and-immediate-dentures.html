@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 2 · Complete & Immediate Dentures: The Analogue Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--bg2:#0e141b;--panel:#121a24;--panel2:#17212d;--line:#243244;--tx:#ebe6dc;--mu:#98a4b1;--gold:#c9a961;--ac:#e8a25a;--ac2:#f2c38f;--ok:#5fd39a;--bad:#ef6f6c;--warn:#f0b35a;
+--fh:'Cormorant Garamond',Georgia,'Times New Roman',serif;--fb:'Rajdhani','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:19px;font-weight:500;line-height:1.42;overflow:hidden}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(201,169,97,.07),transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+/* ---------- chrome ---------- */
+#top{position:fixed;inset:0 0 auto 0;height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(180deg,rgba(10,14,19,.96),rgba(10,14,19,.82));border-bottom:1px solid var(--line);z-index:20;backdrop-filter:blur(6px)}
+.brand{font-family:var(--fh);font-size:1.15rem;white-space:nowrap;color:var(--gold)}
+.brand b{color:var(--tx);font-weight:600}
+#chapters{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+#chapters::-webkit-scrollbar{display:none}
+#chapters button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 10px;color:var(--mu);font-size:.86rem;font-weight:600;white-space:nowrap;letter-spacing:.02em}
+#chapters button.on{color:var(--tx);border-color:var(--ac)}
+#chapters button.done{color:color-mix(in srgb,var(--ac) 70%,var(--mu))}
+.tools{display:flex;gap:8px;align-items:center}
+#count{font-family:var(--fm);font-size:.8rem;color:var(--mu);min-width:62px;text-align:right}
+.tbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:.82rem;font-weight:600;color:var(--mu)}
+.tbtn:hover,.tbtn.on{color:var(--tx);border-color:var(--ac)}
+#deck{position:fixed;inset:58px 0 54px 0}
+.slide{position:absolute;inset:0;overflow-y:auto;display:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.slide.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 40px 40px}
+footer{position:fixed;inset:auto 0 0 0;height:54px;display:flex;align-items:center;gap:14px;padding:0 18px;border-top:1px solid var(--line);background:rgba(10,14,19,.92);z-index:20}
+footer .nb{width:42px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:1.2rem;line-height:1}
+footer .nb:hover{border-color:var(--ac)}
+#bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .3s}
+#stitle{font-size:.85rem;color:var(--mu);max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notes{position:fixed;right:0;top:58px;bottom:54px;width:min(380px,92vw);background:var(--bg2);border-left:1px solid var(--line);padding:18px 20px;transform:translateX(105%);transition:transform .3s;z-index:25;overflow-y:auto}
+#notes.open{transform:none}
+#notes h4{margin:0 0 10px;font-family:var(--fh);font-size:1.35rem;color:var(--gold);font-weight:600}
+#notesBody{font-size:.95rem;color:var(--tx)}
+#notesBody p{margin:0 0 .7em}
+#grid{position:fixed;inset:58px 0 54px 0;background:rgba(8,11,15,.97);z-index:30;display:none;overflow-y:auto;padding:26px}
+#grid.open{display:block}
+#grid .gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-width:1200px;margin:0 auto}
+#grid button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem}
+#grid button span{display:block;font-family:var(--fm);font-size:.72rem;color:var(--mu)}
+#grid button.v{border-color:color-mix(in srgb,var(--ac) 45%,var(--line))}
+#grid button.cur{outline:2px solid var(--ac)}
+#grid h3{max-width:1200px;margin:0 auto 14px;font-family:var(--fh);font-size:1.6rem;font-weight:600}
+.note{display:none}
+/* ---------- typography ---------- */
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.08;margin:0}
+h2{font-size:2.55rem;margin:2px 0 6px}
+h3{font-size:1.45rem;margin:0 0 6px}
+h4{margin:0 0 4px;font-size:1.02rem;font-weight:700;color:var(--ac)}
+.kick{font-family:var(--fh);font-style:italic;color:var(--ac);font-size:1.12rem}
+.lead{color:var(--mu);font-size:1.08rem;max-width:880px;margin:4px 0 18px}
+p{margin:0 0 .6em}
+.mu{color:var(--mu)}.ac{color:var(--ac)}.gd{color:var(--gold)}.okc{color:var(--ok)}.badc{color:var(--bad)}
+.mono{font-family:var(--fm);font-size:.88em}
+ul.tight{margin:4px 0 0;padding-left:1.1em}ul.tight li{margin:2px 0}
+.small{font-size:.88rem}
+/* ---------- layout ---------- */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g23{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.g32{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:14px}.mt2{margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card.hl{border-color:color-mix(in srgb,var(--ac) 55%,var(--line))}
+.pearl{border-left:3px solid var(--gold);background:rgba(201,169,97,.07);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px}
+.pearl::before{content:'Clinical pearl';display:block;font-family:var(--fh);font-style:italic;color:var(--gold);font-size:1.02rem}
+.caution{border-left:3px solid var(--warn);background:rgba(240,179,90,.07);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:.95rem}
+.caution::before{content:'Check before use';display:block;font-family:var(--fh);font-style:italic;color:var(--warn);font-size:1.02rem}
+.quote{font-family:var(--fh);font-style:italic;font-size:1.3rem;color:var(--tx);border-left:2px solid var(--ac);padding-left:14px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:.82rem;font-weight:600;color:var(--mu)}
+.pill.ac{border-color:var(--ac);color:var(--ac)}
+.kpi{font-family:var(--fh);font-size:2.6rem;color:var(--ac);line-height:1}
+.btn{background:var(--panel2);border:1px solid color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:99px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.btn:hover,.btn.on{background:color-mix(in srgb,var(--ac) 22%,var(--panel2))}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:6px 14px;font-weight:600;font-size:.9rem;color:var(--mu)}
+.seg button.on{background:color-mix(in srgb,var(--ac) 28%,var(--panel));color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.out{font-family:var(--fm);color:var(--ac)}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--gold);font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--fb);fill:var(--tx);font-weight:600}
+svg .mu{fill:var(--mu)}svg .fa{fill:var(--ac)}svg .sa{stroke:var(--ac)}svg .fg{fill:var(--gold)}svg .sg{stroke:var(--gold)}svg .sl{stroke:var(--line)}svg .fp{fill:var(--panel2)}
+.meter{height:12px;background:var(--line);border-radius:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:50%;background:var(--ac);transition:width .3s,background .3s}
+/* ---------- cover ---------- */
+.cover .wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:clamp(2.6rem,5.4vw,4.4rem);font-weight:600;max-width:900px}
+.cover .sub{font-size:1.2rem;color:var(--mu);max-width:760px;margin:12px 0 22px}
+.cover .meta{font-family:var(--fm);font-size:.8rem;color:var(--gold);margin-bottom:14px}
+/* ---------- components ---------- */
+.flip{perspective:900px;cursor:pointer;min-height:130px}
+.flip .in{position:relative;height:100%;min-height:inherit;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fr,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto}
+.flip .fr::after{content:'tap to turn';position:absolute;right:12px;bottom:8px;font-size:.72rem;color:var(--mu)}
+.flip .bk{transform:rotateY(180deg);border-color:var(--ac);background:var(--panel2);font-size:.95rem}
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:600;font-size:.9rem;color:var(--mu)}
+.tabbar button.on{border-color:var(--ac);color:var(--tx);background:color-mix(in srgb,var(--ac) 18%,var(--panel))}
+.tabpane{display:none}.tabpane.on{display:block;animation:fade .3s}
+.qc{background:var(--panel);border:1px dashed color-mix(in srgb,var(--ac) 50%,var(--line));border-radius:14px;padding:12px 14px}
+.qc>p:first-child::before{content:'Quick check · ';color:var(--ac);font-family:var(--fh);font-style:italic}
+.qc .opts{display:flex;flex-direction:column;gap:6px}
+.qc .opts button{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:.95rem}
+.qc .opts button.ok{border-color:var(--ok);background:rgba(95,211,154,.12)}
+.qc .opts button.no{border-color:var(--bad);background:rgba(239,111,108,.1);opacity:.75}
+.fb{margin-top:8px;font-size:.95rem;min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.rvb{display:none;margin-top:8px}.rvb.on{display:block;animation:fade .3s}
+.chk{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.chk li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 38px;position:relative;cursor:pointer;font-size:.97rem}
+.chk li::before{content:'';position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--mu);border-radius:5px}
+.chk li.on{border-color:color-mix(in srgb,var(--ac) 60%,var(--line))}
+.chk li.on::before{background:var(--ac);border-color:var(--ac)}
+.seq-items{display:flex;flex-direction:column;gap:6px}
+.seq-items button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 44px;position:relative;font-size:.95rem}
+.seq-items button b{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1px solid var(--mu);font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--fm)}
+.seq-items button.set b{background:var(--ac);color:#0a0e13;border-color:var(--ac)}
+.seq-items button.ok{border-color:var(--ok)}.seq-items button.no{border-color:var(--bad)}
+.ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sorter .pool{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:8px;border:1px dashed var(--line);border-radius:12px;margin-bottom:10px}
+.sorter .item{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.9rem}
+.sorter .item.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,169,97,.3)}
+.sorter .item.ok{border-color:var(--ok)}.sorter .item.no{border-color:var(--bad)}
+.sorter .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sorter .bin{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:90px;cursor:pointer}
+.sorter .bin:hover{border-color:var(--ac)}
+.sorter .bin h5{margin:0 0 6px;font-size:.92rem;color:var(--ac)}
+.sorter .drop{display:flex;flex-wrap:wrap;gap:5px}
+.hotpanel{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:0 12px 12px 0;padding:12px 14px;min-height:96px}
+.hotpanel b{color:var(--ac);display:block;margin-bottom:3px}
+[data-hot]{cursor:pointer;transition:opacity .2s}
+[data-hot]:hover{opacity:.8}
+[data-hot].hon{filter:drop-shadow(0 0 6px var(--ac))}
+.stepper .st{display:none}.stepper .st.on{display:block;animation:fade .3s}
+.stnav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.stnav .cnt{font-family:var(--fm);font-size:.8rem;color:var(--mu)}
+.stbar{display:flex;gap:4px;margin-bottom:12px}
+.stbar i{flex:1;height:4px;border-radius:3px;background:var(--line)}
+.stbar i.on{background:var(--ac)}
+.wiz .wq{font-family:var(--fh);font-size:1.45rem;margin-bottom:10px}
+.wiz .wa{display:flex;gap:8px;flex-wrap:wrap}
+.wiz .wr{border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--panel));border-radius:12px;padding:12px 14px}
+.wiz .crumbs{font-size:.82rem;color:var(--mu);margin-bottom:8px;min-height:1em}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.recap button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.recap button:hover{border-color:var(--ac)}
+.recap button span{display:block;font-family:var(--fm);font-size:.72rem;color:var(--ac);margin-bottom:2px}
+@media (max-width:860px){
+ html,body{font-size:17px}.wrap{padding:20px 16px 34px}
+ .g2,.g3,.g4,.g23,.g32{grid-template-columns:1fr}
+ h2{font-size:2rem}.brand{display:none}#stitle{display:none}
+}
+@media print{#top,footer,#notes,#grid{display:none}#deck{position:static}.slide{display:block!important;position:static;page-break-after:always;overflow:visible}html,body{overflow:visible}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="brand"><b>24 October</b> · Lecture 2</div>
+ <nav id="chapters" aria-label="Chapters"></nav>
+ <div class="tools"><span id="count"></span><button class="tbtn" id="bNotes" title="Teaching notes (N)">Notes</button><button class="tbtn" id="bGrid" title="All slides (O)">Slides</button></div>
+</header>
+<main id="deck">
+<section class="slide cover" data-ch="Assessment" data-t="Cover"><div class="wrap">
+<div class="g23">
+<div>
+ <div class="meta">BAIRD implant course · 24 October · Lecture 2 of 3</div>
+ <h1>Complete &amp; Immediate Dentures</h1>
+ <p class="sub">The analogue foundation of every implant overdenture: assessment, anatomy, impressions, records, tooth arrangement, try-in, fit — and immediate dentures, analogue to digital.</p>
+ <div class="row"><button class="btn" data-go="2">Assessment</button><button class="btn" data-go="5">Anatomy</button><button class="btn" data-go="8">Impressions</button><button class="btn" data-go="16">Records</button><button class="btn" data-go="21">Teeth &amp; try-in</button><button class="btn" data-go="25">Immediates</button></div>
+ <p class="mu small mt2">“The main reason people struggle with implant overdentures is that they don’t know how to make a regular denture properly.”</p>
+</div>
+<div class="card" style="padding:10px">
+ <svg viewBox="0 0 400 320">
+  <g font-size="13">
+   <g data-hot="Capture the anatomy, slightly overextended, without distorting the sulcus." data-ht="1 · Primary impression"><rect x="30" y="30" width="105" height="70" rx="14" fill="#e8a25a" opacity=".85"/><text x="82" y="70" text-anchor="middle" fill="#0a0e13">Primary</text></g>
+   <g data-hot="Prescribed extent, spacing and tissue stops." data-ht="2 · Special tray"><rect x="147" y="30" width="105" height="70" rx="14" fill="#e8a25a" opacity=".7"/><text x="200" y="70" text-anchor="middle" fill="#0a0e13">Tray</text></g>
+   <g data-hot="Border moulding, rehearsal impression, functional wash." data-ht="3 · Secondary impression"><rect x="265" y="30" width="105" height="70" rx="14" fill="#e8a25a" opacity=".55"/><text x="318" y="70" text-anchor="middle" fill="#0a0e13">Secondary</text></g>
+   <g data-hot="Heat-cured bases, Alma gauge, three-pillar lower rim." data-ht="4 · Record blocks"><rect x="30" y="125" width="105" height="70" rx="14" fill="#c9a961" opacity=".85"/><text x="82" y="165" text-anchor="middle" fill="#0a0e13">Rims</text></g>
+   <g data-hot="Reproducible closure at a comfortable OVD." data-ht="5 · Jaw registration"><rect x="147" y="125" width="105" height="70" rx="14" fill="#c9a961" opacity=".7"/><text x="200" y="165" text-anchor="middle" fill="#0a0e13">Bite</text></g>
+   <g data-hot="Lingualised occlusion, character, neutral zone check, time for the patient." data-ht="6 · Try-in"><rect x="265" y="125" width="105" height="70" rx="14" fill="#c9a961" opacity=".55"/><text x="318" y="165" text-anchor="middle" fill="#0a0e13">Try-in</text></g>
+   <g data-hot="Objective adjustment with pressure-indicating paste." data-ht="7 · Fit and review"><rect x="88" y="220" width="224" height="70" rx="14" fill="#f3efe6" opacity=".85"/><text x="200" y="260" text-anchor="middle" fill="#0a0e13">Fit &amp; review</text></g>
+  </g>
+ </svg>
+ <div class="hotpanel small"><b>Pieces of a puzzle</b>Tap a stage. Each must be right or the error carries forward.</div>
+</div>
+</div>
+<aside class="note"><p>Source: Recording 2 plus the consolidated “Complete Denture Fabrication and Clinical Protocols” summary notes.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Assessment" data-t="Errors compound"><div class="wrap">
+<div class="kick">Why every stage matters</div><h2>Small errors multiply</h2>
+<p class="lead">A complete denture is a chain of stages. If each stage keeps only part of the accuracy of the one before, the loss compounds. Explore it.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 480 220" id="l2s2svg"></svg>
+ <label class="small mu">Accuracy kept at each stage: <span class="out" id="l2s2v"></span></label><input type="range" min="80" max="100" value="95" id="l2s2r">
+</div>
+<div>
+ <div class="card hl"><div class="mu small">Accuracy left at the fit</div><div class="kpi" id="l2s2k"></div><p class="mt small" id="l2s2t"></p></div>
+ <div class="pearl">“If you don’t do each stage properly, the error just compounds as you move along the process.”</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),r=s.querySelector('#l2s2r');const st=['Primary','Tray','Secondary','Cast','Rims','Bite','Set-up','Process'];
+function u(){const p=+r.value/100;let a=1,h='';st.forEach((n,i)=>{a*=p;const w=a*360;h+=`<text x="10" y="${24+i*25}" font-size="12" class="mu">${n}</text><rect x="80" y="${12+i*25}" width="${w}" height="16" rx="4" fill="${a>.8?'#e8a25a':a>.6?'#c9a961':'#ef6f6c'}"/><text x="${86+w}" y="${25+i*25}" font-size="11">${Math.round(a*100)}%</text>`});s.querySelector('#l2s2svg').innerHTML=h;s.querySelector('#l2s2v').textContent=r.value+'%';const k=s.querySelector('#l2s2k');k.textContent=Math.round(a*100)+'%';s.querySelector('#l2s2t').textContent=a>.85?'Tight control at every stage keeps the final result close to the plan.':'Even modest losses at each step leave a prosthesis far from what you intended.'}r.oninput=u;u()})();</script>
+<aside class="note"><p>A conceptual model only — the percentages are illustrative.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Assessment" data-t="Laboratory communication"><div class="wrap">
+<div class="kick">One technician, open conversation</div><h2>Know who is making your denture</h2>
+<p class="lead">In some commercial labs each stage goes to a different person. For private dentures, find a lab where one technician does the work and agree photographic feedback before processing.</p>
+<div class="g23">
+<div class="card stepper">
+ <div class="st"><h4>The case</h4><p>Immediate denture for the patient with the large cant (Lecture 1, category 2). Technician: James.</p></div>
+ <div class="st"><h4>One tooth at a time</h4><p>James removes one tooth from the cast and sets its replacement, then sends a photo.</p></div>
+ <div class="st"><h4>Feedback</h4><p>“Upper left 2 and 3 look too long cervically — trim them and replace the excess with pink acrylic gum.”</p></div>
+ <div class="st"><h4>New photo</h4><p>James sends the revised set-up. By the time it is processed, the clinician knows exactly what is coming back.</p></div>
+ <div class="st"><h4>Digital makes it easier</h4><p>The lab sends a design preview to approve before anything is made.</p></div>
+</div>
+<div>
+ <div class="seg" id="l2s3seg"><button class="on" data-v="a">Relay lab</button><button data-v="b">Dedicated technician</button></div>
+ <svg viewBox="0 0 340 150" class="mt" id="l2s3svg"></svg>
+ <p class="mt small" id="l2s3t"></p>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');function d(v){const g=v==='a'?[['Trays','#9fb0c2'],['Rims','#c9a961'],['Set-up','#d88b97'],['Process','#e8a25a']]:[['James','#e8a25a'],['James','#e8a25a'],['James','#e8a25a'],['James','#e8a25a']];let h='';g.forEach((x,i)=>{h+=`<circle cx="${45+i*83}" cy="60" r="26" fill="${x[1]}" opacity=".85"/><text x="${45+i*83}" y="65" text-anchor="middle" font-size="12" fill="#0a0e13">${x[0]}</text>`;if(i<3)h+=`<line x1="${73+i*83}" y1="60" x2="${100+i*83}" y2="60" stroke="#98a4b1" stroke-width="2"/>`});if(v==='b')h+='<path d="M45 92 Q170 150 294 92" fill="none" stroke="#5fd39a" stroke-width="2" stroke-dasharray="5 4"/><text x="170" y="140" text-anchor="middle" font-size="12" fill="#5fd39a">photo feedback loop</text>';s.querySelector('#l2s3svg').innerHTML=h;s.querySelector('#l2s3t').textContent=v==='a'?'Each stage goes to someone different; you rarely know who has your case.':'One person, one conversation — feedback reaches the hands making the denture.';s.querySelectorAll('#l2s3seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l2s3seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('a')})();</script>
+</div></section>
+
+<section class="slide" data-ch="Assessment" data-t="History, triage and complexity"><div class="wrap">
+<div class="kick">Before they sit down</div><h2>Denture history, red flags and complexity</h2>
+<p class="lead">A waiting-room questionnaire captures how many dentures, how successful and how long each lasted. Then triage like ITI red/amber/green — and score complexity.</p>
+<div class="g2">
+<div class="sorter card" data-e="Good history and a fixable cause → green. Difficult anatomy → amber/red. A bag of failed dentures may mean the problem is tolerating any prosthesis — explore expectations before promising better.">
+ <div class="pool">
+  <button class="item" data-b="g">Loose upper, short of the vibrating line; wants retention</button>
+  <button class="item" data-b="g">Three successful sets over 20 years</button>
+  <button class="item" data-b="a">Flat shallow palate and flat lower ridge</button>
+  <button class="item" data-b="a">Flabby anterior maxillary ridge</button>
+  <button class="item" data-b="r">Arrives with a bag of unsuccessful dentures</button>
+  <button class="item" data-b="r">Very limited mouth opening and bony undercuts</button>
+ </div>
+ <div class="bins"><div class="bin" data-b="g"><h5 style="color:#5fd39a">Green</h5><div class="drop"></div></div><div class="bin" data-b="a"><h5 style="color:#f0b35a">Amber</h5><div class="drop"></div></div><div class="bin" data-b="r"><h5 style="color:#ef6f6c">Red</h5><div class="drop"></div></div></div>
+ <div class="ctl"><button class="btn sort-check">Check</button><button class="btn sort-show">Show answers</button></div><div class="fb"></div>
+</div>
+<div>
+ <div class="card noswipe"><h4>Sheffield complexity index (cited)</h4><label class="small mu">Total score: <span class="out" id="l2s4v"></span></label><input type="range" min="0" max="20" value="8" id="l2s4r"><div class="meter mt"><i id="l2s4m"></i></div><p class="mt" id="l2s4t"></p></div>
+ <div class="pearl">The quick test for a green case: add greenstick or silicone to extend the denture posteriorly. “If my denture was like this, would you be happy?” — if yes, you know what to change.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),r=s.querySelector('#l2s4r');function u(){const v=+r.value,m=s.querySelector('#l2s4m');s.querySelector('#l2s4v').textContent=v;m.style.width=(v/20*100)+'%';m.style.background=v<10?'#5fd39a':v>13?'#ef6f6c':'#f0b35a';s.querySelector('#l2s4t').innerHTML=v<10?'<b class="okc">Under 10 — straightforward.</b>':v>13?'<b class="badc">Over 13 — complicated;</b> consider referral if inexperienced.':'<b style="color:#f0b35a">10–13 — intermediate;</b> needs judgement.'}r.oninput=u;u()})();</script>
+<aside class="note"><p>Multiple unsuccessful dentures prompt further assessment of fit, expectations and tolerance — not an automatic psychological diagnosis (summary notes).</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Support, stability, retention"><div class="wrap">
+<div class="kick">Hands up…</div><h2>Where does maxillary support come from?</h2>
+<div class="g2">
+<div>
+ <div class="qc" data-e="The palate provides most support; the ridge some; the flange none. That’s why palatal coverage protects anteriorly placed implants."><p>Most maxillary denture support comes from the…</p><div class="opts"><button>Flange</button><button>Ridge</button><button data-c="1">Palate</button></div><div class="fb"></div></div>
+ <div class="g3 mt">
+  <div class="flip" style="min-height:140px"><div class="in"><div class="fr"><h4>Support</h4><p>Define it</p></div><div class="bk">Resistance to movement <b>towards the mucosa</b>.</div></div></div>
+  <div class="flip" style="min-height:140px"><div class="in"><div class="fr"><h4>Stability</h4><p>Define it</p></div><div class="bk">Resistance to movement at rest and in function — teeth placed in the <b>neutral zone</b>.</div></div></div>
+  <div class="flip" style="min-height:140px"><div class="in"><div class="fr"><h4>Retention</h4><p>Define it</p></div><div class="bk">Resistance to dislodgement — mainly the <b>peripheral seal</b> around the borders.</div></div></div>
+ </div>
+</div>
+<div class="card noswipe">
+ <h4>Palatal coverage follows implant spread</h4>
+ <div class="seg" id="l2s5seg"><button class="on" data-v="0">Good AP spread</button><button data-v="1">Intermediate</button><button data-v="2">Anterior only</button></div>
+ <svg viewBox="0 0 360 230" class="mt"><path d="M40 215 C40 80 110 25 180 25 C250 25 320 80 320 215" fill="none" stroke="#d88b97" stroke-width="40" opacity=".75"/><path id="l2s5p" d="" fill="#9fb0c2" opacity=".6"/><g id="l2s5i" fill="#c9a961"></g></svg>
+ <p class="small mt" id="l2s5t"></p>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const P=['','M70 150 Q180 90 290 150 L292 175 Q180 120 68 175Z','M66 200 Q60 60 180 50 Q300 60 294 200Z'],I=[[[96,70],[264,70],[64,170],[296,170]],[[110,58],[250,58],[72,130],[288,130]],[[128,48],[232,48],[100,74],[260,74]]],T=['<b>Horseshoe</b> — minimal palatal coverage when implants are well distributed anteroposteriorly.','<b>Horseshoe plus a little rugae coverage</b> when the spread is moderate.','<b>Full palatal coverage</b> when implants are concentrated anteriorly — share the load with the palate.'];
+function d(v){s.querySelector('#l2s5p').setAttribute('d',P[v]);s.querySelector('#l2s5i').innerHTML=I[v].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9"/>`).join('');s.querySelector('#l2s5t').innerHTML=T[v];s.querySelectorAll('#l2s5seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}s.querySelectorAll('#l2s5seg button').forEach(b=>b.onclick=()=>d(+b.dataset.v));d(0)})();</script>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Maxillary anatomy"><div class="wrap">
+<div class="kick">What your impression must capture</div><h2>The maxillary denture-bearing area</h2>
+<p class="lead">Tap each region. Know the anatomy and its effect on the denture, and the impression technique follows.</p>
+<div class="g23">
+<div class="card"><svg viewBox="0 0 420 340">
+ <path d="M50 300 C40 120 120 30 210 30 C300 30 380 120 370 300" fill="#c76b7a" opacity=".35" data-hot="The buccal and labial sulci: functional depth and width must be captured for the peripheral seal (retention)." data-ht="Sulcus"/>
+ <path d="M80 290 C75 140 140 70 210 70 C280 70 345 140 340 290" fill="none" stroke="#e7d7b4" stroke-width="26" opacity=".8" data-hot="The residual ridge provides some support, but less than the palate." data-ht="Residual ridge"/>
+ <path d="M112 280 C112 160 160 105 210 105 C260 105 308 160 308 280Z" fill="#d88b97" opacity=".75" data-hot="Primary support area of the maxillary denture. Capture as much as possible, especially when implants are only anterior." data-ht="Hard palate"/>
+ <ellipse cx="210" cy="86" rx="10" ry="12" fill="#f3efe6" data-hot="Landmark used by the Alma gauge to record labial tooth position and vertical incisal position." data-ht="Incisive papilla"/>
+ <rect x="203" y="26" width="14" height="30" rx="5" fill="#ef6f6c" data-hot="Relieve around frena — an impinging frenum is a classic try-in mistake." data-ht="Labial frenum"/>
+ <ellipse cx="92" cy="282" rx="24" ry="18" fill="#e7d7b4" data-hot="Tuberosities — include them; border moulding material is placed around this area." data-ht="Tuberosity"/><ellipse cx="328" cy="282" rx="24" ry="18" fill="#e7d7b4" data-hot="Tuberosities — include them; border moulding material is placed around this area." data-ht="Tuberosity"/>
+ <path d="M104 300 Q210 320 316 300" fill="none" stroke="#e8a25a" stroke-width="7" data-hot="Posterior palatal seal (post-dam) along the vibrating line. Extending a short denture here often transforms retention." data-ht="Post-dam / vibrating line"/>
+ <text x="210" y="334" text-anchor="middle" class="mu" font-size="13">posterior</text>
+</svg></div>
+<div>
+ <div class="hotpanel"><b>Tap a region</b>Support · retention · stability.</div>
+ <div class="pearl">A flat, shallow palate or flabby ridge? Tell the patient from the start that full coverage is needed and some movement is expected.</div>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Anatomy" data-t="Mandibular anatomy and neutral zone"><div class="wrap">
+<div class="kick">The lower denture</div><h2>Buccal shelf, retromolar pad — and the neutral zone</h2>
+<div class="g2">
+<div>
+ <div class="card"><svg viewBox="0 0 420 260">
+  <path d="M40 240 C40 90 120 30 210 30 C300 30 380 90 380 240" fill="none" stroke="#c76b7a" stroke-width="56" opacity=".3" data-hot="Lingual and buccal sulci: functional extension drives retention. Less critical with four implants, more so with only two anterior ones." data-ht="Sulci"/>
+  <path d="M60 236 C60 100 130 48 210 48 C290 48 360 100 360 236" fill="none" stroke="#e7d7b4" stroke-width="20" opacity=".85" data-hot="The ridge contributes to support; a flat, resorbed ridge means more movement." data-ht="Residual ridge"/>
+  <path d="M30 150 Q22 200 40 236 L72 236 Q60 190 66 150Z" fill="#e8a25a" opacity=".8" data-hot="Primary support area of the mandible — capture it to protect anterior implants from overload." data-ht="Buccal shelf"/><path d="M390 150 Q398 200 380 236 L348 236 Q360 190 354 150Z" fill="#e8a25a" opacity=".8" data-hot="Primary support area of the mandible — capture it to protect anterior implants from overload." data-ht="Buccal shelf"/>
+  <ellipse cx="62" cy="244" rx="22" ry="12" fill="#c9a961" data-hot="Primary support with the buccal shelf. Don’t extend the tray beyond it — it distorts how the tray sits." data-ht="Retromolar pad"/><ellipse cx="358" cy="244" rx="22" ry="12" fill="#c9a961" data-hot="Primary support with the buccal shelf. Don’t extend the tray beyond it — it distorts how the tray sits." data-ht="Retromolar pad"/>
+  <circle cx="210" cy="92" r="10" fill="#f3efe6" data-hot="The lecturer changed practice to engage the genial tubercles: better suction and support for lower dentures." data-ht="Genial tubercles"/>
+ </svg></div>
+ <div class="hotpanel mt"><b>Tap a region</b>Buccal shelves and retromolar pads are the primary support areas.</div>
+</div>
+<div class="card noswipe">
+ <h4>Neutral zone</h4><p class="small mu">The zone of balance between lips/cheeks and tongue. Move the teeth.</p>
+ <svg viewBox="0 0 360 200"><path d="M80 190 Q180 150 280 190" fill="#e7d7b4" opacity=".4"/><rect id="l2s7t" x="160" y="70" width="40" height="60" rx="10" fill="#f3efe6"/><path id="l2s7a" d="" stroke="#ef6f6c" stroke-width="5" fill="none"/><path id="l2s7b" d="" stroke="#4fd1c5" stroke-width="5" fill="none"/><text x="20" y="40" font-size="13" class="mu">cheek</text><text x="300" y="40" font-size="13" class="mu">tongue</text></svg>
+ <input type="range" min="-40" max="40" value="0" id="l2s7r"><p class="mt small" id="l2s7x"></p>
+ <div class="pearl">Lower posterior teeth go over the crest of the ridge; move them off and the denture lifts and moves.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),r=s.querySelector('#l2s7r');function u(){const v=+r.value,x=160+v;s.querySelector('#l2s7t').setAttribute('x',x);const cf=40+Math.max(0,-v)*1.6,tf=40+Math.max(0,v)*1.6;s.querySelector('#l2s7a').setAttribute('d',`M${x-cf} 100 L${x-4} 100 M${x-14} 90 L${x-4} 100 L${x-14} 110`);s.querySelector('#l2s7b').setAttribute('d',`M${x+40+tf} 100 L${x+44} 100 M${x+54} 90 L${x+44} 100 L${x+54} 110`);s.querySelector('#l2s7x').innerHTML=Math.abs(v)<10?'<b class="okc">In the neutral zone</b> — muscle forces balance and stabilise the denture.':v<0?'<b class="badc">Too far buccal</b> — the cheek pushes the denture and lifts it.':'<b class="badc">Too far lingual</b> — the tongue is cramped and displaces the denture.'}r.oninput=u;u()})();</script>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Primary impression aims"><div class="wrap">
+<div class="kick">Slightly overextended — not distorted</div><h2>What the primary impression is for</h2>
+<p class="lead">Capture all the anatomy as close as possible to true functional sulcus depth. The special tray is made about 2 mm short of the primary border — so a distorted primary gives an overextended tray.</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l2s8seg"><button class="on" data-v="0">Ideal</button><button data-v="1">Tray too long</button><button data-v="2">Tray too wide</button><button data-v="3">Over-layered</button></div>
+ <svg viewBox="0 0 420 240" class="mt"><path d="M40 230 L40 120 Q70 60 120 60 Q170 60 190 120 L190 230Z" fill="#e7d7b4" opacity=".5"/><path d="M190 230 L190 130 Q230 120 260 140 L280 230Z" fill="#c76b7a" opacity=".55"/><path id="l2s8imp" d="" fill="#e8a25a" opacity=".75"/><line x1="170" y1="168" x2="280" y2="168" stroke="#4fd1c5" stroke-dasharray="4 4"/><text x="286" y="172" font-size="12" class="fa">true sulcus depth</text><text x="60" y="40" font-size="12" class="mu">ridge (cross-section)</text></svg>
+ <p class="mt small" id="l2s8t"></p>
+</div>
+<div>
+ <div class="card hl"><h4>Primary vs secondary</h4><p>Depth should already be close; the main difference is <b>width</b> — the special tray sits closer to the ridge and in the right place in the sulcus, whereas a stock tray may sit too far out.</p></div>
+ <div class="pearl">The secondary impression should have the same shape as the finished denture.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const P=['M30 50 Q120 30 210 110 L196 176 L176 176 L186 120 Q160 70 120 66 Q70 66 46 120 L30 120Z','M30 50 Q120 30 210 110 L196 210 L176 210 L186 120 Q160 70 120 66 Q70 66 46 120 L30 120Z','M30 50 Q120 30 250 110 L236 176 L196 176 L186 120 Q160 70 120 66 Q70 66 46 120 L30 120Z','M30 50 Q120 30 230 110 L220 206 L190 206 L186 120 Q160 70 120 66 Q70 66 46 120 L30 120Z'],T=['Border just past functional depth, width hugging the sulcus — the tray will come back right.','A stock tray pushed too deep artificially stretches the sulcus height.','A tray standing away from the ridge lets material flood the sulcus and distort its width.','Compound, wax, greenstick then alginate (“impression club”): so overextended that even a tray 2 mm short comes back too long.'];
+function d(v){s.querySelector('#l2s8imp').setAttribute('d',P[v]);s.querySelector('#l2s8t').textContent=T[v];s.querySelectorAll('#l2s8seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}s.querySelectorAll('#l2s8seg button').forEach(b=>b.onclick=()=>d(+b.dataset.v));d(0)})();</script>
+<aside class="note"><p>“Taking an impression doesn’t need crown-prep hand skill: position the patient correctly, and the material and the patient’s muscle movements do most of the work.” A DCT’s impression, taken by following the protocol, was shown to make the point.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Primary impression materials"><div class="wrap">
+<div class="kick">No single material does it all</div><h2>Compare the options</h2>
+<div class="tabs">
+ <div class="tabbar"><button class="on" data-t="a">Alginate alone</button><button data-t="p">Putty alone</button><button data-t="c">Impression compound</button><button data-t="pa">Putty + alginate wash</button></div>
+ <div class="tabpane on" data-t="a"><div class="g2"><div class="card"><h4 class="okc">For</h4><ul class="tight"><li>Cheap, easy, sets quickly, flexible</li><li>Reasonably stable if cast within 24 h</li><li>Can be good when the stock tray happens to fit</li></ul></div><div class="card"><h4 class="badc">Against</h4><ul class="tight"><li>Unsupported at the borders — moves and distorts</li><li>Hard to get consistently because stock trays fit few mouths well</li><li>Tray show-through where the tray shape doesn’t match the ridge</li></ul></div></div></div>
+ <div class="tabpane" data-t="p"><div class="g2"><div class="card"><h4 class="okc">For</h4><ul class="tight"><li>Supports itself — captures sulcus depth and width</li><li>Good for periphery, which is what a primary is for</li></ul></div><div class="card"><h4 class="badc">Against</h4><ul class="tight"><li>More expensive</li><li>Less surface detail</li></ul></div></div></div>
+ <div class="tabpane" data-t="c"><div class="g2"><div class="card"><h4 class="okc">For</h4><ul class="tight"><li>Can be reheated and re-used in a water bath</li></ul></div><div class="card"><h4 class="badc">Against</h4><ul class="tight"><li>Needs a stable-temperature bath; boiling water is too hot and cools too fast</li><li>Messy</li><li>Can’t be trimmed back after taking it</li><li>Less detail than putty</li></ul></div></div></div>
+ <div class="tabpane" data-t="pa"><div class="g2"><div class="card hl"><h4 class="okc">The lecturer’s choice</h4><ul class="tight"><li>Putty supports and shapes; cut back 2–3 mm all round</li><li>Runnier alginate flows into the true sulcus and records detail</li><li>Easier for the patient to mould with border movements</li><li>Far less special-tray adjustment since adopting it</li></ul></div><div class="card"><h4 class="badc">Watch for</h4><ul class="tight"><li>Strong vacuum suction on removal — warn and break the seal</li><li>Use a proper alginate adhesive on the putty</li></ul></div></div></div>
+</div>
+<div class="qc mt" data-e="Alginate wash over cut-back putty captures the sulcus; putty alone or compound define it less accurately."><p>In the putty + alginate technique, which material defines the sulcus depth?</p><div class="opts"><button>The putty</button><button data-c="1">The alginate wash</button><button>The stock tray</button></div><div class="fb"></div></div>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Putty and alginate cut-back"><div class="wrap">
+<div class="kick">Technique</div><h2>Putty, cut back, alginate wash</h2>
+<div class="g23">
+<div class="card stepper" id="l2s10">
+ <div class="st"><h4>1 · Putty in the stock tray</h4><p>Seat fully — no spacer needed. Its job is to shape the periphery and support the wash; don’t worry about the fit surface.</p></div>
+ <div class="st"><h4>2 · Cut back 2–3 mm</h4><p>With a scalpel, trim the putty 2–3 mm short of the sulcus depth all the way round.</p></div>
+ <div class="st"><h4>3 · Adhesive</h4><p>Apply a proper alginate adhesive to the putty. A cheaper product used in Sheffield behaved like a lubricant — only a couple of pounds saved, and a retake costs far more.</p></div>
+ <div class="st"><h4>4 · Alginate wash + border movements</h4><p>The alginate flows into the sulcus; the patient’s movements mould it. You are now much closer to true sulcus depth.</p></div>
+ <div class="st"><h4>5 · Mark the impression</h4><p>Indelible pencil: the extent of the special tray and the tissue-stop positions (next slides).</p></div>
+</div>
+<div class="card"><svg viewBox="0 0 320 240">
+ <path d="M40 220 L40 120 Q70 70 120 70 Q170 70 196 120 L196 220Z" fill="#e7d7b4" opacity=".5"/>
+ <path d="M20 40 L230 40 L230 56 L20 56Z" fill="#9fb0c2"/>
+ <path id="l2s10p" d="M24 56 L226 56 L214 190 L200 190 L192 120 Q160 82 120 80 Q70 80 50 120 L36 190 L24 190Z" fill="#c9a961" opacity=".85"/>
+ <path id="l2s10a" d="" fill="#f2c38f" opacity=".9"/>
+ <text id="l2s10c" x="160" y="234" text-anchor="middle" font-size="13" class="mu"></text>
+</svg></div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);const C=['putty seated','trimmed 2–3 mm short','adhesive applied','alginate defines the sulcus','tray outline + stops marked'];q('#l2s10').addEventListener('step',e=>{const k=e.detail;q('#l2s10p').setAttribute('d',k===0?'M24 56 L226 56 L214 190 L200 190 L192 120 Q160 82 120 80 Q70 80 50 120 L36 190 L24 190Z':'M24 56 L226 56 L214 160 L202 160 L192 120 Q160 82 120 80 Q70 80 50 120 L38 160 L24 160Z');q('#l2s10p').setAttribute('stroke',k===2?'#4fd1c5':'none');q('#l2s10p').setAttribute('stroke-width',4);q('#l2s10a').setAttribute('d',k>=3?'M200 160 L214 160 L208 196 L198 196 L194 150Z M38 160 L24 160 L30 196 L42 196 L46 150Z':'');q('#l2s10c').textContent=C[k]})})();</script>
+<aside class="note"><p>Partially dentate immediate cases: keep the putty on the palate and edentulous saddles only — around standing teeth it would stop you reseating the tray.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Heat-mouldable trays"><div class="wrap">
+<div class="kick">Transform trays (Pegasus range, Aztec Innovations)</div><h2>A stock tray you can reshape</h2>
+<p class="lead">Heat the section that needs changing, mould by hand, let it harden, re-try. Run the cycle.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 420 170"><rect x="20" y="90" width="150" height="60" rx="10" fill="#4fd1c5" opacity=".25" stroke="#4fd1c5"/><text x="95" y="126" text-anchor="middle" font-size="13">70 °C water</text><path id="l2s11tray" d="M200 60 Q290 10 380 60 L380 80 Q290 34 200 80Z" fill="#e8a25a"/><circle cx="330" cy="130" r="30" fill="none" stroke="#243244" stroke-width="6"/><circle id="l2s11arc" cx="330" cy="130" r="30" fill="none" stroke="#e8a25a" stroke-width="6" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 330 130)"/><text id="l2s11s" x="330" y="135" text-anchor="middle" font-size="16" class="mono">0 s</text></svg>
+ <div class="row mt"><button class="btn" id="l2s11h">Heat (20 s)</button><button class="btn" id="l2s11m" disabled>Mould by hand</button><button class="btn" id="l2s11c" disabled>Harden (10 s / cold dip)</button></div>
+ <p class="mt small" id="l2s11t">Start by heating the section to be moulded.</p>
+</div>
+<div>
+ <div class="card hl"><h4>Choosing a size</h4><p><b>Upper:</b> go larger than the ridge — the outer wall should sit buccal to the ridge. <b>Lower:</b> go slightly smaller and build out with silicone; too far back passes the retromolar pad and distorts the seating.</p></div>
+ <div class="card mt"><ul class="tight small"><li>Dentate and edentulous shapes, three colour-coded sizes</li><li>Finger rests; handle away from the lip for muscle trimming</li><li>Easily trimmed; disposable; handle removable</li></ul></div>
+ <div class="caution">70 °C for up to 20 seconds is the manufacturer demonstration quoted in the lecture — follow current instructions.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let t;function run(n,done){let i=0;clearInterval(t);t=setInterval(()=>{i++;q('#l2s11s').textContent=i+' s';q('#l2s11arc').setAttribute('stroke-dashoffset',188.5*(1-i/n));if(i>=n){clearInterval(t);done()}},120)}
+q('#l2s11h').onclick=()=>{q('#l2s11arc').setAttribute('stroke','#e8a25a');run(20,()=>{q('#l2s11m').disabled=false;q('#l2s11t').textContent='Softened — mould it to the tuberosity, high palate or narrow ridge.'})};
+q('#l2s11m').onclick=()=>{q('#l2s11tray').setAttribute('d','M200 70 Q290 0 380 70 L380 90 Q290 24 200 90Z');q('#l2s11c').disabled=false;q('#l2s11t').textContent='Shaped. Now let it set.'};
+q('#l2s11c').onclick=()=>{q('#l2s11arc').setAttribute('stroke','#4fd1c5');run(10,()=>{q('#l2s11t').textContent='Rigid again — re-try in the mouth and repeat if needed.';q('#l2s11m').disabled=true;q('#l2s11c').disabled=true})}})();</script>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Scanning and closed-mouth impressions"><div class="wrap">
+<div class="kick">Digital limits · Japanese lessons</div><h2>What a scan can’t record</h2>
+<div class="g2">
+<div>
+ <div class="qc" data-e="Sulcus depth and width are functional — they depend on muscle movement — so no scanner can capture them directly in the mouth."><p>Whatever the scanner, an intraoral scan of an edentulous arch cannot capture…</p><div class="opts"><button>The palate</button><button data-c="1">Functional sulcus depth and width</button><button>The incisive papilla</button></div><div class="fb"></div></div>
+ <div class="card mt"><div class="seg" id="l2s12seg"><button class="on" data-v="u">Upper arch</button><button data-v="l">Lower arch</button></div><p class="mt" id="l2s12t"></p></div>
+</div>
+<div class="card hl">
+ <h4>Closed-mouth impressions</h4>
+ <p>The lecturer studied with Japanese denture clinicians — a very elderly population has made them highly skilled. They favour closed-mouth functional impressions; the UK used them too until around the 1950s.</p>
+ <ul class="tight"><li>Patient movement shapes sulcus depth and width</li><li>Better suction</li><li>Clinicians tend to over-muscle-trim when doing it themselves</li></ul>
+ <p class="mu small mt">With a stock tray you need fingers on the tray, so closed-mouth works best inside a denture or custom tray.</p>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const T={u:'Scanning is reasonable: the line between attached and unattached mucosa is visible, so a scan can act as a primary impression for a special tray.',l:'Hard to scan edentulous mandibular mucosa; an analogue primary impression is still easier and more reliable.'};s.querySelectorAll('#l2s12seg button').forEach(b=>b.onclick=()=>{s.querySelectorAll('#l2s12seg button').forEach(x=>x.classList.toggle('on',x===b));s.querySelector('#l2s12t').textContent=T[b.dataset.v]});s.querySelector('#l2s12t').textContent=T.u})();</script>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Special tray prescription"><div class="wrap">
+<div class="kick">Don’t just write “special trays please”</div><h2>Build a special tray prescription</h2>
+<p class="lead">Spacing depends on the secondary material. Choose options and the prescription writes itself.</p>
+<div class="g2">
+<div class="card noswipe">
+ <h4>Secondary impression material</h4>
+ <div class="seg" id="l2s13m"><button class="on" data-v="sil">Medium-body silicone</button><button data-v="zoe">Zinc oxide eugenol</button><button data-v="alg">Alginate</button></div>
+ <h4 class="mt">Also prescribe</h4>
+ <div class="chkwrap"><ul class="chk" id="l2s13c"><li class="on" data-k="ext">Extent marked in indelible pencil on the primary</li><li class="on" data-k="ts">Tissue stops (tripod)</li><li class="on" data-k="h">Vertical handle clear of the lip</li><li data-k="fr">Finger rests</li></ul></div>
+</div>
+<div>
+ <div class="card hl"><h4>Prescription</h4><p class="mono small" id="l2s13o" style="white-space:pre-line"></p></div>
+ <div class="pearl">With a non-perforated, spaced tray, good border moulding gives suction <i>before</i> the impression material goes in — a useful check.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');let m='sil';const M={sil:'Spaced ~1.5–2 mm (wax spacer), non-perforated. Silicone adhesive.',zoe:'Close-fitting tray, no spacer.',alg:'Spaced, perforated (or rely on a good alginate adhesive).'};
+function u(){const on=[...s.querySelectorAll('#l2s13c li.on')].map(l=>l.dataset.k);let o='Upper/lower acrylic special trays\nMaterial: '+({sil:'medium-body silicone',zoe:'zinc oxide eugenol',alg:'alginate'})[m]+'\n'+M[m];if(on.includes('ext'))o+='\nExtend to pencil line on primary (≈2 mm short of sulcus)';if(on.includes('ts'))o+='\nTissue stops as marked (3 points)';if(on.includes('h'))o+='\nVertical handle, clear of lip';if(on.includes('fr'))o+='\nFinger rests in premolar regions';s.querySelector('#l2s13o').textContent=o}
+s.querySelectorAll('#l2s13m button').forEach(b=>b.onclick=()=>{m=b.dataset.v;s.querySelectorAll('#l2s13m button').forEach(x=>x.classList.toggle('on',x===b));u()});s.addEventListener('chk',u);u()})();</script>
+<aside class="note"><p>Spacing values as given in the lecture and summary (≈1.5–2 mm for silicone). The transcript is garbled for the other materials — confirm spacing with your lab and material instructions.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Tissue stops"><div class="wrap">
+<div class="kick">A tripod for repeatability</div><h2>Why tissue stops are essential</h2>
+<p class="lead">A spaced tray seated straight onto mucosa looks overextended because the spacer is ignored. Stops hold it at the right height, in the same place every time. Seat the tray repeatedly.</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l2s14seg"><button class="on" data-v="0">Without stops</button><button data-v="1">With stops</button></div>
+ <svg viewBox="0 0 420 220" class="mt"><path d="M30 200 Q210 110 390 200" fill="#e7d7b4" opacity=".45"/><path d="M30 196 Q210 106 390 196" fill="none" stroke="#c76b7a" stroke-width="6"/><g id="l2s14tray"><path d="M20 180 Q210 70 400 180 L400 160 Q210 50 20 160Z" fill="#e8a25a" opacity=".85"/><g id="l2s14st" fill="#4fd1c5"><rect x="88" y="128" width="10" height="16"/><rect x="205" y="96" width="10" height="16"/><rect x="322" y="128" width="10" height="16"/></g></g><g id="l2s14ghost"></g></svg>
+ <div class="row mt"><button class="btn" id="l2s14b">Seat the tray</button><span class="small mu" id="l2s14n">0 seatings</span></div>
+</div>
+<div>
+ <div class="card hl" id="l2s14t"></div>
+ <div class="card mt small"><b>Even thickness:</b> stops also give a uniform thickness of impression material. <b>Check extension:</b> with the tray held off the mucosa you can judge depth against muscle attachments and trim only where needed.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let v=0,n=0;function set(k){v=k;n=0;q('#l2s14ghost').innerHTML='';q('#l2s14st').style.display=v?'':'none';q('#l2s14n').textContent='0 seatings';q('#l2s14t').innerHTML=v?'<h4>Stops seat the tray identically</h4><p>Every border-moulding cycle starts from the same position, so added greenstick goes where you intend.</p>':'<h4>Different place every time</h4><p>Border-mould one side, add material to the other, reseat — and the tray is in a slightly different position. The record is wrong.</p>';s.querySelectorAll('#l2s14seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+s.querySelectorAll('#l2s14seg button').forEach(b=>b.onclick=()=>set(+b.dataset.v));
+q('#l2s14b').onclick=()=>{n++;const dx=v?0:(Math.random()*30-15),dy=v?0:(Math.random()*16+4),r=v?0:(Math.random()*6-3);q('#l2s14ghost').insertAdjacentHTML('beforeend',`<path d="M20 180 Q210 70 400 180" transform="translate(${dx} ${dy}) rotate(${r} 210 130)" fill="none" stroke="${v?'#5fd39a':'#ef6f6c'}" stroke-width="2" opacity=".7"/>`);q('#l2s14n').textContent=n+' seatings'};set(0)})();</script>
+</div></section>
+
+<section class="slide" data-ch="Impressions" data-t="Border moulding and rehearsal impression"><div class="wrap">
+<div class="kick">Functional borders</div><h2>Border mould, rehearse, then record</h2>
+<div class="g2">
+<div class="tabs card">
+ <div class="tabbar"><button class="on" data-t="g">Greenstick</button><button data-t="p">Pink stick</button><button data-t="h">Heavy-body silicone</button></div>
+ <div class="tabpane on" data-t="g"><p>Needs a hot-air blower at the right temperature; cools quickly, so muscle movements struggle to mould it unless it’s just right. Injectable heated versions have the same problem. The lecturer rarely uses it.</p></div>
+ <div class="tabpane" data-t="p"><p>More mouldable, easier for the patient to shape — “a superior material”, slightly more expensive. Placed on the upper post-dam and tuberosity regions, and posteriorly on the lower.</p></div>
+ <div class="tabpane" data-t="h"><p>Now the lecturer’s usual approach inside an existing denture: heavy-body silicone from a gun on the periphery and post-dam, closed-mouth with patient movements, cut away elsewhere, then light-body wash.</p></div>
+ <p class="small mu mt">Movements: “ooh–eee”, tongue side to side inside the mouth, open and swallow.</p>
+</div>
+<div class="card chkwrap">
+ <h4>The rehearsal impression tells you…</h4>
+ <p class="small mu">Alginate in the tray, <b>no adhesive</b>, peel out after. Tick each lesson.</p>
+ <ul class="chk"><li>Where the tray is overextended</li><li>Whether border moulding is right (material poking through the alginate = wrong)</li><li>Where it is underextended (thick alginate at a border → add material)</li><li>Where the tray shows through → adjust the tray</li><li>Lets the patient practise the movements before the real thing</li></ul>
+ <p class="mt small mu"><span class="chk-count"></span></p>
+</div>
+</div>
+<div class="g2 mt">
+ <div class="pearl">Fast-set monophase medium-body silicone (~2.5 min) stiffens before patients can over-trim the borders — regular set left borders too thin.</div>
+ <div class="card small"><b>Evidence:</b> results between impression materials are equivocal. Following the process — well-fitting tray, proper border moulding — matters more than the material.</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Records" data-t="Alma gauge"><div class="wrap">
+<div class="kick">Saving time at the bite appointment</div><h2>Tell the lab where the teeth were</h2>
+<p class="lead">If the old denture’s lip support and incisal position are good, the Alma gauge records the labial incisor position relative to the <b>incisive papilla</b> — horizontally and vertically. The lab trims the rim to match.</p>
+<div class="g23">
+<div class="card noswipe">
+ <svg viewBox="0 0 440 240"><path d="M40 200 L40 130 Q60 110 120 110 L360 110 Q400 110 410 130 L410 200Z" fill="#e7d7b4" opacity=".35"/><ellipse cx="300" cy="112" rx="10" ry="5" fill="#f3efe6"/><line x1="300" y1="20" x2="300" y2="106" stroke="#98a4b1" stroke-width="3"/><path d="M290 20 h20 v10 h-20z" fill="#98a4b1"/>
+ <path id="l2s16t" d="" fill="#f3efe6"/><line id="l2s16h" stroke="#e8a25a" stroke-width="2"/><line id="l2s16v" stroke="#4fd1c5" stroke-width="2"/><text id="l2s16ht" font-size="12" class="fa"></text><text id="l2s16vt" font-size="12" fill="#4fd1c5"></text><text x="300" y="134" text-anchor="middle" font-size="11" class="mu">incisive papilla</text></svg>
+ <label class="small mu">Labial surface in front of papilla (mm)</label><input type="range" min="4" max="14" value="9" id="l2s16a">
+ <label class="small mu">Incisal edge below papilla (mm)</label><input type="range" min="12" max="28" value="20" id="l2s16b">
+</div>
+<div>
+ <div class="card hl"><h4>To the lab</h4><p class="mono" id="l2s16o"></p></div>
+ <div class="card mt small"><b>Not enough lip support?</b> Add red ribbon wax to the old denture’s labial face until the patient likes it, then measure to the wax. Buccal corridors can be marked on the gauge’s plastic sheet too.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);function u(){const a=+q('#l2s16a').value,b=+q('#l2s16b').value,sc=7,x=300-a*sc,y=110+b*4;q('#l2s16t').setAttribute('d',`M${x} ${y} L${x+26} ${y} L${x+40} 112 L${x+8} 112Z`);const h=q('#l2s16h');h.setAttribute('x1',x);h.setAttribute('y1',100);h.setAttribute('x2',300);h.setAttribute('y2',100);q('#l2s16ht').setAttribute('x',x);q('#l2s16ht').setAttribute('y',94);q('#l2s16ht').textContent=a+' mm';const v=q('#l2s16v');v.setAttribute('x1',x-10);v.setAttribute('y1',112);v.setAttribute('x2',x-10);v.setAttribute('y2',y);q('#l2s16vt').setAttribute('x',x-60);q('#l2s16vt').setAttribute('y',(112+y)/2);q('#l2s16vt').textContent=b+' mm';q('#l2s16o').textContent=`Labial face ${a} mm anterior to incisive papilla; incisal edge ${b} mm from papilla. Trim upper rim to these readings.`}q('#l2s16a').oninput=u;q('#l2s16b').oninput=u;u()})();</script>
+<aside class="note"><p>Analogue technique the lecturer used before adopting the digital reference denture approach.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Records" data-t="Heat-cured bases and post-dam"><div class="wrap">
+<div class="kick">Record blocks on the final base</div><h2>Heat-cured bases — and curing only once</h2>
+<div class="g2">
+<div class="card">
+ <h4>Why a heat-cured base?</h4>
+ <ul class="tight"><li>It <i>is</i> the final denture base — same shape, same suction as your impression</li><li>Wax bases never have that suction</li><li>Check retention and stability early; show the patient what to expect</li><li>Find sore spots now (light-body wash shows where it presses)</li></ul>
+ <div class="caution">Only drawback: the post-dam must be in from the start. Mark it on the impression or primary cast in indelible pencil; the lab cuts it into the cast.</div>
+</div>
+<div class="card noswipe">
+ <div class="seg" id="l2s17seg"><button class="on" data-v="a">Send wash back at bite stage</button><button data-v="b">Keep wash until try-in</button></div>
+ <svg viewBox="0 0 400 150" class="mt" id="l2s17svg"></svg>
+ <p class="small mt" id="l2s17t"></p>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');function d(v){const st=v==='a'?['New cast for wash','Cure wash','Cure teeth']:['Wash at bite & try-in','Send to finish','Cure once'],c=v==='a'?3:1;let h='';st.forEach((x,i)=>{h+=`<rect x="${10+i*130}" y="30" width="118" height="44" rx="10" fill="${(v==='a'||i===2)?'#e8a25a':'#243244'}" opacity=".85"/><text x="${69+i*130}" y="57" text-anchor="middle" font-size="12" fill="${(v==='a'||i===2)?'#0a0e13':'#ebe6dc'}">${x}</text>`});h+=`<text x="200" y="120" text-anchor="middle" font-size="26" class="fa">${c} cure${c>1?'s':''}</text>`;s.querySelector('#l2s17svg').innerHTML=h;s.querySelector('#l2s17t').textContent=v==='a'?'The wash stops the rim reseating on the cast, so the lab must make a new cast and cure repeatedly.':'Take the wash, record the bite, remove the wash for set-up; repeat the wash at try-in and ask the lab to incorporate it when finishing.';s.querySelectorAll('#l2s17seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l2s17seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('a')})();</script>
+<aside class="note"><p>Delegate: “If retention at the rim stage is poor, do you go back?” — No: do a wash in the base, which restores suction, then record the bite.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Records" data-t="Wax rim checklist and cant"><div class="wrap">
+<div class="kick">Use a checklist, in order</div><h2>Adjusting the upper rim</h2>
+<div class="g2">
+<div class="seq card" data-e="Sit the patient fully upright (even a pillow behind them), stand directly in front at eye level, and work in the same order every time.">
+ <div class="seq-items">
+  <button data-n="1">Lip support</button>
+  <button data-n="2">Incisal show at rest</button>
+  <button data-n="3">Incisal plane parallel to the interpupillary line</button>
+  <button data-n="4">Occlusal plane (Fox’s plane guide)</button>
+  <button data-n="5">OVD</button>
+  <button data-n="6">Record the jaw relationship</button>
+ </div>
+ <div class="ctl"><button class="btn seq-check">Check</button><button class="btn seq-show">Show order</button><button class="btn seq-reset">Reset</button></div><div class="fb"></div>
+</div>
+<div class="card noswipe">
+ <h4>Can’t tell if there’s a cant? Photograph it</h4>
+ <svg viewBox="0 0 360 230"><ellipse cx="180" cy="115" rx="110" ry="140" fill="#2a3442"/><g stroke="#4fd1c5" stroke-width="1" opacity=".35"><line x1="0" y1="80" x2="360" y2="80"/><line x1="0" y1="150" x2="360" y2="150"/><line x1="0" y1="190" x2="360" y2="190"/></g><circle cx="135" cy="80" r="9" fill="#ebe6dc"/><circle cx="225" cy="80" r="9" fill="#ebe6dc"/><line x1="100" y1="80" x2="260" y2="80" stroke="#c9a961" stroke-dasharray="4 4"/><g id="l2s18rim"><rect x="120" y="144" width="120" height="16" rx="5" fill="#e8a25a"/></g></svg>
+ <label class="small mu">Trim the rim (rotate until parallel)</label><input type="range" min="-8" max="8" step=".5" value="5" id="l2s18r"><p class="small mt" id="l2s18t"></p>
+ <p class="mu small">Photo-editor gridlines (or the lecturer’s PowerPoint/Keynote overlay) make cants obvious. A £25.99 flat heated plate at 80 °C trims wax rims cleanly.</p>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),r=s.querySelector('#l2s18r');function u(){const v=+r.value;s.querySelector('#l2s18rim').setAttribute('transform',`rotate(${v} 180 152)`);s.querySelector('#l2s18t').innerHTML=Math.abs(v)<1?'<b class="okc">Parallel to the interpupillary line.</b>':`<b class="badc">${Math.abs(v)}° cant</b> — trim the ${v>0?'right':'left'} side of the image.`}r.oninput=u;u()})();</script>
+</div></section>
+
+<section class="slide" data-ch="Records" data-t="Three-pillar lower rim"><div class="wrap">
+<div class="kick">You don’t need the whole lower block</div><h2>Three pillars make a tripod</h2>
+<p class="lead">The lower rim has only two jobs: tell the lab the <b>OVD</b> and the <b>anteroposterior relationship</b>. Lower teeth must go over the ridge crest anyway. Compare designs.</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l2s19seg"><button data-v="0">Full rim</button><button data-v="1">Manchester (2 pillars)</button><button class="on" data-v="2">Three pillars</button></div>
+ <svg viewBox="0 0 420 260" class="mt"><path d="M60 240 C60 100 130 40 210 40 C290 40 360 100 360 240" fill="none" stroke="#d88b97" stroke-width="44" opacity=".55"/><g id="l2s19g" fill="#e8a25a"></g><g id="l2s19f" opacity="0"><ellipse cx="160" cy="120" rx="16" ry="24" fill="#c9a961" opacity=".6"/><text x="160" y="160" text-anchor="middle" font-size="11" class="mu">finger holds base</text></g></svg>
+</div>
+<div><div class="card hl" id="l2s19t"></div>
+ <div class="pearl">New denture wearers lack the muscle control to keep bases still. A little fixative on the heat-cured base, or a finger holding the lower down, stops movement during the record.</div></div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const G=['<path d="M60 240 C60 100 130 40 210 40 C290 40 360 100 360 240" fill="none" stroke="#e8a25a" stroke-width="18"/>','<rect x="56" y="150" width="34" height="56" rx="8"/><rect x="330" y="150" width="34" height="56" rx="8"/>','<rect x="56" y="150" width="34" height="56" rx="8"/><rect x="330" y="150" width="34" height="56" rx="8"/><rect x="190" y="28" width="40" height="30" rx="8"/>'],T=['<h4>Full rim</h4><p>A mouthful; contacts often in one spot — right side, or only the middle. Hard to equilibrate.</p>','<h4>Manchester pillars</h4><p>Two posterior pillars give OVD — but the lecturer found the lab then set the anterior teeth too far forward.</p>','<h4>Three-pillar tripod</h4><p>One anterior and two posterior contacts: only three places to adjust, they meet evenly quickly, and there is room for a finger to hold the base down. Ask the lab for it, or cut a full rim down yourself.</p>'];
+function d(v){s.querySelector('#l2s19g').innerHTML=G[v];s.querySelector('#l2s19f').setAttribute('opacity',v===2?1:0);s.querySelector('#l2s19t').innerHTML=T[v];s.querySelectorAll('#l2s19seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}s.querySelectorAll('#l2s19seg button').forEach(b=>b.onclick=()=>d(+b.dataset.v));d(2)})();</script>
+</div></section>
+
+<section class="slide" data-ch="Records" data-t="Jaw registration"><div class="wrap">
+<div class="kick">Consistent, reproducible, comfortable</div><h2>The tap test</h2>
+<p class="lead">At the chosen OVD: patient curls the tongue back to the palate and closes. Scribe reference lines across both rims (canine line, midline). Tap together five or six times — do the lines meet every time?</p>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l2s20seg"><button class="on" data-v="1">Tongue curled back</button><button data-v="0">Free closure, unstable base</button></div>
+ <svg viewBox="0 0 420 220" class="mt"><rect x="60" y="50" width="300" height="50" rx="10" fill="#e8a25a" opacity=".85"/><line x1="150" y1="50" x2="150" y2="100" stroke="#0a0e13" stroke-width="3"/><line x1="210" y1="50" x2="210" y2="100" stroke="#0a0e13" stroke-width="3"/><g id="l2s20lo"><rect x="60" y="104" width="300" height="50" rx="10" fill="#c9a961" opacity=".85"/><line x1="150" y1="104" x2="150" y2="154" stroke="#0a0e13" stroke-width="3"/><line x1="210" y1="104" x2="210" y2="154" stroke="#0a0e13" stroke-width="3"/></g><text id="l2s20d" x="210" y="196" text-anchor="middle" font-size="14"></text></svg>
+ <div class="row mt"><button class="btn" id="l2s20b">Tap together</button><span class="small mu" id="l2s20n"></span></div>
+</div>
+<div>
+ <div class="card hl" id="l2s20t"><p>Tap to test.</p></div>
+ <div class="flip mt" style="min-height:150px"><div class="in"><div class="fr"><h4>Gothic arch tracing?</h4><p>Needed routinely?</p></div><div class="bk">Rarely — about twice in ten years for the lecturer. It can position patients too far back for comfort. CR is a zone; aim for a consistent, comfortable position within it. The Japanese course instructor did the same tap test.</div></div></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let st=1,offs=[];function reset(){offs=[];q('#l2s20lo').setAttribute('transform','');q('#l2s20n').textContent='';q('#l2s20d').textContent='';q('#l2s20t').innerHTML='<p>Tap together five or six times.</p>'}
+s.querySelectorAll('#l2s20seg button').forEach(b=>b.onclick=()=>{st=+b.dataset.v;s.querySelectorAll('#l2s20seg button').forEach(x=>x.classList.toggle('on',x===b));reset()});
+q('#l2s20b').onclick=()=>{const o=st?(Math.random()*1.2-.6):(Math.random()*16-8);offs.push(o);q('#l2s20lo').setAttribute('transform',`translate(${o*3} 0)`);q('#l2s20n').textContent=offs.length+' taps';q('#l2s20d').textContent='line offset '+Math.abs(o).toFixed(1)+' mm';if(offs.length>=5){const sp=Math.max(...offs)-Math.min(...offs);q('#l2s20t').innerHTML=sp<1.5?'<h4 class="okc">Reproducible</h4><p>Lines meet in the same place each time — inject silicone between the rims and check the lines are still aligned in the record.</p>':'<h4 class="badc">Not reproducible</h4><p>Deprogramme (tongue back), stabilise the bases (fixative or finger support) and repeat before recording.</p>'}};reset()})();</script>
+<aside class="note"><p>Other ways to guide CR: manual manipulation, protrude–retrude, cotton-wool rolls, gothic arch tracing. Edentulous patients are usually easy to deprogramme; dentate patients may need a Lucia jig or leaf gauge.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Teeth &amp; try-in" data-t="Occlusal schemes"><div class="wrap">
+<div class="kick">Prescribing occlusion</div><h2>Balanced, lingualised or monoplane?</h2>
+<div class="tabs g23" id="l2s21">
+<div class="card">
+ <div class="tabbar"><button data-t="bb">Bilateral balanced</button><button class="on" data-t="li">Lingualised</button><button data-t="mo">Monoplane</button></div>
+ <svg viewBox="0 0 420 220">
+  <g id="l2s21up"><path d="M60 40 L60 90 L95 115 L130 90 L165 115 L200 90 L200 40Z" fill="#f3efe6"/><path d="M220 40 L220 90 L255 115 L290 90 L325 115 L360 90 L360 40Z" fill="#f3efe6"/></g>
+  <g id="l2s21lo"><path d="M60 190 L60 140 L95 118 L130 140 L165 118 L200 140 L200 190Z" fill="#e6dccb"/><path d="M220 190 L220 140 L255 118 L290 140 L325 118 L360 140 L360 190Z" fill="#e6dccb"/></g>
+  <g id="l2s21c" fill="#e8a25a"></g>
+  <text x="130" y="212" text-anchor="middle" font-size="12" class="mu">working side</text><text x="290" y="212" text-anchor="middle" font-size="12" class="mu">non-working side</text>
+ </svg>
+</div>
+<div>
+ <div class="tabpane" data-t="bb"><div class="card hl"><h4>Bilateral balanced</h4><p>In lateral excursion a non-working-side contact holds the denture down on the other side. Hard for technicians to achieve — guesswork with face-bows — and probably rarely present in practice. The lecturer never prescribes it.</p></div></div>
+ <div class="tabpane on" data-t="li"><div class="card hl"><h4>Lingualised (“palatalised”)</h4><p>Upper palatal cusps contact; upper buccal cusps are out of contact, so sliding left and right meets no buccal interferences. Simpler for the lab (grind buccal cusps, rotate teeth, or flatter cusp angles) and works well. The lecturer’s default.</p></div></div>
+ <div class="tabpane" data-t="mo"><div class="card hl"><h4>Monoplane</h4><p>Flat teeth; the patient slides anywhere. Consensus says the worst option — used only for, e.g., a 90-year-old long adapted to flat teeth.</p></div></div>
+ <div class="card mt small"><b>Evidence:</b> weak; no evidence that bilateral balance beats lingualised.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const C={bb:'<circle cx="95" cy="116" r="6"/><circle cx="165" cy="116" r="6"/><circle cx="255" cy="116" r="6"/><circle cx="325" cy="116" r="6"/>',li:'<circle cx="165" cy="116" r="7"/><circle cx="325" cy="116" r="7"/>',mo:'<rect x="60" y="112" width="140" height="6"/><rect x="220" y="112" width="140" height="6"/>'};function d(t){s.querySelector('#l2s21c').innerHTML=C[t];s.querySelector('#l2s21up').setAttribute('opacity',t==='mo'?.6:1)}s.querySelector('#l2s21').addEventListener('tab',e=>d(e.detail));d('li')})();</script>
+</div></section>
+
+<section class="slide" data-ch="Teeth &amp; try-in" data-t="Sevens, shade and character"><div class="wrap">
+<div class="kick">Set-up details</div><h2>Leave out the sevens; let the patient choose the shade</h2>
+<div class="g2">
+<div class="card noswipe">
+ <h4>Second molars?</h4>
+ <div class="seg" id="l2s22s"><button data-v="1">With 7s</button><button class="on" data-v="0">Without 7s</button></div>
+ <svg viewBox="0 0 380 230" class="mt"><path d="M40 220 C40 90 110 30 190 30 C270 30 340 90 340 220" fill="none" stroke="#d88b97" stroke-width="38" opacity=".55"/><g fill="#f3efe6" id="l2s22teeth"></g><path id="l2s22tg" d="" fill="#c76b7a" opacity=".55"/></svg>
+ <p class="small" id="l2s22t"></p>
+</div>
+<div class="card noswipe">
+ <h4>Add character (tap to toggle)</h4>
+ <div class="row" id="l2s22c"><button class="btn" data-k="rot">Rotate laterals</button><button class="btn" data-k="can">Darker canines</button><button class="btn" data-k="wear">Incisal wear</button><button class="btn" data-k="dia">Midline diastema</button></div>
+ <svg viewBox="0 0 380 150" class="mt"><path d="M20 40 Q190 0 360 40 L360 70 Q190 40 20 70Z" fill="#c76b7a" opacity=".55"/><g id="l2s22sm"></g></svg>
+ <p class="small mu">Shade: patient’s choice — start from the old denture, show whiter if they want whiter. Mould: old photos if available; otherwise often square for men, oval for women. Lower incisor crowding also reads as natural.</p>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide'),q=x=>s.querySelector(x);let w=0;const on=new Set();
+function teeth(){const P=[[60,170],[72,130],[92,96],[118,66],[150,46],[176,38]];let h='';P.forEach((p,i)=>{if(i===0&&!w)return;h+=`<rect x="${p[0]-12}" y="${p[1]-12}" width="24" height="24" rx="6"/><rect x="${380-p[0]-12}" y="${p[1]-12}" width="24" height="24" rx="6"/>`});q('#l2s22teeth').innerHTML=h;q('#l2s22tg').setAttribute('d',w?'M110 200 Q190 120 270 200Z':'M84 214 Q190 108 296 214Z');q('#l2s22t').innerHTML=w?'Sevens sit where the ramus ascends: they interfere with the bite, tip the denture up anteriorly and cramp the tongue.':'<b>Without 7s</b> the tongue spreads laterally over that area — and holds the denture down.';s.querySelectorAll('#l2s22s button').forEach(b=>b.classList.toggle('on',+b.dataset.v===w))}
+function smile(){const X=[60,100,140,178,204,242,282,322];let h='';X.forEach((x,i)=>{const c=(i===0||i===7);const l=(i===1||i===6);const ci=(i===3||i===4);let dx=ci&&on.has('dia')?(i===3?-4:4):0,rot=l&&on.has('rot')?(i===1?-9:9):0,fill=c&&on.has('can')?'#e6d6b0':'#f3efe6',hgt=ci?64:l?54:58;const y=on.has('wear')?6:0;h+=`<rect x="${x-17+dx}" y="52" width="${ci?32:28}" height="${hgt-y}" rx="8" fill="${fill}" transform="rotate(${rot} ${x} 70)"/>`});q('#l2s22sm').innerHTML=h}
+s.querySelectorAll('#l2s22s button').forEach(b=>b.onclick=()=>{w=+b.dataset.v;teeth()});s.querySelectorAll('#l2s22c button').forEach(b=>b.onclick=()=>{on.has(b.dataset.k)?on.delete(b.dataset.k):on.add(b.dataset.k);b.classList.toggle('on');smile()});teeth();smile()})();</script>
+<aside class="note"><p>Try-in mistake shown on one of Hassan’s dentures: second molars included. Rotating the lateral so its mesial line angle is slightly labial adds character, particularly in women.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Teeth &amp; try-in" data-t="Try-in and modified neutral zone"><div class="wrap">
+<div class="kick">Class II patient: “I want my lower teeth further forward”</div><h2>The modified neutral-zone test</h2>
+<p class="lead">Lower incisor necks must stay over bone, but the incisal edges can sometimes tip labially. Don’t guess how much — let the lip show you, at the try-in.</p>
+<div class="g23">
+<div class="card stepper">
+ <div class="st"><h4>1 · Adhesive</h4><p>Silicone adhesive on the labial incisal tips of the lower try-in.</p></div>
+ <div class="st"><h4>2 · Hold RCP</h4><p>Patient closes into the retruded contact position and keeps the teeth together throughout.</p></div>
+ <div class="st"><h4>3 · Medium-body silicone</h4><p>Apply to the tips of the lower anterior teeth.</p></div>
+ <div class="st"><h4>4 · “Ooh–ah” movements</h4><p>Silent movements for 30–60 seconds while breathing through the nose. The lower lip moulds the silicone into the neutral zone.</p></div>
+ <div class="st"><h4>5 · Read the result</h4><p>Remove in one piece and trim: it shows how far the incisal tips can procline. Necks already show through — they can’t come forward. Premolars can move out a touch to widen the arch.</p></div>
+</div>
+<div>
+ <div class="card hl"><h4>Give the patient time</h4><p>The commonest try-in mistake. Hand over a mirror, leave them with the nurse, have a coffee for 5–10 minutes, then ask. Encourage photos and selfies; invite someone whose opinion matters.</p></div>
+ <div class="card mt small"><b>Class III?</b> To find how far back the lowers can go, put the silicone on the lingual side and have the patient swallow and move the tongue.</div>
+</div>
+</div>
+<aside class="note"><p>Done as part of the try-in rather than a separate neutral-zone visit. Border moulding movements differ: “ooh–eee”, tongue left/right, open and swallow — with the mouth not held closed throughout.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Teeth &amp; try-in" data-t="Fit visit and pressure paste"><div class="wrap">
+<div class="kick">Adjust objectively, not subjectively</div><h2>Read the pressure-indicating paste</h2>
+<p class="lead">Paint paste on the fitting surface, seat, close together, functional movements (“ooh–eee” for the lower). Tap each marked area to interpret it.</p>
+<div class="g23">
+<div class="card"><svg viewBox="0 0 420 280">
+ <path d="M40 260 C30 90 120 20 210 20 C300 20 390 90 380 260 L320 260 C330 120 270 80 210 80 C150 80 90 120 100 260Z" fill="#d88b97" opacity=".7"/>
+ <path d="M60 250 C55 110 130 46 210 46 C290 46 365 110 360 250" fill="none" stroke="#9fb0c2" stroke-width="14" opacity=".55"/>
+ <ellipse cx="96" cy="150" rx="14" ry="22" fill="#d88b97" stroke="#ef6f6c" stroke-width="3" data-hot="Paste wiped through to the base: pressure here. Mark with pencil and relieve." data-ht="Wiped off — pressure spot"/>
+ <ellipse cx="300" cy="90" rx="22" ry="12" fill="#d88b97" stroke="#ef6f6c" stroke-width="3" data-hot="Wiped off over a bony prominence: relieve just this area." data-ht="Wiped off — pressure spot"/>
+ <path d="M200 20 Q210 8 220 20" fill="none" stroke="#f0b35a" stroke-width="8" data-hot="Rubbed off at the border: overextended. Trim the flange here." data-ht="Border wiped — overextended"/>
+ <path d="M360 200 Q382 220 372 256" fill="none" stroke="#5fd39a" stroke-width="10" data-hot="Lots of paste pushed over the flange: underextended. Take a wash impression and have the lab reline (less critical with implant retention)." data-ht="Paste over the flange — underextended"/>
+ <text x="210" y="160" text-anchor="middle" font-size="13" class="mu">tap the marked areas</text>
+</svg></div>
+<div>
+ <div class="hotpanel"><b>Tap an area</b>The paste turns opinion into evidence.</div>
+ <div class="card mt"><h4>Fit checklist</h4><ul class="chk"><li>Feel for sharp spots</li><li>Retention — static and in function</li><li>Occlusion</li><li>Pressure paste where sore (now, or at review)</li></ul></div>
+ <div class="caution">The lecturer uses Coltene “PSI” paste; the summary describes it as pressure-indicating paste (PIP). Frank ulcers can be located directly.</div>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Immediates" data-t="Immediate denture planning exercise"><div class="wrap">
+<div class="kick">Group exercise from the session</div><h2>Upper and lower immediate complete dentures</h2>
+<p class="lead">Deteriorated dentition with partial dentures; lower incisors mobile with around 90% bone loss. She wants complete dentures first and may consider implants later — so they must be good. Decide, then reveal.</p>
+<div class="g3">
+ <div class="card"><h4>Primary impressions?</h4><button class="btn rv">Reveal</button><div class="rvb small">Putty for support with an alginate wash — but putty only on the palate and edentulous saddles, not around teeth, or you can’t reseat it.</div></div>
+ <div class="card"><h4>Secondary impressions?</h4><button class="btn rv">Reveal</button><div class="rvb small">Yes (Hassan and the lecturer both would) — the free-end saddles fit far better with a functional secondary, improving the seal.</div></div>
+ <div class="card"><h4>Record the bite how?</h4><button class="btn rv">Reveal</button><div class="rvb small">Bite blocks in analogue — no posterior stops. Or the with/without-denture scanning protocol (slide 27).</div></div>
+ <div class="card"><h4>Denture try-in?</h4><button class="btn rv">Reveal</button><div class="rvb small">In analogue days yes — mainly to verify the bite; if the try-in bite is right, the denture bite will be too. Digital previews may replace it.</div></div>
+ <div class="card"><h4>Flange design?</h4><button class="btn rv">Reveal</button><div class="rvb small">Partial flange to the surveyed undercut — the best of both (slide 28).</div></div>
+ <div class="card"><h4>Review when?</h4><button class="btn rv">Reveal</button><div class="rvb small">Leave in 48 hours; review ~1 week; then 4 weeks; then 3 months.</div></div>
+</div>
+<aside class="note"><p>The lab then removes one tooth at a time from the cast and replaces it, keeping the OVD constant.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Immediates" data-t="Mobile teeth and impressions"><div class="wrap">
+<div class="kick">Protect what’s there</div><h2>Impressions around mobile teeth</h2>
+<div class="g2">
+<div class="card chkwrap">
+ <h4>Before the impression</h4>
+ <ul class="chk"><li>Petroleum jelly on the teeth</li><li>Ribbon wax to block out undercuts</li><li>Warn the patient a tooth may come out with the impression</li><li>Splint mobile teeth together with flowable composite</li><li>Avoid locking material around compromised teeth</li></ul>
+ <p class="small mu mt"><span class="chk-count"></span></p>
+</div>
+<div>
+ <div class="qc" data-e="The teeth will all be removed from the cast and replaced; what you need from them is the bite. Splinting is fine as long as it doesn’t interfere with the occlusion."><p>Why is it acceptable to splint the lower incisors with flowable composite before the impression?</p><div class="opts"><button>It improves their long-term prognosis</button><button data-c="1">They will be replaced anyway — only the bite matters</button><button>It reduces the need for a try-in</button></div><div class="fb"></div></div>
+ <div class="card mt small"><b>How you talk matters.</b> A student once told a patient that if the tooth came out in the impression it was “on his head” — a good impression, but a low grade for communication.</div>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Immediates" data-t="Scanning the bite"><div class="wrap">
+<div class="kick">The least accurate part of a scan</div><h2>A scanned bite needs a tripod</h2>
+<p class="lead">A scanner records the bite like a bite rim: with teeth front and back it’s fairly accurate. Without posterior teeth it can’t know the anteroposterior relationship (and may catch the tongue).</p>
+<div class="g2">
+<div class="card noswipe">
+ <div class="seg" id="l2s27seg"><button class="on" data-v="1">Anterior + posterior teeth</button><button data-v="0">Anterior teeth only</button></div>
+ <svg viewBox="0 0 380 240" class="mt"><path d="M50 220 C50 90 120 30 190 30 C260 30 330 90 330 220" fill="none" stroke="#e7d7b4" stroke-width="30" opacity=".35"/><g id="l2s27t" fill="#f3efe6"></g><path id="l2s27p" d="" fill="#e8a25a" opacity=".25" stroke="#e8a25a" stroke-width="2"/><text id="l2s27x" x="190" y="235" text-anchor="middle" font-size="13"></text></svg>
+</div>
+<div class="card stepper">
+ <div class="st"><h4>Workaround · 1</h4><p>Scan the upper arch <b>without</b> the existing denture.</p></div>
+ <div class="st"><h4>2</h4><p>Scan the upper arch <b>with</b> the existing denture in.</p></div>
+ <div class="st"><h4>3</h4><p>Repeat both for the lower arch.</p></div>
+ <div class="st"><h4>4</h4><p>Scan the bite with the dentures in — the dentures provide the posterior stops.</p></div>
+ <div class="st"><h4>5</h4><p>Lab overlays the matching scans: the existing dentures give the bite and OVD; the denture-free scans give the tissues.</p></div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');function d(v){const A=[[150,40],[190,32],[230,40]],P=[[66,170],[314,170]];const pts=v?A.concat(P):A;s.querySelector('#l2s27t').innerHTML=pts.map(p=>`<rect x="${p[0]-12}" y="${p[1]-12}" width="24" height="24" rx="6"/>`).join('');s.querySelector('#l2s27p').setAttribute('d',v?'M190 32 L66 170 L314 170Z':'M150 40 L230 40');s.querySelector('#l2s27x').textContent=v?'tripod — relationship defined':'a line only — the jaw can hinge around it';s.querySelector('#l2s27x').setAttribute('fill',v?'#5fd39a':'#ef6f6c');s.querySelectorAll('#l2s27seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}s.querySelectorAll('#l2s27seg button').forEach(b=>b.onclick=()=>d(+b.dataset.v));d(1)})();</script>
+<aside class="note"><p>For single crowns and short-span bridges the scanned bite is acceptable. Sulcus depth and width will still be approximate from a scan — though an immediate is relined with soft liner at fit anyway.</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Immediates" data-t="Flange design and aftercare"><div class="wrap">
+<div class="kick">Socket-fit or flange?</div><h2>Take the flange to the undercut</h2>
+<div class="g23">
+<div class="card noswipe">
+ <div class="seg" id="l2s28seg"><button data-v="s">Socket fit</button><button data-v="f">Full flange</button><button class="on" data-v="p">Partial flange</button></div>
+ <svg viewBox="0 0 420 220" class="mt"><path d="M150 220 L150 120 Q140 90 170 70 Q210 60 230 100 L240 220Z" fill="#e7d7b4" opacity=".5"/><path d="M118 150 Q140 128 150 120" fill="none" stroke="#4fd1c5" stroke-dasharray="4 3"/><text x="40" y="146" font-size="11" fill="#4fd1c5">survey line</text><path id="l2s28f" d="" fill="#d88b97" opacity=".9"/><path d="M168 72 Q176 -10 214 10 L222 70Z" fill="#f3efe6"/><path id="l2s28lip" d="" fill="none" stroke="#c9a961" stroke-width="4"/></svg>
+ <p class="small mt" id="l2s28t"></p>
+</div>
+<div>
+ <div class="card"><h4>Aftercare timeline</h4>
+ <svg viewBox="0 0 360 90"><line x1="20" y1="40" x2="340" y2="40" stroke="#243244" stroke-width="4"/><g font-size="11"><circle cx="30" cy="40" r="8" fill="#e8a25a"/><text x="30" y="72" text-anchor="middle">48 h</text><circle cx="120" cy="40" r="8" fill="#e8a25a"/><text x="120" y="72" text-anchor="middle">~1 week</text><circle cx="220" cy="40" r="8" fill="#e8a25a"/><text x="220" y="72" text-anchor="middle">+4 weeks</text><circle cx="330" cy="40" r="8" fill="#e8a25a"/><text x="330" y="72" text-anchor="middle">+3 months</text></g></svg>
+ <p class="small">Leave the denture in for the first 48 hours — if it comes out and swelling develops it won’t go back in without pain. Adjust at one week.</p></div>
+ <div class="card mt small"><b>Soft liner at fit:</b> the lecturer has moved from tissue conditioners to soft liners (e.g. Ufi Gel Soft, GC soft liner) — easier to remove and slower to harden.</div>
+</div>
+</div>
+<script>(function(){const s=document.currentScript.closest('.slide');const F={s:'M168 72 L222 70 L226 96 Q200 104 170 96Z',f:'M168 72 L222 70 L226 96 Q160 120 112 200 L100 196 Q120 110 168 72Z',p:'M168 72 L222 70 L226 96 Q170 110 120 150 L112 144 Q130 100 168 72Z'},L={s:'M150 0 Q170 60 150 120 Q140 170 160 220',f:'M120 0 Q90 80 92 160 Q94 200 120 220',p:'M140 0 Q118 70 112 130 Q118 190 140 220'},T={s:'<b>Socket fit:</b> doesn’t plump the lip or press on bone — but poorer peripheral seal and weaker.',f:'<b>Full flange:</b> seal and strength, but can over-support the lip and press on bone — uncomfortable.',p:'<b>Partial flange to the undercut:</b> the lab surveys the cast and stops at the undercut line — seal, strength and room to reline without over-plumping the lip.'};
+function d(v){s.querySelector('#l2s28f').setAttribute('d',F[v]);s.querySelector('#l2s28lip').setAttribute('d',L[v]);s.querySelector('#l2s28t').innerHTML=T[v];s.querySelectorAll('#l2s28seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}s.querySelectorAll('#l2s28seg button').forEach(b=>b.onclick=()=>d(b.dataset.v));d('p')})();</script>
+<aside class="note"><p>Aftercare should be tailored to the surgical case and the patient (summary notes).</p></aside>
+</div></section>
+
+<section class="slide" data-ch="Immediates" data-t="Hybrid pick-up workflow"><div class="wrap">
+<div class="kick">Analogue meets digital · a case from “yesterday”</div><h2>Secondary impression and bite in one visit</h2>
+<p class="lead">Existing upper partial denture; anterior teeth with caries and perio mobility. Goal: an immediate partial, with implants possibly later.</p>
+<div class="g23">
+<div class="card stepper" id="l2s29">
+ <div class="st"><h4>1 · Border mould in the old partial</h4><p>Silicone adhesive on the periphery and post-dam only; heavy-body silicone from a gun; closed mouth — patient bites and moves (“suck on a straw”, jaw left and right).</p></div>
+ <div class="st"><h4>2 · Cut back and wash</h4><p>Cut the heavy body away wherever it isn’t needed; take a light-body wash for detail — as good as a special-tray secondary.</p></div>
+ <div class="st"><h4>3 · Record the bite</h4><p>With the partials in, the patient has a consistent bite: analogue registration (or scan).</p></div>
+ <div class="st"><h4>4 · Alginate over-impression</h4><p>Pick up the modified denture <i>and</i> the remaining teeth in an alginate impression.</p></div>
+ <div class="st"><h4>5 · Cut the alginate back</h4><p>So that, when poured, the sulcus is defined by the silicone, not the alginate.</p></div>
+ <div class="st"><h4>6 · Pour, scan, send</h4><p>Scan the cast with and without the denture (identical cuts align), plus the bite. Lab gets teeth, mucosa, sulcus and bite — then goes fully digital.</p></div>
+ <div class="st"><h4>7 · Photo + fit</h4><p>Retracted photo so the STL can be levelled to the eyes. Next visit: fit — no try-in needed.</p></div>
+</div>
+<div>
+ <div class="card hl"><h4>Can’t pour casts in-house?</h4><p>Scan the existing partial at the consultation; the lab prints a replica (about the cost of a special tray, ~£20). Do the same steps in the replica and send it back — the lab casts it.</p></div>
+ <div class="pearl">Keep a couple of canines during implant planning: they support the surgical guide and the transitional partial, and help align scan to CBCT. They’re removed later.</div>
+ <div class="caution">Labs tend to be fully digital or fully analogue. Agree the hybrid steps with yours; exocad technicians may handle manual stitching more readily.</div>
+</div>
+</div>
+</div></section>
+
+<section class="slide" data-ch="Immediates" data-t="Lecture 2 summary"><div class="wrap">
+<div class="kick">Take-home messages</div><h2>Lecture 2 in ten points</h2>
+<p class="lead">Tap any card to jump back.</p>
+<div class="recap">
+ <button data-go="2"><span>Process</span>Errors compound — get every stage right.</button>
+ <button data-go="4"><span>Assessment</span>Denture history, RAG triage and a complexity score before you start.</button>
+ <button data-go="5"><span>Anatomy</span>Palate (upper) and buccal shelf/retromolar pad (lower) carry the load.</button>
+ <button data-go="10"><span>Primary</span>Putty cut back 2–3 mm with an alginate wash.</button>
+ <button data-go="13"><span>Trays</span>Prescribe extent, spacing for the material, stops and handle.</button>
+ <button data-go="15"><span>Secondary</span>Border mould, rehearse with alginate, fast-set medium body.</button>
+ <button data-go="17"><span>Records</span>Heat-cured bases with the post-dam in; cure once.</button>
+ <button data-go="19"><span>Bite</span>Three-pillar lower rim; tap test for reproducibility.</button>
+ <button data-go="21"><span>Teeth</span>Lingualised occlusion; omit sevens; patient chooses shade.</button>
+ <button data-go="28"><span>Immediates</span>Partial flange to the undercut; soft liner; 48 h, 1 wk, 4 wk, 3 mo.</button>
+</div>
+<div class="qc mt2" data-e="It answers several questions at once — extension errors, border-moulding faults, tray show-through — and lets the patient practise the movements."><p>The rehearsal impression is taken with…</p><div class="opts"><button>Light-body silicone and adhesive</button><button data-c="1">Alginate in the tray, without adhesive</button><button>Impression compound only</button></div><div class="fb"></div></div>
+</div></section>
+
+</main>
+<aside id="notes"><h4>Teaching notes</h4><div id="notesBody"></div></aside>
+<div id="grid"><h3>Lecture 2 · Complete & Immediate Dentures: The Analogue Foundation</h3><div class="gi"></div></div>
+<footer><button class="nb" id="prev" aria-label="Previous">&#8249;</button><span id="stitle"></span><div id="bar"><i></i></div><button class="nb" id="next" aria-label="Next">&#8250;</button></footer>
+<script>
+(function(){
+const KEY='oct24-L2';
+const S=[...document.querySelectorAll('#deck .slide')];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let st={i:0,v:[],notes:false};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)st=Object.assign(st,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* chapters */
+const chs=[];S.forEach((s,i)=>{const c=s.dataset.ch||'';if(!chs.length||chs[chs.length-1].n!==c)chs.push({n:c,i})});
+const nav=$('#chapters');
+chs.forEach((c,k)=>{const b=document.createElement('button');b.textContent=c.n;b.onclick=()=>go(c.i);nav.appendChild(b);c.b=b;c.end=(chs[k+1]?0:S.length)});
+chs.forEach((c,k)=>c.end=k+1<chs.length?chs[k+1].i:S.length);
+/* grid */
+const gi=$('#grid .gi');
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+' · '+(s.dataset.ch||'')+'</span>'+(s.dataset.t||'');b.onclick=()=>{go(i);toggleGrid(false)};gi.appendChild(b)});
+function toggleGrid(f){const g=$('#grid');g.classList.toggle('open',f===undefined?!g.classList.contains('open'):f);$('#bGrid').classList.toggle('on',g.classList.contains('open'))}
+function toggleNotes(f){st.notes=f===undefined?!st.notes:f;$('#notes').classList.toggle('open',st.notes);$('#bNotes').classList.toggle('on',st.notes);save()}
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i|0));
+ S.forEach((s,k)=>s.classList.toggle('active',k===i));
+ st.i=i;if(!st.v.includes(i))st.v.push(i);save();
+ const s=S[i];s.scrollTop=0;
+ $('#count').textContent=(i+1)+' / '+S.length;
+ $('#bar i').style.width=((i+1)/S.length*100)+'%';
+ $('#stitle').textContent=s.dataset.t||'';
+ chs.forEach(c=>{c.b.classList.toggle('on',i>=c.i&&i<c.end);c.b.classList.toggle('done',[...Array(c.end-c.i).keys()].every(k=>st.v.includes(c.i+k)))});
+ const on=nav.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+ $$('#grid .gi button').forEach((b,k)=>{b.classList.toggle('v',st.v.includes(k));b.classList.toggle('cur',k===i)});
+ const n=s.querySelector('.note');$('#notesBody').innerHTML=n?n.innerHTML:'<p class="mu">No extra notes for this slide.</p>';
+ if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+ s.dispatchEvent(new CustomEvent('enter'));
+}
+window.goSlide=n=>go(n-1);
+$('#prev').onclick=()=>go(st.i-1);$('#next').onclick=()=>go(st.i+1);
+$('#bGrid').onclick=()=>toggleGrid();$('#bNotes').onclick=()=>toggleNotes();
+document.addEventListener('keydown',e=>{
+ const t=e.target;if(t.matches&&t.matches('input,textarea,select'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!t.matches('button'))){e.preventDefault();go(st.i+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(st.i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+ else if(e.key==='n'||e.key==='N')toggleNotes();
+ else if(e.key==='o'||e.key==='O'||e.key==='g'||e.key==='G')toggleGrid();
+ else if(e.key==='Escape'){toggleGrid(false)}
+ else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+});
+let tx=null,ty=0;
+$('#deck').addEventListener('touchstart',e=>{if(e.target.closest('input,.noswipe,svg'))return tx=null;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(st.i+(dx<0?1:-1));tx=null},{passive:true});
+
+/* ---------- generic components ---------- */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const fl=t.closest('.flip');if(fl){fl.classList.toggle('on');return}
+ const tb=t.closest('.tabbar button');if(tb){const w=tb.closest('.tabs');$$('.tabbar button',w).forEach(b=>b.classList.toggle('on',b===tb));$$('.tabpane',w).forEach(p=>p.classList.toggle('on',p.dataset.t===tb.dataset.t));w.dispatchEvent(new CustomEvent('tab',{detail:tb.dataset.t,bubbles:true}));return}
+ const qb=t.closest('.qc .opts button');if(qb){const q=qb.closest('.qc');if(q.dataset.done)return;const fb=$('.fb',q);
+   if(qb.dataset.c){qb.classList.add('ok');q.dataset.done=1;fb.className='fb ok';fb.innerHTML='Correct. '+(q.dataset.e||'')}
+   else{qb.classList.add('no');q.dataset.tries=(+q.dataset.tries||0)+1;fb.className='fb no';
+     if(q.dataset.tries>=2){const c=$('.opts button[data-c]',q);c.classList.add('ok');q.dataset.done=1;fb.innerHTML='Answer shown. '+(q.dataset.e||'')}else fb.textContent='Not quite — try again.'}
+   return}
+ const rv=t.closest('.rv');if(rv){const b=rv.dataset.r?$(rv.dataset.r,rv.closest('.slide')):rv.nextElementSibling;if(b){b.classList.toggle('on');rv.classList.toggle('on')}return}
+ const li=t.closest('.chk li');if(li){li.classList.toggle('on');const w=li.closest('.chkwrap')||li.closest('.slide');const c=$('.chk-count',w);const all=$$('.chk li',w);if(c)c.textContent=all.filter(x=>x.classList.contains('on')).length+' / '+all.length;w.dispatchEvent(new CustomEvent('chk',{bubbles:true}));return}
+ const sb=t.closest('.seq-items button');if(sb){const w=sb.closest('.seq');if(sb.classList.contains('set'))return;const n=$$('.seq-items button.set',w).length+1;sb.classList.add('set');$('b',sb).textContent=n;sb.dataset.p=n;return}
+ const sc=t.closest('.seq-check');if(sc){const w=sc.closest('.seq');const its=$$('.seq-items button',w);let ok=0;its.forEach(b=>{const g=b.dataset.p==b.dataset.n;b.classList.toggle('ok',g);b.classList.toggle('no',!g);if(g)ok++});const fb=$('.fb',w);fb.className='fb '+(ok===its.length?'ok':'no');fb.innerHTML=(ok===its.length?'Perfect order. ':ok+' of '+its.length+' in the right place. ')+(ok===its.length?(w.dataset.e||''):'Use “Show order” or reset and try again.');return}
+ const sr=t.closest('.seq-reset');if(sr){const w=sr.closest('.seq');$$('.seq-items button',w).forEach(b=>{b.classList.remove('set','ok','no');$('b',b).textContent='';delete b.dataset.p});initSeq(w);$('.fb',w).textContent='';return}
+ const ss=t.closest('.seq-show');if(ss){const w=ss.closest('.seq');const box=$('.seq-items',w);$$('button',box).sort((a,b)=>a.dataset.n-b.dataset.n).forEach(b=>{box.appendChild(b);b.classList.add('set');b.classList.remove('no');b.classList.add('ok');$('b',b).textContent=b.dataset.n;b.dataset.p=b.dataset.n});const fb=$('.fb',w);fb.className='fb ok';fb.innerHTML=w.dataset.e||'';return}
+ const it=t.closest('.sorter .item');if(it){const w=it.closest('.sorter');if(it.parentElement.classList.contains('drop')){$('.pool',w).appendChild(it);it.classList.remove('ok','no');return}$$('.item',w).forEach(x=>x.classList.toggle('sel',x===it&&!x.classList.contains('sel')));return}
+ const bin=t.closest('.sorter .bin');if(bin){const w=bin.closest('.sorter');const sel=$('.item.sel',w);if(sel){sel.classList.remove('sel');$('.drop',bin).appendChild(sel)}return}
+ const sk=t.closest('.sort-check');if(sk){const w=sk.closest('.sorter');const its=$$('.item',w);let ok=0,placed=0;its.forEach(x=>{const b=x.closest('.bin');if(!b){x.classList.remove('ok','no');return}placed++;const g=b.dataset.b===x.dataset.b;x.classList.toggle('ok',g);x.classList.toggle('no',!g);if(g)ok++});const fb=$('.fb',w);fb.className='fb '+(ok===its.length?'ok':'no');fb.innerHTML=ok===its.length?'All sorted correctly. '+(w.dataset.e||''):ok+' correct of '+its.length+(placed<its.length?' (some still unplaced)':'')+'. Tap a misplaced item to return it.';return}
+ const sv=t.closest('.sort-show');if(sv){const w=sv.closest('.sorter');$$('.item',w).forEach(x=>{const b=$('.bin[data-b="'+x.dataset.b+'"] .drop',w);if(b)b.appendChild(x);x.classList.remove('no','sel');x.classList.add('ok')});const fb=$('.fb',w);fb.className='fb ok';fb.innerHTML=w.dataset.e||'';return}
+ const h=t.closest('[data-hot]');if(h){const s=h.closest('.slide');$$('[data-hot]',s).forEach(x=>x.classList.toggle('hon',x===h));const p=$('.hotpanel',s);if(p)p.innerHTML='<b>'+(h.dataset.ht||'')+'</b>'+h.dataset.hot;return}
+ const sn=t.closest('.stnav button');if(sn){const w=sn.closest('.stepper');stepTo(w,(+w.dataset.k||0)+(+sn.dataset.d));return}
+ const wa=t.closest('.wiz .wa button');if(wa){const w=wa.closest('.wiz');w._h.push(wa.textContent);wizShow(w,wa.dataset.to);return}
+ const wr=t.closest('.wiz .wrestart');if(wr){const w=wr.closest('.wiz');w._h=[];wizShow(w,w._t.start);return}
+ const rc=t.closest('[data-go]');if(rc){go(+rc.dataset.go-1);return}
+});
+function initSeq(w){const box=$('.seq-items',w);shuffle($$('button',box)).forEach(b=>box.appendChild(b))}
+$$('.seq').forEach(w=>{$$('.seq-items button',w).forEach(b=>{if(!$('b',b))b.insertAdjacentHTML('afterbegin','<b></b>')});initSeq(w)});
+$$('.sorter').forEach(w=>{const p=$('.pool',w);shuffle($$('.item',p)).forEach(x=>p.appendChild(x))});
+function stepTo(w,k){const s=$$('.st',w);k=Math.max(0,Math.min(s.length-1,k));w.dataset.k=k;s.forEach((x,i)=>x.classList.toggle('on',i===k));const c=$('.cnt',w);if(c)c.textContent='Step '+(k+1)+' of '+s.length;$$('.stbar i',w).forEach((x,i)=>x.classList.toggle('on',i<=k));const bs=$$('.stnav button',w);if(bs[0])bs[0].disabled=k===0;if(bs[1])bs[1].disabled=k===s.length-1;w.dispatchEvent(new CustomEvent('step',{detail:k,bubbles:true}))}
+$$('.stepper').forEach(w=>{const n=$$('.st',w).length;if(!$('.stbar',w)){const b=document.createElement('div');b.className='stbar';b.innerHTML='<i></i>'.repeat(n);w.prepend(b)}if(!$('.stnav',w))w.insertAdjacentHTML('beforeend','<div class="stnav"><button class="btn" data-d="-1">&#8592; Back</button><button class="btn" data-d="1">Next &#8594;</button><span class="cnt"></span></div>');stepTo(w,0)});
+function wizShow(w,id){const n=w._t.nodes[id];const b=$('.wbody',w);$('.crumbs',w).textContent=w._h.join(' → ');
+ if(n.r!==undefined){b.innerHTML='<div class="wr">'+n.r+'</div><div class="ctl"><button class="btn wrestart">Start again</button></div>'}
+ else{b.innerHTML='<div class="wq">'+n.q+'</div>'+(n.d?'<p class="mu small">'+n.d+'</p>':'')+'<div class="wa">'+n.a.map(a=>'<button class="btn" data-to="'+a[1]+'">'+a[0]+'</button>').join('')+'</div>'+(w._h.length?'<div class="ctl"><button class="btn wrestart">Start again</button></div>':'')}}
+$$('.wiz').forEach(w=>{w._t=JSON.parse($('script[type="application/json"]',w).textContent);w._h=[];if(!$('.crumbs',w))w.insertAdjacentHTML('beforeend','<div class="crumbs"></div><div class="wbody"></div>');wizShow(w,w._t.start)});
+$$('.chkwrap,.slide').forEach(w=>{const c=$(':scope .chk-count',w);if(c&&!c.textContent)c.textContent='0 / '+$$('.chk li',w).length});
+
+/* start */
+const h=parseInt(location.hash.slice(1));
+toggleNotes(!!st.notes);
+go(h>0&&h<=S.length?h-1:st.i||0);
+})();
+</script>
+</body>
+</html>

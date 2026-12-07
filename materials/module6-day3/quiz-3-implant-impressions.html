@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 3 — Implant Impressions — Quiz — BAIRD Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--base:#10151c;--surface:#171e27;--surface2:#1e2732;--line:#2a3441;--line2:#3a4756;--text:#ece7dd;--muted:#98a2ad;--dim:#6b7683;
+--accent:#6fc3b7;--accent-ink:#10151c;--ok:#7fc79a;--bad:#e08a8a;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--base);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;min-height:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);color:var(--accent);font-size:.92em}
+header{border-bottom:1px solid var(--line);background:var(--surface);padding:0 22px;height:52px;display:flex;align-items:center;gap:18px}
+header .brand{font-family:var(--serif);font-size:19px;color:var(--accent)}
+header .brand span{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:10px}
+header .spacer{flex:1}
+header .pos{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+header button{font-size:12.5px;color:var(--muted);padding:6px 10px;border-radius:6px}
+header button:hover{background:var(--surface2);color:var(--text)}
+#prog{height:2px;background:var(--line)}
+#prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+main{max-width:860px;margin:0 auto;padding:34px 24px 80px}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,58px);line-height:1.05;margin:0 0 12px}
+.intro .sub{font-family:var(--serif);font-size:22px;color:var(--muted);max-width:34ch;line-height:1.3}
+.intro .meta{display:flex;gap:26px;margin:26px 0;font-size:13px;color:var(--muted)}
+.intro .meta b{display:block;color:var(--text);font-size:16px}
+.btn{background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:8px;font-weight:700;font-size:14px}
+.btn.ghost{background:none;border:1px solid var(--line2);color:var(--text);font-weight:600}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.topics span{font-size:12px;padding:3px 10px;border:1px solid var(--line2);border-radius:99px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:26px 28px;display:none;animation:in .25s ease-out}
+.card.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.card .topic{font-size:12.5px;color:var(--dim);margin-bottom:8px}
+.card .q{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:0 0 18px;font-weight:500}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-size:15px;background:var(--base);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--line2)}
+.opt .k{font-family:var(--mono);font-size:12px;color:var(--dim);min-width:22px;height:22px;border:1px solid var(--line2);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.card.done .opt{cursor:default}
+.opt.right{border-color:var(--ok)}.opt.right .k{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(224,138,138,.06)}.opt.wrong .k{border-color:var(--bad);color:var(--bad)}
+.why{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--surface2);border-left:2px solid var(--accent);font-size:14.5px;color:var(--muted);line-height:1.5}
+.why b{color:var(--text)}
+.card.done .why{display:block;animation:in .2s ease-out}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.nav .verdict{font-size:14px;font-weight:600}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.nav button.next{padding:10px 18px;border:1px solid var(--line2);border-radius:8px;font-size:14px}
+.nav button.next:hover{border-color:var(--accent);color:var(--accent)}
+.nav button.next:disabled{opacity:.3;cursor:default}
+/* results */
+.results h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,54px);margin:0 0 6px}
+.score{font-family:var(--mono);font-size:56px;color:var(--accent);line-height:1}
+.score small{font-size:16px;color:var(--muted);font-family:var(--sans)}
+.bytopic{margin:26px 0;display:grid;gap:8px}
+.bytopic .rowt{display:grid;grid-template-columns:170px 1fr 60px;gap:12px;align-items:center;font-size:13.5px}
+.bytopic .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bytopic .bar i{display:block;height:100%;background:var(--accent)}
+.bytopic .n{font-family:var(--mono);color:var(--muted);text-align:right;font-size:12.5px}
+.review{margin-top:28px;display:grid;gap:10px}
+.review .r{border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;background:var(--surface)}
+.review .r .rq{font-weight:600;color:#fff;margin-bottom:4px}
+.review .r .ra{color:var(--muted)}
+.review .r.bad{border-left:3px solid var(--bad)}
+.review .r.ok{border-left:3px solid var(--ok)}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BAIRD <span>Prosthetic Workflow · Quiz 3</span></div>
+  <div class="spacer"></div>
+  <span class="pos" id="pos"></span>
+  <button id="btnRestart">Restart</button>
+</header>
+<div id="prog"><i></i></div>
+<main>
+  <section class="intro" id="intro">
+    <h1>Quiz 3 — Implant Impressions</h1>
+    <p class="sub">Passive fit, components and platforms, open and closed tray, special cases, splinting and verification jigs.</p>
+    <div class="meta"><div><b id="nq"></b>questions</div><div><b>Instant</b>feedback with the reasoning</div><div><b>Saved</b>progress on this device</div></div>
+    <div class="topics" id="topics"></div>
+    <div class="actions"><button class="btn" id="start">Start the quiz</button><button class="btn ghost" id="resume" style="display:none">Resume where I left off</button></div>
+  </section>
+  <section class="card" id="card"></section>
+  <section class="results" id="results" style="display:none"></section>
+</main>
+<script>
+const QUESTIONS=[{"q": "The central restorative objective of an implant impression is:", "opts": ["Speed", "Passive fit of the final prosthesis", "Minimal material use", "A sectional record"], "a": 1, "why": "The prosthesis should seat without being forced into position by screw torque.", "topic": "Objectives"}, {"q": "A restoration that only appears to seat after tightening may be hiding:", "opts": ["Good primary stability", "Gaps, misfit or component mismatch", "Excess cement", "A perfect index"], "a": 1, "why": "Screw torque can close a gap by force — strain that lives in the bone.", "topic": "Objectives"}, {"q": "Which was listed as a consequence of a poor implant impression?", "opts": ["Faster osseointegration", "Wrong seating, gaps, mobility, overload, peri-implantitis and failure", "Better aesthetics", "Reduced lab cost"], "a": 1, "why": "The failure chain from section 11 of the notes.", "topic": "Objectives"}, {"q": "Before the impression, every component screwed into the implant must be:", "opts": ["Torqued to 35 Ncm", "Fully seated", "Coated with adhesive", "Splinted"], "a": 1, "why": "Fully seated — and matching brand, system, platform and size.", "topic": "Objectives"}, {"q": "Why is a sectional impression risky for implants?", "opts": ["It sets too slowly", "It may miss the full-arch context needed for accurate design", "Analogues do not fit", "It cannot capture the bite"], "a": 1, "why": "The lab needs the arch relationship for contacts and occlusion.", "topic": "Objectives"}, {"q": "In the routine digital appointment, when is the scan body scanned?", "opts": ["Before removing the healing abutment", "After scanning the soft tissue and arch", "After the bite", "After shade and photographs"], "a": 1, "why": "Remove healing abutment, scan tissue and arch, place and scan the scan body, bite, shade and photos, prescription.", "topic": "Digital and conventional"}, {"q": "Which was given as a practical reason to keep conventional skills?", "opts": ["Patients prefer polyether", "Equipment can fail — a laptop loses charge, water spills, a cable breaks", "Labs cannot read scans", "Digital is illegal for implants"], "a": 1, "why": "Knowing the conventional route protects the appointment.", "topic": "Digital and conventional"}, {"q": "For combined veneer, crown and implant cases the lecturer often provided the lab with:", "opts": ["Only a scan of the implant", "A combined record plus a more detailed record of the preparation if required", "Two sectional impressions", "A wax bite only"], "a": 1, "why": "The combined record gives relationships; a separate record gives margin detail.", "topic": "Digital and conventional"}, {"q": "The course's stance on digital versus conventional was:", "opts": ["Digital always", "Conventional always", "Not ideological — choose what records the implant and soft tissue most accurately for that patient", "Whatever the lab requests"], "a": 2, "why": "Digital praised for comfort and speed; conventional essential as fallback and for complex cases.", "topic": "Digital and conventional"}, {"q": "The tray used for an implant impression must above all be:", "opts": ["Flexible", "Rigid", "Disposable", "Perforated"], "a": 1, "why": "Flexure on removal means an inaccurate model.", "topic": "Trays and materials"}, {"q": "If the open-tray window is too large:", "opts": ["The screw cannot be reached", "The tray loses rigidity", "The material will not set", "The analogue will not fit"], "a": 1, "why": "Too small and the screw is inaccessible; too large and rigidity is lost — block excess with ribbon wax.", "topic": "Trays and materials"}, {"q": "The lecturer's personal preference for conventional implant impression material was:", "opts": ["Alginate", "Polyether (Impregum)", "Light-body PVS", "Zinc oxide eugenol"], "a": 1, "why": "Polyether was preferred; PVS in medium or heavier viscosity was the realistic alternative.", "topic": "Trays and materials"}, {"q": "Why use medium or heavier PVS around components rather than a light wash?", "opts": ["Better colour", "So the impression grips the component firmly", "Faster set", "Lower cost"], "a": 1, "why": "Component movement within the impression creates inaccuracy.", "topic": "Trays and materials"}, {"q": "A pickup is defined as the component that:", "opts": ["Stays in the mouth when the tray is removed", "Remains locked in the impression when the screw is loosened and the tray is removed", "Is embedded in the stone model", "Is used only for scanning"], "a": 1, "why": "Pickup = open tray; transfer = closed tray; analogue = lab copy of the implant.", "topic": "Components"}, {"q": "A transfer is:", "opts": ["A digital scan body", "A closed-tray component removed from the mouth after the impression and manually reseated", "An analogue", "A healing abutment"], "a": 1, "why": "Manual reseating is its characteristic risk.", "topic": "Components"}, {"q": "Which MegaGen Blue Diamond diameter is NC yet often used in premolar or central incisor sites, making it easy to confuse?", "opts": ["3.3 mm", "3.7 mm", "4.1 mm", "4.8 mm"], "a": 1, "why": "3.7 mm is NC. 4.1, 4.4 and 4.8 mm are RC.", "topic": "Components"}, {"q": "An NC component placed in an RC implant:", "opts": ["Cannot be screwed in at all", "May feel stable because the screw engages, but the index is wrong", "Fits perfectly", "Automatically converts the platform"], "a": 1, "why": "The small-into-large warning — also applies to scan bodies. State system, platform and size on the lab ticket.", "topic": "Components"}, {"q": "An implant-level impression gives the lab:", "opts": ["Fewer options", "The broadest prosthetic options including custom abutments, screw-retained crowns, bridges and angulated solutions", "Only cement-retained options", "A denture only"], "a": 1, "why": "It records the implant directly; abutment-level records a seated abutment like a tooth prep.", "topic": "Components"}, {"q": "Impression components should be tightened:", "opts": ["To 35 Ncm", "To 15 Ncm", "By hand only", "With the surgical motor"], "a": 2, "why": "Hand-tighten; do not torque impression components. About 35 Ncm was for final restorations on MegaGen.", "topic": "Open tray"}, {"q": "When should a radiograph be taken during an open-tray impression?", "opts": ["Never", "Always after pouring the model", "Where seating is doubtful, especially deep or tissue-level/hybrid implants", "Only for bridges"], "a": 2, "why": "Confirm flat surfaces meet without a gap when you cannot see the interface.", "topic": "Open tray"}, {"q": "Why did the course recommend fitting the analogue on the day of the impression?", "opts": ["It is required by law", "It avoids losing the analogue, lets the lab start immediately and may be cheaper", "It hardens the impression", "It removes the need for a custom tray"], "a": 1, "why": "The dentist may have a component discount that the lab does not.", "topic": "Open tray"}, {"q": "Before unscrewing the pickup after the material has set, you should:", "opts": ["Torque it", "Clear impression material from the screw access with a sharp probe", "Remove the tray first", "Cut the tray"], "a": 1, "why": "A blocked access strips the screw head and can wreck the impression.", "topic": "Open tray"}, {"q": "In the closed-tray technique, after the tray is removed the transfer usually:", "opts": ["Comes out inside the impression", "Stays in the mouth", "Is discarded", "Becomes the analogue"], "a": 1, "why": "It is then unscrewed, joined to the analogue and reseated into the impression.", "topic": "Closed tray"}, {"q": "Closed-tray accuracy suffers mainly because:", "opts": ["Polyether cannot be used", "Manual reseating after material shrinkage introduces error", "No radiograph can be taken", "It requires two appointments"], "a": 1, "why": "Shrinkage begins once the impression leaves the mouth; the later and less clear the reseat, the worse the model.", "topic": "Closed tray"}, {"q": "Which is a recognised indication for closed tray?", "opts": ["A full-arch bridge on six implants", "Insufficient vertical space, very posterior sites, trismus or severe gag reflex", "Any anterior implant", "When polyether is unavailable"], "a": 1, "why": "Access, opening and tolerance problems — plus mixed techniques for crossed pickups.", "topic": "Closed tray"}, {"q": "When pickups on malaligned posterior implants 'cross like swords', options include:", "opts": ["Torquing both pickups", "One pickup plus one transfer, restoring one implant first, or staged impressions", "Removing one implant", "A sectional tray"], "a": 1, "why": "Mixed techniques allow the model to be poured with both analogues if each is reseated correctly.", "topic": "Special cases"}, {"q": "Why customise the impression component after a provisional has conditioned the tissue?", "opts": ["To make it easier to unscrew", "Because the tissue collapses rapidly once the temporary is removed and the record would be wrong", "To reduce material use", "To avoid needing a radiograph"], "a": 1, "why": "Copy the provisional's profile onto the pickup with composite so it supports the tissue and transfers concavity, convexity and zenith.", "topic": "Special cases"}, {"q": "With tissue-level or hybrid implants, the important radiographic check is:", "opts": ["Thread depth", "That the flat surfaces meet without a gap", "Bone density", "Screw length"], "a": 1, "why": "The component seats on a polished collar you cannot see through tissue.", "topic": "Special cases"}, {"q": "For splinting pickups the lecturer preferred:", "opts": ["Protemp", "Duralay, because it is easier to control", "Flowable composite", "Impression plaster"], "a": 1, "why": "Even though Duralay builds up in increments; splint for more than two implants or long spans, in a custom tray.", "topic": "Splinting and verification"}, {"q": "A verification jig that fits passively in the mouth tells you:", "opts": ["The final bridge is finished", "The model is probably accurate and the lab can continue", "The implants are integrated", "The bite is high"], "a": 1, "why": "If it does not fit, the model or impression is wrong and must be corrected before a framework is made. Order indexed components; the lab can remove an index but not add one.", "topic": "Splinting and verification"}];
+(function(){
+  const KEY='baird-pw-q3-quiz';
+  const intro=document.getElementById('intro'),card=document.getElementById('card'),results=document.getElementById('results');
+  const pos=document.getElementById('pos'),prog=document.querySelector('#prog i');
+  let order=[],answers={},cur=0;
+  const topics=[...new Set(QUESTIONS.map(q=>q.topic))];
+  document.getElementById('nq').textContent=QUESTIONS.length;
+  document.getElementById('topics').innerHTML=topics.map(t=>`<span>${t}</span>`).join('');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({order,answers,cur}))}catch(e){}}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+  const saved=load(); if(saved&&saved.order&&Object.keys(saved.answers||{}).length&&Object.keys(saved.answers).length<QUESTIONS.length){document.getElementById('resume').style.display='';}
+  document.getElementById('start').onclick=()=>{order=QUESTIONS.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}answers={};cur=0;save();show();};
+  document.getElementById('resume').onclick=()=>{order=saved.order;answers=saved.answers;cur=saved.cur;show();};
+  document.getElementById('btnRestart').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};location.reload();};
+  function show(){
+    intro.style.display='none';results.style.display='none';card.classList.add('on');
+    if(cur>=order.length){finish();return;}
+    const qi=order[cur],q=QUESTIONS[qi],ans=answers[qi];
+    pos.textContent=`${cur+1} / ${order.length}`;prog.style.width=(cur/order.length*100)+'%';
+    card.classList.toggle('done',ans!==undefined);
+    card.innerHTML=`<div class="topic">${q.topic}</div><h2 class="q">${q.q}</h2>`+
+      q.opts.map((o,k)=>`<button class="opt ${ans!==undefined?(k===q.a?'right':(k===ans?'wrong':'')):''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')+
+      `<div class="why"><b>${ans===undefined?'':(ans===q.a?'Correct. ':'Not quite. ')}</b>${q.why}</div>
+       <div class="nav"><span class="verdict ${ans===undefined?'':(ans===q.a?'ok':'bad')}">${ans===undefined?'':(ans===q.a?'Right':'The correct answer is highlighted')}</span><button class="next" ${ans===undefined?'disabled':''}>${cur===order.length-1?'See results':'Next question'}</button></div>`;
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answers[qi]!==undefined)return;answers[qi]=+b.dataset.k;save();show();});
+    card.querySelector('.next').onclick=()=>{cur++;save();show();};
+    window.scrollTo({top:0});
+  }
+  function finish(){
+    card.classList.remove('on');results.style.display='';prog.style.width='100%';pos.textContent='Results';
+    const correct=order.filter(i=>answers[i]===QUESTIONS[i].a).length;
+    const pct=Math.round(correct/order.length*100);
+    const byT=topics.map(t=>{const qs=QUESTIONS.map((q,i)=>({q,i})).filter(x=>x.q.topic===t);const c=qs.filter(x=>answers[x.i]===x.q.a).length;return{t,c,n:qs.length};});
+    const msg=pct>=90?'Excellent — ready for the practical.':pct>=70?'Solid. Revisit the topics with gaps below.':'Worth another pass through the lecture before the next attempt.';
+    results.innerHTML=`<h1>Results</h1><div class="score">${pct}%<small> ${correct} of ${order.length} correct</small></div><p style="color:var(--muted);margin-top:10px">${msg}</p>
+      <div class="bytopic">${byT.map(b=>`<div class="rowt"><span>${b.t}</span><div class="bar"><i style="width:${b.n?b.c/b.n*100:0}%"></i></div><span class="n">${b.c}/${b.n}</span></div>`).join('')}</div>
+      <div class="actions"><button class="btn" id="again">Retake — all questions</button><button class="btn ghost" id="wrongOnly">Retry only the ones I missed</button></div>
+      <div class="review">${order.map(i=>{const q=QUESTIONS[i],ok=answers[i]===q.a;return`<div class="r ${ok?'ok':'bad'}"><div class="rq">${q.q}</div><div class="ra">${ok?'You answered correctly.':`You chose “${q.opts[answers[i]]}”. Correct: “${q.opts[q.a]}”.`}</div></div>`}).join('')}</div>`;
+    document.getElementById('again').onclick=()=>document.getElementById('start').click();
+    document.getElementById('wrongOnly').onclick=()=>{const wrong=order.filter(i=>answers[i]!==QUESTIONS[i].a);if(!wrong.length){alert('Nothing missed — retake all instead.');return;}order=wrong;answers={};cur=0;save();show();};
+    window.scrollTo({top:0});
+  }
+})();
+</script>
+</body>
+</html>

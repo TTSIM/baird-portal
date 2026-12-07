@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Extraction to Exposure — BAIRD Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#10151c; --surface:#171e27; --surface2:#1e2732; --line:#2a3441; --line2:#3a4756;
+  --text:#ece7dd; --muted:#98a2ad; --dim:#6b7683;
+  --accent:#d4a95a; --accent-soft:rgba(212,169,90,0.18); --accent-ink:#10151c;
+  --ok:#7fc79a; --bad:#e08a8a;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--base);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.92em;color:var(--accent)}
+em{font-family:var(--serif);font-style:italic;font-size:1.08em;color:var(--accent)}
+strong{font-weight:600;color:#fff}
+
+/* chapter strip */
+#strip{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--line);background:var(--surface);height:44px;flex:none;overflow-x:auto;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+#strip .brand{padding:0 18px;display:flex;align-items:center;font-family:var(--serif);font-size:18px;letter-spacing:.02em;color:var(--accent);border-right:1px solid var(--line);white-space:nowrap}
+#strip .brand span{color:var(--muted);font-family:var(--sans);font-size:12px;margin-left:10px}
+#strip .ch{padding:0 16px;display:flex;align-items:center;font-size:13px;color:var(--dim);white-space:nowrap;position:relative;transition:color .2s}
+#strip .ch.done{color:var(--muted)}
+#strip .ch.now{color:var(--text)}
+#strip .ch.now::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--accent)}
+#strip .spacer{flex:1}
+#strip .tools{display:flex;align-items:center;gap:4px;padding:0 10px;border-left:1px solid var(--line)}
+#strip .tools button{padding:6px 10px;border-radius:6px;font-size:12px;color:var(--muted)}
+#strip .tools button:hover{background:var(--surface2);color:var(--text)}
+
+/* stage */
+#stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:40px 64px 72px;display:none;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.slide.on{display:block;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.slide h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin:0 0 6px;letter-spacing:-.005em}
+.slide h2{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0 0 10px}
+.slide h3{font-size:15px;font-weight:600;margin:0 0 6px;color:#fff}
+.slide p{margin:0 0 10px;max-width:68ch;color:var(--text)}
+.slide p.lead{font-size:18px;color:var(--muted);max-width:60ch;margin-bottom:22px}
+.slide ul{margin:0 0 10px;padding-left:18px;max-width:64ch}
+.slide li{margin:4px 0}
+.small{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:12.5px;color:var(--muted);margin-top:8px}
+.callout{border-left:2px solid var(--accent);padding:8px 16px;background:var(--surface);border-radius:0 12px 12px 0;margin:14px 0;max-width:68ch}
+.callout.warn{border-left-color:var(--bad)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);margin-right:6px}
+.tag.acc{border-color:var(--accent);color:var(--accent)}
+.hint-line{font-size:12.5px;color:var(--dim);margin-top:10px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line2)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+
+/* cover */
+.slide.cover{padding:0;display:none}
+.slide.cover.on{display:grid;grid-template-columns:1.1fr .9fr}
+.cover .left{padding:64px 72px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--surface) 0%,var(--base) 70%)}
+.cover .kicker{font-size:14px;color:var(--muted);margin-bottom:22px}
+.cover h1{font-size:clamp(40px,5.2vw,72px);font-weight:400;margin-bottom:18px}
+.cover .sub{font-family:var(--serif);font-size:24px;color:var(--muted);font-weight:400;max-width:26ch;line-height:1.3}
+.cover .meta{margin-top:40px;display:flex;gap:26px;font-size:13px;color:var(--muted)}
+.cover .meta b{display:block;color:var(--text);font-weight:600;font-size:15px}
+.cover .right{position:relative;overflow:hidden;background:var(--surface);border-left:1px solid var(--line)}
+.cover .right svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .start{margin-top:36px;align-self:flex-start;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:8px;font-weight:700;font-size:14px}
+
+/* flip cards */
+.flipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flipgrid.four{grid-template-columns:repeat(4,1fr)}
+.flipgrid.two{grid-template-columns:repeat(2,1fr)}
+.flip{position:relative;min-height:140px;perspective:900px;cursor:pointer}
+.flip .front,.flip .back{position:absolute;inset:0;border-radius:12px;padding:16px;backface-visibility:hidden;transition:transform .5s cubic-bezier(.4,0,.2,1);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.flip .front{background:var(--surface)}
+.flip .front h3{margin:0}
+.flip .front .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.flip .back{background:var(--surface2);border-color:var(--accent);transform:rotateY(180deg);font-size:13.5px;line-height:1.45}
+.flip.open .front{transform:rotateY(180deg)}
+.flip.open .back{transform:rotateY(0)}
+.flip .front::after{content:"tap";position:absolute;top:10px;right:12px;font-size:11px;color:var(--dim)}
+.flip.open .front::after{display:none}
+
+/* tabs */
+.tabs{margin-top:8px}
+.tabs .bar{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tabs .bar button{padding:8px 14px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:6px 6px 0 0}
+.tabs .bar button:hover{color:var(--text)}
+.tabs .bar button.on{color:var(--text);border-bottom-color:var(--accent)}
+.tabs .panel{display:none}
+.tabs .panel.on{display:block;animation:in .22s ease-out}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:6px;counter-reset:st}
+.step{border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;overflow:hidden}
+.step .step-head{display:flex;gap:14px;align-items:center;padding:10px 14px}
+.step .step-head::before{counter-increment:st;content:counter(st);font-family:var(--mono);font-size:12px;color:var(--accent);min-width:22px;height:22px;border:1px solid var(--accent);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.step .step-head span{flex:1;font-size:14.5px}
+.step .step-body{display:none;padding:0 14px 12px 50px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.step.open{border-color:var(--line2)}
+.step.open .step-body{display:block}
+.step.open .step-head span{color:#fff}
+
+/* mini check */
+.check{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface);max-width:70ch}
+.check .q{font-weight:600;margin-bottom:10px;color:#fff}
+.check .opt{display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:14px;background:var(--base);transition:border-color .15s}
+.check .opt:hover{border-color:var(--line2)}
+.check.done .opt{cursor:default}
+.check .opt.right{border-color:var(--ok);color:var(--ok)}
+.check .opt.wrong{border-color:var(--bad);color:var(--bad)}
+.check .why{display:none;margin-top:10px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.check.done .why{display:block}
+
+/* order */
+.order{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-width:64ch}
+.order li{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;font-size:14px;display:flex;gap:12px;align-items:center}
+.order li .n{font-family:var(--mono);font-size:12px;color:var(--dim);min-width:18px}
+.order li.picked{border-color:var(--ok);color:var(--ok)}
+.order li.picked .n{color:var(--ok)}
+.order li.miss{border-color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.order-msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+
+/* toggle / swap */
+.toggle{display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:3px;margin-bottom:14px}
+.toggle button{padding:6px 16px;border-radius:99px;font-size:13px;color:var(--muted)}
+.toggle button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.swap .state{display:none}
+.swap .state.on{display:block;animation:in .22s ease-out}
+
+/* hotspots */
+svg [data-hot]{cursor:pointer}
+svg [data-hot] .pin{fill:var(--accent);transition:r .15s}
+svg [data-hot]:hover .pin{r:11}
+svg [data-hot].on .pin{fill:#fff}
+.hint{display:none;border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:13.5px;background:var(--surface2);margin-top:10px}
+.hint.on{display:block;animation:in .2s ease-out}
+.hints-empty{font-size:13px;color:var(--dim);margin-top:10px}
+.hints-empty.hide{display:none}
+
+/* sliders */
+input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0}
+.readout{font-family:var(--mono);font-size:22px;color:var(--accent)}
+.readout small{font-size:12px;color:var(--muted);font-family:var(--sans);margin-left:6px}
+
+/* notes panel */
+#notes{position:absolute;right:0;top:0;bottom:0;width:min(420px,90vw);background:var(--surface);border-left:1px solid var(--line);padding:22px 26px;overflow:auto;transform:translateX(100%);transition:transform .25s;z-index:5;font-size:14px;line-height:1.55;color:var(--muted)}
+#notes.open{transform:none}
+#notes h4{font-family:var(--serif);font-size:20px;font-weight:500;margin:0 0 12px;color:var(--text)}
+#notes .ref{font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.notes{display:none}
+
+/* bottom bar */
+#bar{flex:none;height:56px;border-top:1px solid var(--line);background:var(--surface);display:flex;align-items:center;padding:0 18px;gap:14px}
+#bar .title{flex:1;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .title b{color:var(--text);font-weight:600}
+#bar .count{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+#bar button{padding:8px 14px;border:1px solid var(--line2);border-radius:8px;font-size:13px;color:var(--text)}
+#bar button:hover{border-color:var(--accent);color:var(--accent)}
+#bar button:disabled{opacity:.35;cursor:default}
+#prog{position:absolute;left:0;top:0;height:2px;background:var(--accent);width:0;transition:width .3s;z-index:6}
+
+@media (max-width:820px){
+  .slide{padding:22px 20px 60px}
+  .two,.three,.four,.flipgrid,.flipgrid.four,.flipgrid.two{grid-template-columns:1fr}
+  .slide.cover.on{grid-template-columns:1fr}
+  .cover .right{display:none}
+  .cover .left{padding:40px 24px}
+  #strip .brand span{display:none}
+  #bar .title{display:none}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="strip">
+  <div class="brand">BAIRD <span>Prosthetic Workflow · Lecture 1</span></div>
+  <div class="spacer"></div>
+  <div class="tools">
+    <button id="btnNotes" title="Teaching notes (N)">Notes</button>
+    <button id="btnFull" title="Fullscreen (F)">Full</button>
+    <button id="btnReset" title="Restart from the cover">Restart</button>
+  </div>
+</nav>
+
+<main id="stage">
+<section class="slide cover" data-chapter="Orientation" data-title="Cover">
+  <div class="left">
+    <div class="kicker">BAIRD Academy · Implant Prosthetic Workflow · Lecture 1 of 3</div>
+    <h1>From Extraction to Exposure</h1>
+    <p class="sub">When to place, when to load, when to graft — and how to bring the implant back through the tissue.</p>
+    <div class="meta"><div><b>30 slides</b>about 40 minutes</div><div><b>Source</b>BAIRD Academy sessions 9–10</div><div><b>Then</b>Quiz 1 · 30 questions</div></div>
+    <button class="start">Begin the lecture</button>
+  </div>
+  <div class="right">
+    <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2732"/><stop offset="1" stop-color="#10151c"/></linearGradient></defs>
+      <rect width="600" height="700" fill="url(#cg1)"/>
+      <!-- healing timeline arc -->
+      <g fill="none" stroke="#2a3441" stroke-width="1"><circle cx="300" cy="360" r="240"/><circle cx="300" cy="360" r="180"/><circle cx="300" cy="360" r="120"/></g>
+      <path d="M300 120 A240 240 0 0 1 540 360" fill="none" stroke="#d4a95a" stroke-width="3"/>
+      <circle cx="300" cy="120" r="8" fill="#d4a95a"/><circle cx="470" cy="190" r="6" fill="#d4a95a"/><circle cx="540" cy="360" r="8" fill="#d4a95a"/>
+      <text x="300" y="98" fill="#ece7dd" font-size="15" text-anchor="middle" font-family="Cormorant Garamond,serif">immediate</text>
+      <text x="480" y="170" fill="#ece7dd" font-size="15" font-family="Cormorant Garamond,serif">early</text>
+      <text x="555" y="365" fill="#ece7dd" font-size="15" font-family="Cormorant Garamond,serif">delayed</text>
+      <!-- socket with implant -->
+      <g transform="translate(300 360)">
+        <path d="M-70 -60 L-58 90 Q0 120 58 90 L70 -60" fill="#171e27" stroke="#3a4756" stroke-width="2"/>
+        <rect x="-16" y="-40" width="32" height="110" rx="6" fill="#d4a95a" opacity=".9"/>
+        <g stroke="#10151c" stroke-width="2"><line x1="-16" y1="-20" x2="16" y2="-14"/><line x1="-16" y1="0" x2="16" y2="6"/><line x1="-16" y1="20" x2="16" y2="26"/><line x1="-16" y1="40" x2="16" y2="46"/></g>
+        <rect x="-22" y="-62" width="44" height="22" rx="4" fill="#ece7dd"/>
+      </g>
+    </svg>
+  </div>
+</section>
+<section class="slide" data-chapter="Orientation" data-title="The staged journey">
+  <h1>Implant restoration is a journey, not an event</h1>
+  <p class="lead">The lecturer used a train line: each station has to be passed in order. This lecture covers the first stretch — from extraction to the moment the implant reappears through the tissue.</p>
+  <div class="fig">
+    <svg viewBox="0 0 1000 150" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="70" x2="960" y2="70" stroke="#3a4756" stroke-width="4"/>
+      <line x1="40" y1="70" x2="470" y2="70" stroke="#d4a95a" stroke-width="4"/>
+      <g font-family="Manrope,sans-serif" font-size="12.5" fill="#98a2ad" text-anchor="middle">
+        <g><circle cx="60" cy="70" r="9" fill="#d4a95a"/><text x="60" y="110">Planning</text></g>
+        <g><circle cx="175" cy="70" r="9" fill="#d4a95a"/><text x="175" y="110">3D / 4D position</text></g>
+        <g><circle cx="290" cy="70" r="9" fill="#d4a95a"/><text x="290" y="110">Bone graft if needed</text></g>
+        <g><circle cx="405" cy="70" r="9" fill="#d4a95a"/><text x="405" y="110">Soft tissue graft</text></g>
+        <g><circle cx="470" cy="70" r="12" fill="#10151c" stroke="#d4a95a" stroke-width="3"/><text x="470" y="40" fill="#ece7dd" font-size="13">exposure</text></g>
+        <g><circle cx="560" cy="70" r="9" fill="#3a4756"/><text x="560" y="110">Tissue sculpting</text></g>
+        <g><circle cx="675" cy="70" r="9" fill="#3a4756"/><text x="675" y="110">Custom emergence</text></g>
+        <g><circle cx="790" cy="70" r="9" fill="#3a4756"/><text x="790" y="110">Custom impression</text></g>
+        <g><circle cx="890" cy="70" r="9" fill="#3a4756"/><text x="890" y="110">Final crown</text></g>
+        <g><circle cx="960" cy="70" r="9" fill="#3a4756"/><text x="950" y="110">Maintenance</text></g>
+      </g>
+    </svg>
+    <div class="cap">Gold stations are covered here. Lecture 2 takes tissue sculpting and emergence; Lecture 3 takes the impression.</div>
+  </div>
+  <div class="three" style="margin-top:18px">
+    <div><h3>Timing and loading</h3><p class="small">Immediate, early and delayed placement; what stability lets you do.</p></div>
+    <div><h3>Socket decisions</h3><p class="small">When a lower molar socket should — and should not — be grafted.</p></div>
+    <div><h3>Second stage</h3><p class="small">Exposure as a soft tissue appointment; choosing the healing abutment.</p></div>
+  </div>
+  <aside class="notes">Sessions 9 and 10 opened with timing after extraction and moved into second-stage exposure and the restorative workflow. The train analogy is the lecturer&rsquo;s: planning, three- and four-dimensional positioning, bone grafting if required, soft tissue grafting if required, prosthetic soft tissue sculpting, customised emergence profile, customised impression, final crown, lifetime maintenance. Use it to set delegates&rsquo; expectations that prosthetics starts at planning, not at the impression.</aside>
+</section>
+<section class="slide" data-chapter="Orientation" data-title="Decoding the transcript">
+  <h1>First, decode the transcript</h1>
+  <p class="lead">These notes were rebuilt from voice recordings. A few phrases the software produced are worth knowing, because you will hear them again in the room. Tap each card.</p>
+  <div class="flipgrid">
+    <div class="flip"><div class="front"><h3>“early Lisinopril”</h3><div class="sub">heard in session 9</div></div><div class="back"><strong>Early implant placement.</strong> The middle timing category — nothing to do with blood pressure.</div></div>
+    <div class="flip"><div class="front"><h3>“healing bone / healing button”</h3><div class="sub">heard in sessions 9–10</div></div><div class="back"><strong>Healing abutment.</strong> The transmucosal component fitted at placement or at exposure.</div></div>
+    <div class="flip"><div class="front"><h3>“second seal”</h3><div class="sub">heard in session 10</div></div><div class="back"><strong>Second-stage exposure.</strong> The soft tissue appointment that uncovers a submerged implant.</div></div>
+    <div class="flip"><div class="front"><h3>“sulcus grafting”</h3><div class="sub">heard in session 9</div></div><div class="back"><strong>Socket grafting / socket preservation.</strong> Placing graft material in the extraction socket to slow ridge collapse.</div></div>
+    <div class="flip"><div class="front"><h3>“scammer”</h3><div class="sub">heard in session 10</div></div><div class="back"><strong>Scanner.</strong> Intra-oral scanner — praised, but not trusted blindly.</div></div>
+    <div class="flip"><div class="front"><h3>“Medigen”</h3><div class="sub">heard throughout</div></div><div class="back"><strong>MegaGen.</strong> The implant system used on the course models (Blue Diamond, AnyRidge).</div></div>
+  </div>
+  <aside class="notes">Section 22 of the course notes holds the full correction register. Worth showing delegates so they are not thrown when they revisit the raw audio. Uncertain study and clinician names in the prosthetic sections were flagged rather than invented — say so if asked.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Three timing categories">
+  <h1>Immediate, early, delayed</h1>
+  <div class="two">
+    <div>
+      <p class="lead">Slide the weeks since extraction and watch the socket. The category is defined by what is <em>in</em> the socket, not by the number on the calendar.</p>
+      <input type="range" min="0" max="26" value="0" step="1" id="l1tl">
+      <div class="readout"><span id="l1tlv">0</span><small>weeks after extraction</small></div>
+      <h2 id="l1tlc" style="margin-top:14px">Immediate</h2>
+      <p id="l1tlt">Implant placed at the same appointment as the extraction. The socket is fresh; stability comes from apical and palatal bone beyond the socket.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="40" width="320" height="220" fill="#1e2732"/>
+        <rect x="0" y="40" width="320" height="18" fill="#243040"/>
+        <path id="l1sock" d="M110 40 L120 200 Q160 230 200 200 L210 40 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+        <ellipse id="l1soft" cx="160" cy="60" rx="0" ry="0" fill="#e09a8a" opacity=".75"/>
+        <path id="l1bone" d="M120 200 Q160 230 200 200 L200 200 L120 200 Z" fill="#d4a95a" opacity=".55"/>
+        <text x="20" y="28" fill="#98a2ad" font-size="12" font-family="Manrope,sans-serif">gingiva</text>
+        <text x="20" y="250" fill="#98a2ad" font-size="12" font-family="Manrope,sans-serif">alveolar bone</text>
+      </svg>
+      <div class="cap">Coral = soft tissue closure; gold = new bone fill.</div>
+    </div>
+  </div>
+  <script>(function(){const r=document.getElementById("l1tl"),v=document.getElementById("l1tlv"),c=document.getElementById("l1tlc"),t=document.getElementById("l1tlt"),soft=document.getElementById("l1soft"),bone=document.getElementById("l1bone");
+  function u(){const w=+r.value;v.textContent=w;const sr=Math.min(50,w*10),sh=Math.min(14,w*3);soft.setAttribute("rx",sr);soft.setAttribute("ry",sh);const f=Math.min(160,Math.max(0,(w-3)*9));bone.setAttribute("d",`M120 200 Q160 230 200 200 L${200+ (f/160)*10} ${200-f} L${120-(f/160)*10} ${200-f} Z`);
+  let cat,txt;if(w===0){cat="Immediate";txt="Implant placed at the same appointment as the extraction. The socket is fresh; stability comes from apical and palatal bone beyond the socket."}else if(w<=5){cat="Early — type 2A";txt="Soft tissue closure or granulation tissue is present but the socket is not substantially filled with bone. Expect to degranulate."}else if(w<=12){cat="Early — type 2B";txt="Soft tissue healed with partial bony ingrowth. Some regeneration has happened; the socket is not fully healed."}else{cat="Delayed";txt="Full soft tissue healing with complete or near-complete bony fill. Often 3 to 6 months or more depending on site, infection, grafting and patient factors."}
+  c.textContent=cat;t.textContent=txt;}r.addEventListener("input",u);u();})();</script>
+  <aside class="notes">The week boundaries on the slider are illustrative — the lecturer stressed repeatedly that early placement is <em>not</em> simply recalling the patient when a fixed number of weeks has elapsed. Type 2A and 2B were described as two subtypes of early placement depending on whether the socket holds mainly soft tissue or partial bony ingrowth.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Immediate placement">
+  <h1>Immediate placement</h1>
+  <p class="lead">Implant placement at the time of extraction. It is attractive to patients and can preserve the tissue architecture, but it asks for three things. Tap to open each.</p>
+  <div class="flipgrid">
+    <div class="flip"><div class="front"><h3>Appropriate case selection</h3><div class="sub">no active infection, intact walls</div></div><div class="back">The fractured, root-treated central incisor on the course was placed immediately <strong>because there was no active infection</strong>. Infection history and wall loss push you toward early or delayed.</div></div>
+    <div class="flip"><div class="front"><h3>Primary stability</h3><div class="sub">engage bone beyond the socket</div></div><div class="back">Stability decides what you can do next: immediate loading, transmucosal healing or submerging. The course used roughly <span class="mono">32–35 Ncm</span> as the threshold region for considering immediate loading.</div></div>
+    <div class="flip"><div class="front"><h3>A plan for the socket</h3><div class="sub">graft, healing abutment or provisional</div></div><div class="back">Decide before you extract: will the gap around the implant be grafted, will a healing abutment support the tissue, or will a screw-retained provisional sculpt it from day one?</div></div>
+  </div>
+  <div class="callout">The immediate case is the one where prosthetic planning and surgery collide in the same appointment — the temporary abutment, shell crown and PTFE should be on the tray before the tooth comes out.</div>
+  <aside class="notes">Link forward to Lecture 2: the fractured central incisor case used the patient&rsquo;s own extracted crown as a provisional shell at immediate placement. Also link to the loading slide — stability is the gatekeeper for every option after placement.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Early: type 2A and 2B">
+  <h1>Early placement has two faces</h1>
+  <div class="two">
+    <div>
+      <div class="toggle" data-for="l1e"><button data-state="a">Type 2A</button><button data-state="b">Type 2B</button></div>
+      <div class="swap" id="l1e">
+        <div class="state" data-state="a"><h2>Soft tissue closed, socket still open</h2><p>Granulation or closed mucosa over a socket that is not substantially filled with bone. Often discussed around <span class="mono">6–8 weeks</span>, but the lecturer&rsquo;s point was biological state, not the number.</p><p><strong>Implication:</strong> expect to degranulate, and have degranulation burs ready.</p></div>
+        <div class="state" data-state="b"><h2>Soft tissue healed, partial bony ingrowth</h2><p>Healing has progressed further: the clinician expects some regeneration in the socket but not a fully healed site.</p><p><strong>Implication:</strong> stability still relies on native bone at the base and walls; the coronal socket may still need managing.</p></div>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="swap" id="l1e2">
+        <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="30" width="320" height="210" fill="#1e2732"/>
+          <path d="M110 30 L120 190 Q160 220 200 190 L210 30 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+          <ellipse cx="160" cy="40" rx="52" ry="12" fill="#e09a8a" opacity=".8"/>
+          <g id="l1eA"><path d="M120 190 Q160 220 200 190 L198 170 L122 170 Z" fill="#d4a95a" opacity=".5"/><text x="160" y="130" fill="#98a2ad" font-size="12" text-anchor="middle" font-family="Manrope,sans-serif">granulation tissue</text></g>
+          <g id="l1eB" style="display:none"><path d="M120 190 Q160 220 200 190 L204 110 L116 110 Z" fill="#d4a95a" opacity=".55"/><text x="160" y="80" fill="#98a2ad" font-size="12" text-anchor="middle" font-family="Manrope,sans-serif">partial bone fill</text></g>
+        </svg>
+      </div>
+      <div class="cap">Same socket, two biological states. The categories describe the tissue you will meet.</div>
+    </div>
+  </div>
+  <script>(function(){const sl=document.currentScript.closest(".slide");sl.querySelector(".toggle").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.getElementById("l1eA").style.display=b.dataset.state==="a"?"":"none";document.getElementById("l1eB").style.display=b.dataset.state==="b"?"":"none";});})();</script>
+  <aside class="notes">The transcript describes early placement as having two subtypes depending on whether the socket contains mainly soft tissue or partial bony ingrowth. Keep the emphasis on preparation: the 2A socket needs degranulation instruments on the tray, which is less prominent in fully delayed placement.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Delayed placement">
+  <h1>Delayed placement</h1>
+  <div class="two">
+    <div>
+      <p class="lead">Wait for full soft tissue healing and complete or near-complete bony fill before placing the implant.</p>
+      <ul>
+        <li>Often discussed as <span class="mono">3–6 months</span> or more.</li>
+        <li>The socket should have healed well enough that degranulation is no longer the expectation.</li>
+        <li>The cost is time — and, in an ungrafted site, some ridge collapse in both dimensions.</li>
+      </ul>
+      <div class="callout">Delay is longer when the site was infected, when it was grafted, when the socket was large, and when patient factors slow healing.</div>
+    </div>
+    <div>
+      <h3>What lengthens the wait?</h3>
+      <div class="steps">
+        <div class="step"><div class="step-head"><span>Site</span></div><div class="step-body">Posterior and larger sockets need more biological work. Molar sites were given at least 12 weeks even for early placement.</div></div>
+        <div class="step"><div class="step-head"><span>Infection history</span></div><div class="step-body">Chronic infection delays regeneration and may leave defective walls that need grafting first.</div></div>
+        <div class="step"><div class="step-head"><span>Grafting</span></div><div class="step-body">Graft material preserves volume but slows the timeline — allograft in a lower molar socket meant 16 to 24 weeks minimum before reassessment.</div></div>
+        <div class="step"><div class="step-head"><span>Patient factors</span></div><div class="step-body">Systemic health, smoking, medication and age all shift the biology; the calendar does not know this.</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Delayed placement is the predictable default for beginners, but the lecturer&rsquo;s framing is that every category is a biological state. The timeline slider on slide 4 reinforces this — delegates should be able to describe what they expect to find in the socket, not just quote a month count.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Biology, not calendar">
+  <h1>Healing is biological, not a calendar rule</h1>
+  <p class="lead">Early placement is not just calling the patient back when a fixed number of weeks has passed. Tap each factor to see how it moves the timing.</p>
+  <div class="two">
+    <div class="fig">
+      <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif" font-size="13">
+        <circle cx="210" cy="150" r="46" fill="#171e27" stroke="#d4a95a" stroke-width="2"/>
+        <text x="210" y="146" fill="#ece7dd" text-anchor="middle">socket</text><text x="210" y="163" fill="#98a2ad" text-anchor="middle" font-size="11">readiness</text>
+        <g data-hot="pt"><circle class="pin" cx="80" cy="60" r="9"/><text x="80" y="38" fill="#ece7dd" text-anchor="middle">patient</text><line x1="88" y1="66" x2="172" y2="122" stroke="#3a4756"/></g>
+        <g data-hot="pos"><circle class="pin" cx="340" cy="60" r="9"/><text x="340" y="38" fill="#ece7dd" text-anchor="middle">tooth position</text><line x1="332" y1="66" x2="248" y2="122" stroke="#3a4756"/></g>
+        <g data-hot="jaw"><circle class="pin" cx="60" cy="150" r="9"/><text x="60" y="180" fill="#ece7dd" text-anchor="middle">jaw</text><line x1="70" y1="150" x2="164" y2="150" stroke="#3a4756"/></g>
+        <g data-hot="size"><circle class="pin" cx="360" cy="150" r="9"/><text x="360" y="180" fill="#ece7dd" text-anchor="middle">socket size</text><line x1="350" y1="150" x2="256" y2="150" stroke="#3a4756"/></g>
+        <g data-hot="inf"><circle class="pin" cx="80" cy="245" r="9"/><text x="80" y="275" fill="#ece7dd" text-anchor="middle">infection</text><line x1="88" y1="239" x2="172" y2="180" stroke="#3a4756"/></g>
+        <g data-hot="loss"><circle class="pin" cx="340" cy="245" r="9"/><text x="340" y="275" fill="#ece7dd" text-anchor="middle">tissue loss</text><line x1="332" y1="239" x2="248" y2="180" stroke="#3a4756"/></g>
+      </svg>
+    </div>
+    <div>
+      <div class="hints-empty">Tap a factor on the diagram.</div>
+      <div class="hint" data-hint="pt"><strong>Patient.</strong> Healing capacity varies with age, health, smoking and medication. The same socket in two patients is two different timelines.</div>
+      <div class="hint" data-hint="pos"><strong>Tooth position.</strong> Smaller anterior teeth heal faster than posterior teeth. Anterior sockets may suit an early approach around 8 weeks if soft tissue and anatomy allow.</div>
+      <div class="hint" data-hint="jaw"><strong>Jaw.</strong> Maxilla and mandible differ in vascularity, bone quality and quantity, so they heal differently.</div>
+      <div class="hint" data-hint="size"><strong>Socket size.</strong> Molar sockets are larger and need more regeneration — at least 12 weeks was the common posterior reference.</div>
+      <div class="hint" data-hint="inf"><strong>Infection history.</strong> Chronic infection slows regeneration and may have destroyed walls that would have supported the implant.</div>
+      <div class="hint" data-hint="loss"><strong>Extent of tissue loss.</strong> The more bone and soft tissue lost at extraction, the more the site has to rebuild before predictable placement.</div>
+      <div class="callout" style="margin-top:20px">Plan for the biological state of the socket you expect to meet.</div>
+    </div>
+  </div>
+  <aside class="notes">All six factors are listed in the course notes (section 1). The point to land: ask &ldquo;what will be in that socket when I open it?&rdquo; and prepare instruments and expectations accordingly.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Anterior vs posterior">
+  <h1>Anterior at eight, posterior at twelve</h1>
+  <div class="two">
+    <div>
+      <div class="toggle" data-for="l1ap"><button data-state="ant">Anterior socket</button><button data-state="post">Posterior socket</button></div>
+      <div class="swap" id="l1ap">
+        <div class="state" data-state="ant"><h2>Around 8 weeks</h2><p>An anterior socket may be suitable for an early approach at about <span class="mono">8 weeks</span> if soft tissue healing is adequate and the anatomy is favourable.</p><p class="small">Smaller socket, thinner labial plate, high aesthetic stakes — the soft tissue needs to be closed but the site is small enough to regenerate quickly.</p></div>
+        <div class="state" data-state="post"><h2>At least 12 weeks</h2><p>Posterior sockets usually need longer. The transcript used <span class="mono">≥ 12 weeks</span> as the common posterior reference because molar sockets are larger and need more regeneration.</p><p class="small">Multi-rooted, wide, deep — and the interradicular septum matters for where the implant will sit.</p></div>
+      </div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif" font-size="12">
+        <rect x="0" y="30" width="360" height="190" fill="#1e2732"/>
+        <path d="M60 30 L68 150 Q90 170 112 150 L120 30 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+        <text x="90" y="205" fill="#98a2ad" text-anchor="middle">incisor</text>
+        <path d="M190 30 L196 160 Q225 185 254 160 L258 30 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+        <path d="M262 30 L266 160 Q290 185 318 160 L326 30 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+        <rect x="256" y="30" width="8" height="120" fill="#243040"/>
+        <text x="258" y="205" fill="#98a2ad" text-anchor="middle">molar (with septum)</text>
+        <text x="260" y="22" fill="#d4a95a" text-anchor="middle" font-size="11">septum</text>
+      </svg>
+      <div class="cap">Relative socket volume drives the biological workload.</div>
+    </div>
+  </div>
+  <aside class="notes">Numbers are course references, not rules. The anterior figure depends on adequate soft tissue closure; the posterior figure reflects socket volume and the need for septal bone. Both are reminders of biology, not calendars.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Maxilla vs mandible">
+  <h1>Two jaws, two healing patterns</h1>
+  <p class="lead">The maxilla and mandible heal differently because of differences in vascularity, bone quality and bone quantity.</p>
+  <div class="tabs">
+    <div class="bar"><button data-tab="max">Maxilla</button><button data-tab="mand">Mandible</button><button data-tab="so">So what?</button></div>
+    <div class="panel" data-panel="max"><div class="two"><div><ul><li>Richer blood supply — soft tissue tends to close and regenerate quickly.</li><li>Softer, more trabecular bone — primary stability is harder to achieve and drilling protocols are often under-prepared.</li><li>Posterior maxilla adds the sinus and frequently less vertical height.</li></ul></div><div class="callout">Faster soft tissue, slower confidence in stability.</div></div></div>
+    <div class="panel" data-panel="mand"><div class="two"><div><ul><li>Denser cortical bone — better primary stability, but heat and over-compression are real risks.</li><li>Less vascular — soft tissue and bone regeneration can be slower.</li><li>Lower molar sockets with an intact septum can heal predictably into good native bone.</li></ul></div><div class="callout">Good stability, but respect the slower biology.</div></div></div>
+    <div class="panel" data-panel="so"><ul><li>Do not transfer an anterior maxillary timeline to a lower molar site.</li><li>The course model drilling recap for a <span class="mono">4.1 × 10 mm</span> MegaGen implant went to <span class="mono">3.6 mm</span> before insertion in softer bone, with a cortical drill or tap considered in dense bone.</li><li>Stability, not the jaw, decides whether the implant can be loaded, left transmucosal or submerged.</li></ul></div>
+  </div>
+  <aside class="notes">The course notes only state that the jaws differ in vascularity, quality and quantity. The bullet detail here is standard teaching used to explain why. The drilling recap (lance drill → stopper drills → 3.6 mm in soft bone → cortical drill or tap in dense bone) comes from section 7 of the notes.</aside>
+</section>
+<section class="slide" data-chapter="Placement timing" data-title="Prepare for the socket you expect">
+  <h1>Set up for the biological state</h1>
+  <div class="two">
+    <div>
+      <p class="lead">In early posterior placement the team should expect to degranulate the socket and have the instruments ready. In fully delayed placement that need fades.</p>
+      <table class="t">
+        <tr><th>Expected state</th><th>On the tray</th></tr>
+        <tr><td>Early 2A — granulation tissue</td><td>Degranulation burs or equivalent, curettes, plan for a wider coronal gap</td></tr>
+        <tr><td>Early 2B — partial bone</td><td>Standard sequence; expect to skip some steps coronally and engage native bone apically</td></tr>
+        <tr><td>Delayed — healed</td><td>Standard drilling protocol into a healed ridge</td></tr>
+      </table>
+    </div>
+    <div class="check">
+      <div class="q">You are placing an implant in a lower first molar site 7 weeks after extraction. What should already be on the tray?</div>
+      <button class="opt">Sinus lift kit</button>
+      <button class="opt" data-ok>Degranulation burs or equivalent</button>
+      <button class="opt">Cover screws only — the site will be submerged</button>
+      <button class="opt">Nothing extra; a healed socket drills like a ridge</button>
+      <div class="why">At 7 weeks a posterior socket is well inside the early window; the course reference for posterior sites was at least 12 weeks, so granulation tissue and an unfilled socket are the expectation. Have degranulation instruments ready.</div>
+    </div>
+  </div>
+  <aside class="notes">This is the practical planning point from section 1 of the notes. Reinforce that instrument selection follows the expected biology.</aside>
+</section>
+<section class="slide" data-chapter="Loading and stability" data-title="Stability decides the next move">
+  <h1>Insertion torque opens or closes doors</h1>
+  <div class="two">
+    <div>
+      <p class="lead">The course used approximately <span class="mono">32–35 Ncm</span> as the threshold region for considering immediate loading. Move the gauge.</p>
+      <input type="range" min="10" max="60" value="20" id="l1tq">
+      <div class="readout"><span id="l1tqv">20</span><small>Ncm insertion torque</small></div>
+      <h2 id="l1tqh" style="margin-top:12px"></h2>
+      <p id="l1tqt"></p>
+      <p class="small">A course note, not an independent loading guideline. Bone quality, implant design and the prosthesis all modify the decision.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="11">
+        <path d="M40 180 A120 120 0 0 1 280 180" fill="none" stroke="#2a3441" stroke-width="18"/>
+        <path id="l1arc" d="M40 180 A120 120 0 0 1 100 76" fill="none" stroke="#d4a95a" stroke-width="18"/>
+        <g fill="#98a2ad"><text x="30" y="205">10</text><text x="150" y="42" text-anchor="middle">35</text><text x="270" y="205">60</text></g>
+        <line id="l1nd" x1="160" y1="180" x2="60" y2="140" stroke="#ece7dd" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="160" cy="180" r="8" fill="#ece7dd"/>
+      </svg>
+    </div>
+  </div>
+  <script>(function(){const r=document.getElementById("l1tq"),v=document.getElementById("l1tqv"),h=document.getElementById("l1tqh"),t=document.getElementById("l1tqt"),nd=document.getElementById("l1nd"),arc=document.getElementById("l1arc");
+  function u(){const q=+r.value;v.textContent=q;const a=Math.PI*(1-(q-10)/50);const x=160+120*Math.cos(a),y=180-120*Math.sin(a);nd.setAttribute("x2",160+100*Math.cos(a));nd.setAttribute("y2",180-100*Math.sin(a));arc.setAttribute("d",`M40 180 A120 120 0 ${q>35?1:0} 1 ${x} ${y}`);arc.setAttribute("stroke",q>=32?"#d4a95a":"#3a4756");
+  if(q<20){h.textContent="Low stability — submerge";t.textContent="Cover screw and buried healing. This is the situation the lecturer reserved cover screws for: very low stability, or when a healing abutment cannot be safely exposed."}else if(q<32){h.textContent="Moderate — transmucosal healing, no load";t.textContent="A healing abutment can usually be left through the mucosa, but the implant should not be loaded. Provisionalise off the implant (Essix, Rochette) if appearance matters."}else{h.textContent="At or above the threshold region — loading may be considered";t.textContent="Immediate loading or transmucosal healing may be possible if the overall clinical situation supports it: bone, occlusion, patient and prosthetic design."}}
+  r.addEventListener("input",u);u();})();</script>
+  <aside class="notes">Section 1: &ldquo;approximately 32 to 35 Ncm as a relevant threshold region for considering immediate loading. Above this range, immediate loading or transmucosal healing may be possible if the overall clinical situation supports it.&rdquo; The two lower bands on the gauge are teaching simplifications to show the spectrum; the course only specified the upper threshold. Final restorations were torqued at about 35 Ncm on MegaGen (section 21) — a different number for a different purpose.</aside>
+</section>
+<section class="slide" data-chapter="Loading and stability" data-title="Transmucosal vs submerged">
+  <h1>Through the mucosa, or under it?</h1>
+  <div class="two">
+    <div>
+      <div class="toggle" data-for="l1tm"><button data-state="tm">Transmucosal</button><button data-state="sub">Submerged</button></div>
+      <div class="swap" id="l1tm">
+        <div class="state" data-state="tm"><h2>Transmucosal healing</h2><p>The implant or healing component is left exposed through the mucosa. One surgery, and the tissue starts forming around a component from day one.</p><p><strong>The catch:</strong> the implant is exposed to the oral microflora, so it needs the stability and tissue conditions that make that acceptable.</p></div>
+        <div class="state" data-state="sub"><h2>Submerged healing</h2><p>A cover screw is fitted and the soft tissue is closed over the implant. Protected from load and bacteria, but bone and tissue may heal flat over the platform with less control of the emerging contour.</p><p><strong>The price:</strong> a second-stage exposure appointment, and the tissue shaping starts later.</p></div>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="swap" id="l1tm2">
+        <svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="90" width="340" height="140" fill="#1e2732"/>
+          <path d="M0 90 Q60 70 120 82 Q170 50 220 82 Q280 70 340 90 L340 110 L0 110 Z" fill="#e09a8a" opacity=".55"/>
+          <rect x="155" y="105" width="30" height="100" rx="5" fill="#d4a95a"/>
+          <g id="l1tmA"><rect x="150" y="48" width="40" height="60" rx="6" fill="#ece7dd"/><text x="170" y="36" fill="#98a2ad" font-size="12" text-anchor="middle" font-family="Manrope,sans-serif">healing abutment in the mouth</text></g>
+          <g id="l1tmB" style="display:none"><rect x="152" y="100" width="36" height="8" rx="3" fill="#ece7dd"/><path d="M0 90 Q60 70 120 82 Q170 72 220 82 Q280 70 340 90 L340 110 L0 110 Z" fill="#e09a8a" opacity=".85"/><text x="170" y="36" fill="#98a2ad" font-size="12" text-anchor="middle" font-family="Manrope,sans-serif">cover screw, mucosa closed over</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>(function(){const sl=document.currentScript.closest(".slide");sl.querySelector(".toggle").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.getElementById("l1tmA").style.display=b.dataset.state==="tm"?"":"none";document.getElementById("l1tmB").style.display=b.dataset.state==="sub"?"":"none";});})();</script>
+  <aside class="notes">The lecturer favoured healing abutments over cover screws throughout sessions 9 and 10 — the umbrella idea on slide 21. Submerging is the fallback for poor stability or when safe exposure is not possible.</aside>
+</section>
+<section class="slide" data-chapter="Loading and stability" data-title="Loading is not temporisation">
+  <h1>Loading and temporisation are different decisions</h1>
+  <p class="lead">A provisional crown can be made at immediate placement, at exposure, or later — depending on the tissue goal and the stability. Loading is about force; temporisation is about tissue and communication.</p>
+  <div class="three">
+    <div class="fig"><h3>At placement, unloaded</h3><p class="small">Stability is moderate. An Essix retainer or Rochette bridge keeps the smile, but it will not sculpt the implant emergence profile the way a screw-retained provisional does.</p></div>
+    <div class="fig"><h3>At placement, loaded</h3><p class="small">Stability at or above the threshold region. A screw-retained temporary crown starts shaping tissue from day one — kept out of heavy occlusion.</p></div>
+    <div class="fig"><h3>At exposure</h3><p class="small">The submerged implant reappears, a healing abutment or a provisional is fitted, and tissue conditioning begins then.</p></div>
+  </div>
+  <div class="check" style="margin-top:20px">
+    <div class="q">Central incisor placed immediately with 25 Ncm insertion torque. The patient must leave with a tooth in the smile. Best plan?</div>
+    <button class="opt">Screw-retained provisional in full occlusion — it will condition tissue faster</button>
+    <button class="opt" data-ok>Healing abutment or submerged healing, with an Essix or Rochette to hold appearance</button>
+    <button class="opt">Cement-retained crown on a stock abutment</button>
+    <div class="why">Below the course threshold region, loading is not supported; the appearance problem is solved off the implant. Accept that the emergence profile will be sculpted later.</div>
+  </div>
+  <aside class="notes">Section 8: &ldquo;Temporisation and immediate loading are not the same. A provisional crown can be made at immediate placement, at exposure, or later.&rdquo; Also: for a central incisor an Essix or Rochette maintains appearance during unloaded healing but does not sculpt emergence.</aside>
+</section>
+<section class="slide" data-chapter="Socket decisions" data-title="The lower second molar question">
+  <h1>Should this socket be grafted?</h1>
+  <div class="two">
+    <div>
+      <p class="lead">A lower second molar has to come out. The patient is thinking about an implant. Graft the socket, or leave it?</p>
+      <p>The lecturer&rsquo;s answer was neither &ldquo;always&rdquo; nor &ldquo;never&rdquo;. <em>Grafting should match the future timing and the biology of the site.</em></p>
+      <ul>
+        <li>Grafting does not make the body heal faster. It may preserve volume, but it can slow the regeneration timeline.</li>
+        <li>Vital native bone is preferable to a grafted socket that needs longer to mature, if the implant is planned soon.</li>
+        <li>If the implant is uncertain or a year or more away, preservation earns its place.</li>
+      </ul>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif" font-size="12">
+        <rect x="0" y="40" width="360" height="200" fill="#1e2732"/>
+        <path d="M90 40 L98 170 Q128 195 158 170 L162 40 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+        <path d="M198 40 L202 170 Q232 195 262 170 L270 40 Z" fill="#10151c" stroke="#3a4756" stroke-width="2"/>
+        <rect x="162" y="40" width="36" height="128" fill="#243040" stroke="#3a4756"/>
+        <text x="180" y="30" fill="#d4a95a" text-anchor="middle">interradicular septum</text>
+        <rect x="166" y="60" width="28" height="120" rx="5" fill="#d4a95a" opacity=".35" stroke="#d4a95a" stroke-dasharray="4 3"/>
+        <text x="180" y="215" fill="#98a2ad" text-anchor="middle">planned implant in native septal bone</text>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">Section 2. The raw transcript phrases &ldquo;sulcus grafting&rdquo; and &ldquo;soft retract&rdquo; both meant socket grafting / preservation. The clinical question was specifically a lower second molar with a patient considering an implant.</aside>
+</section>
+<section class="slide" data-chapter="Socket decisions" data-title="Native bone vs graft">
+  <h1>Native bone, grafted bone, and time</h1>
+  <p class="lead">Tap each card. Notice that the answer is always a trade between volume and time.</p>
+  <div class="flipgrid four">
+    <div class="flip"><div class="front"><h3>Leave it to heal</h3><div class="sub">septum intact, early placement planned</div></div><div class="back">A lower molar socket with a preserved septum can heal relatively predictably, and the implant goes into vital native bone. Early placement around <span class="mono">≥ 12 weeks</span>.</div></div>
+    <div class="flip"><div class="front"><h3>Allograft in the socket</h3><div class="sub">volume preserved, clock slowed</div></div><div class="back">The transcript used <span class="mono">16–24 weeks</span> as the minimum wait before reassessment when allograft or another material is placed in a lower molar socket.</div></div>
+    <div class="flip"><div class="front"><h3>Xenograft in the socket</h3><div class="sub">long-lasting volume</div></div><div class="back">Discussed as long-lasting and useful for maintaining volume — but the lecturer preferred vital native bone when the implant is planned soon.</div></div>
+    <div class="flip"><div class="front"><h3>Implant a year or more away</h3><div class="sub">or not yet decided</div></div><div class="back">Socket grafting may be more useful here to reduce vertical and horizontal ridge collapse, keeping the site inside the future restorative envelope.</div></div>
+  </div>
+  <div class="callout" style="margin-top:20px">A graft preserves the box; biology fills it. The question is whether you need the box kept open, and for how long.</div>
+  <aside class="notes">Delegates often equate &ldquo;more grafting&rdquo; with &ldquo;better&rdquo;. The lecturer reframed it as timing: native bone when the implant is soon and the walls are sound; preservation when the implant is uncertain, delayed, or the socket would collapse beyond the restorative envelope.</aside>
+</section>
+<section class="slide" data-chapter="Socket decisions" data-title="Decision path">
+  <h1>Walk the decision</h1>
+  <p class="lead">Answer each question to reach the course&rsquo;s recommendation for a lower molar socket.</p>
+  <div class="two">
+    <div>
+      <div class="tabs" id="l1dt">
+        <div class="bar"><button data-tab="q1">1 · Committed to an implant?</button><button data-tab="q2">2 · When?</button><button data-tab="q3">3 · Septum?</button></div>
+        <div class="panel" data-panel="q1"><p>Is the patient already committed to an implant?</p><div class="row"><button class="tag acc" data-go="q2">Yes</button><button class="tag" data-go="r-graft">No / undecided</button></div></div>
+        <div class="panel" data-panel="q2"><p>Is early placement planned (weeks to a few months)?</p><div class="row"><button class="tag acc" data-go="q3">Yes</button><button class="tag" data-go="r-graft">No — a year or more</button></div></div>
+        <div class="panel" data-panel="q3"><p>Is there sound septal bone where the implant will sit?</p><div class="row"><button class="tag acc" data-go="r-native">Yes</button><button class="tag" data-go="r-graft2">No — walls or septum lost</button></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="hint" data-hint="r-native"><strong>Leave the biology alone.</strong> Let the socket heal into native bone and place early at around 12 weeks or more. Have degranulation instruments ready.</div>
+      <div class="hint" data-hint="r-graft"><strong>Consider socket preservation.</strong> With the implant uncertain or delayed, grafting reduces vertical and horizontal collapse so the site stays inside the restorative envelope.</div>
+      <div class="hint" data-hint="r-graft2"><strong>Graft to rebuild what is missing.</strong> Without sound native bone for the planned position, preservation or reconstruction comes first — and the timeline extends to 16 to 24 weeks minimum before reassessment.</div>
+      <div class="hints-empty">Your recommendation will appear here.</div>
+    </div>
+  </div>
+  <script>(function(){const sl=document.currentScript.closest(".slide");sl.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;if(g.startsWith("r-")){sl.querySelectorAll(".hint").forEach(h=>h.classList.toggle("on",h.dataset.hint===g));sl.querySelector(".hints-empty").classList.add("hide");}else{const tb=sl.querySelector(`.bar button[data-tab="${g}"]`);if(tb)tb.click();}});})();</script>
+  <aside class="notes">This is the timing-based distinction from section 2 rendered as a path. The third branch (walls lost) is an extension consistent with the lecturer&rsquo;s point that grafting is for sites that would otherwise collapse beyond the future envelope.</aside>
+</section>
+<section class="slide" data-chapter="Socket decisions" data-title="Numbers to remember">
+  <h1>The socket numbers</h1>
+  <div class="two">
+    <div>
+      <table class="t">
+        <tr><th>Situation</th><th>Course reference</th></tr>
+        <tr><td>Anterior socket, early placement</td><td><span class="mono">≈ 8 weeks</span> if soft tissue closed and anatomy favourable</td></tr>
+        <tr><td>Posterior socket, early placement</td><td><span class="mono">≥ 12 weeks</span></td></tr>
+        <tr><td>Delayed placement</td><td><span class="mono">3–6 months</span> or more</td></tr>
+        <tr><td>Lower molar socket with allograft</td><td><span class="mono">16–24 weeks</span> minimum before reassessment</td></tr>
+        <tr><td>Implant delayed a year or more</td><td>Preservation more useful</td></tr>
+      </table>
+    </div>
+    <div class="check">
+      <div class="q">A lower molar socket was grafted with allograft today. The patient asks when the implant can go in. What is the earliest reassessment the course suggested?</div>
+      <button class="opt">8 weeks</button>
+      <button class="opt">12 weeks</button>
+      <button class="opt" data-ok>16 to 24 weeks</button>
+      <button class="opt">12 months</button>
+      <div class="why">Grafting preserves volume but slows the clock — 16 to 24 weeks was the minimum reassessment window given for a lower molar socket containing allograft.</div>
+    </div>
+  </div>
+  <aside class="notes">Keep the caveat: these are course references, retained as teaching rather than as independent clinical recommendations (section 22).</aside>
+</section>
+<section class="slide" data-chapter="Second stage" data-title="A soft tissue appointment">
+  <h1>Second stage is a soft tissue appointment</h1>
+  <p class="lead">The aim is to uncover the implant safely, choose a healing abutment that supports the tissue, and let the tissue mature before impression or definitive restoration.</p>
+  <div class="steps">
+    <div class="step"><div class="step-head"><span>Locate and uncover the implant safely</span></div><div class="step-body">Radiograph and the surgical record tell you where the platform is. A conservative incision or punch — keep keratinised tissue where you can, and keep releasing incisions out of the aesthetic zone (the scar lesson from the anterior case).</div></div>
+    <div class="step"><div class="step-head"><span>Remove the cover screw and check the platform</span></div><div class="step-body">Bone overgrowth may need adjusting. Confirm the connection is clean before any component goes in.</div></div>
+    <div class="step"><div class="step-head"><span>Select the healing abutment</span></div><div class="step-body">Height = depth below bone + mucosal thickness + about 1 mm. Width chosen for the final emergence plan — see the next slides.</div></div>
+    <div class="step"><div class="step-head"><span>Let the tissue mature</span></div><div class="step-body">Then either a provisional to sculpt (Lecture 2) or straight to the impression (Lecture 3).</div></div>
+  </div>
+  <aside class="notes">Section 3. The transcript repeatedly favours healing abutments over cover screws. The flap-scar lesson appears in section 8 (anterior temporisation cases): avoid horizontal incisions in keratinised mucosa, or place releasing incisions away from the visible zone.</aside>
+</section>
+<section class="slide" data-chapter="Second stage" data-title="The umbrella">
+  <h1>The healing abutment is an umbrella</h1>
+  <div class="two">
+    <div>
+      <div class="toggle" data-for="l1um"><button data-state="ha">Healing abutment</button><button data-state="cs">Cover screw</button></div>
+      <div class="swap" id="l1um">
+        <div class="state" data-state="ha"><p>If an implant has been placed subcrestally, a healing abutment <strong>supports the tissue and influences where bone and soft tissue remodel</strong>. The tissue heals around a shape, so the emerging contour is already partly decided.</p></div>
+        <div class="state" data-state="cs"><p>A cover screw may allow the tissue and bone to heal <strong>flat over the implant</strong>, with less control over the emerging contour. The lecturer framed cover screws as rare: very low stability, or when a healing abutment cannot be safely exposed.</p></div>
+      </div>
+      <div class="callout">The umbrella keeps a space open above the platform. Without it, the space closes.</div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="110" width="340" height="120" fill="#1e2732"/>
+        <rect x="155" y="118" width="30" height="95" rx="5" fill="#d4a95a"/>
+        <g id="l1umA"><path d="M0 100 Q80 92 138 96 L138 118 L202 118 L202 96 Q260 92 340 100 L340 122 L0 122 Z" fill="#e09a8a" opacity=".6"/><path d="M130 118 Q170 30 210 118 Z" fill="#ece7dd"/><text x="170" y="22" fill="#98a2ad" font-size="12" text-anchor="middle" font-family="Manrope,sans-serif">tissue shaped around the abutment</text></g>
+        <g id="l1umB" style="display:none"><rect x="152" y="112" width="36" height="6" rx="2" fill="#ece7dd"/><path d="M0 100 Q170 96 340 100 L340 122 L0 122 Z" fill="#e09a8a" opacity=".85"/><text x="170" y="22" fill="#98a2ad" font-size="12" text-anchor="middle" font-family="Manrope,sans-serif">tissue heals flat over the platform</text></g>
+      </svg>
+    </div>
+  </div>
+  <script>(function(){const sl=document.currentScript.closest(".slide");sl.querySelector(".toggle").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.getElementById("l1umA").style.display=b.dataset.state==="ha"?"":"none";document.getElementById("l1umB").style.display=b.dataset.state==="cs"?"":"none";});})();</script>
+  <aside class="notes">The umbrella is the lecturer&rsquo;s image (section 3). It links directly to the Lecture 2 idea that tissue is shaped by what it heals around — the healing abutment is the first, crudest version of the provisional.</aside>
+</section>
+<section class="slide" data-chapter="Second stage" data-title="Height calculator">
+  <h1>How tall should the healing abutment be?</h1>
+  <div class="two">
+    <div>
+      <p class="lead">The course rule: <strong>depth of implant below bone + mucosal thickness + about 1 mm</strong>. Set the two measurements.</p>
+      <label class="small">Implant platform below crest</label>
+      <input type="range" min="0" max="3" step="0.5" value="1" id="l1hd">
+      <div class="readout"><span id="l1hdv">1.0</span><small>mm subcrestal</small></div>
+      <label class="small" style="margin-top:10px;display:block">Mucosal thickness</label>
+      <input type="range" min="1" max="5" step="0.5" value="2.5" id="l1hm">
+      <div class="readout"><span id="l1hmv">2.5</span><small>mm</small></div>
+      <div class="callout" style="margin-top:14px">Choose a healing abutment of about <span class="mono" id="l1hr">4.5 mm</span> — the nearest stock height above that figure.</div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace" font-size="11">
+        <rect x="0" y="130" width="340" height="130" fill="#1e2732"/>
+        <rect id="l1hmuc" x="0" y="80" width="340" height="50" fill="#e09a8a" opacity=".45"/>
+        <rect x="155" y="150" width="30" height="100" rx="5" fill="#d4a95a"/>
+        <rect id="l1hab" x="150" y="60" width="40" height="90" rx="5" fill="#ece7dd"/>
+        <g stroke="#98a2ad" fill="#98a2ad"><line id="l1hl1" x1="230" y1="130" x2="230" y2="150"/><text id="l1ht1" x="238" y="145">sub</text><line id="l1hl2" x1="260" y1="80" x2="260" y2="130"/><text id="l1ht2" x="268" y="110">mucosa</text><line x1="300" y1="130" x2="300" y2="130"/></g>
+        <text x="20" y="245" fill="#98a2ad" font-family="Manrope,sans-serif" font-size="12">bone</text>
+      </svg>
+      <div class="cap">The abutment must clear the mucosa by about a millimetre — enough to stand proud, not enough to catch the tongue.</div>
+    </div>
+  </div>
+  <script>(function(){const d=document.getElementById("l1hd"),m=document.getElementById("l1hm"),dv=document.getElementById("l1hdv"),mv=document.getElementById("l1hmv"),r=document.getElementById("l1hr"),muc=document.getElementById("l1hmuc"),ab=document.getElementById("l1hab"),l1=document.getElementById("l1hl1"),t1=document.getElementById("l1ht1");
+  function u(){const D=+d.value,M=+m.value;dv.textContent=D.toFixed(1);mv.textContent=M.toFixed(1);r.textContent=(D+M+1).toFixed(1)+" mm";const px=18;const crest=130;const plat=crest+D*px;const mucTop=crest-M*px;muc.setAttribute("y",mucTop);muc.setAttribute("height",crest-mucTop);const abTop=mucTop-1*px;ab.setAttribute("y",abTop);ab.setAttribute("height",plat-abTop);l1.setAttribute("y2",plat);t1.setAttribute("y",plat-2);t1.textContent=D+" sub";document.getElementById("l1hl2").setAttribute("y1",mucTop);document.getElementById("l1ht2").setAttribute("y",(mucTop+crest)/2+4);}
+  d.addEventListener("input",u);m.addEventListener("input",u);u();})();</script>
+  <aside class="notes">Table in section 3: height = depth below bone + mucosal thickness + about 1 mm. Too tall is usually not a biological disaster, but it may irritate the tongue, loosen, ulcerate or annoy the patient. The visual millimetre scale is illustrative.</aside>
+</section>
+<section class="slide" data-chapter="Second stage" data-title="Too tall, too wide">
+  <h1>When the stock component does not fit the site</h1>
+  <div class="flipgrid four">
+    <div class="flip"><div class="front"><h3>It is too tall</h3><div class="sub">what actually happens?</div></div><div class="back">Usually <strong>not a biological disaster</strong> — but it may irritate the tongue, loosen, ulcerate the soft tissue or simply annoy the patient. Swap it down a size.</div></div>
+    <div class="flip"><div class="front"><h3>The width hits the bony peak</h3><div class="sub">interproximal bone in the way</div></div><div class="back">Either accept a <strong>narrower healing abutment</strong>, or adjust the bone — depending on the site and the final emergence plan. Do not force a wide component against bone.</div></div>
+    <div class="flip"><div class="front"><h3>Width for the final plan</h3><div class="sub">choose forward, not just for today</div></div><div class="back">A narrow abutment leaves the tissue to be expanded later by the provisional; a wide one pre-shapes a molar emergence. Think about what the crown will need.</div></div>
+    <div class="flip"><div class="front"><h3>The custom “socket seal” abutment</h3><div class="sub">preview of Lecture 2</div></div><div class="back">Composite built around a temporary abutment to seal an immediate molar socket. The lecturer&rsquo;s critique: hard to polish, plaque-retentive, and it becomes <strong>under-contoured as the socket remodels</strong>. A machine-polished healing abutment of the right width and height was often preferred.</div></div>
+  </div>
+  <aside class="notes">Sections 3 and 10. The bony-peak answer has two legitimate branches; the lecturer did not prescribe one. The anatomic abutment critique is expanded in Lecture 2, slide on socket seal concepts.</aside>
+</section>
+<section class="slide" data-chapter="Second stage" data-title="When a cover screw is right">
+  <h1>The rare case for a cover screw</h1>
+  <div class="two">
+    <div>
+      <p class="lead">The lecturer framed cover screws as rare, mainly for two situations.</p>
+      <ul>
+        <li><strong>Very low stability</strong> — the implant needs to be protected from any load or micromovement during integration.</li>
+        <li><strong>A healing abutment cannot be safely exposed</strong> — for example the soft tissue cannot be closed around it, or the site must be fully covered under a graft and membrane.</li>
+      </ul>
+      <p class="small">Everything else leans toward a healing abutment: fewer surgeries, and the tissue starts healing around a shape.</p>
+    </div>
+    <div class="check">
+      <div class="q">Which of these is the strongest reason to submerge with a cover screw?</div>
+      <button class="opt">The patient wants to avoid a second appointment</button>
+      <button class="opt">The implant is 4.1 mm and an RC connection</button>
+      <button class="opt" data-ok>Insertion torque was very low and a GBR membrane covers the site</button>
+      <button class="opt">The implant was placed slightly subcrestally</button>
+      <div class="why">Low stability plus a membrane that needs full closure is the textbook submerged case. Subcrestal placement is actually an argument <em>for</em> a healing abutment — the umbrella — and avoiding a second visit argues for transmucosal healing, not against it.</div>
+    </div>
+  </div>
+  <aside class="notes">From the planning table in section 3. Use the check to contrast with slide 20: subcrestal placement is a reason for the umbrella, not for burying.</aside>
+</section>
+<section class="slide" data-chapter="Second stage" data-title="Put it in order">
+  <h1>Second-stage sequence</h1>
+  <p class="lead">Tap the steps in the order the appointment runs. Wrong taps shake; right taps lock.</p>
+  <div class="two">
+    <div>
+      <ul class="order">
+        <li data-pos="1"><span class="n">·</span>Confirm platform position from the radiograph and record</li>
+        <li data-pos="2"><span class="n">·</span>Conservative incision or punch, preserving keratinised tissue</li>
+        <li data-pos="3"><span class="n">·</span>Remove the cover screw; clear any bone overgrowth from the platform</li>
+        <li data-pos="4"><span class="n">·</span>Measure depth below crest and mucosal thickness</li>
+        <li data-pos="5"><span class="n">·</span>Fit a healing abutment: depth + thickness + about 1 mm</li>
+        <li data-pos="6"><span class="n">·</span>Allow soft tissue maturation before provisional or impression</li>
+      </ul>
+      <div class="order-msg"></div>
+    </div>
+    <div class="callout">If the site was never submerged, you skip to measuring — which is why the lecturer prefers a healing abutment at placement whenever stability and tissue allow.</div>
+  </div>
+  <aside class="notes">A synthesis slide; the sequence combines sections 3 and 8. The items are shuffled on load.</aside>
+</section>
+<section class="slide" data-chapter="The restorative journey" data-title="Station by station">
+  <h1>Every station on the line</h1>
+  <p class="lead">Tap a station. The lecturer&rsquo;s message: implant restoration is staged, and the clinician stays on the train the whole way.</p>
+  <div class="fig">
+    <svg viewBox="0 0 1000 120" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif" font-size="12" text-anchor="middle">
+      <line x1="50" y1="50" x2="950" y2="50" stroke="#3a4756" stroke-width="4"/>
+      <g data-hot="j1"><circle class="pin" cx="60" cy="50" r="9"/><text x="60" y="90" fill="#ece7dd">Planning</text></g>
+      <g data-hot="j2"><circle class="pin" cx="171" cy="50" r="9"/><text x="171" y="90" fill="#ece7dd">3D / 4D position</text></g>
+      <g data-hot="j3"><circle class="pin" cx="282" cy="50" r="9"/><text x="282" y="90" fill="#ece7dd">Bone graft</text></g>
+      <g data-hot="j4"><circle class="pin" cx="393" cy="50" r="9"/><text x="393" y="90" fill="#ece7dd">Soft tissue graft</text></g>
+      <g data-hot="j5"><circle class="pin" cx="504" cy="50" r="9"/><text x="504" y="90" fill="#ece7dd">Tissue sculpting</text></g>
+      <g data-hot="j6"><circle class="pin" cx="615" cy="50" r="9"/><text x="615" y="90" fill="#ece7dd">Custom emergence</text></g>
+      <g data-hot="j7"><circle class="pin" cx="726" cy="50" r="9"/><text x="726" y="90" fill="#ece7dd">Custom impression</text></g>
+      <g data-hot="j8"><circle class="pin" cx="837" cy="50" r="9"/><text x="837" y="90" fill="#ece7dd">Final crown</text></g>
+      <g data-hot="j9"><circle class="pin" cx="940" cy="50" r="9"/><text x="940" y="90" fill="#ece7dd">Maintenance</text></g>
+    </svg>
+  </div>
+  <div class="hints-empty">Choose a station above.</div>
+  <div class="hint" data-hint="j1"><strong>Planning.</strong> Restorative-driven: where does the crown need to be, and what does the tissue need to look like? Timing category, loading expectation and provisional plan are decided here.</div>
+  <div class="hint" data-hint="j2"><strong>Three- and four-dimensional positioning.</strong> Mesio-distal, bucco-lingual, apico-coronal — and timing as the fourth dimension. The fractured-central case showed why: the implant goes where the restoration needs it, even if a diastema results and must be solved prosthetically.</div>
+  <div class="hint" data-hint="j3"><strong>Bone grafting if required.</strong> Socket preservation, GBR — chosen for the site&rsquo;s timing and biology, not by default.</div>
+  <div class="hint" data-hint="j4"><strong>Soft tissue grafting if required.</strong> Thickness and keratinised tissue for a stable, cleansable transitional zone.</div>
+  <div class="hint" data-hint="j5"><strong>Prosthetic soft tissue sculpting.</strong> The healing abutment, then the provisional crown — Lecture 2.</div>
+  <div class="hint" data-hint="j6"><strong>Customised emergence profile.</strong> The seven contour principles applied over weeks — Lecture 2.</div>
+  <div class="hint" data-hint="j7"><strong>Customised impression.</strong> Copy the provisional&rsquo;s profile onto the impression component so the lab sees what you see — Lecture 3.</div>
+  <div class="hint" data-hint="j8"><strong>Final crown.</strong> Design reviewed by the clinician before manufacture; torqued with the prosthetic wrench.</div>
+  <div class="hint" data-hint="j9"><strong>Lifetime maintenance.</strong> The train does not terminate at fit.</div>
+  <aside class="notes">Section 4. The train journey list is verbatim from the course notes; the station explanations are drawn from the corresponding sections. The 3D/4D point comes from the fractured central incisor case in section 8.</aside>
+</section>
+<section class="slide" data-chapter="The restorative journey" data-title="Working with the lab">
+  <h1>Do not approve the lab design blindly</h1>
+  <div class="two">
+    <div>
+      <p class="lead">After the impression or scan, the laboratory designs the abutment, emergence profile, crown contour and occlusal scheme. The lecturer encouraged the clinician to stay actively involved.</p>
+      <h3>Review before manufacture</h3>
+      <ul>
+        <li>Abutment height and shape</li>
+        <li>Emergence profile — does it match the tissue you sculpted?</li>
+        <li>Crown contour and contact points</li>
+        <li>Expected occlusal contacts</li>
+      </ul>
+    </div>
+    <div>
+      <div class="callout warn"><strong>The emergency the course described.</strong> Anterior implant crowns were painful within hours of fitting. The final crowns had been made without adequate provisional conditioning, so the lab had filled the space with an over-contoured profile. The clinician marked the intended zenith, took an impression, had the crowns reshaped with a concavity and refitted them.</div>
+      <p><em>The lab cannot reliably guess an emergence profile the clinician has not shaped and transferred.</em></p>
+    </div>
+  </div>
+  <aside class="notes">Sections 4 and 8/9. The painful-crown example appears twice in the notes; it is the strongest argument for both the provisional phase (Lecture 2) and the customised impression (Lecture 3).</aside>
+</section>
+<section class="slide" data-chapter="The restorative journey" data-title="Digital and conventional">
+  <h1>Digital is convenient; conventional is insurance</h1>
+  <div class="tabs">
+    <div class="bar"><button data-tab="d">Why digital</button><button data-tab="c">Why still conventional</button><button data-tab="r">The rule</button></div>
+    <div class="panel" data-panel="d"><ul><li>Patient comfort, speed and a cleaner nursing workflow.</li><li>Rapid laboratory communication.</li><li>A routine digital appointment is short and structured: remove the healing abutment, scan tissue and arch, seat and scan the correct scan body, capture the bite, shade and photographs, send a clear prescription.</li></ul></div>
+    <div class="panel" data-panel="c"><ul><li>Scanners, scan strategy, software interpretation, printers and lab workflows all have possible sources of error.</li><li>Deep margins, complex soft tissue contour and uncertain scan-body seating favour a physical impression.</li><li>Practical reality: a laptop loses charge, water spills, a cable breaks, a scanner is dropped. Knowing the conventional route protects the appointment.</li></ul></div>
+    <div class="panel" data-panel="r"><p class="lead">The standard is not ideological. <em>Choose the route that records the implant and soft tissue most accurately for that patient</em> — and be able to take a conventional implant impression confidently when it is the safer option.</p><p class="small">Lecture 3 covers both pathways in detail.</p></div>
+  </div>
+  <aside class="notes">Sections 4 and 12. This slide is deliberately an overview; the impression lecture takes trays, materials, components and both tray techniques.</aside>
+</section>
+<section class="slide" data-chapter="The restorative journey" data-title="Case: lower 7">
+  <h1>Case reasoning</h1>
+  <div class="two">
+    <div>
+      <p class="lead">A 52-year-old needs a lower second molar extracted — vertical root fracture, no acute infection. She wants an implant but cannot commit to when; probably within the year. The septum is intact.</p>
+      <div class="check">
+        <div class="q">What plan best follows the course teaching?</div>
+        <button class="opt">Immediate implant with a cover screw to be safe</button>
+        <button class="opt" data-ok>Extract, leave to heal, review at about 12 weeks and place early into native septal bone if she is ready</button>
+        <button class="opt">Extract and graft with xenograft, then place at 8 weeks</button>
+        <button class="opt">Extract and graft; review no earlier than 12 months</button>
+        <div class="why">Sound septum plus a likely implant within months points to native healing and early placement around 12 weeks or more. Grafting would slow the timeline (16 to 24 weeks minimum with allograft), and a molar socket is not an 8-week site. Immediate placement is possible in selected molar cases but the cover-screw default and the uncertain commitment argue against it here.</div>
+      </div>
+    </div>
+    <div class="check">
+      <div class="q">She rings at 6 weeks: she has lost her job and will not proceed for at least two years. Has the decision changed?</div>
+      <button class="opt">No — leave it; grafting cannot help now</button>
+      <button class="opt" data-ok>Yes, in principle — preservation was for the uncertain or long-delayed case, though the window to graft the socket has largely passed; plan to reassess the ridge before placement</button>
+      <button class="opt">Place the implant now anyway to hold the space</button>
+      <div class="why">The course logic is timing-based: preservation earns its place when the implant is uncertain or a year or more away. At six weeks the socket has already begun healing, so the practical answer is to plan a ridge assessment (and possible augmentation) at the time of placement.</div>
+    </div>
+  </div>
+  <aside class="notes">A synthesis case. The second check is intentionally uncomfortable — the honest answer is that the decision would have been different on day one. It reinforces the point of asking about commitment before extraction.</aside>
+</section>
+<section class="slide" data-chapter="Summary" data-title="Key numbers and rules">
+  <h1>What to carry out of the room</h1>
+  <div class="four">
+    <div class="fig"><div class="readout">3<small>timing categories</small></div><p class="small">Immediate, early (2A soft tissue / 2B partial bone), delayed — defined by socket biology, not weeks.</p></div>
+    <div class="fig"><div class="readout">32–35<small>Ncm</small></div><p class="small">Threshold region for considering immediate loading. Above it, loading or transmucosal healing may be possible.</p></div>
+    <div class="fig"><div class="readout">≥ 12<small>weeks, posterior</small></div><p class="small">Common early-placement reference for molar sockets; about 8 weeks anteriorly.</p></div>
+    <div class="fig"><div class="readout">16–24<small>weeks</small></div><p class="small">Minimum reassessment when a lower molar socket has been grafted with allograft.</p></div>
+  </div>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <h3>Rules</h3>
+      <ul>
+        <li>Grafting matches future timing: native bone when the implant is soon; preservation when it is uncertain or a year away.</li>
+        <li>Healing abutment over cover screw wherever stability and tissue allow — the umbrella.</li>
+        <li>Height = depth below bone + mucosal thickness + about 1 mm.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Mindset</h3>
+      <ul>
+        <li>Prepare instruments for the socket you expect to meet.</li>
+        <li>Loading and temporisation are different decisions.</li>
+        <li>Stay on the train: review the lab design; never let the lab guess your emergence profile.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Summary of sections 1 to 4. The numbers are course teaching, preserved as such.</aside>
+</section>
+<section class="slide" data-chapter="Summary" data-title="Next">
+  <h1>Next</h1>
+  <div class="two">
+    <div>
+      <p class="lead">Quiz 1 has thirty questions on this lecture — timing, loading, socket decisions, exposure and the journey. Aim for it before Lecture 2.</p>
+      <h3>Lecture 2 — Shaping the transitional zone</h3>
+      <p>The healing abutment was the umbrella. The provisional crown is the sculptor: the seven contour principles, chairside fabrication, the anterior cases, and the evidence for why weeks of conditioning are worth it.</p>
+      <h3>Lecture 3 — Implant impressions</h3>
+      <p>Transferring what you built to the laboratory: passive fit, components and platforms, open and closed tray, splinting and verification.</p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif" font-size="13">
+        <rect x="20" y="30" width="280" height="42" rx="8" fill="#d4a95a"/><text x="160" y="57" fill="#10151c" text-anchor="middle" font-weight="600">1 · Extraction to exposure</text>
+        <rect x="20" y="82" width="280" height="42" rx="8" fill="#171e27" stroke="#e09a8a"/><text x="160" y="109" fill="#ece7dd" text-anchor="middle">2 · Shaping the transitional zone</text>
+        <rect x="20" y="134" width="280" height="42" rx="8" fill="#171e27" stroke="#6fc3b7"/><text x="160" y="161" fill="#ece7dd" text-anchor="middle">3 · Implant impressions</text>
+      </svg>
+    </div>
+  </div>
+  <p class="small" style="margin-top:20px">Press <span class="mono">N</span> at any slide for the teaching notes. Progress is saved on this device; use Restart to begin again.</p>
+  <aside class="notes">Close by pointing delegates to the quiz file. If time allows, revisit the timeline slider (slide 4) and the torque gauge (slide 12) as a recap.</aside>
+</section>
+<aside id="notes"><h4>Teaching notes</h4><div id="notesBody"></div></aside>
+</main>
+
+<footer id="bar">
+  <button id="prev">Back</button>
+  <div class="title"><b id="chNow"></b> <span id="tNow"></span></div>
+  <span class="count"><span id="cur">1</span> / <span id="tot"></span></span>
+  <button id="next">Next</button>
+</footer>
+
+<script>
+(function(){
+  const KEY='baird-pw-l1-slide';
+  const slides=[...document.querySelectorAll('#stage > .slide')];
+  const strip=document.getElementById('strip'), spacer=strip.querySelector('.spacer');
+  const notes=document.getElementById('notes'), notesBody=document.getElementById('notesBody');
+  let i=0;
+
+  // chapters from data-chapter
+  const chapters=[];
+  slides.forEach((s,idx)=>{const c=s.dataset.chapter;if(c&&!chapters.find(x=>x.name===c))chapters.push({name:c,start:idx});});
+  chapters.forEach(c=>{const el=document.createElement('button');el.className='ch';el.textContent=c.name;el.onclick=()=>go(c.start);c.el=el;strip.insertBefore(el,spacer);});
+
+  document.getElementById('tot').textContent=slides.length;
+
+  function go(n){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.remove('on'); i=n; slides[i].classList.add('on');
+    slides[i].scrollTop=0;
+    document.getElementById('cur').textContent=i+1;
+    document.getElementById('prev').disabled=i===0;
+    document.getElementById('next').disabled=i===slides.length-1;
+    document.getElementById('prog').style.width=((i)/(slides.length-1)*100)+'%';
+    const ch=slides[i].dataset.chapter||'';
+    document.getElementById('chNow').textContent=ch;
+    document.getElementById('tNow').textContent=slides[i].dataset.title||'';
+    chapters.forEach(c=>{c.el.classList.toggle('now',c.name===ch);c.el.classList.toggle('done',c.start<i&&c.name!==ch);});
+    const cel=chapters.find(c=>c.name===ch); if(cel) cel.el.scrollIntoView({inline:'nearest',block:'nearest'});
+    const nt=slides[i].querySelector('.notes'); notesBody.innerHTML=nt?nt.innerHTML:'<p>No notes for this slide.</p>';
+    try{localStorage.setItem(KEY,i);}catch(e){}
+  }
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('btnReset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};go(0)};
+  document.getElementById('btnNotes').onclick=()=>notes.classList.toggle('open');
+  document.getElementById('btnFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT')return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+    else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+    else if(e.key.toLowerCase()==='n')notes.classList.toggle('open');
+    else if(e.key.toLowerCase()==='f')document.getElementById('btnFull').click();
+  });
+  // swipe
+  let sx=null,sy=null;
+  document.getElementById('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  document.getElementById('stage').addEventListener('touchend',e=>{
+    if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dy)<50){dx<0?go(i+1):go(i-1)} sx=null;});
+  // cover start button
+  document.querySelectorAll('.cover .start').forEach(b=>b.onclick=()=>go(1));
+
+  // ---- reusable behaviours (event delegation) ----
+  document.getElementById('stage').addEventListener('click',e=>{
+    const t=e.target;
+    const flip=t.closest('.flip'); if(flip){flip.classList.toggle('open');return;}
+    const tab=t.closest('.tabs .bar button'); if(tab){const tabs=tab.closest('.tabs');tabs.querySelectorAll('.bar button').forEach(b=>b.classList.toggle('on',b===tab));tabs.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===tab.dataset.tab));return;}
+    const step=t.closest('.step'); if(step){step.classList.toggle('open');return;}
+    const opt=t.closest('.check .opt'); if(opt){const c=opt.closest('.check');if(c.classList.contains('done'))return;c.classList.add('done');c.querySelectorAll('.opt').forEach(o=>{if(o.hasAttribute('data-ok'))o.classList.add('right');});if(!opt.hasAttribute('data-ok'))opt.classList.add('wrong');return;}
+    const li=t.closest('.order li'); if(li){const ol=li.closest('.order');if(li.classList.contains('picked'))return;const next=(ol._next||0)+1;const msg=ol.parentElement.querySelector('.order-msg');if(+li.dataset.pos===next){li.classList.add('picked');ol._next=next;const total=ol.querySelectorAll('li').length;if(msg)msg.textContent=next===total?'Complete — that is the sequence taught on the course.':`Step ${next} of ${total} correct.`;}else{li.classList.add('miss');setTimeout(()=>li.classList.remove('miss'),350);if(msg)msg.textContent=`Not yet — what comes at step ${next}?`;}return;}
+    const tg=t.closest('.toggle button'); if(tg){const wrap=tg.closest('.toggle');wrap.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===tg));const sw=document.getElementById(wrap.dataset.for);if(sw)sw.querySelectorAll('.state').forEach(s=>s.classList.toggle('on',s.dataset.state===tg.dataset.state));return;}
+    const hot=t.closest('[data-hot]'); if(hot){const id=hot.dataset.hot;const sl=hot.closest('.slide');sl.querySelectorAll('[data-hot]').forEach(h=>h.classList.toggle('on',h===hot));sl.querySelectorAll('.hint').forEach(h=>h.classList.toggle('on',h.dataset.hint===id));const em=sl.querySelector('.hints-empty');if(em)em.classList.add('hide');return;}
+  });
+  // default first tab / toggle states
+  document.querySelectorAll('.tabs').forEach(tb=>{const f=tb.querySelector('.bar button');if(f&&!tb.querySelector('.bar button.on')){f.classList.add('on');const p=tb.querySelector(`.panel[data-panel="${f.dataset.tab}"]`);if(p)p.classList.add('on');}});
+  document.querySelectorAll('.toggle').forEach(tg=>{const f=tg.querySelector('button');if(f&&!tg.querySelector('button.on')){f.classList.add('on');const sw=document.getElementById(tg.dataset.for);if(sw){const s=sw.querySelector(`.state[data-state="${f.dataset.state}"]`);if(s)s.classList.add('on');}}});
+  document.querySelectorAll('.order').forEach(ol=>{[...ol.children].sort(()=>Math.random()-.5).forEach(li=>ol.appendChild(li));});
+
+  let start=0; try{const s=+localStorage.getItem(KEY);if(!isNaN(s)&&s>0&&s<slides.length)start=s;}catch(e){}
+  slides.forEach(s=>s.classList.remove('on')); go(start);
+})();
+</script>
+</body>
+</html>

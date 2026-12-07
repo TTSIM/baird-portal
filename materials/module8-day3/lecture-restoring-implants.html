@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restoring Implants: Fit, Records &amp; Splinting · 6 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e13;--bg2:#0f141b;--panel:#131a23;--panel2:#18212c;--line:#24303e;--line2:#2f3d4e;
+  --text:#ebe6dc;--muted:#97a3b0;--dim:#6b7785;
+  --gold:#c9a96e;--gold2:#e4cc98;--teal:#5ec4b6;--teal2:#93e0d5;--red:#e07a6b;--amber:#e6b85c;--green:#7fc98f;--blue:#7aa7e0;--violet:#b49ae6;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --ui:"Rajdhani","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,rgba(201,169,110,.08),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(94,196,182,.07),transparent 60%),var(--bg)}
+button{font-family:inherit;color:inherit}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(10,14,19,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
+.brand{font-family:var(--serif);font-size:21px;font-weight:600;white-space:nowrap;color:var(--gold2)}
+.brand small{font-family:var(--ui);font-size:13px;color:var(--muted);margin-left:8px;font-weight:500}
+.strip{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:4px 0}
+.strip::-webkit-scrollbar{display:none}
+.strip button{background:transparent;border:1px solid transparent;border-radius:999px;padding:5px 13px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.2s}
+.strip button:hover{color:var(--text);border-color:var(--line2)}
+.strip button.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.strip button .n{font-family:var(--mono);font-size:11px;opacity:.7;margin-right:5px}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px;font-weight:600}
+.iconbtn:hover{border-color:var(--gold)}
+/* deck */
+.deck{position:fixed;inset:58px 0 54px 0}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:34px clamp(18px,4vw,64px) 40px;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s,visibility .35s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-24px)}
+.inner{max-width:1220px;margin:0 auto}
+/* bottom */
+.bottom{position:fixed;inset:auto 0 0 0;height:54px;display:flex;align-items:center;gap:12px;padding:0 18px;border-top:1px solid var(--line);background:rgba(10,14,19,.9);z-index:20}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s}
+.nav{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.nav:hover{border-color:var(--gold);color:var(--gold2)}
+.slidetitle{font-size:14px;color:var(--muted);max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* typography */
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.1}
+h2{font-size:clamp(30px,3.4vw,46px);color:var(--text)}
+h2 em{font-style:italic;color:var(--gold2)}
+h3{font-size:24px;color:var(--gold2);margin-bottom:6px}
+h4{font-family:var(--ui);font-size:17px;font-weight:700;margin:0 0 4px;color:var(--teal2)}
+p{margin:.35em 0 .7em}
+.lede{font-size:19.5px;color:#cfd6dd;max-width:900px;margin:10px 0 22px}
+.s-head{margin-bottom:18px}
+.kicker{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.04em;margin-bottom:8px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.gold{color:var(--gold2)}.teal{color:var(--teal2)}.red{color:var(--red)}.green{color:var(--green)}.amber{color:var(--amber)}
+strong{color:#fff;font-weight:700}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:6px 0 6px 22px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+/* layout */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g-60{grid-template-columns:1.25fr 1fr}
+.g-40{grid-template-columns:1fr 1.25fr}
+@media(max-width:900px){.grid2,.grid3,.grid4,.g-60,.g-40{grid-template-columns:1fr}.brand small,.slidetitle{display:none}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card.tight{padding:12px 14px}
+.card.gold{border-color:rgba(201,169,110,.45)}
+.card.teal{border-color:rgba(94,196,182,.45)}
+.figure{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;justify-content:center;align-items:center}
+.figure svg{width:100%;height:auto;max-height:440px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);margin:2px 4px 2px 0}
+.pill.g{color:var(--green);border-color:rgba(127,201,143,.45)}.pill.r{color:var(--red);border-color:rgba(224,122,107,.45)}.pill.a{color:var(--amber);border-color:rgba(230,184,92,.45)}.pill.t{color:var(--teal2);border-color:rgba(94,196,182,.45)}
+.flag{border-left:3px solid var(--amber);background:rgba(230,184,92,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16px;color:#e9dcc0;margin:12px 0}
+.flag b{color:var(--amber)}
+.key{border-left:3px solid var(--teal);background:rgba(94,196,182,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;margin:12px 0}
+.btn{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:7px 14px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.on,.btn.primary{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.readout{font-family:var(--mono);font-size:22px;color:var(--gold2)}
+/* note */
+details.note{margin-top:18px;border:1px dashed var(--line2);border-radius:10px;padding:8px 14px;font-size:16px;color:#c9d1d9}
+details.note summary{cursor:pointer;color:var(--gold);font-weight:700;list-style:none}
+details.note summary::before{content:"+ ";font-family:var(--mono)}
+details.note[open] summary::before{content:"– "}
+/* flip */
+.flip{perspective:1000px;cursor:pointer;min-height:170px}
+.flip>div{position:relative}
+.flip .front,.flip .back{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:170px;backface-visibility:hidden;transition:transform .55s}
+.flip .back{position:absolute;inset:0;transform:rotateY(180deg);border-color:rgba(201,169,110,.5);overflow:auto;font-size:16px}
+.flip.flipped .front{transform:rotateY(180deg)}
+.flip.flipped .back{transform:rotateY(360deg)}
+.flip .front::after{content:"tap to turn";position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--dim);font-family:var(--mono)}
+/* tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:15px}
+.tabbar button.on{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.tabpanel{display:none;animation:fade .3s}
+.tabpanel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* hotspots */
+.hot{cursor:pointer;transition:opacity .2s}
+.hot:hover{opacity:.8}
+.hot.on .ring,.hot.on circle.ring{stroke:var(--gold2);stroke-width:3}
+.hp{display:none;animation:fade .3s}
+.hp.on{display:block}
+/* stepper */
+.step{display:none;animation:fade .3s}
+.step.on{display:block}
+.stepnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.stepnav .dots{font-family:var(--mono);font-size:13px;color:var(--muted)}
+/* knowledge check */
+.kc{background:rgba(201,169,110,.05);border:1px solid rgba(201,169,110,.3);border-radius:14px;padding:14px 16px;margin-top:14px}
+.kc>p{margin:0 0 8px;font-weight:600}
+.kc button{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin:6px 0;cursor:pointer;font-size:16px}
+.kc button:hover{border-color:var(--line2)}
+.kc button.right{border-color:var(--green);background:rgba(127,201,143,.12)}
+.kc button.wrong{border-color:var(--red);background:rgba(224,122,107,.1)}
+.kc-fb{font-size:15.5px;color:#d7dde3;min-height:0}
+.kc-fb b{color:var(--gold2)}
+/* ordering */
+.order ol{list-style:none;padding:0;margin:0;counter-reset:o}
+.order li{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 12px 8px 44px;margin:6px 0;cursor:pointer;position:relative;font-size:16px;transition:.15s}
+.order li:hover{border-color:var(--line2)}
+.order li .badge{position:absolute;left:10px;top:7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.order li.picked{border-color:var(--teal)}
+.order li.picked .badge{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.order li.ok{border-color:var(--green);background:rgba(127,201,143,.1)}
+.order li.bad{border-color:var(--red);background:rgba(224,122,107,.08)}
+.order .ofb{font-size:15.5px;margin-top:6px}
+/* checklist */
+ul.checklist{list-style:none;padding:0;margin:0}
+ul.checklist li{padding:8px 10px 8px 40px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer;position:relative;background:var(--panel);font-size:16px}
+ul.checklist li::before{content:"";position:absolute;left:12px;top:11px;width:16px;height:16px;border:1.5px solid var(--line2);border-radius:4px}
+ul.checklist li.done{border-color:rgba(127,201,143,.5)}
+ul.checklist li.done::before{background:var(--green);border-color:var(--green)}
+ul.checklist li.done::after{content:"✓";position:absolute;left:15px;top:6px;color:var(--bg);font-weight:700;font-size:14px}
+/* overview */
+.ov{position:fixed;inset:0;background:rgba(6,9,12,.94);z-index:50;display:none;overflow:auto;padding:70px clamp(16px,4vw,60px) 40px}
+.ov.on{display:block}
+.ov h3{margin:0 0 16px}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ovgrid button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font-size:15px}
+.ovgrid button:hover{border-color:var(--gold)}
+.ovgrid button .n{font-family:var(--mono);font-size:12px;color:var(--gold)}
+.ovgrid button.seen{border-left:3px solid var(--teal)}
+.ovgrid button.cur{border-color:var(--gold)}
+.ovgrid .ch{grid-column:1/-1;font-family:var(--serif);font-size:20px;color:var(--teal2);margin-top:10px}
+.help{font-size:13px;color:var(--dim);font-family:var(--mono)}
+svg text{font-family:var(--ui)}
+.table{width:100%;border-collapse:collapse;font-size:16px}
+.table th,.table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.table th{color:var(--gold2);font-weight:700}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Restoring Implants<small>6 Dec 2026 · course lecture</small></div>
+  <nav class="strip" id="strip" aria-label="Chapters"></nav>
+  <span class="count" id="count">01 / 30</span>
+  <button class="iconbtn" id="ovbtn" title="All slides (O)">☰</button>
+</header>
+<main class="deck" id="deck">
+<!-- ===== 01 COVER ===== -->
+<section class="slide" data-chapter="Welcome" data-title="Restoring implants: fit, records & splinting">
+<div class="inner" style="display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:calc(100vh - 190px)">
+  <div>
+    <div class="kicker">BAIRD implant course · Sunday 6 December 2026</div>
+    <h1 style="font-size:clamp(44px,5.6vw,78px);line-height:1.02">Restoring<br><em style="color:var(--gold2)">implants</em></h1>
+    <p style="font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);color:#d8d2c6;margin:14px 0 18px;font-style:italic">Fit, digital records, scan verification &amp; splinting</p>
+    <p class="muted" style="max-width:520px">One teaching day, six chapters: seating a crown passively, getting the occlusion and maintenance right, building a digital record you can trust, checking scan bodies with deviation analysis, recording a conformative partial denture, and deciding when to splint.</p>
+    <div class="btnrow" style="margin-top:20px">
+      <button class="btn primary" onclick="goSlide(2)">Begin ›</button>
+      <button class="btn" onclick="goSlide(30)">Jump to the viva builder</button>
+    </div>
+    <p class="help" style="margin-top:22px">Arrow keys or swipe to move · O for all slides · your place is saved in this browser</p>
+  </div>
+  <div class="figure noswipe" style="background:transparent;border:none">
+    <svg viewBox="0 0 420 460" id="coverSvg" aria-label="Implant crown with scan comparison overlay">
+      <defs>
+        <linearGradient id="cvCrown" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4efe4"/><stop offset="1" stop-color="#cfc6b4"/></linearGradient>
+        <linearGradient id="cvTi" x1="0" x2="1"><stop offset="0" stop-color="#6d7884"/><stop offset=".5" stop-color="#b8c2cc"/><stop offset="1" stop-color="#6d7884"/></linearGradient>
+        <linearGradient id="cvBone" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a3226"/><stop offset="1" stop-color="#1d1912"/></linearGradient>
+        <radialGradient id="cvGlow"><stop offset="0" stop-color="#c9a96e" stop-opacity=".25"/><stop offset="1" stop-color="#c9a96e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="210" cy="220" r="200" fill="url(#cvGlow)"/>
+      <rect x="40" y="270" width="340" height="170" rx="10" fill="url(#cvBone)"/>
+      <path d="M40 240 Q120 228 160 238 L160 270 L40 270Z M260 238 Q300 228 380 240 L380 270 L260 270Z" fill="#a8545a" opacity=".85"/>
+      <!-- implant -->
+      <g>
+        <path d="M178 262 L242 262 L238 420 Q210 440 182 420Z" fill="url(#cvTi)"/>
+        <g stroke="#5c6672" stroke-width="2">
+          <path d="M178 285 L242 280"/><path d="M178 305 L241 300"/><path d="M179 325 L241 320"/><path d="M179 345 L240 340"/><path d="M180 365 L240 360"/><path d="M180 385 L239 380"/><path d="M181 405 L238 400"/>
+        </g>
+      </g>
+      <!-- abutment + crown -->
+      <path d="M190 262 L230 262 L236 226 L184 226Z" fill="#9aa6b2"/>
+      <path d="M150 140 Q150 100 180 96 Q210 84 240 96 Q270 100 270 140 L262 214 Q252 236 236 236 L184 236 Q168 236 158 214Z" fill="url(#cvCrown)"/>
+      <path d="M170 112 Q190 126 210 112 Q230 126 250 112" fill="none" stroke="#b9ae98" stroke-width="2"/>
+      <!-- screw channel -->
+      <rect x="203" y="96" width="14" height="150" fill="#2a3440" opacity=".55"/>
+      <!-- scan overlay -->
+      <g id="cvScan" opacity=".9">
+        <path d="M150 140 Q150 100 180 96 Q210 84 240 96 Q270 100 270 140 L262 214" fill="none" stroke="#5ec4b6" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M147 143 Q148 102 179 93 Q210 81 242 93 Q273 100 273 143 L265 216" fill="none" stroke="#e07a6b" stroke-width="2" stroke-dasharray="3 6"/>
+      </g>
+      <g font-family="JetBrains Mono,monospace" font-size="12">
+        <text x="290" y="110" fill="#5ec4b6">scan 2 ≈ scan 3</text>
+        <text x="290" y="128" fill="#e07a6b">scan 1 rejected</text>
+        <text x="40" y="455" fill="#97a3b0">35 Ncm · verify with PA · seal PTFE + composite</text>
+      </g>
+    </svg>
+  </div>
+</div>
+<script>(()=>{const g=document.getElementById('cvScan');let t=0;setInterval(()=>{t+=.05;g.setAttribute('transform',`translate(${Math.sin(t)*2.5},${Math.cos(t*.7)*1.5})`)},60)})()</script>
+</section>
+
+<!-- ===== 02 SESSION MAP ===== -->
+<section class="slide" data-chapter="Welcome" data-title="The day at a glance">
+<div class="inner">
+  <div class="s-head"><h2>The day <em>at a glance</em></h2>
+  <p class="lede">The teaching came from eight recordings: crown fitting, digital records, scan comparison, partial dentures and splinting, plus chairside hygiene advice. Choose a chapter to jump straight to it.</p></div>
+  <div class="grid3" id="mapGrid">
+    <button class="card tight" style="text-align:left;cursor:pointer" onclick="goSlide(3)"><div class="kicker">Chapter 1 · slides 3–8</div><h3>Fit &amp; seat</h3><p class="muted" style="font-size:16px;margin:0">Passivity, microgaps, barriers to seating, torque, PA verification, access closure, star incisions, emergence design.</p></button>
+    <button class="card tight" style="text-align:left;cursor:pointer" onclick="goSlide(9)"><div class="kicker">Chapter 2 · slides 9–11</div><h3>Occlusion &amp; care</h3><p class="muted" style="font-size:16px;margin:0">Shimstock and TrollFoil checks, excursive contacts, interdental brushes and water flossers.</p></button>
+    <button class="card tight" style="text-align:left;cursor:pointer" onclick="goSlide(12)"><div class="kicker">Chapter 3 · slides 12–15</div><h3>Digital records</h3><p class="muted" style="font-size:16px;margin:0">Identifying the implant, using the existing bridge as a wax-up, depth and running room, scan body capture.</p></button>
+    <button class="card tight" style="text-align:left;cursor:pointer" onclick="goSlide(16)"><div class="kicker">Chapter 4 · slides 16–22</div><h3>Scan verification</h3><p class="muted" style="font-size:16px;margin:0">Three independent scans, Medit Design deviation display, the 50 µm threshold, reproducibility vs trueness, lab communication.</p></button>
+    <button class="card tight" style="text-align:left;cursor:pointer" onclick="goSlide(23)"><div class="kicker">Chapter 5 · slides 23–24</div><h3>Partial dentures</h3><p class="muted" style="font-size:16px;margin:0">Hybrid digital/conventional impressions and recording a conformative jaw relationship against a canine stop.</p></button>
+    <button class="card tight" style="text-align:left;cursor:pointer" onclick="goSlide(25)"><div class="kicker">Chapter 6 · slides 25–30</div><h3>Splinting</h3><p class="muted" style="font-size:16px;margin:0">Splint or single, connection geometry, indexed vs non-indexed, MUAs, contacts and embrasures, viva answer.</p></button>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card teal"><h4>By the end you should be able to…</h4>
+      <style>#outcomes li{padding:5px 8px 5px 36px;font-size:15px;margin:4px 0}#outcomes li::before{top:8px}#outcomes li.done::after{top:3px}#mapGrid h3{font-size:21px}</style><ul class="checklist" id="outcomes">
+        <li>List four reasons a restoration fails to seat, and what to do when the screw feels wrong</li>
+        <li>Describe the course emergence prescription (2 mm parallel, then &lt;30° flare)</li>
+        <li>Run an occlusal check before and after crown insertion</li>
+        <li>Explain why three independent scan body scans beat one</li>
+        <li>Interpret a deviation heat map against a stated threshold</li>
+        <li>Record a conformative jaw relationship using an existing contact</li>
+        <li>Argue for or against splinting two adjacent implants in a viva</li>
+      </ul>
+      <p class="help" id="outCount">Tick these off as you go · 0 / 7</p>
+    </div>
+    <div class="card gold"><h4>How to read this lecture</h4>
+      <p>The lecturer's numbers (35 Ncm, 50 µm, &lt;8 mm, 15° vs 6°, 12–15 Ncm) are kept as they were taught. They are <strong>clinical preferences from one teaching day</strong>, not independently checked guidelines.</p>
+      <div class="flag"><b>Amber boxes</b> mark where the transcript itself flagged uncertainty or a personal view. Always check component instructions and the manufacturer's documentation for the exact system you are restoring.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const ul=document.getElementById('outcomes'),o=document.getElementById('outCount');const K='baird-6dec-outcomes';try{(JSON.parse(localStorage.getItem(K)||'[]')).forEach(i=>ul.children[i]&&ul.children[i].classList.add('done'))}catch(e){}const upd=()=>{const d=[...ul.children].map((l,i)=>l.classList.contains('done')?i:-1).filter(i=>i>=0);o.textContent='Tick these off as you go · '+d.length+' / 7';try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};ul.addEventListener('change',upd);setTimeout(upd,0)})()</script>
+</section>
+
+<!-- ===== 03 PASSIVITY ===== -->
+<section class="slide" data-chapter="Fit & seat" data-title="Passivity and the microgap">
+<div class="inner">
+  <div class="s-head"><div class="kicker">Chapter 1 · Fit &amp; seat</div><h2>Why a <em>fully seated</em> restoration matters</h2>
+  <p class="lede">A restoration that isn't passive leaves a microgap at the implant–abutment interface and puts load on the screw. Good bone levels on day one don't change that, even for a single crown.</p></div>
+  <div class="grid2 g-60">
+    <div class="figure noswipe">
+      <svg viewBox="0 0 460 360" id="pasSvg">
+        <defs><linearGradient id="pTi" x1="0" x2="1"><stop offset="0" stop-color="#6d7884"/><stop offset=".5" stop-color="#bfc8d1"/><stop offset="1" stop-color="#6d7884"/></linearGradient></defs>
+        <rect x="0" y="230" width="460" height="130" fill="#2a2419"/>
+        <path d="M0 200 Q100 190 160 196 L160 230 L0 230Z M300 196 Q360 190 460 200 L460 230 L300 230Z" fill="#a8545a" opacity=".8"/>
+        <path d="M170 230 L290 230 L284 350 L176 350Z" fill="url(#pTi)"/>
+        <g stroke="#5c6672" stroke-width="2"><path d="M170 255 L290 250"/><path d="M171 280 L289 275"/><path d="M172 305 L288 300"/><path d="M173 330 L287 325"/></g>
+        <g id="pasUpper" style="transition:transform .6s">
+          <path d="M180 230 L280 230 L292 160 L168 160Z" fill="#9aa6b2"/>
+          <path d="M130 60 Q130 26 170 22 Q230 8 290 22 Q330 26 330 60 L318 150 Q306 172 286 172 L174 172 Q154 172 142 150Z" fill="#efe9dc"/>
+          <rect x="222" y="22" width="16" height="200" fill="#36414d" opacity=".6"/>
+        </g>
+        <rect x="224" y="200" width="12" height="80" fill="#c9a96e" id="pasScrew"/>
+        <g id="pasGap" opacity="0" style="transition:opacity .5s">
+          <rect x="168" y="222" width="124" height="10" fill="#e07a6b" opacity=".35"/>
+          <g fill="#e6b85c"><circle cx="180" cy="227" r="2.5"/><circle cx="192" cy="225" r="2"/><circle cx="205" cy="228" r="2.5"/><circle cx="262" cy="226" r="2"/><circle cx="276" cy="228" r="2.5"/><circle cx="286" cy="225" r="2"/></g>
+          <text x="300" y="222" fill="#e07a6b" font-size="14" font-weight="700">microgap → bacterial niche</text>
+          <g stroke="#e07a6b" stroke-width="2"><path d="M215 190 l-8 -6 M245 190 l8 -6 M215 260 l-8 6 M245 260 l8 6"/></g>
+          <text x="20" y="190" fill="#e6b85c" font-size="14" font-weight="700">screw under bending load</text>
+        </g>
+        <text x="16" y="350" fill="#97a3b0" font-size="13" id="pasCap">Passive: abutment fully home, screw only clamps</text>
+      </svg>
+    </div>
+    <div>
+      <div class="btnrow"><button class="btn on" id="pasA">Passive fit</button><button class="btn" id="pasB">Not passive</button></div>
+      <div class="card" id="pasTxt"><h4>Fully seated</h4><p>The abutment sits in its connection and the screw only clamps the joint. There is no gap for bacteria to collect in, and no residual strain trying to undo the screw.</p></div>
+      <div class="kc" data-ans="b"><p>A single implant crown with excellent initial bone levels seats about 80% of the way. Is it reasonable to accept it?</p>
+        <button data-o="a" data-why="Good bone levels don't remove the risk. The lecturer stressed that seating matters even for a single crown.">Yes, the bone levels show the implant is doing well</button>
+        <button data-o="b" data-why="A microgap and screw strain carry risk however good the bone looks. Find the cause before going any further.">No, incomplete seating risks screw loosening and a bacterial microgap</button>
+        <button data-o="c" data-why="Torquing harder doesn't close a seating error. It adds stress or cross-engages the screw.">Yes, if the screw is torqued to a higher value</button>
+        <div class="kc-fb"></div></div>
+    </div>
+  </div>
+  <details class="note"><summary>Teaching note</summary>The lecturer linked microgap bacterial accumulation to peri-implant disease as a possible contributor ("may contribute"), not a single cause. Use this framing in a case presentation.</details>
+</div>
+<script>(()=>{const u=document.getElementById('pasUpper'),g=document.getElementById('pasGap'),c=document.getElementById('pasCap'),t=document.getElementById('pasTxt'),a=document.getElementById('pasA'),b=document.getElementById('pasB');
+const set=p=>{a.classList.toggle('on',p);b.classList.toggle('on',!p);u.style.transform=p?'none':'translate(0,-10px) rotate(-1.6deg)';u.style.transformOrigin='230px 230px';g.style.opacity=p?0:1;c.textContent=p?'Passive: abutment fully home, screw only clamps':'Not passive: tilted, lifted, and the screw is doing the work';
+t.innerHTML=p?'<h4>Fully seated</h4><p>The abutment sits in its connection and the screw only clamps the joint. There is no gap for bacteria to collect in, and no residual strain trying to undo the screw.</p>':'<h4>What goes wrong</h4><ul class="clean"><li><strong>Screw loosening</strong>: residual strain works the joint loose</li><li><strong>Microgap</strong> at the implant–abutment interface</li><li><strong>Bacterial accumulation</strong> in the gap may contribute to peri-implant disease</li><li>Torquing harder <strong>does not fix it</strong>; it adds stress</li></ul>'};
+a.onclick=()=>set(true);b.onclick=()=>set(false)})()</script>
+</section>
+
+<!-- ===== 04 BARRIERS ===== -->
+<section class="slide" data-chapter="Fit & seat" data-title="Four barriers to complete seating">
+<div class="inner">
+  <div class="s-head"><h2>Four things that stop a crown <em>going home</em></h2>
+  <p class="lede">Tap each marker. Every barrier has a cause, a way to prevent it, and a chairside response.</p></div>
+  <div class="grid2 g-60 hotwrap">
+    <div class="figure noswipe">
+      <svg viewBox="0 0 480 360">
+        <rect x="0" y="240" width="480" height="120" fill="#2a2419"/>
+        <path d="M0 214 Q80 200 150 210 L176 240 L0 240Z M304 240 L330 210 Q400 200 480 214 L480 240Z" fill="#a8545a" opacity=".85"/>
+        <path d="M168 214 Q200 202 240 204 Q280 202 312 214 L304 240 L176 240Z" fill="#c0626a" opacity=".9"/>
+        <!-- neighbours -->
+        <path d="M10 70 Q14 40 50 36 Q90 30 120 44 Q146 58 148 100 L140 210 Q100 222 40 216 L22 200Z" fill="#e6dfcf"/>
+        <path d="M470 70 Q466 40 430 36 Q390 30 360 44 Q334 58 332 100 L340 210 Q380 222 440 216 L458 200Z" fill="#e6dfcf"/>
+        <!-- implant & crown -->
+        <path d="M200 250 L280 250 L276 350 L204 350Z" fill="#9aa6b2"/>
+        <rect x="214" y="244" width="52" height="10" fill="#5b6672"/>
+        <path d="M150 70 Q150 38 186 34 Q240 22 294 34 Q330 38 330 70 L320 180 Q300 236 266 244 L214 244 Q180 236 160 180Z" fill="#f2ecdf" opacity=".97"/>
+        <!-- hotspots -->
+        <g class="hot" data-k="debris"><circle class="ring" cx="240" cy="258" r="15" fill="rgba(230,184,92,.25)" stroke="#e6b85c" stroke-width="2"/><text x="240" y="263" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1</text></g>
+        <g class="hot" data-k="tissue"><circle class="ring" cx="182" cy="222" r="15" fill="rgba(224,122,107,.25)" stroke="#e07a6b" stroke-width="2"/><text x="182" y="227" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2</text></g>
+        <g class="hot" data-k="contour"><circle class="ring" cx="300" cy="206" r="15" fill="rgba(94,196,182,.25)" stroke="#5ec4b6" stroke-width="2"/><text x="300" y="211" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3</text></g>
+        <g class="hot" data-k="contact"><circle class="ring" cx="148" cy="96" r="15" fill="rgba(122,167,224,.25)" stroke="#7aa7e0" stroke-width="2"/><text x="148" y="101" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4</text></g>
+        <g class="hot" data-k="contact"><circle class="ring" cx="332" cy="96" r="15" fill="rgba(122,167,224,.25)" stroke="#7aa7e0" stroke-width="2"/><text x="332" y="101" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="hp card"><h4>Choose a marker</h4><p class="muted">Each numbered marker is one barrier the lecturer described.</p><ul class="clean"><li>1 · Debris in the connection</li><li>2 · Soft tissue impingement</li><li>3 · Unsuitable emergence contour</li><li>4 · Over-tight proximal contacts</li></ul></div>
+      <div class="hp card gold" data-k="debris"><h4>1 · Debris within the connection</h4><p>Anything left in the internal connection (blood, tissue fragments, cement or prophy residue) holds the abutment off its seat.</p><p><strong>Prevent / respond:</strong> irrigate the site once the healing abutment is off, check the connection is clean, then seat.</p></div>
+      <div class="hp card" data-k="tissue" style="border-color:rgba(224,122,107,.5)"><h4>2 · Soft tissue impingement</h4><p>A thick band of tissue, often over a deep implant that had a narrow healing abutment, gets trapped under a flared abutment.</p><p><strong>Respond:</strong> on slide 7 you'll see how the lecturer handled it with LA and small radial releasing incisions.</p></div>
+      <div class="hp card teal" data-k="contour"><h4>3 · Unsuitable emergence contour</h4><p>An abutment that flares too early or too wide pushes against deep tissue that won't move out of the way.</p><p><strong>Prevent:</strong> the course prescription is 2 mm vertical, then a gradual flare under 30°. See slide 8.</p></div>
+      <div class="hp card" data-k="contact" style="border-color:rgba(122,167,224,.5)"><h4>4 · Excessively tight proximal contacts</h4><p>Tight contacts wedge the crown before it reaches the platform, and the screw then pulls against them.</p><p><strong>Prevent:</strong> accurate scans of the contact areas cut the risk. Check contacts with floss and shimstock, and adjust before torquing.</p></div>
+      <div class="key">If the crown won't seat, <strong>find the barrier</strong>. Forcing it down or cranking the screw turns a fixable fit problem into a stressed assembly.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 05 SEAT FEEL TORQUE VERIFY ===== -->
+<section class="slide" data-chapter="Fit & seat" data-title="Seat, feel, torque, verify">
+<div class="inner">
+  <div class="s-head"><h2>Seat <span class="muted">→</span> feel <span class="muted">→</span> torque <span class="muted">→</span> <em>verify</em></h2>
+  <p class="lede">The demonstrated insertion sequence. Step through it, then try the screw-feel scenarios.</p></div>
+  <div class="grid2">
+    <div class="card stepper">
+      <div class="step"><div class="kicker">Step 1</div><h3>Push and hold</h3><p>Seat the restoration by hand and <strong>hold it in position</strong> before you engage the screw. The crown should be home before the screw does anything.</p></div>
+      <div class="step"><div class="kicker">Step 2</div><h3>Feel the screw engage</h3><p>Turn the screw gently and <strong>feel how it engages</strong>. Too much resistance can mean incomplete engagement or incorrect seating.</p><p class="red">Don't tighten blindly or force the restoration down. That adds stress or cross-engages the screw.</p></div>
+      <div class="step"><div class="kicker">Step 3</div><h3>Torque to the system value</h3><p>In the demonstrated case the restoration was torqued to <span class="mono gold">35 Ncm</span>.</p><div class="flag"><b>System-specific.</b> 35 Ncm belonged to that workflow. The course recording didn't identify every component, so take the value from the implant and component instructions.</div></div>
+      <div class="step"><div class="kicker">Step 4</div><h3>Periapical radiograph</h3><p>The lecturer's preference: take a PA <strong>at this stage</strong>, before closing the access, to assess:</p><ul class="clean"><li>seating of the restoration</li><li>the implant–abutment interface</li><li>the emergence profile</li></ul></div>
+      <div class="step"><div class="kicker">Step 5</div><h3>Mentor verification</h3><p>During supervised treatment, <strong>show the radiograph to your mentor</strong> before you seal the screw access.</p></div>
+      <div class="stepnav"><button class="btn" data-prev>‹</button><span class="dots"></span><button class="btn primary" data-next>Next step ›</button></div>
+    </div>
+    <div>
+      <div class="card noswipe">
+        <h4>Torque driver</h4>
+        <svg viewBox="0 0 300 170" style="width:100%;max-height:190px">
+          <path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#24303e" stroke-width="16" stroke-linecap="round"/>
+          <path id="tqArc" d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#c9a96e" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#97a3b0"><text x="24" y="168">0</text><text x="142" y="24">25</text><text x="262" y="168">50</text></g>
+          <line id="tqNeedle" x1="150" y1="150" x2="150" y2="44" stroke="#ebe6dc" stroke-width="3" stroke-linecap="round" style="transform-origin:150px 150px"/>
+          <circle cx="150" cy="150" r="7" fill="#ebe6dc"/>
+        </svg>
+        <input type="range" id="tq" min="0" max="50" value="0" aria-label="Torque">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="readout" id="tqR">0 Ncm</span><span id="tqMsg" class="muted" style="font-size:15px;text-align:right;max-width:60%"></span></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h4>Screw-feel scenarios</h4>
+        <div class="btnrow"><button class="btn" data-sf="0">Smooth, then firm stop</button><button class="btn" data-sf="1">Hard resistance early</button><button class="btn" data-sf="2">Crown lifts as screw turns</button></div>
+        <p id="sfOut" class="muted">Pick what you feel at the handpiece or driver.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const r=document.getElementById('tq'),n=document.getElementById('tqNeedle'),a=document.getElementById('tqArc'),o=document.getElementById('tqR'),m=document.getElementById('tqMsg');
+const upd=()=>{const v=+r.value;n.style.transform=`rotate(${-90+v/50*180}deg)`;a.setAttribute('stroke-dasharray',`${v/50*100} 100`);a.setAttribute('stroke',v>35?'#e07a6b':v===35?'#7fc98f':'#c9a96e');o.textContent=v+' Ncm';m.textContent=v===35?'Value used in the demonstrated case':v>35?'Above the demonstrated value: check the IFU':'Hand-tight first, then the system value'};r.oninput=upd;upd();
+const S=['<b class="green">Expected.</b> The screw runs in smoothly and stops firmly once the restoration is clamped. Go on to the system torque, then take the PA.','<b class="amber">Stop.</b> The lecturer warned that excessive resistance may mean incomplete engagement or incorrect seating. Back off, remove the crown, and look for debris, tissue, contour or tight contacts.','<b class="red">Not seated.</b> The screw is pulling the crown against something. Torquing on will stress the assembly without closing the gap. Remove and find the barrier.'];
+document.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sf]').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('sfOut').innerHTML=S[+b.dataset.sf]})})()</script>
+</section>
+
+<!-- ===== 06 CLOSING & PHOTOS ===== -->
+<section class="slide" data-chapter="Fit & seat" data-title="Sealing the access and documenting the case">
+<div class="inner">
+  <div class="s-head"><h2>Seal the access <em>only once seating is confirmed</em></h2>
+  <p class="lede">Tick off the radiograph checks to unlock the closure, then build up the access channel layer by layer.</p></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · PA check</h4>
+      <ul class="checklist" id="paList"><li>Restoration fully seated</li><li>Implant–abutment interface closed</li><li>Emergence profile acceptable</li><li>Mentor has reviewed the radiograph</li></ul>
+      <p class="help" id="paMsg">Closure locked · 0 / 4</p>
+    </div>
+    <div class="figure noswipe" style="flex-direction:column">
+      <svg viewBox="0 0 220 300">
+        <path d="M20 40 Q20 14 60 10 Q110 0 160 10 Q200 14 200 40 L190 230 Q170 270 140 276 L80 276 Q50 270 30 230Z" fill="#efe9dc"/>
+        <rect x="90" y="10" width="40" height="230" fill="#1c252f"/>
+        <rect x="80" y="240" width="60" height="50" fill="#9aa6b2"/>
+        <rect x="96" y="200" width="28" height="40" fill="#c9a96e"/><rect x="92" y="194" width="36" height="10" rx="2" fill="#d9bb84"/>
+        <rect id="lyPTFE" x="90" y="140" width="40" height="54" fill="#f7f7f7" opacity="0" style="transition:opacity .5s"/>
+        <g id="lyPTFEhatch" opacity="0" style="transition:opacity .5s" stroke="#c9ced4"><path d="M90 150 l40 -8 M90 162 l40 -8 M90 174 l40 -8 M90 186 l40 -8"/></g>
+        <rect id="lyComp" x="90" y="10" width="40" height="130" fill="#e9e1cf" opacity="0" style="transition:opacity .5s"/>
+        <g font-size="12" fill="#97a3b0" font-family="JetBrains Mono,monospace"><text x="140" y="222">screw</text></g>
+        <text id="lyLab1" x="136" y="172" font-size="12" fill="#97a3b0" opacity="0" font-family="JetBrains Mono,monospace">PTFE</text>
+        <text id="lyLab2" x="136" y="80" font-size="12" fill="#97a3b0" opacity="0" font-family="JetBrains Mono,monospace">flowable</text>
+      </svg>
+      <div class="btnrow"><button class="btn" id="bPTFE" disabled>Place PTFE tape</button><button class="btn" id="bComp" disabled>Flowable composite</button><button class="btn" id="bClr">Clear</button></div>
+    </div>
+    <div class="card gold"><h4>3 · Course case photographs</h4>
+      <p class="muted" style="font-size:15px">Two are essential for the case presentation:</p>
+      <ul class="checklist"><li><strong>Crown before insertion</strong>, on the model or photographed on its own (both if time allows)</li><li><strong>Crown seated intraorally</strong>, ideally with the composite access closure done (a pre-closure shot is also acceptable)</li></ul>
+      <p style="font-size:15px;margin-top:10px">Take extra photographs only if the appointment is running smoothly, at the mentor's discretion.</p>
+    </div>
+  </div>
+  <div class="key" id="lyMsg">Seal the access only after the PA confirms seating, so the screw is still reachable if something is wrong.</div>
+</div>
+<script>(()=>{const ul=document.getElementById('paList'),m=document.getElementById('paMsg'),b1=document.getElementById('bPTFE'),b2=document.getElementById('bComp');
+const ids=['lyPTFE','lyPTFEhatch','lyLab1','lyComp','lyLab2'].map(i=>document.getElementById(i));
+ul.addEventListener('change',()=>{const d=ul.querySelectorAll('.done').length;m.textContent=d===4?'Unlocked: seal the channel':'Closure locked · '+d+' / 4';b1.disabled=d<4;if(d<4){b2.disabled=true;ids.forEach(x=>x.style.opacity=0)}});
+b1.onclick=()=>{ids[0].style.opacity=1;ids[1].style.opacity=1;ids[2].style.opacity=1;b2.disabled=false};
+b2.onclick=()=>{ids[3].style.opacity=1;ids[4].style.opacity=1;document.getElementById('lyMsg').innerHTML='<strong>Sealed.</strong> PTFE protects the screw head so it can be retrieved later, and flowable composite restores the occlusal access. Now take the seated-crown photograph.'};
+document.getElementById('bClr').onclick=()=>{ids.forEach(x=>x.style.opacity=0)}})()</script>
+</section>
+
+<!-- ===== 07 SOFT TISSUE & STAR INCISION ===== -->
+<section class="slide" data-chapter="Fit & seat" data-title="Soft tissue at insertion and the star incision">
+<div class="inner">
+  <div class="s-head"><h2>When the tissue <em>won't let the abutment in</em></h2>
+  <p class="lede">A deep implant with a narrow healing abutment can leave a thick cuff of tissue that a flared definitive abutment can't get through.</p></div>
+  <div class="grid2">
+    <div>
+      <div class="tabs">
+        <div class="tabbar"><button>Irrigation</button><button>Corsodyl gel</button><button>The problem</button></div>
+        <div class="tabpanel card"><h4>After the healing abutment comes off</h4><p>Irrigate the site with <strong>saline</strong> or <strong>Corsodyl (chlorhexidine)</strong>, as discussed on the course. This also clears debris from the connection (barrier 1).</p></div>
+        <div class="tabpanel card"><h4>One lecturer's habit</h4><p>Corsodyl gel placed around the soft tissue before seating, to act as a <strong>lubricant</strong> with an <strong>antibacterial</strong> effect.</p><div class="flag"><b>No evidence was presented</b> for this practice. The lecturer said so explicitly. Present it as a personal technique, not a protocol.</div></div>
+        <div class="tabpanel card"><h4>Narrow healer, deep implant</h4><p>The cuff shaped by a narrow healing abutment is narrower than the flared definitive abutment. The deeper the implant, the thicker the band the abutment has to pass through.</p><p>In past cases the lecturer needed <strong>local anaesthetic and small releasing incisions</strong> to seat it.</p></div>
+      </div>
+      <div class="card teal" style="margin-top:14px"><h4>Prevention beats incision</h4><p>The lecturer now <strong>rarely needs</strong> the star incision, having become more particular about definitive abutment design (next slide).</p></div>
+    </div>
+    <div class="figure noswipe" style="flex-direction:column">
+      <svg viewBox="0 0 320 300" id="starSvg">
+        <circle cx="160" cy="150" r="120" fill="#a8545a" opacity=".85"/>
+        <circle cx="160" cy="150" r="120" fill="none" stroke="#c0626a" stroke-width="2"/>
+        <circle cx="160" cy="150" r="44" fill="#4a1e22"/>
+        <circle cx="160" cy="150" r="30" fill="#9aa6b2"/>
+        <circle cx="160" cy="150" r="10" fill="#36414d"/>
+        <circle id="abOutline" cx="160" cy="150" r="64" fill="none" stroke="#c9a96e" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <g id="cuts" stroke="#ebe6dc" stroke-width="3" stroke-linecap="round"></g>
+        <text x="160" y="292" text-anchor="middle" fill="#97a3b0" font-size="13">occlusal view · dashed = flared abutment outline</text>
+      </svg>
+      <div class="btnrow"><button class="btn primary" id="cutBtn">Make incision</button><button class="btn" id="seatBtn">Try to seat</button><button class="btn" id="cutRst">Reset</button></div>
+      <p id="starMsg" class="muted" style="text-align:center;font-size:15.5px;margin:0">The sulcus (dark ring) is narrower than the abutment outline.</p>
+    </div>
+  </div>
+</div>
+<script>(()=>{const g=document.getElementById('cuts'),msg=document.getElementById('starMsg'),ab=document.getElementById('abOutline');const ang=[0,90,180,270,45,135,225,315];let k=0;
+document.getElementById('cutBtn').onclick=()=>{if(k>=8)return;const a=ang[k]*Math.PI/180;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',160+44*Math.cos(a));l.setAttribute('y1',150+44*Math.sin(a));l.setAttribute('x2',160+68*Math.cos(a));l.setAttribute('y2',150+68*Math.sin(a));g.appendChild(l);k++;msg.innerHTML=k<4?`Radial incision ${k} of the initial cross (about 2 mm, within the sulcular area).`:k===4?'<span class="teal">Cross complete.</span> Try seating. If it still binds, add more radial cuts.':k<8?`Star forming: ${k} radial incisions.`:'<span class="teal">Full star.</span> Eight short radial releases.'};
+document.getElementById('seatBtn').onclick=()=>{if(k<4){msg.innerHTML='<span class="red">Blocked.</span> The tissue band holds the abutment out. Give LA and start the cross.';ab.setAttribute('stroke','#e07a6b')}else if(k<6){msg.innerHTML='<span class="amber">Still binding.</span> Add further radial incisions to make a star.';ab.setAttribute('stroke','#e6b85c')}else{msg.innerHTML='<span class="green">Seated.</span> The released tissue lets the flared abutment through. Confirm with a PA.';ab.setAttribute('stroke','#7fc98f')}};
+document.getElementById('cutRst').onclick=()=>{g.innerHTML='';k=0;ab.setAttribute('stroke','#c9a96e');msg.textContent='The sulcus (dark ring) is narrower than the abutment outline.'}})()</script>
+</section>
+
+<!-- ===== 08 EMERGENCE PROFILE ===== -->
+<section class="slide" data-chapter="Fit & seat" data-title="Designing the emergence profile">
+<div class="inner">
+  <div class="s-head"><h2>2 mm straight, then <em>flare gently</em></h2>
+  <p class="lede">The course laboratory prescription: keep a vertical or parallel emergence for the first 2 mm, then flare gradually at <strong>under 30°</strong>. Move the sliders to see why.</p></div>
+  <div class="grid2 g-60">
+    <div class="figure noswipe"><svg viewBox="0 0 440 340" id="emSvg">
+      <rect x="0" y="0" width="440" height="340" fill="#0f141b"/>
+      <rect x="0" y="96" width="440" height="168" fill="#a8545a" opacity=".55"/>
+      <rect x="0" y="200" width="440" height="64" fill="#7c3a40" opacity=".55"/>
+      <line x1="0" y1="96" x2="440" y2="96" stroke="#ebe6dc" stroke-dasharray="4 4" opacity=".6"/><text x="350" y="90" fill="#97a3b0" font-size="12">gingival margin</text>
+      <rect x="0" y="264" width="440" height="76" fill="#2a2419"/>
+      <path d="M170 264 L310 264 L304 340 L176 340Z" fill="#9aa6b2"/>
+      <path id="emPath" d="" fill="rgba(239,233,220,.9)" stroke="#7fc98f" stroke-width="3"/>
+      <path id="emHatch" d="" fill="rgba(224,122,107,.45)"/>
+      <line id="emL" x1="300" x2="300" y1="264" y2="192" stroke="#5ec4b6" stroke-width="2"/>
+      <text id="emLt" x="306" y="232" fill="#93e0d5" font-size="12" font-family="JetBrains Mono,monospace"></text>
+      <g font-size="12.5" font-weight="700" style="paint-order:stroke;stroke:#0f141b;stroke-width:4px"><text x="8" y="114" fill="#f0d5d5">superficial</text><text x="8" y="128" fill="#f0d5d5" font-weight="500">adapts</text><text x="8" y="220" fill="#f0d5d5">deep</text><text x="8" y="234" fill="#f0d5d5" font-weight="500">resists</text></g>
+    </svg></div>
+    <div>
+      <div class="card">
+        <label>Parallel section before the flare: <span class="readout" id="emLv">2.0 mm</span></label>
+        <input type="range" id="emLr" min="0" max="3" step="0.25" value="2">
+        <label>Flare angle: <span class="readout" id="emAv">25°</span></label>
+        <input type="range" id="emAr" min="10" max="50" step="1" value="25">
+        <div id="emOut" class="key" style="margin-bottom:0"></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h4>Why it works</h4><ul class="clean"><li>It eases seating without pushing on deep tissue</li><li>It avoids unnecessary compression</li><li>You're less likely to need releasing incisions</li><li>The course technicians already know this prescription</li></ul></div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const Lr=document.getElementById('emLr'),Ar=document.getElementById('emAr');const P=36,base=264,top=96,x0=240,r0=62;
+const upd=()=>{const L=+Lr.value,A=+Ar.value;const yL=base-L*P;let w=r0+(yL-top)*Math.tan(A*Math.PI/180);w=Math.min(w,180);
+document.getElementById('emPath').setAttribute('d',`M${x0-r0} ${base} L${x0-r0} ${yL} L${x0-w} ${top} L${x0-w} ${top-60} Q${x0} ${top-80} ${x0+w} ${top-60} L${x0+w} ${top} L${x0+r0} ${yL} L${x0+r0} ${base}Z`);
+const deep=200;let hatch='';if(yL>deep){const wd=r0+(yL-deep)*Math.tan(A*Math.PI/180);hatch=`M${x0+r0} ${Math.min(yL,base)} L${x0+wd} ${deep} L${x0+r0} ${deep}Z M${x0-r0} ${Math.min(yL,base)} L${x0-wd} ${deep} L${x0-r0} ${deep}Z`}
+document.getElementById('emHatch').setAttribute('d',hatch);
+const l=document.getElementById('emL');l.setAttribute('x1',x0+r0+14);l.setAttribute('x2',x0+r0+14);l.setAttribute('y2',yL);document.getElementById('emLt').setAttribute('x',x0+r0+20);document.getElementById('emLt').textContent=L.toFixed(1)+' mm';
+document.getElementById('emLv').textContent=L.toFixed(1)+' mm';document.getElementById('emAv').textContent=A+'°';
+const okL=L>=2,okA=A<30;const p=document.getElementById('emPath');p.setAttribute('stroke',okL&&okA?'#7fc98f':(okL||okA)?'#e6b85c':'#e07a6b');
+document.getElementById('emOut').innerHTML=okL&&okA?'<b class="green">Within the course prescription.</b> The deep zone stays undisturbed and the flare happens where tissue can adapt.':!okL&&!okA?'<b class="red">Early and steep.</b> The flare starts in deep tissue and widens fast. Expect blanching, failed seating, or a need for releasing incisions.':!okL?'<b class="amber">Flare starts too deep.</b> The red wedge shows deep tissue being pushed aside, and deep tissue is the least willing to move.':'<b class="amber">Flare too steep.</b> At 30° or more the profile compresses the superficial tissue more than the prescription allows.'};
+Lr.oninput=upd;Ar.oninput=upd;upd()})()</script>
+</section>
+
+<!-- ===== 09 OCCLUSAL CHECK ===== -->
+<section class="slide" data-chapter="Occlusion & care" data-title="Occlusal assessment of the implant crown">
+<div class="inner">
+  <div class="s-head"><div class="kicker">Chapter 2 · Occlusion &amp; care</div><h2>Check the bite <em>before and after</em></h2>
+  <p class="lede">Assess the patient's occlusion before inserting the definitive crown, then repeat it afterwards. Work through each closure below and decide whether to accept or adjust the marks.</p></div>
+  <div class="grid2 g-40">
+    <div>
+      <div class="card"><h4>Tools discussed</h4>
+        <ul class="clean"><li><strong>Shimstock</strong>: three pieces stacked to assess clearance</li><li><strong>Articulating materials of different thicknesses</strong>, including <strong>TrollFoil ≈ 8 µm</strong></li></ul>
+      </div>
+      <div class="card" style="margin-top:14px"><h4>Lecturer's principles</h4>
+        <ul class="clean"><li>Look for <strong>unwanted contacts under light closure</strong> and adjust them</li><li>Contact may appear on <strong>firm clenching</strong></li><li>Check <strong>lateral and protrusive</strong> excursions</li><li>Generally <strong>avoid excursive contacts</strong> on implant crowns unless the crown was designed to guide</li></ul>
+      </div>
+    </div>
+    <div class="card noswipe">
+      <div class="btnrow" id="ocModes"><button class="btn on" data-m="0">Light closure</button><button class="btn" data-m="1">Firm clench</button><button class="btn" data-m="2">Lateral excursion</button><button class="btn" data-m="3">Protrusive</button></div>
+      <svg viewBox="0 0 520 200" style="width:100%">
+        <g fill="#e6dfcf" stroke="#b9ae98" stroke-width="1.5">
+          <ellipse cx="90" cy="100" rx="62" ry="70"/>
+          <rect x="190" y="28" width="150" height="144" rx="48" fill="#f4efe4" stroke="#c9a96e" stroke-width="2.5"/>
+          <rect x="370" y="28" width="140" height="144" rx="48"/>
+        </g>
+        <g fill="none" stroke="#b9ae98" stroke-width="1.5"><path d="M60 100 Q90 80 120 100"/><path d="M215 100 Q265 70 315 100 M265 50 L265 150"/><path d="M395 100 Q440 70 485 100 M440 50 L440 150"/></g>
+        <circle cx="265" cy="100" r="11" fill="#e9e1cf" stroke="#b9ae98"/>
+        <g font-size="12" fill="#97a3b0" text-anchor="middle"><text x="90" y="192">premolar</text><text x="265" y="192" fill="#e4cc98">implant crown</text><text x="440" y="192">molar</text></g>
+        <g id="ocMarks"></g>
+      </svg>
+      <p id="ocQ" style="margin:6px 0"></p>
+      <div class="btnrow"><button class="btn" id="ocAcc">Accept</button><button class="btn" id="ocAdj">Adjust</button></div>
+      <p id="ocFb" class="muted" style="min-height:48px;font-size:16px"></p>
+    </div>
+  </div>
+</div>
+<script>(()=>{const M=[
+ {q:'Light closure: a heavy blue mark on the implant crown, faint marks on the natural teeth.',marks:[[90,95,5,'#5b8fd6'],[440,105,5,'#5b8fd6'],[245,90,11,'#2f6fd0'],[285,110,10,'#2f6fd0']],ans:'adj',why:'Under light closure the implant crown should not be the first or heaviest contact. Adjust it, then recheck with TrollFoil and shimstock.'},
+ {q:'Firm clench: even marks on the natural teeth and a light mark on the implant crown.',marks:[[90,95,8,'#5b8fd6'],[440,95,8,'#5b8fd6'],[455,120,7,'#5b8fd6'],[265,92,5,'#5b8fd6']],ans:'acc',why:'The lecturer noted that contact may show up on firm clenching. A light, shared mark here is acceptable as long as light closure was clear.'},
+ {q:'Lateral excursion: a red streak across the implant crown cusp. This crown was not designed to guide.',marks:[[90,70,6,'#d0453a'],[230,70,0,'#d0453a','streak']],ans:'adj',why:'The lecturer generally avoided excursive contacts on implant crowns unless the restoration was designed to take part in guidance. Remove it.'},
+ {q:'Protrusive: marks on the anterior teeth only (off screen), nothing on the posterior implant crown.',marks:[],ans:'acc',why:'No posterior or implant contact in protrusion, so nothing to adjust.'}];
+const g=document.getElementById('ocMarks');let cur=0;const btns=[...document.querySelectorAll('#ocModes button')];
+const draw=i=>{cur=i;btns.forEach((b,k)=>b.classList.toggle('on',k===i));g.innerHTML='';M[i].marks.forEach(m=>{if(m[4]==='streak'){g.insertAdjacentHTML('beforeend','<path d="M215 70 Q260 90 300 120" stroke="#d0453a" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>')}else g.insertAdjacentHTML('beforeend',`<circle cx="${m[0]}" cy="${m[1]}" r="${m[2]}" fill="${m[3]}" opacity=".85"/>`)});document.getElementById('ocQ').innerHTML='<strong>'+M[i].q+'</strong>';document.getElementById('ocFb').textContent=''};
+btns.forEach((b,k)=>b.onclick=()=>draw(k));
+const ans=a=>{const ok=a===M[cur].ans;document.getElementById('ocFb').innerHTML=(ok?'<b class="green">Agreed.</b> ':'<b class="amber">Think again.</b> ')+M[cur].why};
+document.getElementById('ocAcc').onclick=()=>ans('acc');document.getElementById('ocAdj').onclick=()=>ans('adj');draw(0)})()</script>
+</section>
+
+<!-- ===== 10 EXCURSIONS ===== -->
+<section class="slide" data-chapter="Occlusion & care" data-title="Excursive contacts and sharing load">
+<div class="inner">
+  <div class="s-head"><h2>If an implant guides, <em>share the load</em></h2>
+  <p class="lede">In a partially dentate patient, if implant restorations do take part in excursions, the lecturer preferred to share those contacts with natural teeth rather than concentrate them on the implant restoration.</p></div>
+  <div class="grid2">
+    <div class="card noswipe">
+      <h4>Lateral excursion simulator</h4>
+      <div class="btnrow"><button class="btn on" data-ex="0">Canine guidance (natural)</button><button class="btn" data-ex="1">Implant alone guides</button><button class="btn" data-ex="2">Implant shares with natural teeth</button></div>
+      <svg viewBox="0 0 460 230" style="width:100%">
+        <g id="exBars"></g>
+        <line x1="20" y1="190" x2="440" y2="190" stroke="#2f3d4e"/>
+        <g font-size="13" fill="#97a3b0" text-anchor="middle"><text x="70" y="210">canine</text><text x="170" y="210">premolar</text><text x="270" y="210" fill="#e4cc98">implant crown</text><text x="380" y="210">molar</text></g>
+      </svg>
+      <p id="exTxt" style="font-size:16px"></p>
+    </div>
+    <div>
+      <div class="flip" data-flip><div><div class="front"><h4>After a satisfactory fit and occlusal check…</h4><p class="muted">What can the patient do with the new crown?</p></div><div class="back"><p>The lecturer advised that the patient can <strong>generally return to normal biting and chewing</strong> once fit and occlusion are satisfactory.</p></div></div></div>
+      <div class="kc" data-ans="c" style="margin-top:14px"><p>A partially dentate patient's new implant crown on the lower left first molar shows contacts in left lateral excursion. It was designed as part of group function. What did the lecturer prefer?</p>
+        <button data-o="a" data-why="Concentrating guidance on the implant restoration is what the lecturer wanted to avoid.">Leave the implant as the sole guiding contact</button>
+        <button data-o="b" data-why="Removing every contact can be right when the crown wasn't meant to guide, but this one was designed for group function.">Always remove all excursive contacts regardless of design</button>
+        <button data-o="c" data-why="Where the implant takes part in guidance, share the contacts with the natural teeth.">Share the excursive contacts with natural teeth</button>
+        <div class="kc-fb"></div></div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const D=[[150,40,0,20],[10,0,165,10],[70,55,60,35]],T=['<b class="green">Default for most implant crowns.</b> The natural canine disoccludes the posterior teeth and the implant crown is out of contact in excursion.','<b class="red">Avoid.</b> All of the lateral load lands on one implant restoration.','<b class="amber">Acceptable when designed for it.</b> The implant takes part, but the natural teeth share the contacts.'];
+const g=document.getElementById('exBars');const xs=[70,170,270,380];const bs=[...document.querySelectorAll('[data-ex]')];
+const set=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));g.innerHTML=D[i].map((h,k)=>`<rect x="${xs[k]-32}" y="${190-h}" width="64" height="${h}" rx="6" fill="${k===2?(h>100?'#e07a6b':'#c9a96e'):'#5ec4b6'}" style="transition:all .4s"/><text x="${xs[k]}" y="${182-h}" text-anchor="middle" fill="#ebe6dc" font-size="12" font-family="JetBrains Mono,monospace">${h?Math.round(h/D[i].reduce((a,b)=>a+b)*100)+'%':''}</text>`).join('');document.getElementById('exTxt').innerHTML=T[i]+' <span class="muted">(Bar heights are illustrative shares of excursive contact, not measured forces.)</span>'};
+bs.forEach((b,k)=>b.onclick=()=>set(k));set(0)})()</script>
+</section>
+
+<!-- ===== 11 MAINTENANCE ===== -->
+<section class="slide" data-chapter="Occlusion & care" data-title="Maintenance and oral hygiene instruction">
+<div class="inner">
+  <div class="s-head"><h2>Clean where <em>pink meets white</em></h2>
+  <p class="lede">Choose a cleaning aid to see which zones of an implant bridge it reaches, then turn the cards for the patient conversation.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <div class="btnrow" id="ohBtns"><button class="btn" data-t="brush">Toothbrush</button><button class="btn" data-t="idb">Interdental brush</button><button class="btn" data-t="wf">Water flosser</button></div>
+      <svg viewBox="0 0 520 260" style="width:100%">
+        <rect x="0" y="180" width="520" height="80" fill="#2a2419"/>
+        <path d="M0 160 Q60 150 120 158 Q260 176 400 158 Q460 150 520 160 L520 182 L0 182Z" fill="#a8545a" opacity=".85"/>
+        <rect x="90" y="182" width="44" height="78" fill="#9aa6b2"/><rect x="386" y="182" width="44" height="78" fill="#9aa6b2"/>
+        <path d="M60 60 Q60 30 112 30 Q164 30 164 60 L160 150 Q140 170 112 170 Q84 170 64 150Z" fill="#f2ecdf"/>
+        <path d="M182 60 Q182 30 260 30 Q338 30 338 60 L334 140 Q300 156 260 156 Q220 156 186 140Z" fill="#f2ecdf"/>
+        <path d="M356 60 Q356 30 408 30 Q460 30 460 60 L456 150 Q436 170 408 170 Q380 170 360 150Z" fill="#f2ecdf"/>
+        <rect x="160" y="70" width="26" height="40" fill="#f2ecdf"/><rect x="334" y="70" width="26" height="40" fill="#f2ecdf"/>
+        <text x="260" y="100" text-anchor="middle" fill="#97a3b0" font-size="13">pontic</text>
+        <g id="zBuccal" opacity=".12"><path d="M62 140 Q112 178 162 140" stroke="#5ec4b6" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M358 140 Q408 178 458 140" stroke="#5ec4b6" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="70" y="50" width="84" height="16" rx="8" fill="#5ec4b6"/><rect x="366" y="50" width="84" height="16" rx="8" fill="#5ec4b6"/><rect x="196" y="50" width="128" height="16" rx="8" fill="#5ec4b6"/></g>
+        <g id="zUnder" opacity=".12"><rect x="192" y="150" width="136" height="16" rx="8" fill="#c9a96e"/><rect x="160" y="118" width="26" height="40" rx="6" fill="#c9a96e"/><rect x="334" y="118" width="26" height="40" rx="6" fill="#c9a96e"/></g>
+        <g id="zFlush" opacity="0"><g fill="#93e0d5"><circle cx="200" cy="170" r="3"/><circle cx="220" cy="166" r="2.5"/><circle cx="250" cy="171" r="3"/><circle cx="290" cy="167" r="2.5"/><circle cx="315" cy="170" r="3"/><circle cx="172" cy="150" r="2.5"/><circle cx="348" cy="146" r="2.5"/></g></g>
+        <g font-size="12" fill="#97a3b0"><text x="10" y="250">implant bridge, buccal view</text></g>
+      </svg>
+      <p id="ohTxt" style="font-size:16px">Conventional brushing cleans the buccal and lingual surfaces. It doesn't reach every interproximal area or the underside of a pontic.</p>
+    </div>
+    <div>
+      <div class="grid2" style="gap:12px">
+        <div class="flip" data-flip><div><div class="front"><h4>"Where should I focus?"</h4></div><div class="back">Brush normally, with particular attention to the <strong>gingival margin</strong> (where pink meets white) and the <strong>interdental spaces</strong>.</div></div></div>
+        <div class="flip" data-flip><div><div class="front"><h4>"If I buy a water flosser, can I stop the brushes?"</h4></div><div class="back"><strong>No.</strong> A water flosser is an <strong>adjunct</strong> that helps clear trapped food. It doesn't replace appropriately sized interdental brushes.</div></div></div>
+        <div class="flip" data-flip><div><div class="front"><h4>"Is it worth the money?"</h4></div><div class="back">About <strong>£50</strong> was discussed. Spending on maintenance may help avoid more costly problems later. If the patient hasn't seen one, show a video.</div></div></div>
+        <div class="flip" data-flip><div><div class="front"><h4>"It feels strange."</h4></div><div class="back">Reassure them that the new restorations <strong>will feel more familiar over time</strong>.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const z={b:document.getElementById('zBuccal'),u:document.getElementById('zUnder'),f:document.getElementById('zFlush')};const T={brush:'<b class="teal">Toothbrush:</b> buccal, lingual and occlusal surfaces and the gingival margin. It <strong>misses</strong> the interproximal areas and the underside of the pontic.',idb:'<b class="gold">Interdental brush:</b> appropriately sized brushes reach the interproximal areas and the <strong>space beneath the implant bridge</strong>. Demonstrate the technique in the mouth.',wf:'<b class="teal">Water flosser:</b> a useful <strong>adjunct</strong>, especially for implant bridges. It flushes trapped food and debris from hard-to-reach areas. It does <strong>not</strong> replace interdental brushes.'};
+document.querySelectorAll('#ohBtns button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ohBtns button').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;z.b.setAttribute('opacity',t==='brush'?1:.12);z.u.setAttribute('opacity',t==='idb'?1:.12);z.f.setAttribute('opacity',t==='wf'?1:0);document.getElementById('ohTxt').innerHTML=T[t]})})()</script>
+</section>
+
+<!-- ===== 12 IDENTIFY THE IMPLANT ===== -->
+<section class="slide" data-chapter="Digital records" data-title="Identifying the existing implant">
+<div class="inner">
+  <div class="s-head"><div class="kicker">Chapter 3 · Digital records</div><h2>Know the implant <em>before you order anything</em></h2>
+  <p class="lede">The case: replacing an existing implant bridge with a new bridge or splinted crowns. The clinician first had to establish what implant was already in the mouth.</p></div>
+  <div class="grid2 g-60 hotwrap">
+    <div class="card noswipe">
+      <h4>Connection geometry: occlusal view of the platform</h4>
+      <svg viewBox="0 0 480 200" style="width:100%">
+        <g class="hot" data-k="tri" transform="translate(80 95)"><circle class="ring" r="62" fill="#18212c" stroke="#2f3d4e" stroke-width="2"/><circle r="50" fill="#9aa6b2"/><path d="M0 -30 Q8 -8 26 15 Q0 6 -26 15 Q-8 -8 0 -30Z" fill="#1c252f"/><circle r="10" fill="#36414d"/><text y="88" text-anchor="middle" fill="#ebe6dc" font-size="14" font-weight="700">Tri-lobe</text></g>
+        <g class="hot" data-k="hex" transform="translate(240 95)"><circle class="ring" r="62" fill="#18212c" stroke="#2f3d4e" stroke-width="2"/><circle r="50" fill="#9aa6b2"/><polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="#1c252f"/><circle r="10" fill="#36414d"/><text y="88" text-anchor="middle" fill="#ebe6dc" font-size="14" font-weight="700">Internal hex</text></g>
+        <g class="hot" data-k="cone" transform="translate(400 95)"><circle class="ring" r="62" fill="#18212c" stroke="#2f3d4e" stroke-width="2"/><circle r="50" fill="#9aa6b2"/><circle r="30" fill="#2a3440"/><circle r="22" fill="#1c252f"/><circle r="10" fill="#36414d"/><text y="88" text-anchor="middle" fill="#ebe6dc" font-size="14" font-weight="700">Conical (taper)</text></g>
+      </svg>
+      <div class="hp"><p class="muted">Tap a connection. Each needs its own components, and getting it wrong means parts that don't fit.</p></div>
+      <div class="hp" data-k="tri"><p><strong>Tri-lobe internal connection.</strong> This is how the lecturer described the existing implant, which they <em>believed</em> to be Straumann. The exact model wasn't established in the recording.</p><div class="flag"><b>Confirm, don't assume.</b> Tri-lobe or tri-channel designs are more commonly associated with other manufacturers, which is one more reason to confirm the system from the records rather than from how it looks.</div></div>
+      <div class="hp" data-k="hex"><p><strong>Hexagonal connection.</strong> The lecturer contrasted the tri-lobe with the hex connection used in a <strong>MegaGen</strong> system.</p></div>
+      <div class="hp" data-k="cone"><p><strong>Conical / Morse taper connection.</strong> In Chapter 6, a 6° Morse taper (as described for MegaGen AnyRidge) comes up as harder to splint passively.</p></div>
+    </div>
+    <div>
+      <div class="card gold"><h4>Before you order components, establish:</h4>
+        <ul class="checklist"><li>Manufacturer</li><li>Implant line / model</li><li>Platform diameter</li><li>Connection type</li><li>Tissue-level or bone-level</li></ul>
+      </div>
+      <div class="key">Identifying the existing implant and its connection is the first restorative step. Everything else (scan bodies, abutments, MUAs) depends on it.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 13 PRE-OP & SOFT TISSUE SCANS ===== -->
+<section class="slide" data-chapter="Digital records" data-title="The existing bridge as a wax-up">
+<div class="inner">
+  <div class="s-head"><h2>Let the existing bridge <em>be the wax-up</em></h2>
+  <p class="lede">The existing fixed restoration was already working within the patient's occlusion, so the laboratory could copy its occlusal design instead of making a separate provisional just to establish the bite.</p></div>
+  <div class="grid2">
+    <div class="card order" data-done="Arch scans with the bridge in place capture the occlusion. The soft tissue scan after removal gives the lab the base and the distal contact.">
+      <h4>Put the records in order</h4>
+      <ol>
+        <li data-pos="1">Upper and lower arch scans with the existing bridge in place</li>
+        <li data-pos="2">Record the existing occlusion</li>
+        <li data-pos="3">Remove the existing restoration</li>
+        <li data-pos="4">Soft tissue scan of the exposed site (no healing abutment in place)</li>
+        <li data-pos="5">Independent scan body scans</li>
+      </ol>
+      <p class="ofb"></p>
+      <div class="btnrow"><button class="btn" data-reset>Shuffle &amp; retry</button></div>
+    </div>
+    <div>
+      <div class="flip" data-flip><div><div class="front"><h4>Why not make a provisional to set the occlusion?</h4><p class="muted">Tap to see the lecturer's reasoning.</p></div><div class="back">Because the existing restoration <strong>already functions</strong> in the patient's occlusion. It works as a ready-made <strong>wax-up reference</strong> that the lab can copy.</div></div></div>
+      <div class="flip" data-flip style="margin-top:12px"><div><div class="front"><h4>What does the soft tissue scan give the lab?</h4></div><div class="back">Information about the <strong>soft tissue base</strong> and the <strong>distal proximal contact area</strong>. In this case there was <strong>no healing abutment</strong> in place when the scan was taken.</div></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 14 DEPTH & RUNNING ROOM ===== -->
+<section class="slide" data-chapter="Digital records" data-title="Implant depth and restorative running room">
+<div class="inner">
+  <div class="s-head"><h2>Depth gives the profile <em>room to run</em></h2>
+  <p class="lede">A shallow implant leaves little vertical space to keep a parallel emergence before flaring out to the full width of a molar crown. Drag the platform depth and compare implant types.</p></div>
+  <div class="grid2 g-60">
+    <div class="figure noswipe"><svg viewBox="0 0 440 340">
+      <rect x="0" y="0" width="440" height="340" fill="#0f141b"/>
+      <rect x="0" y="70" width="440" height="270" fill="#a8545a" opacity=".5"/>
+      <line x1="0" y1="70" x2="440" y2="70" stroke="#ebe6dc" stroke-dasharray="4 4" opacity=".6"/><text x="320" y="62" fill="#97a3b0" font-size="12">gingival margin</text>
+      <rect id="dpBone" x="0" y="250" width="440" height="400" fill="#2a2419"/>
+      <g id="dpImp"></g>
+      <path id="dpProf" fill="rgba(239,233,220,.85)" stroke="#c9a96e" stroke-width="2.5"/>
+      <line id="dpRule" x1="400" x2="400" y1="70" y2="160" stroke="#5ec4b6" stroke-width="2"/>
+      <text id="dpRuleT" x="392" y="120" text-anchor="end" fill="#93e0d5" font-family="JetBrains Mono,monospace" font-size="13"></text>
+    </svg></div>
+    <div>
+      <div class="btnrow"><button class="btn on" id="dpBL">Bone-level</button><button class="btn" id="dpTL">Tissue-level</button></div>
+      <div class="card"><label>Restorative platform below the gingival margin: <span class="readout" id="dpV">2.0 mm</span></label><input type="range" id="dpR" min="0.5" max="4.5" step="0.25" value="2"><div id="dpOut" class="key" style="margin-bottom:0"></div></div>
+      <div class="flag"><b>From the case:</b> the lecturer felt this tissue-level implant could ideally have been about <strong>1 mm deeper</strong>, and referred to about <strong>2 mm below the gingival margin</strong>. The exact reference point wasn't clearly specified.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const r=document.getElementById('dpR');let tl=false;const P=40,m=70,x0=200;
+const upd=()=>{const d=+r.value,yp=m+d*P;const imp=document.getElementById('dpImp');
+let s='';if(tl){s+=`<path d="M${x0-48} ${yp} L${x0+48} ${yp} L${x0+38} ${yp+60} L${x0-38} ${yp+60}Z" fill="#c4ccd4"/><text x="${x0+56}" y="${yp+30}" fill="#97a3b0" font-size="12">machined collar</text><path d="M${x0-38} ${yp+60} L${x0+38} ${yp+60} L${x0+34} 340 L${x0-34} 340Z" fill="#8d98a4"/>`;document.getElementById('dpBone').setAttribute('y',yp+60)}else{s+=`<path d="M${x0-40} ${yp} L${x0+40} ${yp} L${x0+36} 340 L${x0-36} 340Z" fill="#9aa6b2"/>`;document.getElementById('dpBone').setAttribute('y',yp)}
+imp.innerHTML=s;const r0=tl?48:40,par=Math.min(2*P,(d*P)*.55),yf=yp-par,w=Math.min(r0+(yf-m)*0.55,150);
+document.getElementById('dpProf').setAttribute('d',`M${x0-r0} ${yp} L${x0-r0} ${yf} L${x0-w} ${m} L${x0-150} ${m-30} Q${x0} ${m-60} ${x0+150} ${m-30} L${x0+w} ${m} L${x0+r0} ${yf} L${x0+r0} ${yp}Z`);
+const rl=document.getElementById('dpRule');rl.setAttribute('y2',yp);document.getElementById('dpRuleT').setAttribute('y',(m+yp)/2+4);document.getElementById('dpRuleT').textContent=d.toFixed(2)+' mm';document.getElementById('dpV').textContent=d.toFixed(2)+' mm';
+let t;if(d<1.75)t='<b class="red">Shallow.</b> There\'s barely room for a parallel section, so the profile has to flare almost at once to reach molar width. That risks overcontouring and tissue compression.';else if(d<=3.25)t='<b class="green">Workable running room.</b> There\'s space for the 2 mm parallel section and a gradual flare under 30°.';else t='<b class="amber">Deep.</b> Plenty of room, but expect a thick tissue band. A narrow healer here can cause seating problems (slide 7).';
+if(tl)t+=' <span class="muted">With a tissue-level implant, the machined collar is already part of the transmucosal transition, so the restorative platform sits higher than the bone.</span>';
+document.getElementById('dpOut').innerHTML=t};
+r.oninput=upd;document.getElementById('dpBL').onclick=e=>{tl=false;e.target.classList.add('on');document.getElementById('dpTL').classList.remove('on');upd()};document.getElementById('dpTL').onclick=e=>{tl=true;e.target.classList.add('on');document.getElementById('dpBL').classList.remove('on');upd()};upd()})()</script>
+</section>
+
+<!-- ===== 15 SCAN BODY CAPTURE ===== -->
+<section class="slide" data-chapter="Digital records" data-title="Capturing independent scan body scans">
+<div class="inner">
+  <div class="s-head"><h2>Scan far enough to <em>anchor the alignment</em></h2>
+  <p class="lede">In a partially dentate case the lecturer usually scanned about <strong>two teeth either side</strong> of the scan bodies where available, so there are stable dental landmarks for alignment later. Pick the teeth you would include.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <svg viewBox="0 0 520 250" style="width:100%" id="scArch">
+        <path d="M30 230 Q60 60 260 30" fill="none" stroke="#2f3d4e" stroke-width="60" stroke-linecap="round" opacity=".5"/>
+        <g id="scTeeth"></g>
+        <text x="300" y="240" fill="#97a3b0" font-size="12">upper left quadrant · scan bodies at UL5 and UL6</text>
+      </svg>
+      <div class="btnrow"><button class="btn primary" id="scChk">Check my scan extent</button><button class="btn" id="scClr">Clear</button></div>
+      <p id="scOut" class="muted" style="font-size:16px"></p>
+    </div>
+    <div>
+      <div class="card"><h4>Workarounds from the demonstration</h4>
+        <div class="tabs"><div class="tabbar"><button>Scan limit</button><button>Exporting</button><button>Cross-platform</button></div>
+          <div class="tabpanel"><p>The scanner allowed only <strong>two additional scans</strong> within a case. To get more independent scan body scans, the lecturer <strong>cloned the case</strong>.</p></div>
+          <div class="tabpanel"><p>The files were exported for comparison. <strong>STL</strong> and <strong>PLY</strong> were mentioned; other extensions weren't clearly captured in the recording.</p></div>
+          <div class="tabpanel"><p>The lecturer imported files from a <strong>different intraoral scanner</strong> into a <strong>Medit laboratory account</strong>, giving one common environment for comparison and alignment.</p></div>
+        </div>
+      </div>
+      <div class="key">The core workflow is to import the original scan data and the extra scan body records into a <strong>common comparison environment</strong>.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const T=[['UL1',250,48,22],['UL2',200,58,20],['UL3',155,78,22],['UL4',118,108,22],['UL5',88,142,24,1],['UL6',66,184,30,1],['UL7',52,226,28]];const g=document.getElementById('scTeeth');const sel=new Set();
+T.forEach(t=>{const imp=t[4];g.insertAdjacentHTML('beforeend',`<g data-t="${t[0]}" style="cursor:${imp?'default':'pointer'}"><circle cx="${t[1]}" cy="${t[2]}" r="${t[3]}" fill="${imp?'#9aa6b2':'#e6dfcf'}" stroke="#2f3d4e" stroke-width="2"/>${imp?`<rect x="${t[1]-6}" y="${t[2]-14}" width="12" height="28" rx="3" fill="#36414d"/>`:''}<text x="${t[1]+t[3]+6}" y="${t[2]+4}" fill="#97a3b0" font-size="12" font-family="JetBrains Mono,monospace">${t[0]}</text></g>`)});
+g.querySelectorAll('g[data-t]').forEach(el=>{const t=T.find(x=>x[0]===el.dataset.t);if(t[4])return;el.onclick=()=>{const c=el.querySelector('circle');if(sel.has(t[0])){sel.delete(t[0]);c.setAttribute('fill','#e6dfcf')}else{sel.add(t[0]);c.setAttribute('fill','#5ec4b6')}}});
+document.getElementById('scChk').onclick=()=>{const need=['UL3','UL4','UL7'];const miss=need.filter(x=>!sel.has(x));const o=document.getElementById('scOut');
+if(!miss.length)o.innerHTML='<b class="green">Good extent.</b> Two teeth mesially (UL3, UL4) and the one tooth available distally (UL7). '+(sel.size>3?'Including extra teeth is fine.':'');
+else o.innerHTML=`<b class="amber">Add ${miss.join(', ')}.</b> Aim for about two teeth either side where available. Distally only UL7 exists here.`};
+document.getElementById('scClr').onclick=()=>{sel.clear();g.querySelectorAll('g[data-t] circle').forEach((c,i)=>{if(!T[i][4])c.setAttribute('fill','#e6dfcf')});document.getElementById('scOut').textContent=''}})()</script>
+</section>
+
+<!-- ===== 16 WHY THREE SCANS ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Why take three independent scans?">
+<div class="inner">
+  <div class="s-head"><div class="kicker">Chapter 4 · Scan verification</div><h2>One scan can't tell you <em>it's wrong</em></h2>
+  <p class="lede">The teeth can look perfect while the scan body position is off, because errors creep in when scanning across an edentulous or free-end saddle. Three independent scans let you find the two that agree.</p></div>
+  <div class="grid2">
+    <div class="card noswipe">
+      <h4>Mark which pairs agree, then read the rule</h4>
+      <svg viewBox="0 0 360 240" style="width:100%;max-height:260px">
+        <line id="e12" x1="80" y1="190" x2="280" y2="190" stroke="#2f3d4e" stroke-width="6" stroke-linecap="round" style="cursor:pointer"/>
+        <line id="e13" x1="80" y1="190" x2="180" y2="40" stroke="#2f3d4e" stroke-width="6" stroke-linecap="round" style="cursor:pointer"/>
+        <line id="e23" x1="280" y1="190" x2="180" y2="40" stroke="#2f3d4e" stroke-width="6" stroke-linecap="round" style="cursor:pointer"/>
+        <g font-family="JetBrains Mono,monospace" font-size="16" font-weight="600" text-anchor="middle">
+          <circle id="n1" cx="80" cy="190" r="28" fill="#18212c" stroke="#c9a96e" stroke-width="2"/><text x="80" y="196" fill="#ebe6dc">S1</text>
+          <circle id="n2" cx="280" cy="190" r="28" fill="#18212c" stroke="#c9a96e" stroke-width="2"/><text x="280" y="196" fill="#ebe6dc">S2</text>
+          <circle id="n3" cx="180" cy="40" r="28" fill="#18212c" stroke="#c9a96e" stroke-width="2"/><text x="180" y="46" fill="#ebe6dc">S3</text>
+        </g>
+      </svg>
+      <div class="btnrow"><button class="btn" data-e="e12">S1 ↔ S2 agree</button><button class="btn" data-e="e13">S1 ↔ S3 agree</button><button class="btn" data-e="e23">S2 ↔ S3 agree</button></div>
+      <div id="trOut" class="key" style="margin-bottom:0"></div>
+    </div>
+    <div>
+      <div class="card"><h4>What a scan body error can affect</h4><ul class="clean"><li>The <strong>recorded position</strong> of the scan body</li><li><strong>Proximal contacts</strong> of the definitive restoration</li><li><strong>Passivity</strong> of splinted implant restorations</li></ul></div>
+      <div class="kc" data-ans="a"><p>You took a single scan body scan and the natural teeth look excellent. What can you conclude about the implant position?</p>
+        <button data-o="a" data-why="With only one scan there's nothing to compare it against, so you can't judge its reproducibility.">Nothing about its reproducibility. A single scan can't be checked against itself.</button>
+        <button data-o="b" data-why="Accurate teeth don't guarantee an accurate scan body, especially across a saddle.">It's accurate, because the teeth are accurate</button>
+        <button data-o="c" data-why="The 50 µm figure is a threshold for comparing scans. A single scan gives you nothing to measure against it.">It's within 50 µm</button>
+        <div class="kc-fb"></div></div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const on={e12:false,e13:false,e23:false};const out=document.getElementById('trOut');
+const upd=()=>{Object.keys(on).forEach(k=>{document.getElementById(k).setAttribute('stroke',on[k]?'#7fc98f':'#2f3d4e');document.querySelector(`[data-e="${k}"]`).classList.toggle('on',on[k])});
+const a=Object.keys(on).filter(k=>on[k]);[1,2,3].forEach(i=>document.getElementById('n'+i).setAttribute('stroke','#c9a96e'));
+if(a.length===0)out.innerHTML='<b class="red">No pair agrees.</b> Further scanning was discussed. Don\'t send any of these to the lab.';
+else if(a.length===1){const k=a[0],keep=k.slice(1).split(''),drop=['1','2','3'].find(x=>!keep.includes(x));document.getElementById('n'+drop).setAttribute('stroke','#e07a6b');out.innerHTML=`<b class="green">Use S${keep[0]} and S${keep[1]}.</b> Exclude <span class="red">S${drop}</span>, the discrepant scan, from the restorative workflow.`}
+else if(a.length===3)out.innerHTML='<b class="green">All three agree.</b> Reproducibility is good. Pick an accepted scan for the lab.';
+else out.innerHTML='<b class="amber">Inconsistent.</b> If two pairs agree, the third should normally agree too. Recheck the alignment areas and the scale of the deviation display.'};
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{on[b.dataset.e]=!on[b.dataset.e];upd()});['e12','e13','e23'].forEach(k=>document.getElementById(k).onclick=()=>{on[k]=!on[k];upd()});upd()})()</script>
+</section>
+
+<!-- ===== 17 MEDIT WORKFLOW ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Deviation display workflow in Medit Design">
+<div class="inner">
+  <div class="s-head"><h2>Align on teeth, <em>judge the scan bodies</em></h2>
+  <p class="lede">The demonstration used Medit Design and its deviation display. Rebuild the sequence by clicking the steps in order.</p></div>
+  <div class="grid2 g-60">
+    <div class="card order" data-done="Remember to use comparable alignment areas each time, so the comparisons are like for like.">
+      <ol>
+        <li data-pos="1">Import the independent scan body scans</li>
+        <li data-pos="2">Choose one scan as the <strong>reference</strong> and a second as the <strong>target</strong></li>
+        <li data-pos="3">Attach the datasets in the alignment workflow</li>
+        <li data-pos="4">Align by <strong>selected areas</strong> on 2–3 stable natural teeth common to both (not the scan bodies)</li>
+        <li data-pos="5">Display the surface deviations</li>
+        <li data-pos="6">Examine the <strong>scan bodies</strong> specifically</li>
+        <li data-pos="7">Detach, reassign the target and repeat with the third scan</li>
+        <li data-pos="8">Keep the best-agreeing pair and exclude the discrepant scan</li>
+      </ol>
+      <p class="ofb"></p>
+      <div class="btnrow"><button class="btn" data-reset>Shuffle &amp; retry</button></div>
+    </div>
+    <div>
+      <div class="flip" data-flip><div><div class="front"><h4>Why not align on the scan bodies themselves?</h4></div><div class="back">Because the scan bodies are what you're <strong>testing</strong>. If you align on them you force them to match and hide the error. Align on stable teeth, then see where the scan bodies fall.</div></div></div>
+      <div class="flip" data-flip style="margin-top:12px"><div><div class="front"><h4>Automatic alignment is available. Why check by eye?</h4></div><div class="back">Once the datasets are prepared, automatic alignment may be available, but the lecturer preferred to <strong>check the result visually</strong> with the deviation display.</div></div></div>
+      <div class="flag"><b>Don't be reassured by green teeth.</b> Accurate alignment of the natural teeth doesn't mean the implant positions are accurate too.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 18 HEAT MAP SIMULATOR ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Reading the heat map">
+<div class="inner">
+  <div class="s-head"><h2>Reading the <em>heat map</em></h2>
+  <p class="lede">The lecturer's personal acceptance threshold was <strong>under 50 µm (0.05 mm)</strong>, shown green on the configured display. Choose a pair and move the threshold to see how the decision changes.</p></div>
+  <div class="grid2 g-60">
+    <div class="figure noswipe" style="flex-direction:column">
+      <svg viewBox="0 0 520 250" style="width:100%">
+        <g id="hmTeeth"></g>
+        <g font-size="12" fill="#97a3b0" text-anchor="middle"><text x="70" y="235">UL3</text><text x="160" y="235">UL4</text><text x="250" y="235" fill="#e4cc98">SB UL5</text><text x="350" y="235" fill="#e4cc98">SB UL6</text><text x="460" y="235">UL7</text></g>
+      </svg>
+      <div style="display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)"><span style="width:16px;height:12px;background:#4fb37a;display:inline-block"></span>≤ threshold<span style="width:16px;height:12px;background:#d8b24a;display:inline-block;margin-left:10px"></span>up to 1.5×<span style="width:16px;height:12px;background:#d0563f;display:inline-block;margin-left:10px"></span>beyond</div>
+    </div>
+    <div>
+      <div class="btnrow" id="hmPairs"><button class="btn on" data-p="0">S1 vs S2</button><button class="btn" data-p="1">S1 vs S3</button><button class="btn" data-p="2">S2 vs S3</button></div>
+      <div class="card"><label>Acceptance threshold: <span class="readout" id="hmTv">50 µm</span></label><input type="range" id="hmT" min="20" max="120" step="5" value="50"><div id="hmOut" style="font-size:16px"></div></div>
+      <p class="muted" style="font-size:14px">Values are illustrative, shaped on the demonstrated case: teeth aligned well, scan 1's scan bodies exceeded 50 µm, and scans 2 and 3 agreed more closely.</p>
+    </div>
+  </div>
+  <details class="note"><summary>Teaching note</summary>50 µm was the lecturer's chosen threshold for this workflow, not a universal tolerance established by evidence in the recording. If you use a different figure, say so and give your reasons.</details>
+</div>
+<script>(()=>{const X=[70,160,250,350,460],D=[[12,15,72,88,18],[14,11,78,95,20],[10,13,24,31,15]];const g=document.getElementById('hmTeeth');let p=0;const t=document.getElementById('hmT');
+const col=(v,th)=>v<=th?'#4fb37a':v<=th*1.5?'#d8b24a':'#d0563f';
+const upd=()=>{const th=+t.value;document.getElementById('hmTv').textContent=th+' µm';g.innerHTML=X.map((x,i)=>{const sb=i===2||i===3,v=D[p][i];return sb?`<rect x="${x-22}" y="70" width="44" height="130" rx="6" fill="${col(v,th)}"/><rect x="${x-22}" y="70" width="44" height="22" rx="4" fill="rgba(0,0,0,.2)"/><text x="${x}" y="60" text-anchor="middle" fill="#ebe6dc" font-family="JetBrains Mono,monospace" font-size="13">${v}</text>`:`<path d="M${x-36} 120 Q${x-36} 80 ${x} 80 Q${x+36} 80 ${x+36} 120 L${x+30} 200 L${x-30} 200Z" fill="${col(v,th)}" opacity=".9"/><text x="${x}" y="70" text-anchor="middle" fill="#ebe6dc" font-family="JetBrains Mono,monospace" font-size="13">${v}</text>`}).join('');
+const sbMax=Math.max(D[p][2],D[p][3]),tMax=Math.max(D[p][0],D[p][1],D[p][4]);const ok=sbMax<=th;
+document.getElementById('hmOut').innerHTML=`<p>Teeth max <span class="mono">${tMax} µm</span> · scan bodies max <span class="mono ${ok?'green':'red'}">${sbMax} µm</span></p>`+(ok?'<b class="green">Pair agrees at this threshold.</b>':'<b class="red">Pair disagrees at the scan bodies</b>, even though the teeth line up well. The lecturer put this kind of error down to scanning across the edentulous saddle.')+(th>60?'<p class="amber" style="margin-top:8px">A looser threshold lets more pairs pass. Agree the figure with your lab in advance.</p>':'')};
+document.querySelectorAll('#hmPairs button').forEach(b=>b.onclick=()=>{p=+b.dataset.p;document.querySelectorAll('#hmPairs button').forEach(x=>x.classList.toggle('on',x===b));upd()});t.oninput=upd;upd()})()</script>
+</section>
+
+<!-- ===== 19 CASE CHALLENGE ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Case challenge: which scan goes?">
+<div class="inner">
+  <div class="s-head"><h2>Case challenge: <em>which scan goes?</em></h2>
+  <p class="lede">Three short scenarios using the lecturer's 50 µm threshold. Work through each one.</p></div>
+  <div class="card stepper" style="max-width:900px">
+    <div class="step">
+      <table class="table"><tr><th>Pair</th><th>Teeth (max)</th><th>Scan bodies (max)</th></tr><tr><td>S1 vs S2</td><td class="mono">14 µm</td><td class="mono">82 µm</td></tr><tr><td>S1 vs S3</td><td class="mono">12 µm</td><td class="mono">91 µm</td></tr><tr><td>S2 vs S3</td><td class="mono">11 µm</td><td class="mono">27 µm</td></tr></table>
+      <div class="kc" data-ans="a"><p>Which dataset do you exclude?</p><button data-o="a" data-why="S2 and S3 agree within 50 µm, and S1 is the odd one out. This mirrors the demonstration, where scan 1 (the first scan taken) was rejected.">S1</button><button data-o="b" data-why="S2 agrees with S3 at 27 µm.">S2</button><button data-o="c" data-why="S3 agrees with S2 at 27 µm.">S3</button><div class="kc-fb"></div></div>
+    </div>
+    <div class="step">
+      <table class="table"><tr><th>Pair</th><th>Teeth (max)</th><th>Scan bodies (max)</th></tr><tr><td>S1 vs S2</td><td class="mono">13 µm</td><td class="mono">68 µm</td></tr><tr><td>S1 vs S3</td><td class="mono">15 µm</td><td class="mono">74 µm</td></tr><tr><td>S2 vs S3</td><td class="mono">12 µm</td><td class="mono">61 µm</td></tr></table>
+      <div class="kc" data-ans="c"><p>What now?</p><button data-o="a" data-why="61 µm still exceeds the threshold. Picking the 'least bad' pair isn't verification.">Send S2 and S3, since they're the closest</button><button data-o="b" data-why="Sending without verification is exactly what this workflow is meant to avoid.">Send all three and let the lab choose</button><button data-o="c" data-why="No pair agrees adequately, so further scanning was discussed. That's why the lecturer verifies while the patient is still in the chair.">Rescan while the patient is still present</button><div class="kc-fb"></div></div>
+    </div>
+    <div class="step">
+      <p><strong>Scans 2 and 3 agree at 18 µm on the scan bodies.</strong> A colleague says: <em>"So the implant positions are now proven accurate."</em></p>
+      <div class="kc" data-ans="b"><p>Is that right?</p><button data-o="a" data-why="Agreement shows the scans are repeatable, not that they are correct.">Yes. Two matching scans prove accuracy.</button><button data-o="b" data-why="Agreement demonstrates reproducibility (precision). It doesn't independently establish absolute trueness, because both scans could share the same systematic error.">Not quite. It shows reproducibility, not trueness.</button><button data-o="c" data-why="The 50 µm threshold is the lecturer's personal criterion. It doesn't turn agreement into proof of trueness.">Yes, because 18 µm is under the evidence-based 50 µm tolerance</button><div class="kc-fb"></div></div>
+    </div>
+    <div class="stepnav"><button class="btn" data-prev>‹</button><span class="dots"></span><button class="btn primary" data-next>Next case ›</button></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 20 REPRODUCIBILITY VS TRUENESS ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Reproducibility is not trueness">
+<div class="inner">
+  <div class="s-head"><h2>Agreement ≠ <em>accuracy</em></h2>
+  <p class="lede">Repeat-scan agreement shows the scans are <strong>reproducible</strong> (precise). It doesn't independently show they are <strong>true</strong>, meaning in the right place relative to the real implant.</p></div>
+  <div class="grid2">
+    <div class="figure noswipe" style="flex-direction:column">
+      <svg viewBox="0 0 300 300" style="max-height:330px">
+        <g fill="none" stroke="#2f3d4e" stroke-width="2"><circle cx="150" cy="150" r="130"/><circle cx="150" cy="150" r="90"/><circle cx="150" cy="150" r="50"/></g>
+        <circle cx="150" cy="150" r="14" fill="#c9a96e" opacity=".9"/>
+        <text x="150" y="290" text-anchor="middle" fill="#97a3b0" font-size="12">centre = true implant position</text>
+        <g id="tgPts"></g>
+      </svg>
+      <div class="btnrow"><button class="btn on" data-tg="0">Precise &amp; true</button><button class="btn" data-tg="1">Precise, not true</button><button class="btn" data-tg="2">True on average, not precise</button><button class="btn" data-tg="3">Neither</button></div>
+    </div>
+    <div>
+      <div class="card" id="tgTxt"></div>
+      <div class="key">In a viva: <em>"Agreement between independent scans gives me confidence in reproducibility, and lets me exclude an outlier. On its own it doesn't prove trueness."</em></div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const S=[[[148,146],[154,152],[146,155]],[[214,98],[220,104],[211,106]],[[100,120],[205,130],[150,215]],[[70,90],[230,70],[210,230]]],T=['<h4>Precise &amp; true</h4><p>The scans cluster tightly on the centre. This is the goal, but repeat scanning alone can only confirm the <strong>clustering</strong>.</p>','<h4>Precise, not true</h4><p>The scans agree closely with each other but sit <strong>away from the real position</strong>, for example from a shared systematic error. A deviation display comparing them would look reassuringly green.</p>','<h4>Not precise</h4><p>The scans scatter widely. Even if they average out near the centre, no single scan can be trusted. Comparison would show large deviations and lead you to rescan.</p>','<h4>Neither</h4><p>Scattered and off target. Repeat-scan comparison catches the scatter.</p>'];const g=document.getElementById('tgPts');const bs=[...document.querySelectorAll('[data-tg]')];
+const set=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));g.innerHTML=S[i].map((p,k)=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#5ec4b6" stroke="#0a0e13" stroke-width="2"/><text x="${p[0]+12}" y="${p[1]+4}" fill="#93e0d5" font-size="11" font-family="JetBrains Mono,monospace">S${k+1}</text></g>`).join('');document.getElementById('tgTxt').innerHTML=T[i]};bs.forEach((b,k)=>b.onclick=()=>set(k));set(0)})()</script>
+</section>
+
+<!-- ===== 21 DATASET & LAB COMMS ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Completing the dataset and briefing the lab">
+<div class="inner">
+  <div class="s-head"><h2>Send the lab data <em>it can trust</em></h2>
+  <p class="lede">Verify while the patient is still in the chair (the lecturer routinely booked an hour, and the comparison itself is quick), then label, align and brief the lab.</p></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · Label &amp; align</h4>
+      <ul class="checklist"><li>Label the soft tissue / healing abutment scan</li><li>Label each independent scan body scan (S1, S2, S3)</li><li>Align an accepted scan body scan to the soft tissue scan on common teeth (three posterior teeth in the demo)</li><li>Mark the rejected scan clearly</li></ul>
+    </div>
+    <div class="card"><h4>2 · Choose a route</h4>
+      <div class="tabs"><div class="tabbar"><button>You have the software</button><button>You don't</button></div>
+        <div class="tabpanel"><p>Do as the lecturer did: send the datasets <strong>already aligned</strong>.</p></div>
+        <div class="tabpanel"><p>Send <strong>all three scans</strong> and ask the lab for independent <strong>comparison, verification and alignment</strong>.</p></div>
+      </div>
+      <div class="flag" style="font-size:15px"><b>New lab?</b> State your deviation threshold and that scan verification is required.</div>
+    </div>
+    <div class="card gold noswipe"><h4>3 · The cost of a remake</h4><p class="muted" style="font-size:15px">Click to add each cost the lecturer listed:</p>
+      <div id="rmChain" class="btnrow" style="flex-direction:column;align-items:stretch">
+        <button class="btn">Component ordering</button><button class="btn">Milling</button><button class="btn">Staining</button><button class="btn">Glazing</button><button class="btn">Additional clinical appointments</button>
+      </div>
+      <div class="bar" style="height:10px;background:var(--line);border-radius:6px;overflow:hidden"><i id="rmBar" style="display:block;height:100%;width:0;background:var(--red);transition:width .4s"></i></div>
+      <p id="rmTxt" style="font-size:15px;margin-top:8px"></p>
+    </div>
+  </div>
+</div>
+<script>(()=>{const bs=[...document.querySelectorAll('#rmChain button')];bs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');const n=bs.filter(x=>x.classList.contains('on')).length;document.getElementById('rmBar').style.width=n/bs.length*100+'%';document.getElementById('rmTxt').innerHTML=n===bs.length?'<b>All of this is avoidable.</b> Reproducible, verified data may help reduce remakes.':''})})()</script>
+</section>
+
+<!-- ===== 22 SCANNERS & SOFTWARE ===== -->
+<section class="slide" data-chapter="Scan verification" data-title="Scanners and software">
+<div class="inner">
+  <div class="s-head"><h2>The software <em>sets scanners apart</em></h2>
+  <p class="lede">The lecturer's view: many current scanners are broadly similar in speed, head size and accuracy. The real differences are in the software tools for comparison, alignment and margin marking.</p></div>
+  <div class="grid4">
+    <div class="flip" data-flip><div><div class="front"><h4>Neos scanner</h4><p class="muted">What the lecturer used</p></div><div class="back">The demonstration used the <strong>NeoConnect Mesh Compare</strong> function to compare scan datasets.</div></div></div>
+    <div class="flip" data-flip><div><div class="front"><h4>Medit Design</h4><p class="muted">Detailed deviation work</p></div><div class="back">Used for the <strong>more detailed deviation display and alignment</strong>, via a Medit laboratory account.</div></div></div>
+    <div class="flip" data-flip><div><div class="front"><h4>Other sources</h4><p class="muted">Data from other scanners</p></div><div class="back"><strong>iTero</strong> and <strong>Shining 3D</strong> came up as possible sources of scan data. Wired and wireless options were also discussed.</div></div></div>
+    <div class="flip" data-flip><div><div class="front"><h4>"About 10 µm"</h4><p class="muted">Differences between scanners</p></div><div class="back">This was the lecturer's <strong>personal estimate</strong> in conversation. No comparative study was presented.</div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="flag"><b>Licensing.</b> The course noted that some Medit functions that used to be free have become restricted. This hasn't been checked against current product terms, so confirm before relying on it.</div>
+    <div class="kc" data-ans="b" style="margin-top:12px"><p>On the course's view, what is the most useful thing to compare when choosing a scanner for implant work?</p><button data-o="a" data-why="The lecturer saw head size as broadly similar across current scanners.">Scanner head size</button><button data-o="b" data-why="Software functions for scan comparison, alignment and margin marking were seen as the important differentiator.">The software applications available</button><button data-o="c" data-why="The ~10 µm figure was a personal estimate, and differences were seen as small.">Headline accuracy figures</button><div class="kc-fb"></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 23 HYBRID IMPRESSIONS ===== -->
+<section class="slide" data-chapter="Partial dentures" data-title="Hybrid digital and conventional impressions">
+<div class="inner">
+  <div class="s-head"><div class="kicker">Chapter 5 · Partial dentures</div><h2>Scan what scans well, <em>impress what doesn't</em></h2>
+  <p class="lede">An upper and lower partial denture case. One participant had struggled to scan mobile soft tissue with the iTero Lumina. Choose a technique for each arch.</p></div>
+  <div class="grid2">
+    <div class="card noswipe">
+      <h4>Upper arch</h4>
+      <div class="btnrow"><button class="btn" data-ar="u" data-m="scan">Intraoral scan</button><button class="btn" data-ar="u" data-m="imp">Conventional impression</button></div>
+      <p id="arU" class="muted" style="font-size:16px;min-height:48px"></p>
+      <h4 style="margin-top:12px">Lower arch</h4>
+      <div class="btnrow"><button class="btn" data-ar="l" data-m="scan">Intraoral scan</button><button class="btn" data-ar="l" data-m="imp">Conventional impression</button></div>
+      <p id="arL" class="muted" style="font-size:16px;min-height:48px"></p>
+      <svg viewBox="0 0 440 120" style="width:100%">
+        <path d="M20 40 Q60 20 120 30 L120 70 Q60 80 20 60Z" fill="#a8545a" opacity=".7"/>
+        <path d="M120 30 Q220 10 320 30 L320 70 Q220 90 120 70Z" fill="#e6dfcf" opacity=".85"/>
+        <path d="M20 60 Q10 100 60 110 Q120 116 170 96" fill="none" stroke="#e6b85c" stroke-width="3" stroke-dasharray="5 4"/>
+        <text x="180" y="108" fill="#e6b85c" font-size="12">lower sulcus depth &amp; width: hard to capture on a scan</text>
+      </svg>
+    </div>
+    <div>
+      <div class="card gold"><h4>The laboratory request</h4>
+        <div class="stepper" data-cumulative>
+          <div class="step"><p><span class="pill t">Upper</span> Direct digital scan, with enough information to go to a <strong>metal framework</strong>.</p></div>
+          <div class="step"><p><span class="pill a">Lower</span> <strong>Conventional impression</strong>. The lab pours it, <strong>scans the cast</strong>, and uses that digital dataset alongside the upper scan.</p></div>
+          <div class="step"><p><span class="pill g">Both</span> Ask for upper and lower <strong>metal frameworks with wax occlusal rims</strong> attached, ready for jaw registration.</p></div>
+          <div class="stepnav"><button class="btn" data-prev>‹</button><span class="dots"></span><button class="btn primary" data-next>Add ›</button></div>
+        </div>
+      </div>
+      <div class="key">The lower impression is chosen because an intraoral scan <strong>might not reliably record sulcus depth, width and denture extensions</strong>, which a removable prosthesis depends on.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const R={u:{scan:'<b class="green">Matches the lecturer.</b> The upper arch was suitable for direct scanning, with enough information to proceed to a metal framework.',imp:'<b class="amber">Would work,</b> but the lecturer judged the upper suitable for a direct scan, so an impression isn\'t needed.'},l:{scan:'<b class="red">Risky here.</b> A scan may not reliably capture sulcus depth, width and denture extensions, and mobile tissue is hard to scan (as the iTero Lumina user found).',imp:'<b class="green">Matches the lecturer.</b> A conventional impression records the functional sulcus. The lab scans the poured cast.'}};
+document.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{const a=b.dataset.ar;document.querySelectorAll(`[data-ar="${a}"]`).forEach(x=>x.classList.toggle('on',x===b));document.getElementById(a==='u'?'arU':'arL').innerHTML=R[a][b.dataset.m]})})()</script>
+</section>
+
+<!-- ===== 24 CONFORMATIVE REGISTRATION ===== -->
+<section class="slide" data-chapter="Partial dentures" data-title="Conformative jaw registration against a canine stop">
+<div class="inner">
+  <div class="s-head"><h2>Let the <em>canines</em> set the height</h2>
+  <p class="lede">The plan was conformative: keep the existing OVD and occlusal relationship. UR3 and LR3 already met, so that contact became the reference. Adjust the wax until shimstock holds between the canines again.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <svg viewBox="0 0 520 260" style="width:100%">
+        <rect x="0" y="0" width="520" height="260" fill="#0f141b"/>
+        <g id="cfUpper" style="transition:transform .35s">
+          <rect x="20" y="20" width="480" height="40" rx="8" fill="#a8545a" opacity=".6"/>
+          <path d="M40 60 L80 60 L74 118 Q60 128 46 118Z" fill="#e6dfcf"/>
+          <text x="60" y="48" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">UR3</text>
+          <rect x="140" y="60" width="340" height="12" fill="#7a8794"/>
+          <rect id="cfWaxU" x="150" y="72" width="320" height="44" rx="6" fill="#d88f6a" opacity=".9"/>
+          <text x="310" y="99" text-anchor="middle" fill="#3a1d10" font-size="13" font-weight="700">upper wax rim</text>
+        </g>
+        <g>
+          <rect x="20" y="200" width="480" height="40" rx="8" fill="#a8545a" opacity=".6"/>
+          <path d="M44 200 L76 200 L80 140 Q62 128 44 140Z" fill="#e6dfcf"/>
+          <text x="60" y="228" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">LR3</text>
+          <rect x="140" y="188" width="340" height="12" fill="#7a8794"/>
+          <rect x="150" y="118" width="320" height="70" rx="6" fill="#d88f6a" opacity=".9"/>
+          <text x="310" y="160" text-anchor="middle" fill="#3a1d10" font-size="13" font-weight="700">lower wax rim</text>
+        </g>
+        <g id="cfShim" opacity="0"><rect x="22" y="126" width="110" height="4" fill="#9ad7ff"/><text x="90" y="146" fill="#9ad7ff" font-size="11" font-family="JetBrains Mono,monospace">shimstock</text></g>
+        <text id="cfGap" x="96" y="134" fill="#e07a6b" font-family="JetBrains Mono,monospace" font-size="13"></text>
+      </svg>
+      <label>Wax rim excess (illustrative): <span class="readout" id="cfV">+2.0 mm</span></label>
+      <input type="range" id="cfR" min="-1" max="3" step="0.25" value="2">
+      <div class="btnrow"><button class="btn primary" id="cfPull">Pull the shimstock</button></div>
+      <p id="cfOut" style="font-size:16px;min-height:44px"></p>
+    </div>
+    <div>
+      <div class="card"><h4>Sequence</h4>
+        <ul class="checklist"><li>Confirm shimstock holds between UR3/LR3 <strong>before</strong> inserting the rims</li><li>Insert the frameworks with wax rims</li><li>Adjust the wax until the patient closes into the same canine contact</li><li>Reinsert the shimstock: it must hold</li><li>Trim the rims for the occlusal plane and incisal length</li><li>Recheck the reference contact at try-in</li></ul>
+        <p class="muted" style="font-size:15px">A wax try-in can be requested. The lecturer also discussed going straight to fit in suitable cases.</p>
+      </div>
+      <div class="flag"><b>Why it matters:</b> like a high filling, even a small change to the established OVD can feel uncomfortable straight away. A removable prosthesis is already a large foreign object, and changing the closure position by accident makes adaptation harder.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const r=document.getElementById('cfR'),u=document.getElementById('cfUpper'),o=document.getElementById('cfOut');
+const upd=()=>{const v=+r.value;u.style.transform=`translateY(${-Math.max(v,0)*10}px)`;document.getElementById('cfV').textContent=(v>0?'+':'')+v.toFixed(2)+' mm';document.getElementById('cfGap').textContent=v>0?`canines apart ${v.toFixed(1)} mm`:'';document.getElementById('cfWaxU').setAttribute('height',v<0?44+v*10:44);document.getElementById('cfShim').setAttribute('opacity',0);o.textContent=''};
+r.oninput=upd;upd();
+document.getElementById('cfPull').onclick=()=>{const v=+r.value;document.getElementById('cfShim').setAttribute('opacity',1);
+o.innerHTML=v>0?'<b class="red">Shimstock pulls through.</b> The wax is propping the jaws open, so the canine contact is lost. Trim the wax and check again.':v===0?'<b class="green">Shimstock holds.</b> The rims let the patient close into the same UR3/LR3 contact, so the existing OVD is preserved. Now trim for plane and incisal length.':'<b class="amber">Shimstock holds, but the rims are no longer meeting.</b> The canine stop is preserved, but the posterior record has been trimmed away. Add wax back to just touching.'}})()</script>
+</section>
+
+<!-- ===== 25 SPLINT OR SINGLE ===== -->
+<section class="slide" data-chapter="Splinting" data-title="Splinted or individual restorations?">
+<div class="inner">
+  <div class="s-head"><div class="kicker">Chapter 6 · Splinting</div><h2>Splint or single? <em>Weigh the case</em></h2>
+  <p class="lede">The lecturer generally favoured splinting when the implant system lends itself to it <strong>and</strong> the restoration can be made passive. Toggle the case factors and watch the balance.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <svg viewBox="0 0 460 210" style="width:100%">
+        <polygon points="230,190 210,206 250,206" fill="#2f3d4e"/>
+        <g id="scBeam" style="transition:transform .5s;transform-origin:230px 120px">
+          <line x1="70" y1="120" x2="390" y2="120" stroke="#c9a96e" stroke-width="5" stroke-linecap="round"/>
+          <line x1="230" y1="120" x2="230" y2="190" stroke="#2f3d4e" stroke-width="6"/>
+          <g><line x1="90" y1="120" x2="90" y2="150" stroke="#97a3b0"/><rect x="40" y="150" width="100" height="34" rx="8" fill="#18212c" stroke="#5ec4b6"/><text x="90" y="172" text-anchor="middle" fill="#93e0d5" font-size="15" font-weight="700">SPLINT</text></g>
+          <g><line x1="370" y1="120" x2="370" y2="150" stroke="#97a3b0"/><rect x="320" y="150" width="100" height="34" rx="8" fill="#18212c" stroke="#c9a96e"/><text x="370" y="172" text-anchor="middle" fill="#e4cc98" font-size="15" font-weight="700">SINGLES</text></g>
+        </g>
+        <text id="scVerdict" x="230" y="40" text-anchor="middle" fill="#ebe6dc" font-size="17" font-weight="700"></text>
+      </svg>
+      <div id="scFactors" class="btnrow" style="flex-direction:column;align-items:stretch">
+        <button class="btn" data-w="2">Implants shorter than 8 mm</button>
+        <button class="btn" data-w="1">System has a flat-stop connection that suits splinting</button>
+        <button class="btn" data-w="-2">Tight-taper internal connection on non-parallel implants</button>
+        <button class="btn" data-w="1">Separate crowns would need a tricky mutual contact</button>
+        <button class="btn" data-w="-9" data-veto>Passive fit can't be achieved or verified</button>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h4>What the course said</h4><ul class="clean"><li>Splinting is advocated for <strong>short implants (&lt;8 mm)</strong> for biomechanical stability <span class="pill a">as taught</span></li><li>Participants mentioned studies suggesting <strong>no substantial overall difference</strong> in prognosis. No specific studies were identified.</li><li>Poor outcomes with splinting may come from <strong>passive fit and occlusion problems</strong></li></ul></div>
+      <div class="key">"An <strong>accurately fitted individual restoration</strong> may be preferable to a <strong>poorly fitting splinted</strong> one."</div>
+      <div class="card"><h4>Prerequisites for any splint</h4><p style="font-size:16px">Accurate scans · reliable bite registration · implant alignment · appropriate occlusal design</p></div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const bs=[...document.querySelectorAll('#scFactors button')],beam=document.getElementById('scBeam'),v=document.getElementById('scVerdict');
+const upd=()=>{let s=0,veto=false;bs.forEach(b=>{if(b.classList.contains('on')){s+=+b.dataset.w;if(b.hasAttribute('data-veto'))veto=true}});const ang=Math.max(-14,Math.min(14,-s*4));beam.style.transform=`rotate(${ang}deg)`;
+v.textContent=veto?'Passivity fails → individual crowns':s>0?'Leans toward splinting':s<0?'Leans toward individual crowns':'Balanced: decide on records, fit & occlusion';v.setAttribute('fill',veto?'#e07a6b':s>0?'#93e0d5':s<0?'#e4cc98':'#ebe6dc')};
+bs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');upd()});upd()})()</script>
+</section>
+
+<!-- ===== 26 CONNECTION GEOMETRY ===== -->
+<section class="slide" data-chapter="Splinting" data-title="Connection geometry and passive seating">
+<div class="inner">
+  <div class="s-head"><h2>Tight tapers <em>punish divergence</em></h2>
+  <p class="lede">If two internally engaging abutments are splinted and one is even slightly misaligned, <strong>neither may seat fully</strong>. Pick a connection and tilt one implant.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <div class="btnrow"><button class="btn on" data-cn="15">15° · BlueDiamond (as described)</button><button class="btn" data-cn="6">6° Morse taper · AnyRidge (as described)</button></div>
+      <svg viewBox="0 0 460 280" style="width:100%;max-height:230px">
+        <rect x="0" y="170" width="460" height="110" fill="#2a2419"/>
+        <g id="cgL"><path d="M110 170 L170 170 L166 280 L114 280Z" fill="#9aa6b2"/><path id="cgConeL" fill="#1c252f"/></g>
+        <g id="cgR" style="transform-origin:310px 230px;transition:transform .3s"><path d="M280 170 L340 170 L336 280 L284 280Z" fill="#9aa6b2"/><path id="cgConeR" fill="#1c252f"/></g>
+        <g id="cgBridge" style="transition:transform .3s"><rect x="90" y="70" width="280" height="70" rx="22" fill="#efe9dc"/><path id="cgPostL" fill="#c4ccd4"/><path id="cgPostR" fill="#c4ccd4"/></g>
+        <text id="cgGap" x="230" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#e07a6b"></text>
+      </svg>
+      <label>Divergence of the right implant: <span class="readout" id="cgV">0°</span></label>
+      <input type="range" id="cgR2" min="0" max="20" step="1" value="0">
+      <p id="cgOut" style="font-size:16px;min-height:48px"></p>
+      <p class="muted" style="font-size:13.5px">Illustrative model only: "seats" when the divergence is within the connection angle. Real tolerance depends on the component design, engaging vs non-engaging, and manufacturer guidance.</p>
+    </div>
+    <div class="hotwrap">
+      <div class="card"><h4>Tap a consequence of forcing it</h4>
+        <div class="btnrow">
+          <button class="btn hot" data-k="screw">Screw loosening / fracture</button><button class="btn hot" data-k="abut">Abutment stress</button><button class="btn hot" data-k="gap">Microgaps</button><button class="btn hot" data-k="zr">Zirconia fracture</button><button class="btn hot" data-k="bone">Marginal bone loss</button><button class="btn hot" data-k="imp">Implant fracture</button>
+        </div>
+        <div class="hp"><p class="muted">Tightening the screws to pull the restoration down <strong>doesn't remove the discrepancy</strong>. It moves stress into the restorative assembly or the supporting structures.</p></div>
+        <div class="hp" data-k="screw"><p>Residual preload mismatch works the screw loose, or overloads it until it fractures.</p></div>
+        <div class="hp" data-k="abut"><p>Stress builds at the abutment when it's pulled into a connection it can't enter along its own axis.</p></div>
+        <div class="hp" data-k="gap"><p>An unseated abutment leaves a microgap, which is the same bacterial-niche problem as slide 3.</p></div>
+        <div class="hp" data-k="zr"><p>A rigid zirconia framework under strain can fracture.</p></div>
+        <div class="hp" data-k="bone"><p>Marginal bone loss was listed among the possible consequences discussed.</p></div>
+        <div class="hp" data-k="imp"><p>The lecturer voiced concern about AnyRidge implant fracture from personal experience or reputation. <span class="amber">No comparative data was presented.</span></p></div>
+      </div>
+      <div class="card teal" style="margin-top:12px"><h4>Flat-stop systems</h4><p style="font-size:16px"><strong>Neoss</strong> and <strong>Straumann tissue-level</strong> were given as examples of flat-stop restorative connections that may suit splinting (35 Ncm mentioned for the Neoss example). A colleague chooses Neoss when splinting is expected.</p></div>
+      <div class="flag" style="font-size:15px"><b>As taught.</b> Check angles, torque values and brand descriptions against the exact implant model's documentation.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{let C=15;const r=document.getElementById('cgR2');const cone=(cx,a)=>{const t=Math.tan(a*Math.PI/360)*60;return `M${cx-16-t} 170 L${cx+16+t} 170 L${cx+16} 230 L${cx-16} 230Z`};
+const upd=()=>{const d=+r.value;document.getElementById('cgConeL').setAttribute('d',cone(140,C));document.getElementById('cgConeR').setAttribute('d',cone(310,C));
+document.getElementById('cgR').style.transform=`rotate(${d}deg)`;const seat=d<=C;const lift=seat?0:Math.min(26,(d-C)*3+6);
+document.getElementById('cgBridge').style.transform=`translateY(${-lift}px)`;
+const pl=`M128 140 L152 140 L150 ${200-lift} L130 ${200-lift}Z`,pr=`M298 140 L322 140 L320 ${200-lift} L300 ${200-lift}Z`;document.getElementById('cgPostL').setAttribute('d',pl);document.getElementById('cgPostR').setAttribute('d',pr);
+document.getElementById('cgV').textContent=d+'°';document.getElementById('cgGap').textContent=seat?'':'both abutments held off their seats';
+document.getElementById('cgOut').innerHTML=seat?`<b class="green">Seats simultaneously</b> (in this model). The ${C}° connection accommodates ${d}° of divergence.`:`<b class="red">Neither abutment seats.</b> With a ${C}° connection, ${d}° of divergence binds the splint. ${C===6?'In the lecturer\'s experience the tighter taper made simultaneous seating on non-parallel implants harder.':''}`};
+document.querySelectorAll('[data-cn]').forEach(b=>b.onclick=()=>{C=+b.dataset.cn;document.querySelectorAll('[data-cn]').forEach(x=>x.classList.toggle('on',x===b));upd()});r.oninput=upd;upd()})()</script>
+</section>
+
+<!-- ===== 27 INDEXED VS NON-INDEXED ===== -->
+<section class="slide" data-chapter="Splinting" data-title="Indexed and non-indexed abutments">
+<div class="inner">
+  <div class="s-head"><h2>Engage one, both, <em>or neither?</em></h2>
+  <p class="lede">The recording gave two lecturer preferences, not one agreed technique. Compare the combinations for a two-implant splint.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <div class="btnrow"><button class="btn" data-ix="0">Indexed + indexed</button><button class="btn on" data-ix="1">Indexed + non-indexed</button><button class="btn" data-ix="2">Non-indexed + non-indexed</button></div>
+      <svg viewBox="0 0 460 220" style="width:100%">
+        <rect x="80" y="30" width="300" height="56" rx="20" fill="#efe9dc"/>
+        <g id="ixA" transform="translate(150 150)"></g>
+        <g id="ixB" transform="translate(310 150)"></g>
+        <g id="ixArrows"></g>
+      </svg>
+      <div class="grid2" style="gap:12px"><div><h4>Rotational control</h4><div class="bar" style="height:10px"><i id="ixRot" style="background:var(--teal)"></i></div></div><div><h4>Ease of passive seating</h4><div class="bar" style="height:10px"><i id="ixPas" style="background:var(--gold)"></i></div></div></div>
+      <p class="muted" style="font-size:13px">Bars show the relative direction of the trade-off, not measured values.</p>
+    </div>
+    <div class="card" id="ixTxt"></div>
+  </div>
+</div>
+<script>(()=>{const hex=(eng)=>`<rect x="-30" y="-64" width="60" height="64" fill="#c4ccd4"/>${eng?'<polygon points="0,-6 14,0 14,16 0,22 -14,16 -14,0" fill="#5ec4b6"/><text x="0" y="48" text-anchor="middle" fill="#93e0d5" font-size="13" font-weight="700">indexed</text>':'<rect x="-14" y="-4" width="28" height="26" rx="13" fill="#c9a96e"/><text x="0" y="48" text-anchor="middle" fill="#e4cc98" font-size="13" font-weight="700">non-indexed</text>'}`;
+const D=[[1,1,100,25,'<h4>Indexed + indexed</h4><p>Both anti-rotational features engage, so the <strong>path of insertion becomes more restrictive</strong>. Implants are rarely perfectly parallel even with careful planning, and discrepancies of a few microns can generate mechanical stress once the units are rigidly connected.</p>'],[1,0,80,60,'<h4>Indexed + non-indexed</h4><p><span class="pill t">One course teaching approach</span></p><p>The indexed component provides <strong>rotational control</strong>. The non-indexed one gives some freedom in the path of insertion.</p>'],[0,0,60,95,'<h4>Non-indexed + non-indexed</h4><p><span class="pill a">The demonstrating lecturer\'s preference</span></p><p>The <strong>two implants already provide rotational stability</strong> for the connected restoration, and removing both anti-rotational features <strong>makes passivity easier</strong> to achieve.</p><div class="flag" style="font-size:15px"><b>Context matters.</b> The choice depends on the specific connection geometry and compatible components.</div>']];
+const bs=[...document.querySelectorAll('[data-ix]')];const set=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));const d=D[i];document.getElementById('ixA').innerHTML=hex(d[0]);document.getElementById('ixB').innerHTML=hex(d[1]);document.getElementById('ixRot').style.width=d[2]+'%';document.getElementById('ixPas').style.width=d[3]+'%';document.getElementById('ixTxt').innerHTML=d[4];
+document.getElementById('ixArrows').innerHTML=(d[0]&&d[1])?'<path d="M200 110 L260 110" stroke="#e07a6b" stroke-width="3"/><text x="230" y="104" text-anchor="middle" fill="#e07a6b" font-size="12">one path only</text>':'<path d="M200 110 Q230 96 260 110" stroke="#7fc98f" stroke-width="3" fill="none"/><text x="230" y="100" text-anchor="middle" fill="#7fc98f" font-size="12">more freedom</text>'};
+bs.forEach((b,k)=>b.onclick=()=>set(k));set(1)})()</script>
+</section>
+
+<!-- ===== 28 MUAs & CROSS-ARCH ===== -->
+<section class="slide" data-chapter="Splinting" data-title="Multi-unit abutments and cross-arch bracing">
+<div class="inner">
+  <div class="s-head"><h2>MUAs for short spans: <em>no cross-arch help</em></h2>
+  <p class="lede">Multi-unit abutments were discussed as an alternative to splinting at implant level, especially when tight internal tapers make passive seating hard. Apply a lateral load to compare.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <div class="btnrow"><button class="btn on" data-ca="full">Full-arch</button><button class="btn" data-ca="short">Short-span (one side)</button><button class="btn primary" id="caGo">Apply lateral excursion</button></div>
+      <svg viewBox="0 0 460 300" style="width:100%">
+        <path id="caArch" d="M70 250 Q60 60 230 40 Q400 60 390 250" fill="none" stroke="#efe9dc" stroke-width="34" stroke-linecap="round"/>
+        <path id="caShort" d="M70 250 Q64 170 92 120" fill="none" stroke="#efe9dc" stroke-width="34" stroke-linecap="round" opacity="0"/>
+        <g id="caImps"></g>
+        <g id="caForce" opacity="0"><path d="M10 190 L56 190" stroke="#e07a6b" stroke-width="5"/><polygon points="56,182 70,190 56,198" fill="#e07a6b"/><text x="10" y="178" fill="#e07a6b" font-size="12" font-weight="700">lateral load</text></g>
+        <g id="caBrace" opacity="0"></g>
+      </svg>
+      <p id="caOut" style="font-size:16px;min-height:48px"></p>
+    </div>
+    <div>
+      <div class="card"><h4>Key points</h4><ul class="clean">
+        <li>In full-arch work, <strong>cross-arch bracing</strong> spreads forces, and the far-side screws and implants help stabilise in lateral excursions</li>
+        <li>A one-sided short span <strong>doesn't get that help</strong> and may be more exposed to local lateral or shear forces</li>
+        <li>Small MUA prosthetic screws: about <span class="mono gold">12–15 Ncm</span> as described. There's a theoretical risk of loosening or fracture, though clinicians using this approach often report few problems</li>
+        <li>MUAs are <strong>seated individually at implant level</strong>, independently of the splinted superstructure</li></ul></div>
+      <div class="flag" style="font-size:15.5px"><b>If AnyRidge implants must be splinted:</b> the lecturer preferred MUAs plus careful occlusal design to protect the bridge from lateral loading, e.g. <strong>canine guidance</strong> where suitable. Indexed MUAs were mentioned, but the exact component design wasn't specified.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{let mode='full';const full=[[70,240],[86,130],[150,62],[310,62],[374,130],[390,240]],short=[[70,240],[90,128]];
+const draw=()=>{const P=mode==='full'?full:short;document.getElementById('caImps').innerHTML=P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#9aa6b2" stroke="#0a0e13" stroke-width="2"/>`).join('');document.getElementById('caArch').setAttribute('opacity',mode==='full'?1:0);document.getElementById('caShort').setAttribute('opacity',mode==='full'?0:1);document.getElementById('caForce').setAttribute('opacity',0);document.getElementById('caBrace').setAttribute('opacity',0);document.getElementById('caOut').textContent=''};
+document.querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{mode=b.dataset.ca;document.querySelectorAll('[data-ca]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+document.getElementById('caGo').onclick=()=>{document.getElementById('caForce').setAttribute('opacity',1);const br=document.getElementById('caBrace');
+if(mode==='full'){br.innerHTML='<g stroke="#7fc98f" stroke-width="3" stroke-dasharray="6 5" fill="none"><path d="M86 130 L374 130"/><path d="M70 240 L390 240"/><path d="M150 62 L390 240"/></g><text x="230" y="160" text-anchor="middle" fill="#7fc98f" font-size="13" font-weight="700">far side resists: cross-arch bracing</text>';document.getElementById('caOut').innerHTML='<b class="green">Load shared across the arch.</b> The screws and implants on the opposite side help stabilise the prosthesis.'}
+else{br.innerHTML='<g fill="#e07a6b"><circle cx="70" cy="240" r="16" opacity=".35"/><circle cx="90" cy="128" r="16" opacity=".35"/></g><text x="130" y="200" fill="#e07a6b" font-size="13" font-weight="700">small MUA screws take the shear</text>';document.getElementById('caOut').innerHTML='<b class="red">No cross-arch stabilisation.</b> Local lateral and shear forces concentrate on the short span, so design the occlusion to keep them off (e.g. canine guidance).'}
+br.setAttribute('opacity',1)};draw()})()</script>
+</section>
+
+<!-- ===== 29 CONTACTS & EMBRASURES ===== -->
+<section class="slide" data-chapter="Splinting" data-title="Proximal contacts, embrasures and PMMA provisionals">
+<div class="inner">
+  <div class="s-head"><h2>Splinting removes <em>one awkward contact</em></h2>
+  <p class="lede">Two separate adjacent implant crowns can be hard to seat fully if their shared contact is too tight. Splinting replaces that contact with a designed connector and embrasure. Compare the two for the UL5/UL6 saddle case.</p></div>
+  <div class="grid2 g-60">
+    <div class="card noswipe">
+      <div class="btnrow"><button class="btn on" data-pc="sep">Separate crowns</button><button class="btn" data-pc="spl">Splinted crowns</button><button class="btn" id="pcBrush">Pass an interdental brush</button></div>
+      <svg viewBox="0 0 460 260" style="width:100%">
+        <rect x="0" y="200" width="460" height="60" fill="#2a2419"/>
+        <path d="M0 176 Q230 196 460 176 L460 202 L0 202Z" fill="#a8545a" opacity=".85"/>
+        <rect x="128" y="202" width="40" height="58" fill="#9aa6b2"/><rect x="292" y="202" width="40" height="58" fill="#9aa6b2"/>
+        <path d="M80 60 Q80 30 148 30 Q216 30 216 60 L210 170 Q180 196 148 196 Q116 196 86 170Z" fill="#efe9dc"/>
+        <path d="M244 60 Q244 30 312 30 Q380 30 380 60 L374 170 Q344 196 312 196 Q280 196 250 170Z" fill="#efe9dc"/>
+        <g id="pcSep"><circle cx="230" cy="72" r="13" fill="none" stroke="#e07a6b" stroke-width="3"/><text x="230" y="22" text-anchor="middle" fill="#e07a6b" font-size="12" font-weight="700">tight mutual contact</text></g>
+        <g id="pcSpl" opacity="0"><rect x="210" y="56" width="40" height="64" fill="#efe9dc"/><path d="M212 120 Q230 168 248 120" fill="#0f141b" stroke="#c9a96e" stroke-width="2"/><text x="230" y="22" text-anchor="middle" fill="#e4cc98" font-size="12" font-weight="700">controlled connector + embrasure</text></g>
+        <g id="pcIDB" opacity="0"><line x1="160" y1="150" x2="300" y2="150" stroke="#5ec4b6" stroke-width="4"/><g stroke="#5ec4b6" stroke-width="2"><path d="M222 142 L222 158 M228 142 L228 158 M234 142 L234 158 M240 142 L240 158"/></g></g>
+        <text x="148" y="232" text-anchor="middle" fill="#fff" font-size="12">UL5</text><text x="312" y="232" text-anchor="middle" fill="#fff" font-size="12">UL6</text>
+      </svg>
+      <p id="pcOut" style="font-size:16px;min-height:48px"></p>
+    </div>
+    <div>
+      <div class="flip" data-flip><div><div class="front"><h4>How did the lecturer test contacts before the definitive crowns?</h4></div><div class="back"><strong>PMMA provisional restorations</strong> were used to check the contact relationships and seating before the definitive restorations were made.</div></div></div>
+      <div class="key" style="margin-top:14px">Splinting lets the technician design an interdental embrasure with room for a <strong>TePe or other interdental brush</strong>, which can simplify both seating and hygiene, <strong>provided the connected restoration is passive</strong>.</div>
+    </div>
+  </div>
+</div>
+<script>(()=>{let m='sep';const set=()=>{document.getElementById('pcSep').setAttribute('opacity',m==='sep'?1:0);document.getElementById('pcSpl').setAttribute('opacity',m==='spl'?1:0);document.getElementById('pcIDB').setAttribute('opacity',0);document.getElementById('pcOut').innerHTML=m==='sep'?'Two crowns, one shared contact. If it\'s too tight, <strong>neither crown may seat fully</strong>, and you'+"'"+'re adjusting two restorations against each other.':'No mutual contact to manage. The technician controls the <strong>connector and embrasure</strong> instead.'};
+document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{m=b.dataset.pc;document.querySelectorAll('[data-pc]').forEach(x=>x.classList.toggle('on',x===b));set()});
+document.getElementById('pcBrush').onclick=()=>{document.getElementById('pcIDB').setAttribute('opacity',1);document.getElementById('pcOut').innerHTML=m==='spl'?'<b class="green">Brush passes through the designed embrasure.</b> Hygiene access was built in.':'<b class="amber">Under the contact point:</b> access depends on the embrasure shape that results from two separate crown designs.'};set()})()</script>
+</section>
+
+<!-- ===== 30 VIVA BUILDER & CLOSE ===== -->
+<section class="slide" data-chapter="Splinting" data-title="Viva builder and key takeaways">
+<div class="inner">
+  <div class="s-head"><h2>"Would you splint these?" <em>Build your viva answer</em></h2>
+  <p class="lede">Select the points you'd make. The answer assembles itself in the order the lecturer suggested. Splinting is not automatically better in every case.</p></div>
+  <div class="grid2">
+    <div class="card noswipe">
+      <div id="vvPts" class="btnrow" style="flex-direction:column;align-items:stretch">
+        <button class="btn" data-v="0">Short implants (&lt;8 mm, as taught) may benefit from splinting for biomechanical stability</button>
+        <button class="btn" data-v="1">Passive fit is harder, especially with some internal connection designs</button>
+        <button class="btn" data-v="2">Occlusion must be controlled</button>
+        <button class="btn" data-v="3">Splinting manages the contact and embrasure between adjacent units</button>
+        <button class="btn" data-v="4">Decision factors: length, connection geometry, parallelism, record accuracy, occlusal loading, passivity</button>
+        <button class="btn" data-v="5">An accurate single crown beats a poorly fitting splint</button>
+      </div>
+      <div class="btnrow"><button class="btn" id="vvAll">Select all</button><button class="btn" id="vvClr">Clear</button><button class="btn" id="vvCopy">Copy answer</button></div>
+    </div>
+    <div>
+      <div class="card gold"><h4>Your answer</h4><p id="vvOut" style="font-family:var(--serif);font-size:20px;line-height:1.4;color:#efe6d4">Select points on the left.</p></div>
+      <div class="card" style="margin-top:14px"><h4>Six things to take away</h4><ul class="clean" style="font-size:16px">
+        <li>Hold the crown home before the screw; never torque through resistance</li>
+        <li>PA before closure; PTFE then composite</li>
+        <li>Emergence: 2 mm parallel, then &lt;30°</li>
+        <li>Three scans, align on teeth, judge the scan bodies</li>
+        <li>Conformative means the canine stop still holds shimstock</li>
+        <li>Splint only when it can be made passive</li></ul>
+        <div class="btnrow"><button class="btn" onclick="goSlide(1)">Back to the cover</button><button class="btn" onclick="goSlide(2)">Session map</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(()=>{const S=['Splinting is advocated for short implants, under 8 mm as taught on the course, to give biomechanical stability.','The main disadvantage is the difficulty of achieving a passive fit, particularly with certain tightly tapered internal connections.','Occlusion has to be carefully controlled, especially lateral loading.','A practical benefit is that splinting removes the need to manage a contact between adjacent implant crowns and lets the technician design a cleansable embrasure.','My decision would take into account implant length, connection geometry, parallelism, the accuracy of my records, occlusal loading and whether I can achieve a passive restoration.','I would not splint by default. An accurately fitting individual restoration may be preferable to a poorly fitting splinted one.'];
+const bs=[...document.querySelectorAll('#vvPts button')],o=document.getElementById('vvOut');const upd=()=>{const t=bs.filter(b=>b.classList.contains('on')).map(b=>S[+b.dataset.v]);o.textContent=t.length?t.join(' '):'Select points on the left.'};
+bs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');upd()});document.getElementById('vvAll').onclick=()=>{bs.forEach(b=>b.classList.add('on'));upd()};document.getElementById('vvClr').onclick=()=>{bs.forEach(b=>b.classList.remove('on'));upd()};
+document.getElementById('vvCopy').onclick=e=>{const b=e.target,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy answer',1500)};try{navigator.clipboard.writeText(o.textContent).then(()=>done('Copied'),()=>done('Select the text to copy'))}catch(x){done('Select the text to copy')}}})()</script>
+</section>
+
+</main>
+<footer class="bottom">
+  <button class="nav" id="prev" aria-label="Previous slide">‹ Prev</button>
+  <span class="slidetitle" id="stitle"></span>
+  <div class="bar"><i id="bar"></i></div>
+  <span class="help">← → · O</span>
+  <button class="nav" id="next" aria-label="Next slide">Next ›</button>
+</footer>
+<div class="ov" id="ov"><h3>All slides</h3><div class="ovgrid" id="ovgrid"></div></div>
+<script>
+(()=>{
+const KEY='baird-6dec-restoring-implants-lecture';
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;
+let st={cur:0,seen:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+// chapters
+const chapters=[];
+slides.forEach((s,i)=>{const c=s.dataset.chapter||'';if(!chapters.length||chapters[chapters.length-1].name!==c)chapters.push({name:c,first:i})});
+const strip=document.getElementById('strip');
+chapters.forEach((c,ci)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">${ci}</span>${c.name}`;b.onclick=()=>go(c.first);strip.appendChild(b);c.btn=b});
+// overview
+const ovgrid=document.getElementById('ovgrid'),ov=document.getElementById('ov');
+function buildOv(){ovgrid.innerHTML='';let last=null;slides.forEach((s,i)=>{if(s.dataset.chapter!==last){last=s.dataset.chapter;const h=document.createElement('div');h.className='ch';h.textContent=last;ovgrid.appendChild(h)}const b=document.createElement('button');b.innerHTML=`<span class="n">${pad(i+1)}</span><br>${s.dataset.title||''}`;if(st.seen.includes(i))b.classList.add('seen');if(i===st.cur)b.classList.add('cur');b.onclick=()=>{go(i);ov.classList.remove('on')};ovgrid.appendChild(b)})}
+document.getElementById('ovbtn').onclick=()=>{buildOv();ov.classList.toggle('on')};
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on')});
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+  st.cur=i;if(!st.seen.includes(i))st.seen.push(i);save();
+  document.getElementById('count').textContent=pad(i+1)+' / '+pad(N);
+  document.getElementById('bar').style.width=((i+1)/N*100)+'%';
+  document.getElementById('stitle').textContent=slides[i].dataset.title||'';
+  let ci=0;chapters.forEach((c,k)=>{if(i>=c.first)ci=k});
+  chapters.forEach((c,k)=>c.btn.classList.toggle('on',k===ci));
+  chapters[ci].btn.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  slides[i].scrollTop=0;
+  if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
+  slides[i].dispatchEvent(new CustomEvent('shown'));
+}
+window.goSlide=n=>go(n-1);
+document.getElementById('prev').onclick=()=>go(st.cur-1);
+document.getElementById('next').onclick=()=>go(st.cur+1);
+document.addEventListener('keydown',e=>{
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(st.cur+1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(st.cur-1);e.preventDefault()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='o'||e.key==='O'){buildOv();ov.classList.toggle('on')}
+  else if(e.key==='Escape')ov.classList.remove('on');
+});
+let tx=0,ty=0,ok=false;
+document.getElementById('deck').addEventListener('touchstart',e=>{const t=e.target;ok=!(t.closest('input,.noswipe'));tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.getElementById('deck').addEventListener('touchend',e=>{if(!ok)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(st.cur+(dx<0?1:-1))},{passive:true});
+
+/* ---- shared components ---- */
+document.querySelectorAll('[data-flip]').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('flipped')));
+document.querySelectorAll('.tabs').forEach(t=>{const bs=[...t.querySelector('.tabbar').children],ps=[...t.querySelectorAll(':scope>.tabpanel')];const set=i=>{bs.forEach((b,k)=>b.classList.toggle('on',k===i));ps.forEach((p,k)=>p.classList.toggle('on',k===i))};bs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));set(0)});
+document.querySelectorAll('.hotwrap').forEach(w=>{const hs=[...w.querySelectorAll('.hot')],ps=[...w.querySelectorAll('.hp')];const set=k=>{hs.forEach(h=>h.classList.toggle('on',h.dataset.k===k));ps.forEach(p=>p.classList.toggle('on',(p.dataset.k||'')===k))};hs.forEach(h=>h.addEventListener('click',()=>set(h.dataset.k)));set('')});
+document.querySelectorAll('.stepper').forEach(s=>{const steps=[...s.querySelectorAll('.step')];let i=0;const dots=s.querySelector('.dots');const cum=s.hasAttribute('data-cumulative');const set=()=>{steps.forEach((x,k)=>x.classList.toggle('on',cum?k<=i:k===i));if(dots)dots.textContent=(i+1)+' / '+steps.length;s.dispatchEvent(new CustomEvent('step',{detail:i}))};s.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{i=Math.min(steps.length-1,i+1);set()}));s.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',()=>{i=Math.max(0,i-1);set()}));set()});
+document.querySelectorAll('.kc').forEach(k=>{const fb=k.querySelector('.kc-fb');k.querySelectorAll('button[data-o]').forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.o===k.dataset.ans;k.querySelectorAll('button[data-o]').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(r?'right':'wrong');if(r)k.querySelector(`button[data-o="${k.dataset.ans}"]`).classList.add('right');fb.innerHTML=(r?'<b>Correct.</b> ':'<b>Not quite.</b> ')+(b.dataset.why||'')}))});
+document.querySelectorAll('.order').forEach(o=>{const ol=o.querySelector('ol');const items=[...ol.children];items.forEach(li=>{const s=document.createElement('span');s.className='badge';li.prepend(s)});const shuffle=()=>{const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((x,i)=>x===items[i])&&a.length>1)a.push(a.shift());a.forEach(x=>ol.appendChild(x))};let seq=[];const fb=o.querySelector('.ofb');const reset=()=>{seq=[];items.forEach(li=>{li.classList.remove('picked','ok','bad');li.querySelector('.badge').textContent=''});if(fb)fb.textContent='Click the steps in the order you would carry them out.';shuffle()};items.forEach(li=>li.addEventListener('click',()=>{if(li.classList.contains('picked'))return;seq.push(li);li.classList.add('picked');li.querySelector('.badge').textContent=seq.length;if(seq.length===items.length)check()}));const check=()=>{let good=0;seq.forEach((li,i)=>{const r=+li.dataset.pos===i+1;li.classList.add(r?'ok':'bad');if(r)good++});if(fb)fb.innerHTML=good===items.length?'<b class="green">All in order.</b> '+(o.dataset.done||''):`<b class="amber">${good} / ${items.length} in the right place.</b> Reset and try again.`};const cb=o.querySelector('[data-check]');if(cb)cb.addEventListener('click',()=>{if(seq.length)check()});const rb=o.querySelector('[data-reset]');if(rb)rb.addEventListener('click',reset);reset()});
+document.querySelectorAll('ul.checklist li').forEach(li=>li.addEventListener('click',()=>{li.classList.toggle('done');const ul=li.closest('ul');ul.dispatchEvent(new CustomEvent('change'))}));
+document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector(b.dataset.reveal);if(t){t.hidden=!t.hidden;b.classList.toggle('on',!t.hidden)}}));
+
+const h=parseInt((location.hash.match(/#s(\d+)/)||[])[1]);
+go(h?h-1:st.cur||0);
+})();
+</script>
+</body>
+</html>

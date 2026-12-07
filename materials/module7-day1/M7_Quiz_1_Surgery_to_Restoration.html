@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 1 · From Surgery to the Final Crown · BAIRD Module 7 Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#5ec8c0;--accent2:#d4a857}
+/* BAIRD Module 7 — shared dark clinical-luxury design system */
+:root{
+  --bg:#0a0d12;--bg2:#0f141b;--panel:#141b25;--panel2:#1a2330;--line:#26334a;
+  --ink:#e9eef4;--mute:#97a5b8;--dim:#5f6d80;
+  --acc:var(--accent,#5ec8c0);--acc2:var(--accent2,#d4a857);
+  --good:#4fbf8f;--bad:#e36a60;--warn:#e9b94e;--info:#6aa8e8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Rajdhani','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%),var(--bg)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0 0 .4em}
+h2{font-size:2.15rem;line-height:1.1}
+h3{font-size:1.35rem;color:var(--acc)}
+p{margin:.35em 0 .7em}
+b,strong{color:#fff}
+em{color:var(--acc2);font-style:normal}
+code,.mono{font-family:var(--mono);font-size:.85em}
+small,.small{font-size:.82rem;color:var(--mute)}
+ul{margin:.3em 0 .7em;padding-left:1.15em}
+li{margin:.2em 0}
+li::marker{color:var(--acc)}
+
+/* ---------- App frame ---------- */
+.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.75);backdrop-filter:blur(8px)}
+.brand{font-family:var(--serif);font-size:1.15rem;white-space:nowrap;color:var(--mute)}
+.brand b{color:var(--acc)}
+.chapters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-behavior:smooth}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{background:none;border:1px solid transparent;border-radius:999px;padding:4px 13px;color:var(--mute);cursor:pointer;white-space:nowrap;font-size:.9rem;font-weight:600}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:#0a0d12;background:var(--acc);border-color:var(--acc)}
+.chapters button.seen:not(.on){color:var(--ink)}
+.stage{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:34px max(28px,calc((100vw - 1240px)/2)) 40px;display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom{display:flex;align-items:center;gap:14px;padding:8px 22px;border-top:1px solid var(--line);background:rgba(10,13,18,.8)}
+.navbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px;cursor:pointer;font-weight:600}
+.navbtn:hover{border-color:var(--acc);color:var(--acc)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--mono);font-size:.8rem;color:var(--mute);min-width:70px;text-align:center}
+.prog{flex:1;height:4px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.stitle{font-size:.85rem;color:var(--mute);max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbd{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ---------- Layout helpers ---------- */
+.lead{font-size:1.15rem;color:#cfd8e3;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.g-60{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2,.grid3,.grid4,.grid5,.g-60{grid-template-columns:minmax(0,1fr)}.stitle{display:none}h2{font-size:1.7rem}html,body{font-size:17px}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h4{margin:0 0 .35em;font-size:1.05rem;color:var(--acc2);font-weight:700}
+.callout{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.callout.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.callout.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--mute);margin:2px 4px 2px 0}
+.pill.acc{border-color:var(--acc);color:var(--acc)}
+.big{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--acc)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--acc2);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.svgbox svg{width:100%;height:auto;display:block;max-height:54vh}
+.cap{font-size:.8rem;color:var(--mute);margin-top:6px}
+.note{font-size:.78rem;color:var(--dim);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+
+/* ---------- Interactive components ---------- */
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;margin:3px 4px 3px 0}
+.btn:hover,.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.hidden{display:none!important}
+.reveal-body{display:none;margin-top:8px}
+.reveal-body.show{display:block;animation:fade .3s}
+
+/* flip cards */
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:auto}
+.flip .fa{display:flex;flex-direction:column;justify-content:center}
+.flip .fa h4{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin:0}
+.flip .fa::after{content:'tap to flip ↻';position:absolute;bottom:8px;right:12px;font-size:.7rem;color:var(--dim)}
+.flip .fb{transform:rotateY(180deg);border-color:var(--acc);font-size:.92rem}
+
+/* tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabbar button.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tab{display:none}
+.tab.on{display:block;animation:fade .3s}
+
+/* quick check */
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
+.qc .q{font-weight:700;margin-bottom:8px}
+.qc .q::before{content:'QUICK CHECK  ';font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:1px}
+.qc .opts{display:grid;gap:6px}
+.qc .opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.qc .opts button:hover{border-color:var(--acc)}
+.qc .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.qc .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.qc .fb{display:none;margin-top:8px;font-size:.92rem;color:#cfd8e3}
+.qc.done .fb{display:block}
+
+/* step-through */
+.steps ol{padding-left:1.3em;margin:0}
+.steps li{display:none;margin:.45em 0}
+.steps li.show{display:list-item;animation:fade .35s}
+.steps .ctrl{margin-top:10px}
+
+/* hotspots */
+[data-tip]{cursor:pointer}
+svg [data-tip]:hover{filter:brightness(1.35)}
+.hot-sel{filter:drop-shadow(0 0 6px var(--acc))}
+.tipbox{min-height:64px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:.95rem;margin-top:10px}
+.tipbox:empty::before{content:'Click a highlighted element to learn more.';color:var(--dim)}
+
+/* classify */
+.classify .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg2)}
+.classify .item .txt{flex:1 1 260px}
+.classify .item button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.85rem;font-weight:600}
+.classify .item.ok{border-color:var(--good)}
+.classify .item.no{border-color:var(--bad)}
+.classify .item .why{flex-basis:100%;font-size:.85rem;color:var(--mute);display:none}
+.classify .item.ok .why,.classify .item.no .why{display:block}
+.classify .score{font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+
+/* sliders / readouts */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--panel2);border-radius:6px;outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+.readout{font-family:var(--mono);font-size:.9rem;color:var(--acc)}
+.verdict{padding:8px 12px;border-radius:10px;font-weight:700;margin-top:8px;border:1px solid var(--line)}
+.verdict.good{color:var(--good);border-color:var(--good)}
+.verdict.warn{color:var(--warn);border-color:var(--warn)}
+.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s,background .25s}
+select{max-width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.95rem}
+label.chk{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}
+
+/* cover */
+.cover{display:flex!important;flex-direction:column;justify-content:center;min-height:100%}
+.slide.cover:not(.active){display:none!important}
+.cover .kicker{font-family:var(--mono);font-size:.8rem;color:var(--acc);letter-spacing:2px}
+.cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0}
+.cover .sub{font-size:1.25rem;color:var(--mute);max-width:60ch}
+.cover .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.cover .art{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(40vw,460px);opacity:.9;pointer-events:none}
+@media(max-width:900px){.cover .art{position:static;transform:none;width:100%;max-width:340px;margin-top:20px}}
+.disclaimer{font-size:.75rem;color:var(--dim);max-width:70ch;margin-top:26px}
+
+body{overflow-y:auto}
+.wrap{max-width:880px;margin:0 auto;padding:34px 22px 60px}
+.kicker{font-family:var(--mono);font-size:.78rem;color:var(--acc);letter-spacing:2px}
+.qcard{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-top:14px}
+.qcard.intro h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:.2em 0}
+.qcard h2{font-size:1.6rem;line-height:1.2;margin-bottom:16px}
+.sub{color:var(--mute);font-size:1.15rem}
+.topics{margin:12px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.nav{justify-content:space-between}
+.cta{background:var(--acc);color:#0a0d12;border:0;border-radius:10px;padding:8px 20px;font-weight:700;cursor:pointer}
+.cta:disabled{opacity:.35;cursor:default}
+.btn:disabled{opacity:.35;cursor:default}
+.qhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qhead .sc{margin-left:auto;color:var(--mute)}
+.qbar{height:4px;background:var(--panel2);border-radius:4px;margin-top:10px;overflow:hidden}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;font-size:1.02rem}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt .lt{font-family:var(--mono);font-size:.8rem;color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-top:2px}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.expl{margin-top:16px;padding:12px 16px;border-radius:12px;border-left:3px solid;font-size:.98rem}
+.expl.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,transparent)}
+.expl.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.bigscore{font-family:var(--serif);font-size:5rem;color:var(--acc);line-height:1}
+.bigscore small{font-size:2rem}
+.trow{display:grid;grid-template-columns:1.4fr 2fr 50px;gap:10px;align-items:center;font-size:.95rem}
+.rev{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.good-t{color:var(--good)} .bad-t{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap" id="quiz"></div>
+<script>
+var QUIZ = {"title": "Quiz 1 · From Surgery to the Final Crown", "sub": "Assessment, guided sinus lift, soft tissue, profile drills, emergence profile and maintenance.", "key": "baird-m7-Q1", "questions": [{"t": "Lab communication", "q": "According to the lecture, why must the clinician write a detailed implant lab ticket?", "o": ["Labs are legally barred from choosing abutments", "Once you accept and fit the restoration it becomes your responsibility, and labs left to choose tend to pick what fits and is cheap", "Detailed tickets reduce lab fees", "Manufacturers require it for warranty"], "a": 1, "e": "Lab technicians are operators. Without instructions they default to cheap-and-fits; once fitted, the outcome is yours — and a vague ticket lets the lab charge for remakes."}, {"t": "Lab communication", "q": "Which prosthesis classification applies to an implant overdenture supported by implants and soft tissue?", "o": ["FP2", "FP3", "RP4", "RP5"], "a": 3, "e": "FP1–3 are fixed; RP4 is fully implant-supported removable, RP5 is implant- and soft-tissue-supported."}, {"t": "Assessment", "q": "A patient referred for a single implant has active, untreated periodontitis elsewhere in the mouth. The lecturer's approach?", "o": ["Place now and treat the perio during integration", "Stabilise the periodontal disease before placing the implant", "Place only if the implant site itself has no pockets", "Place a tissue-level implant instead"], "a": 1, "e": "Perio is the stated exception to treating other problems during the integration period — periodontal pathogens travel."}, {"t": "Assessment", "q": "Recurrent caries is found on a tooth in the opposite quadrant from the planned implant. What does the lecturer recommend?", "o": ["Delay the implant until all caries is restored", "Diagnose and document it, recommend treatment, and it can be managed during the 12–16 week integration period", "Ignore it — it's not your referral", "Extract the tooth"], "a": 1, "e": "You have a duty to diagnose everything, but distant pathology that won't affect the implant can be treated in parallel. Adjacent pathology must be resolved first."}, {"t": "Digital planning", "q": "A practice has no intraoral scanner. How can digital planning still be done?", "o": ["It can't — use a periapical instead", "Alginate impression → lab casts and scans the model to an STL → merged with the CBCT", "Use two CBCT scans", "Plan on the CBCT alone without surface data"], "a": 1, "e": "Lack of a scanner is 'not an excuse': the lab converts a cast into a digital model which is merged with the CBCT."}, {"t": "Digital planning", "q": "Why did the lecturer describe the digital wax-up as part of consent?", "o": ["It is legally required for implant consent", "It shows the patient what they will get and guides planning", "It replaces the written consent form", "It proves bone volume"], "a": 1, "e": "The wax-up communicates the expected result to the patient and also drives the digital plan."}, {"t": "Guided sinus lift", "q": "In the guided internal sinus lift case, which step was deliberately performed freehand?", "o": ["The initial osteotomy to the sinus floor", "Implant placement", "Elevation of the sinus floor with osseodensifying burs", "The final torque check"], "a": 2, "e": "The lift relies on tactile feedback ('poking' the floor); a guide removes that sensation."}, {"t": "Guided sinus lift", "q": "Through a surgical guide the torque reads 50 Ncm and you plan immediate loading of a single implant. What should you do?", "o": ["Load immediately — 50 exceeds the threshold", "Remove the guide and test with the torque wrench set at 35 Ncm; load only if it doesn't turn", "Submerge regardless", "Re-drill one size larger"], "a": 1, "e": "Sleeve friction inflates guided torque (50 may truly be ~25). A pass/fail check at 35 Ncm without the guide is the lecturer's test."}, {"t": "Guided sinus lift", "q": "Which is NOT one of the lecturer's reasons for using allograft rather than xenograft in an internal sinus lift?", "o": ["The defect is contained, so long-term volume matters less", "Allograft particles that escape through a missed perforation resorb", "Allograft gives better long-term volume than xenograft", "More true bone forms around the apical portion of the implant"], "a": 2, "e": "Xenograft is the better volume-maintainer; that advantage matters less in a contained defect."}, {"t": "Guided sinus lift", "q": "On the post-operative radiograph, what suggests a perforated sinus membrane?", "o": ["A contained dome-shaped radiopacity", "Graft streaming upwards like 'chimney smoke'", "Re-formation of the cortical sinus floor", "A radiolucent band around the implant"], "a": 1, "e": "Dome = contained, successful lift. A chimney-like plume suggests graft escaping into the sinus."}, {"t": "Guided sinus lift", "q": "How do osseodensifying burs (e.g. Versah) lift the sinus floor?", "o": ["Rotated clockwise at high speed to cut through the floor", "Run in the densifying direction with a bouncing motion, pushing the membrane up without cutting it", "Used with a mallet like osteotomes only", "They don't — a lateral window is always needed"], "a": 1, "e": "Counter-clockwise densifying rotation with an up-and-down pumping motion compacts bone and elevates the lining; graft is then packed to tent it."}, {"t": "Healing protocol", "q": "With >25 Ncm torque, which patient most favours a submerged approach?", "o": ["Fit 45-year-old non-diabetic", "Very nervous patient who wants one surgery", "70-year-old with doubtful healing who may need soft-tissue grafting at exposure", "Any patient — torque decides"], "a": 2, "e": "Above 25 Ncm you can choose; age/healing and the chance to graft at exposure favour submerging. Nervous, healthy patients favour transmucosal."}, {"t": "Flap design", "q": "Why does the lecturer prefer a paracrestal (slightly palatal) incision in the maxilla?", "o": ["It bleeds less", "Sutures lie away from a submerged implant, and keratinised mucosa is moved buccally where it's scarce", "It avoids the greater palatine artery", "It is faster to suture"], "a": 1, "e": "The palate is all keratinised; pushing that band buccally improves the buccal soft tissue, provided the flap is stable."}, {"t": "Soft tissue", "q": "The '3 + 2' rule for peri-implant soft tissue refers to:", "o": ["3 mm bone buccally, 2 mm lingually", "At least 3 mm mucosal height and 2 mm mucosal thickness", "3 implants maximum per 2 teeth", "3 months healing, 2 months provisional"], "a": 1, "e": "≥3 mm height and ≥2 mm thickness, ideally with ≥2 mm keratinised mucosa for comfortable cleaning."}, {"t": "Soft tissue", "q": "After seating a screw-retained crown, blanching persists beyond about five minutes. Interpretation?", "o": ["Normal — ignore it", "The screw is over-torqued", "The subgingival contour is overcontoured — return it to the lab for reduction", "The patient needs more local anaesthetic"], "a": 2, "e": "Some blanching is expected (elastic recoil, intentional displacement). Persisting blanching suggests convex subgingival overcontour."}, {"t": "Soft tissue", "q": "Under-torquing a crown screw (e.g. 25 Ncm in a 35 Ncm system) is most likely to cause:", "o": ["A stripped screw head", "Screw fracture", "Loosening within weeks and inflamed mucosa from micromobility", "Implant fracture"], "a": 2, "e": "Mobility opens the gate for bacteria. Over-torque risks stripping or fracture. Always know your system's value."}, {"t": "Profile drills", "q": "What are the two purposes of a profile (crestal) drill?", "o": ["Increase primary stability and shorten healing", "Prevent cortical compression and create room for a wide, well-designed abutment", "Remove soft tissue and mark depth", "Tap threads and countersink the cover screw"], "a": 1, "e": "Tapping can address cortical pressure, but only profiling also widens the emergence for a good abutment design."}, {"t": "Profile drills", "q": "Why is the profile step commonly forgotten in guided surgery?", "o": ["Guides make it unnecessary", "Guided kits often don't include a profile drill", "Profile drills can't pass through sleeves", "Subcrestal placement is impossible when guided"], "a": 1, "e": "The lecturer described a 'common mistake': the guided kit lacks the drill, so the step is skipped, leading to bone peaks and narrow healing abutments."}, {"t": "Profile drills", "q": "You forgot to profile and the implant is now integrated with bone peaks blocking the scan body. What does the bone profiler kit provide?", "o": ["A larger implant", "A guide seated on the implant with a protective base so the profile drill can't touch the platform", "A laser for bone removal", "A narrower scan body"], "a": 1, "e": "The guide's ~0.5 mm base protects the implant and directs the drill angle; then a wider healing abutment supports the mucosa."}, {"t": "Profile drills", "q": "Below about what subcrestal depth can you 'get away' without profiling?", "o": ["0 mm only", "About 1 mm", "About 3 mm", "About 5 mm"], "a": 1, "e": "A narrow start for ~1 mm is acceptable; at 3 mm subcrestal the emergence can't stay narrow that long."}, {"t": "Bone density", "q": "CBCT of a lower 6 shows ~2 mm dense cortex over very sparse cancellous bone. Which approach did the lecturer favour?", "o": ["Profile and under-prepare the cancellous bone", "Skip the profile drill and rely on the cortex, or use a wide-collar tissue-level/cuff implant, with longer healing", "Osseodensify to create stability", "Place a narrower, longer implant"], "a": 1, "e": "You can't under-prepare 'air or butter'. Break the rule: engage the cortex; a polished collar can act as a plug while the threads integrate."}, {"t": "Bone density", "q": "In the case where an implant dropped into the medullary space, what should have prevented it?", "o": ["A longer drill", "Reading bone density on the CBCT rather than assuming 'lower 6 = D2'", "Immediate loading", "Using xenograft"], "a": 1, "e": "CBCT can show where density is lacking; the assumption of typical D2 bone was the error."}, {"t": "Complications", "q": "An implant is displaced into the mandibular medullary space. After retrieval, what does the lecturer advise?", "o": ["Place a wider implant immediately", "Graft the defect to preserve the ridge", "Do nothing further today — no graft, no new implant — and support the patient", "Prescribe antibiotics and re-place next week"], "a": 2, "e": "Reverse to zero. A second implant or graft could confound any later numbness and graft could migrate towards the nerve."}, {"t": "Complications", "q": "What does the lecturer call the absolute minimum response when treatment goes wrong?", "o": ["A written incident report only", "Tell the patient what happened, apologise and offer a full refund", "Refer without explanation", "Offer a discount on future work"], "a": 1, "e": "Candour, apology and refund — plus practical support. Angry patients complain."}, {"t": "Emergence profile", "q": "In the C/B/E zone framework, which zone should be convex?", "o": ["Crestal (C)", "Bounded (B)", "Esthetic (E) — the last ~1 mm subgingivally", "None of them"], "a": 2, "e": "C: straight and narrow (~1 mm); B: concave for thickness; E: convex to seal and support a rolled margin."}, {"t": "Emergence profile", "q": "Emergence angles above roughly what value were associated with higher peri-implantitis risk?", "o": ["10°", "30°", "60°", "90°"], "a": 1, "e": ">30° was linked to more peri-implantitis; a ridge-lap is effectively 90°."}, {"t": "Emergence profile", "q": "Which is NOT one of the four golden rules of the ideal ('tulip') emergence profile?", "o": ["Mesiodistal symmetry", "Subgingival concavity", "Gradual flare", "Convex subgingival contour throughout for support"], "a": 3, "e": "Convex subgingival profiles were associated with higher risk. The fourth rule is that the abutment base matches the crown base."}, {"t": "Emergence profile", "q": "In the neighbour's lower 6 case, what caused food trapping?", "o": ["Open contact point", "A narrow Ti-base under a wide zirconia crown — the 'lollipop' effect", "Implant placed too deep", "Cement excess"], "a": 1, "e": "The lab chose a cheaper, narrow Ti-base. Replacing it with a wide titanium CAD/CAM abutment solved it."}, {"t": "Peri-implant biology", "q": "Pinpoint bleeding from pink mucosa when a healing abutment is removed most likely represents:", "o": ["Peri-implantitis", "Ruptured hemidesmosomal attachment — normal", "A failing implant", "Residual cement"], "a": 1, "e": "Contrast with heavy bleeding from red, granulomatous-looking inflamed tissue."}, {"t": "Maintenance", "q": "In the lecturer's practice, what does the hygienist do when they suspect peri-implant disease?", "o": ["Remove the crown and probe", "Book the patient with the implant dentist, who removes the crown and manages it", "Prescribe antibiotics", "Re-torque the crown"], "a": 1, "e": "Hygienists chart, debride, air-polish subgingivally with low-abrasive powder and diagnose — but don't remove crowns (torque errors turn 20 minutes into 2 hours)."}]};
+/* BAIRD Module 7 — quiz engine. Expects global QUIZ = {title, key, questions:[{t,q,o:[],a,e}]} */
+(function(){
+  var Q = QUIZ.questions, KEY = QUIZ.key, root = document.getElementById('quiz');
+  var st;
+  function fresh(order){ return {order: order || Q.map(function(_,i){return i;}), pos:0, ans:{}, shuf:{}}; }
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)||'null'); } catch(e){ return null; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function optOrder(qi){
+    if (!st.shuf[qi]) st.shuf[qi] = QUIZ.shuffleOptions === false ? Q[qi].o.map(function(_,i){return i;}) : shuffle(Q[qi].o.map(function(_,i){return i;}));
+    return st.shuf[qi];
+  }
+  function score(){ var s=0,n=0; st.order.forEach(function(qi){ if(st.ans[qi]!==undefined){ n++; if(st.ans[qi]===Q[qi].a) s++; } }); return {s:s,n:n}; }
+
+  function intro(){
+    var saved = load();
+    var topics = {}; Q.forEach(function(q){ topics[q.t]=1; });
+    root.innerHTML = '<div class="qcard intro"><div class="kicker">BAIRD · MODULE 7 · SELF-ASSESSMENT</div><h1>'+esc(QUIZ.title)+'</h1>'+
+      '<p class="sub">'+esc(QUIZ.sub||'')+'</p><p>'+Q.length+' questions · instant feedback with explanations · progress saved in this browser.</p>'+
+      '<div class="topics">'+Object.keys(topics).map(function(t){return '<span class="pill acc">'+esc(t)+'</span>';}).join('')+'</div>'+
+      '<div class="row"><button class="cta" id="b-start">Start in order</button><button class="btn" id="b-shuf">Shuffle questions</button>'+
+      (saved && Object.keys(saved.ans).length && Object.keys(saved.ans).length < saved.order.length ? '<button class="btn" id="b-resume">Resume ('+Object.keys(saved.ans).length+' answered)</button>' : '')+'</div>'+
+      '<p class="disclaimer">Based on a lightly edited lecture transcript. Figures, product references and clinical opinions are the lecturer\'s — check against manufacturer IFUs and current evidence before applying clinically.</p></div>';
+    document.getElementById('b-start').onclick = function(){ st = fresh(); save(); render(); };
+    document.getElementById('b-shuf').onclick = function(){ st = fresh(shuffle(Q.map(function(_,i){return i;}))); save(); render(); };
+    var r = document.getElementById('b-resume'); if (r) r.onclick = function(){ st = saved; render(); };
+  }
+
+  function render(){
+    if (st.pos >= st.order.length) return results();
+    var qi = st.order[st.pos], q = Q[qi], ord = optOrder(qi), answered = st.ans[qi] !== undefined;
+    var sc = score();
+    var html = '<div class="qhead"><span class="mono">Q'+(st.pos+1)+' / '+st.order.length+'</span><span class="pill acc">'+esc(q.t)+'</span><span class="mono sc">Score '+sc.s+' / '+sc.n+'</span></div>'+
+      '<div class="qbar"><i style="width:'+(st.pos/st.order.length*100)+'%"></i></div>'+
+      '<div class="qcard"><h2>'+q.q+'</h2><div class="opts">';
+    ord.forEach(function(oi, k){
+      var cls = '';
+      if (answered) { if (oi===q.a) cls='ok'; else if (oi===st.ans[qi]) cls='no'; else cls='dim'; }
+      html += '<button class="opt '+cls+'" data-oi="'+oi+'"'+(answered?' disabled':'')+'><span class="lt">'+'ABCDE'[k]+'</span><span>'+q.o[oi]+'</span></button>';
+    });
+    html += '</div>';
+    if (answered) html += '<div class="expl '+(st.ans[qi]===q.a?'good':'bad')+'"><b>'+(st.ans[qi]===q.a?'Correct.':'Not quite.')+'</b> '+q.e+'</div>';
+    html += '</div><div class="row nav"><button class="btn" id="b-prev"'+(st.pos===0?' disabled':'')+'>‹ Back</button><button class="btn" id="b-home">Menu</button>'+
+      '<button class="cta" id="b-next"'+(answered?'':' disabled')+'>'+(st.pos===st.order.length-1?'See results':'Next ›')+'</button></div>';
+    root.innerHTML = html;
+    root.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ st.ans[qi] = parseInt(b.getAttribute('data-oi'),10); save(); render(); }; });
+    document.getElementById('b-prev').onclick = function(){ st.pos--; save(); render(); };
+    document.getElementById('b-next').onclick = function(){ st.pos++; save(); render(); };
+    document.getElementById('b-home').onclick = intro;
+    window.scrollTo(0,0);
+  }
+
+  function results(){
+    var sc = score(), pct = Math.round(sc.s/st.order.length*100), byT = {};
+    st.order.forEach(function(qi){ var t=Q[qi].t; byT[t]=byT[t]||{s:0,n:0}; byT[t].n++; if(st.ans[qi]===Q[qi].a) byT[t].s++; });
+    var wrong = st.order.filter(function(qi){ return st.ans[qi]!==Q[qi].a; });
+    var band = pct>=85?'Excellent — ready to write that lab ticket.':pct>=70?'Solid. Review the flagged topics.':pct>=50?'Getting there — revisit the lecture sections below.':'Worth another pass through the lecture before retrying.';
+    var html = '<div class="qcard"><div class="kicker">RESULTS</div><div class="bigscore">'+pct+'<small>%</small></div><p>'+sc.s+' of '+st.order.length+' correct. '+band+'</p><h3>By topic</h3>';
+    Object.keys(byT).forEach(function(t){ var p=Math.round(byT[t].s/byT[t].n*100);
+      html += '<div class="trow"><span>'+esc(t)+'</span><div class="bar"><i style="width:'+p+'%;background:'+(p>=70?'var(--good)':p>=50?'var(--warn)':'var(--bad)')+'"></i></div><span class="mono">'+byT[t].s+'/'+byT[t].n+'</span></div>'; });
+    html += '<div class="row"><button class="cta" id="b-again">Retake all</button>'+(wrong.length?'<button class="btn" id="b-wrong">Retry the '+wrong.length+' missed</button>':'')+'<button class="btn" id="b-home">Menu</button></div>';
+    if (wrong.length){ html += '<h3>Review missed questions</h3>';
+      wrong.forEach(function(qi){ var q=Q[qi]; html += '<div class="rev"><p><b>'+q.q+'</b></p><p class="good-t">✓ '+q.o[q.a]+'</p>'+(st.ans[qi]!==undefined?'<p class="bad-t">✗ You chose: '+q.o[st.ans[qi]]+'</p>':'')+'<p class="small">'+q.e+'</p></div>'; }); }
+    html += '</div>';
+    root.innerHTML = html;
+    document.getElementById('b-again').onclick = function(){ st = fresh(); save(); render(); };
+    var w = document.getElementById('b-wrong'); if (w) w.onclick = function(){ st = fresh(wrong); save(); render(); };
+    document.getElementById('b-home').onclick = intro;
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('keydown', function(e){
+    if (!st || !document.querySelector('.opt')) return;
+    var k = e.key.toUpperCase(), idx = 'ABCDE'.indexOf(k);
+    if (idx < 0 && /^[1-5]$/.test(e.key)) idx = parseInt(e.key,10)-1;
+    var bs = document.querySelectorAll('.opt:not([disabled])');
+    if (idx>=0 && bs[idx]) bs[idx].click();
+    else if (e.key==='Enter' || e.key==='ArrowRight') { var n=document.getElementById('b-next'); if(n && !n.disabled) n.click(); }
+    else if (e.key==='ArrowLeft') { var p=document.getElementById('b-prev'); if(p && !p.disabled) p.click(); }
+  });
+  intro();
+})();
+
+</script>
+</body>
+</html>

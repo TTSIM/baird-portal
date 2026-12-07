@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft Tissue Quiz 2 - Flaps Grafts and Biomaterials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d12;--bg2:#0f151d;--panel:#131b25;--panel2:#18222e;--line:#263241;--line2:#33435a;--tx:#e8ebf0;--mu:#93a0b0;--dim:#5d6a7a;--acc:#5cc8b8;--acc2:#e8897d;--ok:#5fd39a;--no:#ef6f6f;--warn:#f0c062;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani',system-ui,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:19px;line-height:1.42;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(1000px 520px at 85% -10%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),radial-gradient(800px 480px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%);pointer-events:none;z-index:-1}
+button{font-family:var(--sans);cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,54px);margin:0;line-height:1.05}
+header h1 em{color:var(--acc)}
+header p{color:var(--mu);margin:8px 0 0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
+.stat{font-family:var(--mono);font-size:14px;color:var(--mu);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.stat b{color:var(--acc)}
+.btn{background:var(--acc);color:#0b0f14;border:0;border-radius:9px;padding:9px 16px;font-weight:700;font-size:16px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.btn:disabled{opacity:.35;cursor:default}
+#dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:8px 0 18px}
+#dots button{height:26px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-family:var(--mono);font-size:11px;padding:0}
+#dots button.cur{border-color:var(--acc);color:var(--tx)}
+#dots button.r{background:rgba(95,211,154,.22);border-color:var(--ok);color:var(--tx)}
+#dots button.w{background:rgba(239,111,111,.2);border-color:var(--no);color:var(--tx)}
+@media(max-width:600px){#dots{grid-template-columns:repeat(10,1fr)}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.topic{font-family:var(--mono);font-size:13px;color:var(--acc);margin-bottom:6px}
+.q{font-size:23px;font-weight:600;margin-bottom:16px;line-height:1.3}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:11px;padding:11px 14px;margin:8px 0;font-size:18px;transition:border-color .2s,background .2s}
+.op:hover:not(:disabled){border-color:var(--acc)}
+.op .k{font-family:var(--mono);color:var(--acc);font-size:14px;border:1px solid var(--line2);border-radius:6px;padding:1px 7px;flex:none;margin-top:2px}
+.op.r{border-color:var(--ok);background:rgba(95,211,154,.12)}
+.op.w{border-color:var(--no);background:rgba(239,111,111,.12)}
+.op:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 16px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:0 10px 10px 0;display:none}
+.exp.show{display:block}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px;flex-wrap:wrap}
+#res{display:none}
+.score{font-family:var(--mono);font-size:64px;color:var(--acc);line-height:1}
+.tp{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:16px}
+.tp .tr{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.tp .tr i{display:block;height:100%;background:var(--acc)}
+.rv{border-bottom:1px solid var(--line);padding:10px 0;font-size:17px}
+.rv b{color:var(--no)}.rv .ca{color:var(--ok)}
+.hint{color:var(--dim);font-size:14px;margin-top:20px}
+label.sw{display:flex;gap:6px;align-items:center;color:var(--mu);font-size:15px}
+label.sw input{accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Quiz 2 · <em>Moving &amp; Adding Tissue</em></h1><p>30 questions on Lecture 2 — apically and coronally positioned flaps, free gingival and connective tissue grafts, collagen matrices and Emdogain.</p></header>
+<div class="bar"><span class="stat">Answered <b id="sa">0</b>/<span id="st">0</span></span><span class="stat">Score <b id="ss">0</b></span>
+<label class="sw"><input type="checkbox" id="shuf"> Shuffle options</label>
+<span style="flex:1"></span><button class="btn ghost" id="rw">Retry wrong</button><button class="btn ghost" id="rs">Reset</button></div>
+<div id="dots"></div>
+<div id="qa" class="card"></div>
+<div id="res" class="card"></div>
+<p class="hint">Keys: 1–4 to answer · ← → to move · Enter for next. Progress is saved in this browser.</p>
+</div>
+<script>
+const QZ=[{"t": "Repositioning", "q": "What does a coronally advanced flap on its own NOT change?", "o": ["The thickness of the tissue", "The colour match", "The need for a second surgical site", "The level of the gingival margin"], "a": 0, "e": "'You don't increase the thickness, because we haven't added anything' — a flap only moves tissue. To thicken, add a graft or matrix underneath."}, {"t": "Repositioning", "q": "How much keratinised tissue do you need to end up on the buccal with an apically positioned flap?", "o": ["None — mucosa is fine", "At least 6 mm", "Exactly 10 mm", "About 2 mm"], "a": 3, "e": "'You need only 2 millimetres of keratinised tissue on the buccal.'"}, {"t": "Repositioning", "q": "Why must you elevate beyond the mucogingival junction in an apically positioned flap?", "o": ["To harvest connective tissue from the flap", "To avoid suturing", "To expose more bone for grafting", "So the flap can be held apically and buccally"], "a": 3, "e": "Releasing beyond the MGJ is what lets you keep the tissue apical — hence learning to find the MGJ first."}, {"t": "Repositioning", "q": "Why are tall healing abutments placed at an APF exposure?", "o": ["They hold the space so the tissue cannot move back", "They replace the need for a provisional", "They are easier to scan", "They reduce bleeding"], "a": 0, "e": "The flaps are sutured at the sides; the tall abutment keeps them apart."}, {"t": "Repositioning", "q": "A typical indication for an apically positioned flap is…", "o": ["Closing an extraction socket", "Root coverage on an upper canine", "Exposing submerged implants after heavy augmentation with a shallow vestibule", "Harvesting a palatal graft"], "a": 2, "e": "Augmented sites are closed coronally, flattening the vestibule; the APF restores a buccal keratinised band at exposure."}, {"t": "Repositioning", "q": "Why is the tissue tab de-epithelialised before using the roll technique?", "o": ["Because epithelium resorbs too fast", "To change its colour", "Because it goes inside connective tissue", "To make it thinner for suturing"], "a": 2, "e": "Anything placed under a flap must be de-epithelialised so connective tissue meets connective tissue."}, {"t": "Repositioning", "q": "What happens if epithelium is left on tissue placed under a flap?", "o": ["Problematic, bumpy healing — epithelial cells don't merge with connective tissue", "Better colour match", "Faster healing", "Nothing — epithelium dissolves within a day"], "a": 0, "e": "Same as epithelium trapped in an extraction socket: irregular, lumpy healing."}, {"t": "Connective tissue", "q": "How do you know you have removed all the epithelium from a graft?", "o": ["It turns yellow", "It measures exactly 0.3 mm thinner", "Under the light it loses its shine and becomes matte and rough", "It starts bleeding"], "a": 2, "e": "There's no number to aim for — the surface sheen disappears when the epithelium has gone."}, {"t": "Free gingival graft", "q": "A free gingival graft consists of…", "o": ["Periosteum and bone", "Fat and glandular tissue", "Only connective tissue", "Epithelium plus part of the lamina propria"], "a": 3, "e": "Taken with its epithelium and some connective tissue; removing the epithelium turns it into a connective tissue graft."}, {"t": "Free gingival graft", "q": "Roughly how thick is the palatal epithelium?", "o": ["0.3 mm", "3 mm", "0.03 mm", "1.5 mm"], "a": 0, "e": "Only about 0.3 mm — which is why it is easy to remove once the graft is out."}, {"t": "Free gingival graft", "q": "What is the maximum thickness for a free gingival graft taught here?", "o": ["5 mm", "There is no limit", "3 mm", "1 mm"], "a": 2, "e": "2–3 mm — about one third of the blade. Thicker means more trauma and a graft harder to stabilise."}, {"t": "Free gingival graft", "q": "Why should the short side (width) of a free graft be no more than 5 mm?", "o": ["Sutures can't span more than 5 mm", "The palate is only 5 mm deep", "You only need a 2–4 mm band, and it keeps a safe distance from the palatal nerve and artery", "Wider grafts don't fit in saline gauze"], "a": 2, "e": "Function (2–4 mm band) and safety (distance from the neurovascular bundle) both cap the width at 5 mm."}, {"t": "Free gingival graft", "q": "From which region is the free gingival graft normally taken?", "o": ["The soft palate", "From the first premolar to the distal of the first molar", "From the canine to the central incisor", "The buccal mucosa"], "a": 1, "e": "'Normally you go from the four to the distal of the six' — experienced operators a little more distally."}, {"t": "Free gingival graft", "q": "How does a free gingival graft look after one week?", "o": ["Perfectly pink and matched", "White and messy — its epithelium dies", "Unchanged from the day of surgery", "Black and necrotic, needing removal"], "a": 1, "e": "The epithelium dies completely and is replaced; by about four weeks it starts to look normal."}, {"t": "Free gingival graft", "q": "Why aren't free gingival grafts used in the aesthetic zone?", "o": ["They can't be sutured near teeth", "They always fail there", "The colour mismatch persists", "They are too thin"], "a": 2, "e": "Free grafts stay paler — not for a UR1 implant or a medium/high smile line."}, {"t": "Free gingival graft", "q": "In a recession case, the purpose of a free gingival graft is mainly to…", "o": ["Improve the colour of the gingiva", "Lengthen the clinical crown", "Create a band of stability so it doesn't get worse", "Achieve complete root coverage"], "a": 2, "e": "Thicken and stabilise; complete coverage is minimal. Any coverage is a bonus."}, {"t": "Timing & evidence", "q": "Which patient factor did the lecturer single out as making soft-tissue grafts 'very prone to failure'?", "o": ["Smoking", "A low smile line", "Age over 60", "Wearing a removable denture"], "a": 0, "e": "Smoking — alongside blood supply, donor thickness, suturing and time."}, {"t": "Timing & evidence", "q": "In the staged (ITI) approach, when is soft tissue usually managed?", "o": ["At a separate appointment about two months after implant placement and augmentation", "Only after the final crown", "At the same appointment as bone augmentation", "Before any extraction"], "a": 0, "e": "Place, augment, close completely — then come back for the soft tissue."}, {"t": "Timing & evidence", "q": "When might you augment soft tissue BEFORE implant placement?", "o": ["Always — it's the default", "When the patient smokes", "Only for single anterior implants", "When the vestibule is very shallow and tissue unstable"], "a": 3, "e": "The default is after placement; before is for very problematic sites such as a shallow vestibule."}, {"t": "Timing & evidence", "q": "After soft-tissue grafting, roughly how long should you wait before prosthetic work?", "o": ["Two years", "About 3 months", "No wait needed", "One week"], "a": 1, "e": "'All of these cases, you need to wait around 3 months.'"}, {"t": "Substitutes", "q": "Which is a key reason soft-tissue substitutes were developed?", "o": ["They give better long-term stability than autogenous grafts", "They are cheaper than sutures", "They act as barrier membranes", "To avoid a second surgical site and harvest morbidity"], "a": 3, "e": "Pain, swelling, bleeding (including secondary bleeding) and limited quantity drove the alternatives."}, {"t": "Substitutes", "q": "Which description fits Mucoderm as presented?", "o": ["Enamel matrix proteins", "Porcine dermis, type I and III collagen, no front or back", "A bilayer with a rough and a smooth side", "A synthetic polymer membrane"], "a": 1, "e": "A 3D dermal matrix, 1.2–1.7 mm thick, that can be placed either way up."}, {"t": "Substitutes", "q": "What happens to Mucograft once it is wet?", "o": ["It hardens", "It flattens like paper", "It stays rubbery", "It swells to twice its thickness"], "a": 1, "e": "Thick and sponge-like dry, flat when wet — easy to hide under a flap, nearly impossible to suture extensively when exposed."}, {"t": "Substitutes", "q": "How long should Mucoderm be hydrated before use, according to the lecture?", "o": ["5–10 minutes — the longer the better", "It must be used dry", "24 hours", "5 seconds"], "a": 0, "e": "Once well hydrated it behaves like rubber: harder to suture, but it keeps its shape and volume."}, {"t": "Coronal advance", "q": "For a coronally advanced flap, where do the vertical releasing incisions start?", "o": ["At the mid-buccal", "At the CEJ", "2 mm from the MGJ", "At the recession depth plus 1 mm, measured from the papilla tip"], "a": 3, "e": "Measure the recession, go to the tip of the papilla, add 1 mm. (Zucchelli now omits the +1 on lower teeth.)"}, {"t": "Coronal advance", "q": "What is the rule for a split-thickness flap?", "o": ["The remaining flap must be at least 2 mm thick", "The flap must be thinner than 1 mm", "Always split the papillae on implants", "Split only over bone"], "a": 0, "e": "If the flap would be under 2 mm, you can't do a split-thickness technique."}, {"t": "Coronal advance", "q": "When raising a flap around teeth for root coverage, how are the papillae handled?", "o": ["Excised", "Split thickness", "Full thickness", "Left untouched with no incision"], "a": 1, "e": "Split-thickness papillae, full thickness over the root, split-thickness beyond the MGJ."}, {"t": "Coronal advance", "q": "What is the first step after raising the flap when using Emdogain on a root?", "o": ["Apply Emdogain directly to the dry root", "Suture the papillae", "Place the membrane", "Etch the root surface with EDTA for 2 minutes"], "a": 3, "e": "EDTA 2 minutes → rinse → dry → Emdogain → close. Its main drawback is cost."}, {"t": "Connective tissue", "q": "What is the main advantage of a retromolar connective tissue harvest?", "o": ["No suturing is needed", "Primary-intention healing with minimal trauma", "It provides bone as well", "It gives the thickest epithelium"], "a": 1, "e": "Two parallel incisions; the edges collapse together and are sutured — no open palatal wound."}, {"t": "Connective tissue", "q": "Why shouldn't a soft-tissue matrix replace a membrane over a bone graft?", "o": ["It resorbs too slowly", "It isn't a barrier — soft-tissue cells will invade the bone space", "It is too expensive", "It can't be trimmed"], "a": 1, "e": "Membranes exclude soft-tissue cells; matrices are colonised by them. Using a matrix instead of a membrane is 'fundamentally wrong'."}];
+const KEY='st4dec_Q2';
+let st={i:0,ans:{},ord:{},shuf:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));const g=JSON.parse(localStorage.getItem('st4dec_suite')||'{}');g[KEY]=score()+'/'+QZ.length;localStorage.setItem('st4dec_suite',JSON.stringify(g));}catch(e){}};
+const score=()=>Object.entries(st.ans).filter(([i,a])=>QZ[i].a===a).length;
+function order(i){if(!st.shuf)return [0,1,2,3].slice(0,QZ[i].o.length);if(!st.ord[i]){st.ord[i]=QZ[i].o.map((_,k)=>k).sort(()=>Math.random()-.5);}return st.ord[i];}
+function dots(){$('dots').innerHTML='';QZ.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;if(i===st.i)b.classList.add('cur');
+  if(st.ans[i]!==undefined)b.classList.add(st.ans[i]===q.a?'r':'w');b.onclick=()=>{st.i=i;render()};$('dots').appendChild(b);});
+  $('sa').textContent=Object.keys(st.ans).length;$('st').textContent=QZ.length;$('ss').textContent=score();}
+function render(){$('res').style.display='none';$('qa').style.display='block';const i=st.i,q=QZ[i],o=order(i),done=st.ans[i]!==undefined;
+  let h='<div class="topic">Q'+(i+1)+' · '+q.t+'</div><div class="q">'+q.q+'</div>';
+  o.forEach((k,n)=>{let c='';if(done){if(k===q.a)c='r';else if(k===st.ans[i])c='w';}
+    h+='<button class="op '+c+'" data-k="'+k+'" '+(done?'disabled':'')+'><span class="k">'+(n+1)+'</span><span>'+q.o[k]+'</span></button>';});
+  h+='<div class="exp '+(done?'show':'')+'">'+(done?(st.ans[i]===q.a?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--no)">Incorrect.</b> '):'')+q.e+'</div>';
+  const all=Object.keys(st.ans).length===QZ.length;
+  h+='<div class="nav"><button class="btn ghost" id="pb" '+(i===0?'disabled':'')+'>‹ Previous</button>'+(all?'<button class="btn" id="fin">See results</button>':'')+'<button class="btn" id="nb" '+(i===QZ.length-1?'disabled':'')+'>Next ›</button></div>';
+  $('qa').innerHTML=h;
+  $('qa').querySelectorAll('.op').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  $('pb').onclick=()=>{st.i--;render()};$('nb').onclick=()=>{st.i++;render()};if($('fin'))$('fin').onclick=results;
+  dots();save();}
+function answer(k){if(st.ans[st.i]!==undefined)return;st.ans[st.i]=k;render();}
+function results(){$('qa').style.display='none';const r=$('res');r.style.display='block';const s=score(),n=QZ.length,p=Math.round(s/n*100);
+  const tp={};QZ.forEach((q,i)=>{tp[q.t]=tp[q.t]||[0,0];tp[q.t][1]++;if(st.ans[i]===q.a)tp[q.t][0]++;});
+  let h='<div class="topic">Results</div><div class="score">'+s+'/'+n+'</div><p style="color:var(--mu)">'+p+'% — '+(p>=85?'excellent command of this lecture.':p>=70?'solid; revisit the topics below that dipped.':'worth re-watching the lecture and retrying the wrong answers.')+'</p><h3 style="font-family:var(--serif);font-size:26px;margin:18px 0 6px">By topic</h3>';
+  Object.entries(tp).forEach(([t,[a,b]])=>{h+='<div class="tp"><span>'+t+'</span><span class="tr"><i style="width:'+(a/b*100)+'%"></i></span><span class="mono" style="font-family:var(--mono);font-size:14px">'+a+'/'+b+'</span></div>';});
+  const wr=QZ.map((q,i)=>[q,i]).filter(([q,i])=>st.ans[i]!==q.a);
+  if(wr.length){h+='<h3 style="font-family:var(--serif);font-size:26px;margin:18px 0 6px">Review</h3>';wr.forEach(([q,i])=>{h+='<div class="rv"><b>Q'+(i+1)+'.</b> '+q.q+'<br><span class="ca">✓ '+q.o[q.a]+'</span><br><span style="color:var(--mu)">'+q.e+'</span></div>';});}
+  h+='<div class="nav"><button class="btn ghost" id="bk">Back to questions</button><button class="btn" id="rw2">Retry wrong answers</button></div>';
+  r.innerHTML=h;$('bk').onclick=render;$('rw2').onclick=retryWrong;dots();}
+function retryWrong(){Object.keys(st.ans).forEach(i=>{if(st.ans[i]!==QZ[i].a)delete st.ans[i];});const f=QZ.findIndex((q,i)=>st.ans[i]===undefined);st.i=f<0?0:f;render();}
+$('rw').onclick=retryWrong;
+$('rs').onclick=()=>{if(confirmReset()){st={i:0,ans:{},ord:{},shuf:st.shuf};render();}};
+function confirmReset(){const b=$('rs');if(b.dataset.c){delete b.dataset.c;b.textContent='Reset';return true;}b.dataset.c=1;b.textContent='Click again to reset';setTimeout(()=>{delete b.dataset.c;b.textContent='Reset'},2500);return false;}
+$('shuf').checked=st.shuf;$('shuf').onchange=e=>{st.shuf=e.target.checked;st.ord={};render();};
+document.addEventListener('keydown',e=>{if($('qa').style.display==='none')return;const k=e.key;
+  if(['1','2','3','4'].includes(k)){const b=$('qa').querySelectorAll('.op')[+k-1];if(b&&!b.disabled)b.click();}
+  else if(k==='ArrowRight'||k==='Enter'){if(st.i<QZ.length-1){st.i++;render();}else if(Object.keys(st.ans).length===QZ.length)results();}
+  else if(k==='ArrowLeft'&&st.i>0){st.i--;render();}});
+render();
+</script>
+</body>
+</html>

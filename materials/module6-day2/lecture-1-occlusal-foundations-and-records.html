@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Occlusal Foundations & Records — BAIRD Implant Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1014;--bg2:#131920;--panel:#182028;--line:#26313b;--ink:#e6e1d6;--ink2:#a7a297;--muted:#6f7a84;
+  --acc:#c9a45c;--acc2:#e6d3a3;--dot:#5fb3e8;--trk:#e8615f;--ok:#7fc99a;--warn:#e6b45c;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani','Segoe UI',sans-serif;--mono:'JetBrains Mono',Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45;overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#deck{position:fixed;inset:0;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:48px 64px 84px;overflow:auto;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.slide h1{font:600 46px/1.05 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.slide h2{font:600 36px/1.1 var(--serif);margin:0 0 18px}
+.slide h3{font:600 20px/1.2 var(--sans);margin:22px 0 8px;color:var(--acc)}
+.slide p{max-width:72ch;margin:8px 0}
+.slide ul{max-width:72ch;padding-left:22px}.slide li{margin:5px 0}
+.slide em{font-style:italic;color:var(--acc2)}
+.k{font-family:var(--mono);font-size:.8em;color:var(--acc);background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px}
+.lead{font:400 24px/1.35 var(--serif);color:var(--ink2);max-width:60ch}
+.ch{font-size:15px;color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.box.acc{border-color:var(--acc)}
+.note{border-left:3px solid var(--warn);padding:8px 14px;color:var(--ink2);font-size:16px;max-width:72ch;margin:14px 0}
+.note b{color:var(--warn)}
+.ed{border-left:3px solid var(--muted);padding:6px 14px;color:var(--muted);font-size:15px;max-width:72ch;margin:12px 0}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .lbl{font-size:13px;fill:var(--ink2)}
+svg .tooth{fill:#efe9dc;stroke:#c8bfae;stroke-width:1.5}
+svg .bone{fill:#3a3230;stroke:#5a4e48}
+svg .imp{fill:#9aa3ad;stroke:#c7ced6;stroke-width:1.2}
+/* cover */
+.cover{padding:0;display:grid;grid-template-columns:1.1fr .9fr}
+.cover .l{padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.cover .r{background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:40px}
+.cover .sup{font-family:var(--mono);color:var(--acc);font-size:14px;margin-bottom:22px}
+.cover h1{font-size:64px;margin-bottom:18px}
+.cover .lead{margin-bottom:34px}
+.cover .meta{color:var(--muted);font-size:15px;line-height:1.7}
+/* interactives */
+.reveal .item{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0;cursor:pointer;transition:border-color .2s}
+.reveal .item:hover{border-color:var(--acc)}
+.reveal .item .q{font-weight:600}
+.reveal .item .ans{display:none;margin-top:8px;color:var(--ink2);font-size:16px}
+.reveal .item.open .ans{display:block}.reveal .item.open{border-color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;font-weight:500}
+.tabs button.on{background:var(--acc);color:#0c1014;border-color:var(--acc)}
+[data-panel]{display:none}[data-panel].on{display:block}
+.flip{perspective:900px;cursor:pointer;min-height:130px}
+.flip .in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:130px}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .front,.flip .back{position:absolute;inset:0;backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center}
+.flip .back{transform:rotateY(180deg);border-color:var(--acc);color:var(--ink2);font-size:16px}
+.mcq .opts{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-width:640px}
+.mcq .opts button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:17px}
+.mcq .opts button.right{border-color:var(--ok);background:rgba(127,201,154,.12)}
+.mcq .opts button.wrong{border-color:var(--trk);background:rgba(232,97,95,.12)}
+.mcq .fb{display:none;color:var(--ink2);font-size:16px;max-width:64ch}.mcq.done .fb{display:block}
+.order .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.order .chips button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.order .chips button.used{opacity:.35;pointer-events:none}
+.order .seq{min-height:44px;display:flex;gap:8px;flex-wrap:wrap;padding:8px;border:1px dashed var(--line);border-radius:8px}
+.order .seq span{padding:6px 12px;background:rgba(255,255,255,.06);border-radius:6px;font-size:16px}
+.order .seq span.bad{outline:1px solid var(--trk)}.order .seq span.good{outline:1px solid var(--ok)}
+.order .res{margin-top:8px;color:var(--ink2);font-size:16px}
+.btn{padding:8px 16px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:500;font-size:16px}
+.btn.on,.btn:hover{background:var(--acc);color:#0c1014}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.out{font-family:var(--mono);color:var(--acc)}
+.sw{display:none}.sw.on{display:inline}
+/* notes */
+.notes{display:none;position:absolute;right:0;top:0;bottom:0;width:380px;background:var(--bg2);border-left:1px solid var(--line);padding:24px;overflow:auto;font-size:15px;color:var(--ink2);z-index:5}
+.notes h4{margin:0 0 10px;color:var(--acc);font:600 18px var(--sans)}
+body.notes-on .notes{display:block}body.notes-on .slide{padding-right:440px}
+/* chrome */
+#bar{height:56px;display:flex;align-items:center;gap:18px;padding:0 20px;border-top:1px solid var(--line);background:var(--bg2);font-size:15px}
+#chapters{display:flex;gap:2px;flex:1;overflow:auto;scrollbar-width:none}
+#chapters button{padding:6px 12px;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
+#chapters button.cur{color:var(--acc);border-color:var(--acc)}
+#chapters button.done{color:var(--ink2)}
+#ctr{font-family:var(--mono);color:var(--muted)}
+#prog{position:absolute;top:0;left:0;height:3px;background:var(--acc);transition:width .3s;z-index:6}
+.navb{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font-size:18px;color:var(--ink2)}
+.navb:hover{border-color:var(--acc);color:var(--acc)}
+#help{position:absolute;bottom:64px;right:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--ink2);display:none;z-index:7}
+@media (max-width:900px){body{font-size:16px}.slide{padding:26px 22px 76px}.cols,.cols3{grid-template-columns:1fr;gap:16px}.cover{grid-template-columns:1fr}.cover .l{padding:44px 26px}.cover h1{font-size:42px}.slide h1{font-size:34px}.slide h2{font-size:28px}.notes{width:100%;left:0}body.notes-on .slide{padding-right:22px}}
+</style>
+</head>
+<body>
+<div id="deck">
+<div id="prog"></div>
+<div id="stage">
+<!-- L1 slide 1: cover -->
+<section class="slide cover" data-ch="Start">
+<div class="l"><div class="sup">BAIRD Implant Course · Occlusion module · Lecture 1 of 3</div>
+<h1>Occlusal Foundations &amp; Records</h1>
+<p class="lead">Understand the bite you already have, decide whether to copy it or rebuild it, and capture it so the laboratory can reproduce it.</p>
+<div class="meta">Conformative and reorganised approaches · Static contacts and shimstock · Tooth morphology · Articulators · Facebow, bite registration and mounting<br>Source recordings M29, B6, B7 · 30 slides · ~50 minutes</div></div>
+<div class="r"><svg viewBox="0 0 360 300" width="360"><defs><radialGradient id="g1" cx=".5" cy=".5"><stop offset="0" stop-color="#5fb3e8" stop-opacity=".9"/><stop offset="1" stop-color="#5fb3e8" stop-opacity="0"/></radialGradient></defs>
+<path class="tooth" d="M60 210 Q60 90 120 80 Q150 70 180 80 Q210 70 240 80 Q300 90 300 210 Q300 250 180 250 Q60 250 60 210Z"/>
+<path d="M100 150 Q140 120 180 160 Q220 120 260 150" fill="none" stroke="#c8bfae" stroke-width="2"/>
+<path d="M180 160 L180 235" stroke="#c8bfae" stroke-width="2"/>
+<circle cx="180" cy="158" r="16" fill="url(#g1)"/><circle cx="180" cy="158" r="5" fill="#5fb3e8"/>
+<circle cx="120" cy="135" r="4" fill="#5fb3e8"/><circle cx="240" cy="135" r="4" fill="#5fb3e8"/>
+<path d="M230 200 Q265 170 300 150" stroke="#e8615f" stroke-width="4" stroke-linecap="round" fill="none"/>
+<text x="180" y="285" text-anchor="middle" class="lbl">static dots · dynamic lines</text></svg></div>
+<aside class="notes"><h4>Teaching notes</h4>Press N to toggle these notes on any slide. Lecture 1 builds the vocabulary and the record-taking habits everything else depends on: before you decide whether to copy or rebuild an occlusion you must be able to read it, mark it and transfer it.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-ch="Approaches">
+<div class="ch">The two practical objectives</div>
+<h2>Occlusion reduced to two aims</h2>
+<div class="cols"><div>
+<p class="lead">A stable bite, and freedom from unwanted interference.</p>
+<p>Everything in this module serves those two aims. Achieving them needs an understanding of contact position, tooth morphology and mandibular movement rather than memorised definitions.</p>
+<div class="reveal">
+<div class="item"><div class="q">A restoration looks anatomically beautiful. Is it functioning well?</div><div class="ans">Not necessarily. Attractive morphology and a favourable contact scheme are different things; the course returned to this repeatedly with provisionals and composites that looked good and hurt.</div></div>
+<div class="item"><div class="q">The mark on the new crown is tiny. Can you leave it?</div><div class="ans">Size alone does not make a mark acceptable. Ask where the contact is, how the force is directed and whether it changes the patient's existing closure or movement.</div></div>
+<div class="item"><div class="q">What are the three questions to ask about any contact?</div><div class="ans">Where does it occur? How is the force directed? Does it alter the patient's existing closure or excursions?</div></div>
+</div></div>
+<div><svg viewBox="0 0 320 260"><g><rect x="20" y="20" width="280" height="100" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="160" y="58" text-anchor="middle" font-size="22" font-family="var(--serif)">Stable bite</text><text x="160" y="90" text-anchor="middle" class="lbl">reproducible bilateral stops</text></g><g><rect x="20" y="140" width="280" height="100" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="160" y="178" text-anchor="middle" font-size="22" font-family="var(--serif)">No unwanted interference</text><text x="160" y="210" text-anchor="middle" class="lbl">especially non-working side, especially with parafunction</text></g></svg></div></div>
+<aside class="notes"><h4>Teaching notes</h4>Open with the two aims and keep coming back to them. Delegates tend to equate "small mark" with "safe" — the incline-contact case later in this lecture is the antidote.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-ch="Approaches">
+<div class="ch">Conformative approach</div>
+<h2>Add to a bite that already works</h2>
+<div data-tabs><div class="tabs"><button data-tab="a">What it is</button><button data-tab="b">Examples</button><button data-tab="c">What to record</button><button data-tab="d">Asymmetry is fine</button></div>
+<div data-panel="a"><p>Most routine restorative work is conformative: the restoration is added into an existing, usable scheme. The objective is to preserve the stable contacts and guidance that are present, not to impose an idealised occlusion on every patient.</p><p>A Class III patient does not need converting to Class I before an implant is restored. A patient who functions comfortably in group function does not automatically need canine guidance.</p></div>
+<div data-panel="b"><ul><li>A posterior composite</li><li>A single crown</li><li>A limited implant restoration in a patient with reproducible intercuspation</li></ul><p>The common thread: there is a reliable ICP to copy and the plan does not deliberately change it.</p></div>
+<div data-panel="c"><p>Before treatment, record the contacts and guidance that exist. After treatment, check the restoration has maintained them.</p><p>The thing to avoid above all: a <em>new posterior interference, particularly on the non-working side</em>. The lecturer regarded parafunction plus a new unfavourable contact as the most concerning combination.</p></div>
+<div data-panel="d"><p>Conformative applies to static and dynamic occlusion. A patient may have canine guidance on the right and group function on the left. Respect each side's existing scheme rather than making both sides identical without a treatment indication.</p></div></div>
+<aside class="notes"><h4>Teaching notes</h4>Stress that conformative is a decision, not a default you fall into by not thinking. It requires a baseline record; otherwise you cannot know whether you conformed.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-ch="Approaches">
+<div class="ch">Reorganised approach</div>
+<h2>When there is nothing reliable to copy</h2>
+<div class="cols"><div>
+<p>Reorganisation is relevant when no reliable occlusion exists or when the plan deliberately changes the bite: extensive tooth wear, lost occlusal stops, a variable habitual closing position, full-mouth rehabilitation.</p>
+<p>Worn dentitions may permit several apparent closing positions, sometimes with a pseudo-Class III appearance. A reproducible reference relationship is then needed — the lecturer's was <em>centric relation</em>, with the new intercuspal position built to coincide with it.</p>
+<div class="note"><b>Course qualification.</b> Canine guidance is relatively straightforward to construct, but the lecturer stated that the evidence does not establish either canine guidance or group function as universally biologically superior.</div></div>
+<div><h3>Objectives of a reorganised scheme — click each</h3>
+<div class="reveal">
+<div class="item"><div class="q">1. Bilateral stability</div><div class="ans">Reproducible, simultaneous bilateral contacts at the chosen jaw relationship.</div></div>
+<div class="item"><div class="q">2. Guidance</div><div class="ans">Canine guidance or an appropriate group-function scheme.</div></div>
+<div class="item"><div class="q">3. No posterior sole guide</div><div class="ans">Never make a posterior restoration the only excursive guiding contact.</div></div>
+<div class="item"><div class="q">4. Vertical dimension</div><div class="ans">Control OVD and provide enough restorative space.</div></div>
+<div class="item"><div class="q">5. Loading</div><div class="ans">Minimise non-axial loading, particularly where implants are involved.</div></div>
+</div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-ch="Approaches">
+<div class="ch">Decision practice</div>
+<h2>Conform or reorganise?</h2>
+<div class="cols">
+<div class="mcq"><p><b>Case A.</b> A 48-year-old with a reproducible ICP, canine guidance right, group function left, needs a single implant crown at LL6.</p><div class="opts"><button data-ok>Conformative — preserve both sides' existing schemes and avoid a new NWS contact</button><button>Reorganise to canine guidance bilaterally for symmetry</button><button>Reorganise in CR because an implant is involved</button></div><div class="fb">A single implant into a reproducible scheme is the textbook conformative case. Symmetry is not a treatment indication.</div></div>
+<div class="mcq"><p><b>Case B.</b> A 66-year-old with severe generalised wear, several apparent closing positions and a pseudo-Class III appearance wants to eat comfortably.</p><div class="opts"><button>Conformative — copy the habitual bite, it is what the patient uses</button><button data-ok>Reorganise — find a reproducible reference (CR), mount, wax up, then plan</button><button>Crown every tooth to create space</button></div><div class="fb">There is no reliable ICP to copy. Find and record the reproducible relationship first; Lecture 2 shows how the first CR contact can reveal space you would not have guessed from the habitual bite.</div></div>
+</div>
+<aside class="notes"><h4>Teaching notes</h4>Both cases return in later lectures (Case B in the tooth-wear chapter). Let delegates argue Case A — some will want to "fix" the asymmetry.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-ch="Approaches">
+<div class="ch">Vertical dimension</div>
+<h2>An anterior increase is not a posterior increase</h2>
+<div class="cols"><div>
+<p>Because the mandible rotates about a hinge axis, opening measured at the incisors is reduced further back along the arch. The lecturer quoted a "rule of thirds": roughly 4 mm anteriorly gives about 2 mm or less in the molar region.</p>
+<p>Drag the slider to see the geometric approximation.</p>
+<label>Anterior increase: <span class="out" id="ovd-out"></span></label>
+<input type="range" min="0" max="8" step="0.5" value="4" id="ovd" data-out="ovd-out" data-unit=" mm">
+<p>Approximate molar increase: <span class="out" id="ovd-post"></span></p>
+<div class="ed">Explanatory approximation, not a patient-specific calculation. Neither wear nor a CR record proves OVD has been lost or guarantees that an increase will be tolerated; the lecturer preferred to test definitive increases with a splint, while accepting adjustable composite or acrylic as its own trial.</div></div>
+<div><svg viewBox="0 0 380 260" id="ovdsvg">
+<circle cx="340" cy="110" r="6" fill="var(--acc)"/><text x="330" y="95" class="lbl" text-anchor="end">hinge axis</text>
+<line x1="340" y1="110" x2="40" y2="110" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<g id="mand"><line x1="340" y1="110" x2="40" y2="110" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="110" r="5" fill="var(--dot)"/><circle cx="180" cy="110" r="5" fill="var(--dot)"/></g>
+<text x="40" y="150" class="lbl" text-anchor="middle">incisors</text><text x="180" y="150" class="lbl" text-anchor="middle">molars</text>
+<line id="ga" x1="40" y1="110" x2="40" y2="110" stroke="var(--trk)" stroke-width="3"/><line id="gp" x1="180" y1="110" x2="180" y2="110" stroke="var(--trk)" stroke-width="3"/>
+<text id="ta" x="52" y="118" class="lbl" fill="var(--trk)"></text><text id="tp" x="192" y="118" class="lbl" fill="var(--trk)"></text>
+</svg></div></div>
+<script>(function(){const r=document.getElementById('ovd'),m=document.getElementById('mand'),ga=document.getElementById('ga'),gp=document.getElementById('gp'),ta=document.getElementById('ta'),tp=document.getElementById('tp'),o=document.getElementById('ovd-post');function f(){const a=+r.value;const post=a*(340-180)/(340-40);const deg=Math.atan2(a*8,300)*180/Math.PI;m.setAttribute('transform','rotate('+deg+' 340 110)');ga.setAttribute('y2',110+a*8);gp.setAttribute('y2',110+post*8);ta.textContent=a?a.toFixed(1)+' mm':'';tp.textContent=a?post.toFixed(1)+' mm':'';o.textContent=post.toFixed(1)+' mm';}r.addEventListener('input',f);f();})();</script>
+<aside class="notes"><h4>Teaching notes</h4>The geometry shown uses a molar half-way between incisors and hinge, which gives ~half rather than a third; the point is the direction of the effect, not the exact fraction. Ask delegates what this means for the technician's thickness at the second molar.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-ch="Approaches">
+<div class="ch">Adaptation and feedback</div>
+<h2>An adapted contact is not a new interference</h2>
+<div class="cols3">
+<div class="flip"><div class="in"><div class="front">An unusual occlusal relationship in an asymptomatic patient</div><div class="back">Not, by itself, a reason to treat. Patients adapt to a wide range of natural schemes; presence of a contact is not an indication.</div></div></div>
+<div class="flip"><div class="in"><div class="front">"It just doesn't feel right" — but ICP marks look fine</div><div class="back">Look beyond the static dots: the original guidance, the closing arc and the RCP–ICP slide can all have been changed by the restoration.</div></div></div>
+<div class="flip"><div class="in"><div class="front">The "occlusally hypervigilant" patient</div><div class="back">Some patients notice very small changes. The answer is to reduce avoidable alteration in the first place, not to assume adaptation will rescue every change.</div></div></div>
+</div>
+<p style="margin-top:22px">Patient feedback is considered alongside clinical findings; it never substitutes for a documented examination. Tap each card to flip it.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Record before treatment</div>
+<h2>Without a baseline you cannot know what you changed</h2>
+<div class="cols"><div>
+<p>The habit the lecturer criticised: place the restoration, mark it, grind until the patient says it feels fine. Without a pre-treatment record you cannot tell whether a contact was lost, moved or newly introduced.</p>
+<p>Pay particular attention to the <em>supporting (stamp) cusps</em> and the stops that maintain intercuspation. "Functional cusp" was used in teaching, but all cusps have a function — supporting cusp is the precise term.</p>
+<div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="up" data-desc="Upper arch: the palatal cusps are the supporting cusps in the conventional relationship.">Upper palatal cusps</button><button class="btn" data-show="lo" data-desc="Lower arch: the buccal cusps are the supporting cusps.">Lower buccal cusps</button><button class="btn" data-show="mp" data-desc="Example stop worth preserving: the mesiopalatal cusp of the upper first molar. Remove it and a change has occurred, even if other marks remain.">The mesiopalatal cusp</button></div>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p>
+<svg viewBox="0 0 400 220">
+<text x="100" y="20" class="lbl" text-anchor="middle">Upper right first molar (occlusal)</text><text x="300" y="20" class="lbl" text-anchor="middle">Lower right first molar (occlusal)</text>
+<rect x="30" y="35" width="140" height="150" rx="40" class="tooth"/><rect x="230" y="35" width="140" height="150" rx="40" class="tooth"/>
+<text x="20" y="115" class="lbl" text-anchor="end">P</text><text x="182" y="115" class="lbl">B</text><text x="220" y="115" class="lbl" text-anchor="end">B</text><text x="382" y="115" class="lbl">L</text>
+<path d="M60 70 L100 110 L60 150 M140 70 L100 110 L140 150 M100 60 L100 165" fill="none" stroke="#c8bfae"/>
+<path d="M260 70 L300 110 L260 150 M340 70 L300 110 L340 150 M300 60 L300 165 M255 110 L345 110" fill="none" stroke="#c8bfae"/>
+<g class="sw up"><circle cx="55" cy="75" r="11" fill="var(--dot)" opacity=".85"/><circle cx="55" cy="145" r="11" fill="var(--dot)" opacity=".85"/></g>
+<g class="sw lo"><circle cx="255" cy="70" r="10" fill="var(--dot)" opacity=".85"/><circle cx="255" cy="112" r="10" fill="var(--dot)" opacity=".85"/><circle cx="255" cy="150" r="10" fill="var(--dot)" opacity=".85"/></g>
+<g class="sw mp"><circle cx="55" cy="75" r="13" fill="var(--acc)"/><text x="55" y="80" font-size="11" text-anchor="middle" fill="#0c1014">MP</text><path d="M75 75 Q160 20 290 100" fill="none" stroke="var(--acc)" stroke-dasharray="5 4"/><circle cx="300" cy="110" r="9" fill="none" stroke="var(--acc)" stroke-width="2"/></g>
+</svg></div></div>
+<div><h3>Practical rule</h3><ul><li>Mark and record ICP contacts before any preparation.</li><li>Photograph the marks if the tooth carries a stop you cannot afford to lose.</li><li>After fit, compare against the record — not against the patient's first impression.</li></ul><div class="note"><b>Why it matters.</b> A restored tooth can show plenty of marks and still have lost the specific stop that held intercuspation.</div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Articulating paper</div>
+<h2>Thin paper, dry teeth, repeatable marks</h2>
+<div class="cols"><div>
+<div data-tabs><div class="tabs"><button data-tab="t">Thickness</button><button data-tab="d">Drying</button><button data-tab="a">Artefacts</button><button data-tab="h">Holders</button></div>
+<div data-panel="t"><p>Use thin paper — generally <span class="k">≤ 40 µm</span>. An 8 µm material was mentioned as a thin option, but was not made an absolute requirement. Thick paper enlarges marks and can invent contacts.</p></div>
+<div data-panel="d"><p>Dry before every assessment: cotton rolls, air, or — the lecturer's preference — a clean paper tissue the patient bites briefly, because it dries the surfaces effectively.</p></div>
+<div data-panel="a"><p>On a wet surface, broad smudges may be transfer artefacts rather than stops. When a mark is doubtful: wipe it, dry, repeat with fresh thin paper. Reproducibility and position matter more than one appearance.</p><div class="ed">Mark size, darkness or a "bull's-eye" does not quantify force by itself. The course sometimes called a darker mark "heavy"; in practice it was read alongside distribution, repetition and patient feedback.</div></div>
+<div data-panel="h"><p>Miller forceps, and <em>bilateral placement</em> when checking ICP. A later splint video showed a one-sided technique — explicitly labelled as a shortcut beginners should not copy.</p></div></div></div>
+<div><p style="color:var(--ink2);font-size:16px">Drag to compare the same contact marked with different paper thicknesses.</p>
+<input type="range" min="8" max="200" step="1" value="40" id="pth" data-out="pth-out" data-unit=" µm"><p>Paper thickness: <span class="out" id="pth-out"></span></p>
+<svg viewBox="0 0 320 200"><rect x="20" y="20" width="280" height="160" rx="30" class="tooth"/><path d="M80 60 L160 100 L80 140 M240 60 L160 100 L240 140" fill="none" stroke="#c8bfae"/><circle id="pmark" cx="160" cy="100" r="6" fill="var(--dot)" opacity=".85"/><circle cx="90" cy="70" r="0" id="pfake" fill="var(--dot)" opacity=".5"/><text x="160" y="175" class="lbl" text-anchor="middle" id="ptxt"></text></svg>
+<script>(function(){const r=document.getElementById('pth'),m=document.getElementById('pmark'),f=document.getElementById('pfake'),t=document.getElementById('ptxt');const u=()=>{const v=+r.value;m.setAttribute('r',4+v/9);f.setAttribute('r',v>100?(v-100)/12:0);t.textContent=v<=40?'thin: discrete, positioned mark':v<=100?'thicker: mark enlarges, position blurs':'very thick: near-contacts begin to mark too';};r.addEventListener('input',u);u();})();</script></div></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Shimstock</div>
+<h2>Verify contacts with shimstock — and write it down</h2>
+<div class="cols"><div>
+<p>Shimstock checks whether contacts in the mouth are reproduced on articulated casts and after fit. Per opposing pair, record whether the foil is <b>held</b>, <b>dragged</b> or <b>free</b>. That gives the technician far more than "the bite is correct".</p>
+<p>Tap each pair on the chart to cycle its finding and reproduce the lecturer's example: second molar held, first molar dragged, premolar free.</p>
+<ul><li>If a damaged tooth cannot provide a baseline, use the remaining teeth — and record the whole arch, not just neighbours.</li><li>Ask the technician to check articulated contacts against the record before work returns; repeat at fit. The form took about five minutes.</li></ul>
+<div class="ed">This concerns ICP. A separated centric-relation record is not expected to reproduce the same tooth-to-tooth pattern.</div></div>
+<div><svg viewBox="0 0 360 230" id="shim">
+<text x="180" y="18" class="lbl" text-anchor="middle">Lower right quadrant — tap a tooth</text>
+<g class="sh" data-n="LR7" transform="translate(30,40)"><rect width="56" height="70" rx="14" class="tooth" cursor="pointer"/><text x="28" y="90" class="lbl" text-anchor="middle">7</text><text x="28" y="44" text-anchor="middle" font-size="12" class="st">?</text></g>
+<g class="sh" data-n="LR6" transform="translate(96,40)"><rect width="60" height="70" rx="14" class="tooth" cursor="pointer"/><text x="30" y="90" class="lbl" text-anchor="middle">6</text><text x="30" y="44" text-anchor="middle" font-size="12" class="st">?</text></g>
+<g class="sh" data-n="LR5" transform="translate(166,40)"><rect width="44" height="70" rx="14" class="tooth" cursor="pointer"/><text x="22" y="90" class="lbl" text-anchor="middle">5</text><text x="22" y="44" text-anchor="middle" font-size="12" class="st">?</text></g>
+<g class="sh" data-n="LR4" transform="translate(220,40)"><rect width="44" height="70" rx="14" class="tooth" cursor="pointer"/><text x="22" y="90" class="lbl" text-anchor="middle">4</text><text x="22" y="44" text-anchor="middle" font-size="12" class="st">?</text></g>
+<g class="sh" data-n="LR3" transform="translate(274,40)"><rect width="40" height="70" rx="14" class="tooth" cursor="pointer"/><text x="20" y="90" class="lbl" text-anchor="middle">3</text><text x="20" y="44" text-anchor="middle" font-size="12" class="st">?</text></g>
+<text x="20" y="150" class="lbl">Record for the lab:</text><text x="20" y="178" id="shimout" font-family="var(--mono)" font-size="13" fill="var(--acc)">—</text>
+<text x="20" y="215" class="lbl" id="shimok"></text>
+</svg>
+<script>(function(){const S=['?','held','drag','free'],C={'?':'#efe9dc',held:'#7fc99a',drag:'#e6b45c',free:'#a7a297'};const st={};const gs=document.querySelectorAll('#shim .sh');gs.forEach(g=>{st[g.dataset.n]=0;g.addEventListener('click',()=>{st[g.dataset.n]=(st[g.dataset.n]+1)%4;g.querySelector('.st').textContent=S[st[g.dataset.n]];g.querySelector('rect').setAttribute('fill',C[S[st[g.dataset.n]]]);const o=[...gs].map(x=>x.dataset.n+':'+S[st[x.dataset.n]]).join('  ');document.getElementById('shimout').textContent=o;const ok=S[st.LR7]==='held'&&S[st.LR6]==='drag'&&S[st.LR5]==='free';document.getElementById('shimok').textContent=ok?"That matches the lecturer's example.":'';});});})();</script></div></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Contact anatomy</div>
+<h2>Cusp to fossa, cusp to marginal ridge</h2>
+<div class="cols"><div>
+<p>Stable posterior occlusion: supporting cusps seated in fossae or on marginal-ridge areas. An isolated contact on a <em>cusp incline</em> is the pattern to avoid — it deflects and loads non-axially.</p>
+<p>In the drawing exercise, the principal relationship was the upper first molar's <b>mesiopalatal cusp</b> into the <b>central fossa</b> of the lower first molar (identified by its five-cusp pattern; the upper by its shape and possible cusp of Carabelli).</p>
+<p>For an implant crown the lecturer prioritised one contact close to the implant's central axis, rather than reproducing every natural contact.</p>
+<div class="ed">The recording does not identify every numbered dot on the worksheet, so a complete four-point diagram cannot be reconstructed reliably.</div></div>
+<div><p style="color:var(--ink2);font-size:16px">Tap the three contact positions on the cross-section.</p>
+<svg viewBox="0 0 360 240" id="cf">
+<path class="tooth" d="M60 220 L60 150 Q60 120 90 110 L130 100 L170 120 L210 100 L250 110 Q280 120 280 150 L280 220Z"/>
+<text x="170" y="235" class="lbl" text-anchor="middle">lower molar (buccolingual section)</text>
+<path class="tooth" d="M120 20 Q170 15 220 20 L220 60 L170 95 L120 60Z"/><text x="170" y="12" class="lbl" text-anchor="middle">opposing supporting cusp</text>
+<g class="hs" data-t="Fossa: cusp seated between inclines, force directed along the long axis." cursor="pointer"><circle cx="170" cy="120" r="12" fill="var(--ok)" opacity=".9"/><text x="170" y="125" font-size="11" fill="#0c1014" text-anchor="middle">A</text></g>
+<g class="hs" data-t="Marginal ridge / fossa area: an acceptable supporting contact in the appropriate opposing anatomy." cursor="pointer"><circle cx="90" cy="112" r="12" fill="var(--ok)" opacity=".9"/><text x="90" y="117" font-size="11" fill="#0c1014" text-anchor="middle">B</text></g>
+<g class="hs" data-t="Cusp incline: a single contact here produces a deflective, non-axial force. This is the contact the course repeatedly warned against." cursor="pointer"><circle cx="230" cy="106" r="12" fill="var(--trk)" opacity=".9"/><text x="230" y="111" font-size="11" fill="#0c1014" text-anchor="middle">C</text></g>
+<text x="20" y="170" class="lbl" id="cft" font-size="14"></text>
+</svg>
+<script>(function(){document.querySelectorAll('#cf .hs').forEach(h=>h.addEventListener('click',()=>{const t=document.getElementById('cft');t.textContent='';const w=h.dataset.t.split(' ');let line='',y=165;w.forEach(x=>{if((line+x).length>44){const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);line='';y+=18;}line+=x+' ';});const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);}));})();</script></div></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Tripodisation</div>
+<h2>A tripod, not a stick in a hole</h2>
+<div class="cols"><div>
+<div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="stick" data-desc="A single contact on one incline: unstable in at least one direction and deflective.">Single incline contact</button><button class="btn" data-show="tri" data-desc="Three contacts around the fossa stabilise the cusp buccolingually and mesiodistally — the tripod.">Tripodised contacts</button></div>
+<svg viewBox="0 0 320 210"><path class="tooth" d="M40 200 L40 130 Q40 100 80 90 L160 120 L240 90 Q280 100 280 130 L280 200Z"/><path class="tooth" d="M115 20 L205 20 L160 105Z"/>
+<g class="sw stick"><circle cx="205" cy="98" r="9" fill="var(--trk)"/><path d="M160 60 L120 110" stroke="var(--trk)" stroke-width="3" marker-end="url(#ar)"/></g>
+<g class="sw tri"><circle cx="150" cy="112" r="7" fill="var(--ok)"/><circle cx="172" cy="112" r="7" fill="var(--ok)"/><circle cx="161" cy="126" r="7" fill="var(--ok)"/><path d="M160 60 L160 100" stroke="var(--ok)" stroke-width="3"/></g>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="var(--trk)"/></marker></defs></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div></div>
+<div><h3>Useful concept, not a universal target</h3>
+<div class="reveal">
+<div class="item"><div class="q">Should every posterior composite be tripodised?</div><div class="ans">No. It is time-consuming, and an elaborate composite contact pattern may change through wear — a colleague's carefully tripodised composite looked different at a later review.</div></div>
+<div class="item"><div class="q">Where did the historical emphasis come from?</div><div class="ans">Wear-resistant metal restorations — gold and amalgam — where a contact pattern would persist. Broad material comparisons were not backed by a study in the recording.</div></div>
+<div class="item"><div class="q">When is it worth asking the technician for it?</div><div class="ans">A short crown with limited clearance and a flat occlusal surface (crown lengthening declined): three stabilising contacts around the central area. Possibly a controlled central tripod on an implant crown.</div></div>
+</div></div></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Infraocclusion</div>
+<h2>Grinding a tooth out of contact is not a neutral act</h2>
+<div class="cols"><div>
+<p>Adjust a restoration until it touches nothing and the patient may feel relief — then the opposing tooth moves or over-erupts, creating a different contact or interference.</p>
+<p>Distinguish <em>controlled light implant contact</em> (the ~30 µm clearance discussed in Lecture 3) from gross infraocclusion visible to the eye.</p>
+<p>The lecturer also challenged routine removal of all occlusal contact after endodontic treatment. That was his stated position; the durable point is to <b>plan the definitive occlusion and review a temporarily altered bite</b>, not to leave it altered by accident.</p></div>
+<div><p style="color:var(--ink2);font-size:16px">Drag through time after a restoration was left well out of the bite.</p>
+<input type="range" min="0" max="100" value="0" id="inf">
+<svg viewBox="0 0 320 220"><rect x="40" y="130" width="90" height="70" rx="12" class="tooth"/><text x="85" y="215" class="lbl" text-anchor="middle">restoration left low</text><rect x="190" y="130" width="90" height="70" rx="12" class="tooth"/><text x="235" y="215" class="lbl" text-anchor="middle">neighbour</text>
+<g id="opp"><rect x="40" y="20" width="90" height="70" rx="12" class="tooth"/><rect x="190" y="20" width="90" height="70" rx="12" class="tooth"/></g>
+<rect x="40" y="90" width="90" height="0" id="gap" fill="var(--trk)" opacity=".25"/>
+<text x="160" y="112" class="lbl" text-anchor="middle" id="inft">clearance</text></svg>
+<script>(function(){const r=document.getElementById('inf'),o=document.getElementById('opp'),t=document.getElementById('inft');r.addEventListener('input',()=>{const v=+r.value;const dy=v*0.4;o.querySelector('rect').setAttribute('transform','translate(0 '+dy+')');t.textContent=v<20?'clearance — patient reports relief':v<70?'opposing tooth over-erupting into the space':'new contact / potential interference on a different incline';});})();</script></div></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-ch="Static contacts">
+<div class="ch">Digital adjuncts</div>
+<h2>T-Scan, OccluSense and blended working</h2>
+<div class="cols">
+<div class="reveal">
+<div class="item"><div class="q">What do the digital tools add?</div><div class="ans">Relative loading and, depending on system, contact timing. The lecturer regarded T-Scan as giving more timing information and described OccluSense as relative-height columns.</div></div>
+<div class="item"><div class="q">Where did the lecturer actually use them?</div><div class="ans">To investigate a contact that looked small on paper but seemed disproportionately loaded, and to verify posterior disclusion during splint adjustment.</div></div>
+<div class="item"><div class="q">Do they replace paper?</div><div class="ans">No. They are not a substitute for understanding occlusion, drying the teeth, using articulating paper and verifying contacts clinically.</div></div>
+<div class="item"><div class="q">What is a blended workflow?</div><div class="ans">Digital impressions, printed casts, physical jaw records and analogue articulation combined. Choose by the information required and how reliably it transfers to the laboratory.</div></div>
+</div>
+<div><div class="box"><h3 style="margin-top:0">Sensor thickness caveat</h3><p>A sensor of around 60 µm was mentioned, but the device and specification were not consistently identified. Do not treat it as the figure for every system or generation.</p></div>
+<div class="box" style="margin-top:14px"><h3 style="margin-top:0">Recurring theme</h3><p>Every tool in this module — paper, shimstock, sensor, scanner — is an adjunct to a reproducible clinical relationship, not a source of one.</p></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-ch="Morphology">
+<div class="ch">Pain after a restoration</div>
+<h2>"It's sensitive" — sensitive to what?</h2>
+<div class="cols"><div>
+<p>Clarify the word. Spontaneous or thermal sensitivity is a different complaint from tenderness when biting or touching the tooth, and patients use the same word for both.</p>
+<p>A temporary crown can have lovely morphology and an unfavourable incline contact; a plainer provisional with well-placed contacts can function better. Inspect the occlusion before concluding that pain means endodontics.</p>
+<div class="ed">The recorded phrase that biting tenderness in a root-treated tooth is "100% occlusion" is too absolute. Keep it as a prompt to assess occlusion — cracks, infection, overpreparation and pulpal injury remain in the differential.</div></div>
+<div class="mcq"><p><b>Check.</b> A patient reports the new provisional crown at UL5 is "sensitive". Which single question most changes your next step?</p><div class="opts"><button>"Is it worse with cold drinks?"</button><button data-ok>"Is it sore when you bite on it, or does it hurt on its own?"</button><button>"Is the tooth root-treated?"</button></div><div class="fb">Separating biting tenderness from spontaneous/thermal pain steers you to an occlusal check versus a pulpal assessment. Cold sensitivity alone is a narrower question; root-treated status does not remove any cause.</div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-ch="Morphology">
+<div class="ch">Case</div>
+<h2>The very small incline contact</h2>
+<p>Reconstruct the case in the order it happened. Click the events in sequence.</p>
+<div class="order" data-seq="a,b,c,d,e">
+<div class="chips"><button data-id="c">Patient clarifies after ~2 weeks: "I can't bite on it, put the old filling back"</button><button data-id="a">Patient elects to replace longstanding amalgams with composite after reading about mercury</button><button data-id="e">Lecturer spots a tiny contact on a cusp incline; that spot is relieved; marked improvement</button><button data-id="b">Discomfort after one replacement — read as post-operative composite sensitivity</button><button data-id="d">Dentist sees small marks and adjusts the restoration repeatedly</button></div>
+<div class="seq"></div><div class="res"></div><div class="btnrow"><button class="btn reset">Reset</button></div></div>
+<div class="cols" style="margin-top:14px"><div class="note"><b>Learning point.</b> Contact location can matter more than apparent mark size. It is a case anecdote, not proof that all persistent post-operative sensitivity is occlusal.</div>
+<div class="ed">The lecturer had advised leaving comfortable, longstanding restorations alone. His claim that over 2,000 restorations would be needed to reach a toxic mercury level had no recoverable citation and sits in the verification register, not as an established threshold.</div></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-ch="Morphology">
+<div class="ch">Upper premolar palatal cusp</div>
+<h2>Where does the palatal cusp point?</h2>
+<div class="cols"><div>
+<p>Delegates were asked to draw the palatal cusps of prepared upper premolars against the opposing lower premolars. The common answer was a symmetrical triangle pointing straight into the embrasure between two lower teeth.</p>
+<p>The course answers:</p><ul><li>Upper first premolar palatal cusp → <b>distal fossa of the lower first premolar</b></li><li>Upper second premolar palatal cusp → distal fossa of the lower second premolar (in the relationship demonstrated)</li></ul>
+<p>An embrasure-pointing cusp wedges, interferes in lateral movement and invites tenderness or fracture.</p>
+<div class="ed">These are the relationships for the illustrated exercise, not an invariant map for every malocclusion; reproduce anatomy compatible with that patient's opposing teeth and guidance. The recording's "canine fossa" wording needs checking against the original slide.</div></div>
+<div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="sym" data-desc="Symmetrical cusp aimed at the embrasure: a wedge between two lower teeth.">Common drawing</button><button class="btn" data-show="mes" data-desc="Cusp tip carried mesially into the distal fossa of the opposing first premolar.">Course answer</button></div>
+<svg viewBox="0 0 340 230"><rect x="40" y="130" width="110" height="80" rx="16" class="tooth"/><rect x="170" y="130" width="110" height="80" rx="16" class="tooth"/><text x="95" y="225" class="lbl" text-anchor="middle">lower 4</text><text x="225" y="225" class="lbl" text-anchor="middle">lower 5</text><circle cx="125" cy="150" r="5" fill="none" stroke="var(--ok)"/><text x="125" y="176" class="lbl" text-anchor="middle" font-size="11">distal fossa</text>
+<g class="sw sym"><path class="tooth" d="M110 30 L210 30 L160 135Z"/><path d="M150 138 L170 138" stroke="var(--trk)" stroke-width="4"/><text x="160" y="22" class="lbl" text-anchor="middle">upper 4 palatal cusp</text></g>
+<g class="sw mes"><path class="tooth" d="M110 30 L210 30 L125 145Z"/><circle cx="125" cy="150" r="6" fill="var(--ok)"/><text x="160" y="22" class="lbl" text-anchor="middle">upper 4 palatal cusp (tip mesial)</text></g>
+<text x="20" y="90" class="lbl">mesial ⟵</text><text x="320" y="90" class="lbl" text-anchor="end">⟶ distal</text></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-ch="Morphology">
+<div class="ch">Planning the preparation</div>
+<h2>Existing interferences and bruxing patients</h2>
+<div data-tabs><div class="tabs"><button data-tab="i">Tooth with an existing interference</button><button data-tab="m">Material for a bruxist</button></div>
+<div data-panel="i"><div class="cols"><div><p>If a tooth with an interference is being crowned, do not reproduce the interference. The preparation must give the technician enough clearance to change the occlusal form while keeping adequate material thickness.</p><p>Asking the lab to "remove the interference" without providing space leaves them no satisfactory way to do it. Check clearance in the relevant <em>excursions</em>, not only in static closure.</p></div><div class="box"><h3 style="margin-top:0">Checklist</h3><ul><li>Identify the interference and the movement it obstructs</li><li>Reduce where the new morphology will sit</li><li>Verify clearance in right, left and protrusive</li><li>Tell the technician what you want changed</li></ul></div></div></div>
+<div data-panel="m"><div class="cols"><div><p>For repeated fractures under substantial parafunction the lecturer strongly favoured <b>gold</b>: resilient, usable thin (about 0.5 mm in the example), bonded with Panavia and a metal primer — durable with limited extra preparation.</p><p>Monolithic zirconia (BruxZir named) was the alternative. His question: is fracture resistance of the crown enough if the opposing teeth remain at risk of wear?</p></div><div class="ed">The recording gives the reasoning behind a preference, not material-specific evidence ranking current zirconias against gold, nor a universal minimum thickness. Preparation dimensions and bonding protocols follow the chosen system.</div></div></div></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-ch="Articulators">
+<div class="ch">Why a facebow</div>
+<h2>Same intercuspation, different relationship to the hinge</h2>
+<div class="cols"><div>
+<p>A bite record relates the arches to each other. A facebow relates the <em>maxilla</em> to an approximation of the hinge axis and an anterior reference. Without it, the laboratory mounts at an arbitrary or average inclination.</p>
+<p>The lecturer held articulated casts at different angles: intercuspation unchanged, relationship to the hinge changed. Rotate the casts to see what the articulator would "believe".</p>
+<input type="range" min="-20" max="20" value="0" id="fbrot" data-out="fbrot-out" data-unit="°"><p>Cast inclination relative to hinge: <span class="out" id="fbrot-out"></span></p>
+<p>Orientation grows in importance as the number of restorations increases, when anterior guidance changes, when OVD changes — and for aesthetic information such as the occlusal plane and any cant.</p></div>
+<div><svg viewBox="0 0 360 240"><circle cx="300" cy="60" r="7" fill="var(--acc)"/><text x="300" y="42" class="lbl" text-anchor="middle">hinge</text>
+<g id="casts" transform="rotate(0 300 60)"><path d="M60 120 Q160 100 260 120" fill="none" stroke="var(--ink)" stroke-width="3"/><g fill="#efe9dc"><rect x="70" y="108" width="20" height="14" rx="3"/><rect x="100" y="104" width="20" height="14" rx="3"/><rect x="130" y="102" width="20" height="14" rx="3"/><rect x="160" y="101" width="20" height="14" rx="3"/><rect x="190" y="102" width="20" height="14" rx="3"/><rect x="220" y="104" width="20" height="14" rx="3"/></g><g fill="#d8d0c0"><rect x="70" y="124" width="20" height="14" rx="3"/><rect x="100" y="120" width="20" height="14" rx="3"/><rect x="130" y="118" width="20" height="14" rx="3"/><rect x="160" y="117" width="20" height="14" rx="3"/><rect x="190" y="118" width="20" height="14" rx="3"/><rect x="220" y="120" width="20" height="14" rx="3"/></g><line x1="60" y1="120" x2="300" y2="60" stroke="var(--muted)" stroke-dasharray="3 4"/></g>
+<line x1="20" y1="60" x2="340" y2="60" stroke="var(--line)"/><text x="20" y="52" class="lbl">axis-orbital plane (reference)</text>
+<text x="180" y="225" class="lbl" text-anchor="middle" id="fbt">casts as mounted</text></svg>
+<script>(function(){const r=document.getElementById('fbrot'),c=document.getElementById('casts'),t=document.getElementById('fbt');r.addEventListener('input',()=>{c.setAttribute('transform','rotate('+r.value+' 300 60)');t.textContent=r.value==0?'casts as mounted':'intercuspation identical — arc of closure and guidance now simulated differently';});})();</script></div></div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-ch="Articulators">
+<div class="ch">Indications</div>
+<h2>When does the facebow earn its time?</h2>
+<p>Sort each situation. The course allowed that a facebow may make little practical difference for a straightforward single crown, alongside the lecturer's own preference to use one whenever a semi-adjustable articulator is used for more involved work.</p>
+<div class="cols3" id="fbsort"></div>
+<p id="fbsc" style="color:var(--ink2)"></p>
+<div class="note"><b>Strongly opposed:</b> major occlusal reorganisation on a simple hinge articulator. The principle attributed to Peter Dawson — relate an accurate CR record to the condylar axis — was the philosophy being taught, not a verified quotation.</div>
+<script>(function(){const items=[['Single conformative crown','l'],['Two crowns, reproducible ICP','l'],['Extensive rehabilitation','c'],['Changing anterior guidance','c'],['Increasing OVD','c'],['Splint made in CR','c'],['Complex removable prosthodontics','c'],['Multiple anterior restorations (plane, cant)','c']];const w=document.getElementById('fbsort');let n=0,ok=0;items.forEach(([t,k])=>{const d=document.createElement('div');d.className='box';d.innerHTML='<p style="margin:0 0 8px">'+t+'</p><div class="btnrow"><button class="btn" data-k="l">Little difference</button><button class="btn" data-k="c">Clear indication</button></div>';d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;const r=b.dataset.k===k;d.style.borderColor=r?'var(--ok)':'var(--trk)';n++;if(r)ok++;document.getElementById('fbsc').textContent=ok+' / '+n+' sorted correctly'+(n===items.length?' — done.':'');});w.appendChild(d);});})();</script>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-ch="Articulators">
+<div class="ch">The instrument</div>
+<h2>What a semi-adjustable articulator simulates</h2>
+<div class="cols"><div><p>Its value is not that the casts can move sideways; it is that condylar elements and guiding surfaces give a <em>controlled approximation</em> of mandibular movement. Tap the parts.</p>
+<svg viewBox="0 0 380 260" id="art">
+<rect x="40" y="40" width="300" height="18" rx="4" fill="#3a4550"/><rect x="40" y="200" width="300" height="18" rx="4" fill="#3a4550"/>
+<rect x="300" y="58" width="14" height="142" fill="#2b343d"/><circle cx="307" cy="75" r="11" fill="var(--acc)" opacity=".9"/><rect x="290" y="62" width="34" height="26" rx="4" fill="none" stroke="var(--acc2)"/>
+<rect x="60" y="58" width="12" height="142" fill="#2b343d"/><rect x="50" y="176" width="40" height="8" fill="var(--acc)"/>
+<rect x="120" y="58" width="160" height="10" fill="#5a6470"/><rect x="120" y="190" width="160" height="10" fill="#5a6470"/>
+<path d="M130 68 Q200 90 270 68 L270 100 Q200 115 130 100Z" fill="#efe9dc"/><path d="M130 190 Q200 168 270 190 L270 158 Q200 145 130 158Z" fill="#d8d0c0"/>
+<g class="hs" data-t="Condylar elements and fossa housings: superior, medial and posterior guiding surfaces. Superior wall governs protrusion; medial wall steers the orbiting condyle. Set ~110 mm apart on this instrument — an average intercondylar distance, not a patient value." cursor="pointer"><circle cx="307" cy="75" r="18" fill="transparent" stroke="var(--acc)" stroke-dasharray="3 3"/></g>
+<g class="hs" data-t="Centric latch: holds upper and lower members in a reproducible hinge relationship." cursor="pointer"><circle cx="307" cy="120" r="12" fill="var(--warn)" opacity=".9"/></g>
+<g class="hs" data-t="Incisal pin and incisal guide table: sets and maintains vertical; the table is swapped for a mounting index when the facebow jig is fitted." cursor="pointer"><circle cx="70" cy="180" r="14" fill="transparent" stroke="var(--acc)" stroke-dasharray="3 3"/></g>
+<g class="hs" data-t="Mounting plates: casts attach here. Do not cross-thread the plate screws." cursor="pointer"><rect x="118" y="55" width="164" height="16" fill="transparent" stroke="var(--acc)" stroke-dasharray="3 3"/></g>
+<text x="20" y="245" class="lbl" id="artt" font-size="14">tap a highlighted part</text></svg>
+<script>(function(){document.querySelectorAll('#art .hs').forEach(h=>h.addEventListener('click',()=>{const t=document.getElementById('artt');t.textContent='';const w=h.dataset.t.split(' ');let line='',y=232;w.forEach(x=>{if((line+x).length>50){const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);line='';y+=16;}line+=x+' ';});const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);t.setAttribute('transform','translate(0 '+(232-y)+')');}));})();</script></div>
+<div><h3>Limits of the simulation</h3><p>Simplified guiding surfaces do not reproduce the curved anatomy of the patient's joints. Individual recording and a fully adjustable articulator can capture more, but were outside the course's scope.</p><p>The aim is to reduce avoidable errors and chairside adjustment — not to promise a perfect mechanical reproduction of every movement.</p></div></div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-ch="Articulators">
+<div class="ch">Condylar movement</div>
+<h2>Working side, non-working side</h2>
+<div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="icp" data-desc="Both condyles seated. Mandible in ICP.">At rest</button><button class="btn" data-show="lat" data-desc="Mandible moves to the patient's right. Right (working) condyle mainly rotates and may shift laterally — Bennett movement / immediate side shift. Left (non-working, orbiting) condyle travels forward, down and medially. The angle its path makes with the sagittal plane is the Bennett angle.">Right lateral excursion</button></div>
+<svg viewBox="0 0 360 250"><text x="180" y="20" class="lbl" text-anchor="middle">view from above · patient's right on the left</text><line x1="180" y1="30" x2="180" y2="230" stroke="var(--line)" stroke-dasharray="4 4"/><text x="186" y="228" class="lbl" font-size="11">sagittal plane</text>
+<path d="M60 60 Q180 20 300 60" fill="none" stroke="var(--muted)"/><rect x="40" y="50" width="30" height="24" rx="6" fill="#3a4550"/><rect x="290" y="50" width="30" height="24" rx="6" fill="#3a4550"/>
+<g class="sw icp"><circle cx="55" cy="62" r="9" fill="var(--acc)"/><circle cx="305" cy="62" r="9" fill="var(--acc)"/><path d="M55 62 Q180 220 305 62" fill="none" stroke="var(--ink)" stroke-width="2"/></g>
+<g class="sw lat"><circle cx="48" cy="60" r="9" fill="var(--acc)"/><text x="30" y="100" class="lbl" font-size="12">working</text><text x="30" y="114" class="lbl" font-size="12">rotates ± side shift</text><circle cx="290" cy="90" r="9" fill="var(--acc)"/><path d="M305 62 L290 90" stroke="var(--trk)" stroke-width="2"/><path d="M305 62 L305 92" stroke="var(--muted)" stroke-dasharray="3 3"/><path d="M305 80 A18 18 0 0 1 297 87" fill="none" stroke="var(--trk)"/><text x="312" y="100" class="lbl" font-size="12" fill="var(--trk)">Bennett angle</text><text x="240" y="122" class="lbl" font-size="12">non-working / orbiting:</text><text x="240" y="136" class="lbl" font-size="12">forward, down, medial</text><path d="M48 60 Q160 218 290 90" fill="none" stroke="var(--ink)" stroke-width="2"/></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><h3>Keep the terms apart</h3><ul><li><b>Bennett movement</b> — bodily lateral shift of the mandible on the working side.</li><li><b>Bennett angle</b> — the angle of the non-working condyle's path to the sagittal plane.</li><li><b>Immediate / progressive side shift</b> — how that shift is distributed; progressive side shift was discussed with adjustment of the non-working pathway.</li></ul><div class="ed">Terminology was simplified in the lecture; these terms are not interchangeable.</div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-ch="Articulators">
+<div class="ch">Settings demonstrated</div>
+<h2>Condylar guidance and posterior separation</h2>
+<div class="cols"><div>
+<p>Demonstrated average settings: condylar guidance about <span class="k">25°</span> (25–30° discussed), Bennett angle / progressive side shift <span class="k">5–10°</span> (7–10° mentioned as averages), immediate side shift <span class="k">0</span>.</p>
+<p>Increasing the condylar angle increased posterior separation in protrusion; reducing it too far let the posteriors rub. The low chosen angle deliberately develops relatively shallow cusps with the potential to disclude.</p>
+<label>Condylar guidance: <span class="out" id="cg-out"></span></label><input type="range" min="10" max="45" value="25" id="cg" data-out="cg-out" data-unit="°">
+<div class="ed">Settings from the demonstrated instrument and teaching workflow — not measured patient values or universal defaults for every articulator or digital system.</div></div>
+<div><svg viewBox="0 0 360 230"><circle cx="300" cy="70" r="7" fill="var(--acc)"/><line id="cgl" x1="300" y1="70" x2="240" y2="110" stroke="var(--acc)" stroke-width="3"/><line x1="300" y1="70" x2="220" y2="70" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="290" y="52" class="lbl" text-anchor="end">condylar path</text>
+<g fill="#efe9dc"><rect x="60" y="120" width="26" height="16" rx="3"/><rect x="100" y="116" width="26" height="16" rx="3"/><rect x="140" y="114" width="26" height="16" rx="3"/><rect x="180" y="114" width="26" height="16" rx="3"/></g>
+<g id="lowr" fill="#d8d0c0"><rect x="60" y="138" width="26" height="16" rx="3"/><rect x="100" y="134" width="26" height="16" rx="3"/><rect x="140" y="132" width="26" height="16" rx="3"/><rect x="180" y="132" width="26" height="16" rx="3"/></g>
+<text x="40" y="200" class="lbl" id="cgt">protrusion: posterior clearance ~ moderate</text><text x="40" y="125" class="lbl" font-size="12">anterior</text><text x="205" y="125" class="lbl" font-size="12">posterior</text></svg>
+<script>(function(){const r=document.getElementById('cg'),l=document.getElementById('cgl'),lo=document.getElementById('lowr'),t=document.getElementById('cgt');const u=()=>{const a=+r.value;const rad=a*Math.PI/180;l.setAttribute('x2',300-70*Math.cos(rad));l.setAttribute('y2',70+70*Math.sin(rad));const sep=(a-10)*0.5;lo.setAttribute('transform','translate(-14 '+(sep)+')');t.textContent=a<18?'protrusion: posteriors rub — angle too shallow':a<32?'protrusion: posteriors separate — shallow cusps can disclude':'protrusion: large separation — steeper cusps would be tolerated on the articulator';};r.addEventListener('input',u);u();})();</script></div></div>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-ch="Articulators">
+<div class="ch">Digital and removable</div>
+<h2>Blended workflows and complete dentures</h2>
+<div class="cols3">
+<div class="flip"><div class="in"><div class="front">"A face scanner eliminates the facebow"</div><div class="back">Too broad without naming scanner, reference system and software. Facial capture, maxillary orientation and jaw-motion recording are different functions. No device validation was demonstrated.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Lab accepts digital only</div><div class="back">Agree in advance how orientation and jaw relationship will transfer. A physical record can travel separately where the lab supports blended work. Lecturer's own routine: intraoral scan, printed casts, physical facebow, conventional mounting.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Combination syndrome</div><div class="back">Edentulous maxilla against retained lower anteriors: concentrated anterior loading, denture instability, anterior ridge resorption, flabby ridge. Selective-pressure / window impression for the mobile tissue; edentulous facebow uses a record base and rim instead of teeth.</div></div></div>
+</div>
+<div class="note" style="margin-top:22px"><b>Honest evidence note.</b> The lecturer valued the facebow in difficult complete-denture cases and trained with a strong advocate — while acknowledging that systematic reviews of conventional complete dentures have not consistently shown a benefit from facebow use. Experienced preference and comparative certainty are different things.</div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-ch="Facebow record">
+<div class="ch">Equipment</div>
+<h2>The Denar Slidematic earbow</h2>
+<div class="cols"><div><p>An <em>earbow</em>: posterior reference from the external auditory meatuses rather than a located hinge axis. Bio-Art and others exist — the objective is transfer of maxillary orientation, not brand loyalty.</p>
+<p>Three components: measuring bow, dentate bitefork, transfer jig. Tap them.</p>
+<svg viewBox="0 0 380 220" id="bow"><path d="M40 60 Q190 -20 340 60" fill="none" stroke="#5a6470" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="60" r="12" fill="#3a4550"/><circle cx="340" cy="60" r="12" fill="#3a4550"/><rect x="180" y="40" width="20" height="90" fill="#5a6470"/><rect x="170" y="120" width="40" height="22" rx="4" fill="#6f7a84"/><text x="190" y="135" font-size="11" text-anchor="middle" fill="#0c1014">1 2</text><rect x="120" y="150" width="140" height="14" rx="7" fill="#8a94a0"/><path d="M190 150 L190 142" stroke="#8a94a0" stroke-width="3"/><path d="M186 150 L190 156 L194 150" fill="#0c1014"/>
+<g class="hs" data-t="Measuring bow with earpieces: the patient can help seat them comfortably in the ears. An earpiece resting outside its intended position distorts the transfer." cursor="pointer"><path d="M40 60 Q190 -20 340 60" fill="none" stroke="transparent" stroke-width="22"/></g>
+<g class="hs" data-t="Transfer jig: links the fork to the reference system. Keep numbers 1 and 2 visible to you and the flat of the rod facing the patient so it assembles the right way round. Once tightened it must preserve the relationship through removal." cursor="pointer"><rect x="160" y="112" width="60" height="36" fill="transparent"/></g>
+<g class="hs" data-t="Dentate bitefork: midline notch on the upper surface shows which way is up and aligns to the dental centre line." cursor="pointer"><rect x="115" y="145" width="150" height="24" fill="transparent"/></g>
+<text x="20" y="200" class="lbl" id="bowt" font-size="14">tap a component</text></svg>
+<script>(function(){document.querySelectorAll('#bow .hs').forEach(h=>h.addEventListener('click',()=>{const t=document.getElementById('bowt');t.textContent='';const w=h.dataset.t.split(' ');let line='',y=185;w.forEach(x=>{if((line+x).length>52){const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);line='';y+=16;}line+=x+' ';});const s=document.createElementNS('http://www.w3.org/2000/svg','tspan');s.setAttribute('x',20);s.setAttribute('y',y);s.textContent=line;t.appendChild(s);t.setAttribute('transform','translate(0 '+(185-y)+')');}));})();</script></div>
+<div><h3>Housekeeping the lecturer repeated</h3><ul><li>Prepare and decontaminate components to their instructions — the manufacturer's requirements, not informal wiping.</li><li>Protect clothing: set bite silicone is very hard to remove from fabric.</li><li>Have everything ready before dispensing fast-set material.</li></ul></div></div>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-ch="Facebow record">
+<div class="ch">Reference points</div>
+<h2>Two posterior, one anterior</h2>
+<div class="cols"><div>
+<p>Earpieces give the two posterior points — a practical approximation to the condylar axis, accepting some error rather than locating a kinematic hinge axis.</p>
+<p>Anterior reference differs by system: nasion or an infraorbital pointer in others; in the Denar demonstration a reference-plane locator at an upper lateral incisor marked a point on the patient's right, quoted at about 42–43 mm.</p>
+<div class="ed"><b>Manufacturer figure.</b> The Denar manual specifies <b>43 mm above the incisal edge of the right central or lateral incisor</b>; for an edentulous patient, the lower border of the upper lip at rest. Use the manufacturer's reference points rather than improvised substitutes. [E1]</div>
+<p>Put the mark somewhere less affected by smiling, not on mobile cheek tissue; remove it afterwards. This is an average anatomical transfer — a missing or atypical incisor means following the system protocol, not claiming the estimate is exact.</p></div>
+<div class="mcq"><p><b>Check.</b> The patient has lost UR2 and UR1 is crowned. What do you do about the anterior reference?</p><div class="opts"><button>Measure 43 mm from the crowned UR1 — a crown is fine</button><button>Estimate the point from the left side</button><button data-ok>Follow the Denar protocol for the atypical situation and record that an average transfer was used</button></div><div class="fb">The system defines its reference points; an atypical dentition is exactly when improvising undermines the transfer. Document what you did.</div></div></div>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-ch="Facebow record">
+<div class="ch">Maxillary index</div>
+<h2>Preparing and seating the fork</h2>
+<p>Put the demonstrated steps in order.</p>
+<div class="order" data-seq="a,b,c,d,e,f">
+<div class="chips"><button data-id="d">Patient supports the fork with their thumbs — no hard biting</button><button data-id="a">Cover the fork surface with fast-set bite silicone (Prestige Bite), keeping the notch visible; small continuation underneath for retention</button><button data-id="f">Remove, reseat: locates easily, does not rock; trim excess that obstructs seating or cast placement</button><button data-id="b">Seat against the upper teeth, notch on the dental midline, viewed from the front</button><button data-id="e">Wait for set — shallow cusp-tip indentations, no metal showing through</button><button data-id="c">Hold still while the material starts to set</button></div>
+<div class="seq"></div><div class="res"></div><div class="btnrow"><button class="btn reset">Reset</button></div></div>
+<div class="cols" style="margin-top:12px"><div class="note"><b>Alternative:</b> three small areas of greenstick compound instead of a full layer — same goal, a stable minimal index.</div><div class="ed">One passage says "tongue" for support; the explanation and demonstration repeatedly describe thumbs. The inconsistent word has not been turned into a second technique.</div></div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-ch="Facebow record">
+<div class="ch">Bite records</div>
+<h2>Why a record should not be too detailed</h2>
+<div class="cols"><div class="toggle-svg"><div class="btnrow"><button class="btn" data-show="deep" data-desc="Deep indentations and full fissure detail: a stone or printed cast that differs by a fraction from the teeth cannot seat fully. Result: a mounting discrepancy and a high restoration.">Deep, detailed record</button><button class="btn" data-show="light" data-desc="Light index of cusp tips, trimmed to the area needed for stable mounting, kept off compressible soft tissue.">Light, trimmed index</button></div>
+<svg viewBox="0 0 340 200"><g fill="#efe9dc"><rect x="60" y="30" width="60" height="50" rx="10"/><rect x="140" y="30" width="60" height="50" rx="10"/><rect x="220" y="30" width="60" height="50" rx="10"/></g>
+<g class="sw deep"><path d="M50 80 L50 120 L290 120 L290 80 L270 80 L250 105 L230 80 L200 80 L170 110 L140 80 L120 80 L90 108 L60 80Z" fill="var(--warn)" opacity=".6"/><path d="M30 130 L310 130" stroke="var(--trk)" stroke-width="2" stroke-dasharray="5 4"/><text x="170" y="150" class="lbl" text-anchor="middle" fill="var(--trk)">cast hangs up on detail → gap</text><rect x="45" y="140" width="250" height="30" fill="#d8d0c0" rx="6"/></g>
+<g class="sw light"><path d="M55 80 L55 96 L285 96 L285 80 L270 80 L260 90 L250 80 L200 80 L190 90 L180 80 L120 80 L110 90 L100 80Z" fill="var(--ok)" opacity=".6"/><rect x="45" y="98" width="250" height="30" fill="#d8d0c0" rx="6"/><text x="170" y="150" class="lbl" text-anchor="middle" fill="var(--ok)">cast seats fully into shallow index</text></g></svg>
+<p class="desc" style="color:var(--ink2);font-size:16px"></p></div>
+<div><ul><li>Even a good cast does not reproduce every small feature identically; a deep, precise indent can be incompatible with it.</li><li>Material on soft tissue displaces in the mouth and not on the cast — trim it.</li><li>For a limited crown or bridge, a small, well-trimmed record covering only what is needed. More material, more ways to mis-seat.</li><li>Digital bite records avoid silicone-on-tissue but have their own errors — verify with shimstock either way.</li></ul>
+<div class="ed">"Don't fully close" in the transcript means gentle closure rather than forceful biting. An ICP record must still represent the intended intercuspal relationship; do not deliberately record an incomplete closure as ICP.</div>
+<p>Use the fresh fork index to check the maxillary cast: it should seat consistently. A discrepancy prompts a look for blebs, print or scan artefacts, deformation — or an error in the record. "The record doesn't lie" was rhetorical; investigate both.</p></div></div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-ch="Facebow record">
+<div class="ch">Assembly and mounting</div>
+<h2>From patient to articulator without losing the relationship</h2>
+<div class="cols"><div>
+<h3>On the patient</h3><ul><li>Fork seated and supported; jig oriented; bow assembled with earpieces comfortably placed.</li><li>Height set to the anterior mark; support the whole assembly while tightening.</li><li><b>Rigidity is the pass/fail test.</b> If fork or jig moves after locking, the orientation is unreliable — tighten it on the patient, never rescue a loose transfer afterwards.</li><li>A bubble level aids horizontal assessment and can flag a badly seated earpiece; it does not make the patient symmetrical and you do not rotate the record to force it level.</li></ul></div>
+<div><h3>In the laboratory — order the steps</h3>
+<div class="order" data-seq="a,b,c,d,e,f"><div class="chips"><button data-id="c">Seat upper cast in the fork index (stone: moisten, retention grooves); mount to upper member</button><button data-id="a">Remove incisal guide table, fit the mounting index ("mounting shoe")</button><button data-id="e">Replace the incisal guide table</button><button data-id="b">Insert and secure the transfer jig, flat surface aligned</button><button data-id="f">Invert; mount lower cast to upper via the chosen interocclusal record</button><button data-id="d">Remove the transfer assembly once set</button></div><div class="seq"></div><div class="res"></div><div class="btnrow"><button class="btn reset">Reset</button></div></div>
+<div class="note"><b>ICP or CR?</b> A separated CR record and an ICP record are not interchangeable. The laboratory must know which relationship was intended and why. A cast support can stop the cast's weight shifting the fork during mounting.</div></div></div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-ch="Summary">
+<div class="ch">Lecture 1 — what to carry forward</div>
+<h2>Read the bite, record it, transfer it</h2>
+<div class="cols3">
+<div class="flip"><div class="in"><div class="front">Two aims</div><div class="back">Stable bite; no unwanted interference. Conform when there is a reliable scheme to copy; reorganise deliberately when there is not.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Baseline first</div><div class="back">Mark ICP contacts before preparation. Thin paper, dry teeth, bilateral. Shimstock held / drag / free — written down for the lab.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Location over size</div><div class="back">A tiny incline contact can hurt; a stable fossa contact can be large. Palatal cusp tips carried mesially into fossae, not into embrasures.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Orientation</div><div class="back">A bite record relates arches; a facebow relates the maxilla to the hinge. Its value rises with the size of the work and any change in guidance or OVD.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Records that seat</div><div class="back">Light index, trimmed, off soft tissue. Rigid transfer. Tell the lab whether the record is ICP or CR.</div></div></div>
+<div class="flip"><div class="in"><div class="front">Ceramic</div><div class="back">Aim for accuracy so thin inlays and onlays need minimal pre-cementation grinding. "Porcelain shouldn't be touched" means minimise damaging adjustment, not prohibit every necessary one.</div></div></div>
+</div>
+<p style="margin-top:24px;color:var(--ink2)">Next: Lecture 2 — guidance schemes, interferences, centric relation and how to record it. Quiz 1 covers this lecture.</p>
+</section>
+
+</div>
+<div id="help">← → navigate · <b>N</b> notes · <b>Home/End</b> first/last · swipe on touch</div>
+<div id="bar">
+  <button class="navb" id="prev" aria-label="Previous">‹</button>
+  <div id="chapters"></div>
+  <span id="ctr"></span>
+  <button class="navb" id="nb" title="Teaching notes (N)">n</button>
+  <button class="navb" id="hb" title="Help">?</button>
+  <button class="navb" id="next" aria-label="Next">›</button>
+</div>
+</div>
+<script>
+(function(){
+const KEY='baird-occ-L1';
+const slides=[...document.querySelectorAll('.slide')];
+let i=Math.min(+(localStorage.getItem(KEY+'-pos')||0),slides.length-1);
+const done=new Set(JSON.parse(localStorage.getItem(KEY+'-done')||'[]'));
+const chapters=[];slides.forEach((s,n)=>{const c=s.dataset.ch;if(c&&!chapters.find(x=>x.c===c))chapters.push({c,n});});
+const chEl=document.getElementById('chapters');
+chapters.forEach(ch=>{const b=document.createElement('button');b.textContent=ch.c;b.onclick=()=>go(ch.n);chEl.appendChild(b);});
+function go(n){
+  if(n<0||n>=slides.length)return;
+  slides[i].classList.remove('on');i=n;slides[i].classList.add('on');slides[i].scrollTop=0;
+  done.add(i);localStorage.setItem(KEY+'-pos',i);localStorage.setItem(KEY+'-done',JSON.stringify([...done]));
+  document.getElementById('prog').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('ctr').textContent=(i+1)+' / '+slides.length;
+  const cur=slides[i].dataset.ch;
+  [...chEl.children].forEach((b,k)=>{b.classList.toggle('cur',chapters[k].c===cur);const nxt=chapters[k+1]?chapters[k+1].n:slides.length;let all=true;for(let z=chapters[k].n;z<nxt;z++)if(!done.has(z))all=false;b.classList.toggle('done',all&&chapters[k].c!==cur);});
+  const c=chEl.querySelector('.cur');if(c)c.scrollIntoView({inline:'center',block:'nearest'});
+  localStorage.setItem('baird-occ-progress-L1',Math.round(done.size/slides.length*100));
+}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('nb').onclick=()=>document.body.classList.toggle('notes-on');
+document.getElementById('hb').onclick=()=>{const h=document.getElementById('help');h.style.display=h.style.display==='block'?'none':'block';};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);else if(e.key==='n'||e.key==='N')document.body.classList.toggle('notes-on');});
+let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(d<0?i+1:i-1);},{passive:true});
+/* helpers */
+document.querySelectorAll('.reveal .item').forEach(it=>it.addEventListener('click',()=>it.classList.toggle('open')));
+document.querySelectorAll('[data-tabs]').forEach(w=>{const bs=w.querySelectorAll('[data-tab]'),ps=w.querySelectorAll('[data-panel]');const sel=k=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.tab===k));ps.forEach(p=>p.classList.toggle('on',p.dataset.panel===k));};bs.forEach(b=>b.onclick=()=>sel(b.dataset.tab));sel(bs[0].dataset.tab);});
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+document.querySelectorAll('.mcq').forEach(m=>{m.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(m.classList.contains('done'))return;m.classList.add('done');b.classList.add(b.dataset.ok!=null?'right':'wrong');m.querySelectorAll('.opts button[data-ok]').forEach(x=>x.classList.add('right'));});});
+document.querySelectorAll('.order').forEach(o=>{const seq=o.dataset.seq.split(',');const chips=o.querySelectorAll('.chips button'),out=o.querySelector('.seq'),res=o.querySelector('.res');let n=0;chips.forEach(c=>c.onclick=()=>{c.classList.add('used');const s=document.createElement('span');s.textContent=c.textContent;s.classList.add(c.dataset.id===seq[n]?'good':'bad');out.appendChild(s);n++;if(n===seq.length){const ok=[...out.children].every(x=>x.classList.contains('good'));res.textContent=ok?'Correct sequence.':'Not quite — the highlighted steps are out of order. Reset to try again.';}});const r=o.querySelector('.reset');if(r)r.onclick=()=>{chips.forEach(c=>c.classList.remove('used'));out.innerHTML='';res.textContent='';n=0;};});
+document.querySelectorAll('.toggle-svg').forEach(w=>{const bs=w.querySelectorAll('button[data-show]');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');w.querySelectorAll('.sw').forEach(g=>g.classList.toggle('on',g.id===b.dataset.show||g.classList.contains(b.dataset.show)));const d=w.querySelector('.desc');if(d&&b.dataset.desc)d.textContent=b.dataset.desc;});bs[0].click();});
+document.querySelectorAll('input[type=range][data-out]').forEach(r=>{const o=document.getElementById(r.dataset.out);const f=()=>{o.textContent=r.value+(r.dataset.unit||'');};r.addEventListener('input',f);f();});
+go(i);
+})();
+</script>
+</body>
+</html>

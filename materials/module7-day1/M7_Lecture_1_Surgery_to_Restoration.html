@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 1 · From Surgery to the Final Crown · BAIRD Module 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#5ec8c0;--accent2:#d4a857}
+/* BAIRD Module 7 — shared dark clinical-luxury design system */
+:root{
+  --bg:#0a0d12;--bg2:#0f141b;--panel:#141b25;--panel2:#1a2330;--line:#26334a;
+  --ink:#e9eef4;--mute:#97a5b8;--dim:#5f6d80;
+  --acc:var(--accent,#5ec8c0);--acc2:var(--accent2,#d4a857);
+  --good:#4fbf8f;--bad:#e36a60;--warn:#e9b94e;--info:#6aa8e8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Rajdhani','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,color-mix(in srgb,var(--acc2) 9%,transparent),transparent 60%),var(--bg)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0 0 .4em}
+h2{font-size:2.15rem;line-height:1.1}
+h3{font-size:1.35rem;color:var(--acc)}
+p{margin:.35em 0 .7em}
+b,strong{color:#fff}
+em{color:var(--acc2);font-style:normal}
+code,.mono{font-family:var(--mono);font-size:.85em}
+small,.small{font-size:.82rem;color:var(--mute)}
+ul{margin:.3em 0 .7em;padding-left:1.15em}
+li{margin:.2em 0}
+li::marker{color:var(--acc)}
+
+/* ---------- App frame ---------- */
+.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:1px solid var(--line);background:rgba(10,13,18,.75);backdrop-filter:blur(8px)}
+.brand{font-family:var(--serif);font-size:1.15rem;white-space:nowrap;color:var(--mute)}
+.brand b{color:var(--acc)}
+.chapters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;scroll-behavior:smooth}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{background:none;border:1px solid transparent;border-radius:999px;padding:4px 13px;color:var(--mute);cursor:pointer;white-space:nowrap;font-size:.9rem;font-weight:600}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:#0a0d12;background:var(--acc);border-color:var(--acc)}
+.chapters button.seen:not(.on){color:var(--ink)}
+.stage{position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:34px max(28px,calc((100vw - 1240px)/2)) 40px;display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bottom{display:flex;align-items:center;gap:14px;padding:8px 22px;border-top:1px solid var(--line);background:rgba(10,13,18,.8)}
+.navbtn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px;cursor:pointer;font-weight:600}
+.navbtn:hover{border-color:var(--acc);color:var(--acc)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.counter{font-family:var(--mono);font-size:.8rem;color:var(--mute);min-width:70px;text-align:center}
+.prog{flex:1;height:4px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.stitle{font-size:.85rem;color:var(--mute);max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbd{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ---------- Layout helpers ---------- */
+.lead{font-size:1.15rem;color:#cfd8e3;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.g-60{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:900px){.grid2,.grid3,.grid4,.grid5,.g-60{grid-template-columns:minmax(0,1fr)}.stitle{display:none}h2{font-size:1.7rem}html,body{font-size:17px}}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h4{margin:0 0 .35em;font-size:1.05rem;color:var(--acc2);font-weight:700}
+.callout{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.callout.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.callout.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;color:var(--mute);margin:2px 4px 2px 0}
+.pill.acc{border-color:var(--acc);color:var(--acc)}
+.big{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--acc)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--acc2);font-weight:700;font-size:.85rem;letter-spacing:.3px}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.svgbox svg{width:100%;height:auto;display:block;max-height:54vh}
+.cap{font-size:.8rem;color:var(--mute);margin-top:6px}
+.note{font-size:.78rem;color:var(--dim);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+
+/* ---------- Interactive components ---------- */
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:600;margin:3px 4px 3px 0}
+.btn:hover,.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.hidden{display:none!important}
+.reveal-body{display:none;margin-top:8px}
+.reveal-body.show{display:block;animation:fade .3s}
+
+/* flip cards */
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:auto}
+.flip .fa{display:flex;flex-direction:column;justify-content:center}
+.flip .fa h4{font-family:var(--serif);font-size:1.4rem;color:var(--ink);margin:0}
+.flip .fa::after{content:'tap to flip ↻';position:absolute;bottom:8px;right:12px;font-size:.7rem;color:var(--dim)}
+.flip .fb{transform:rotateY(180deg);border-color:var(--acc);font-size:.92rem}
+
+/* tabs */
+.tabbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabbar button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabbar button.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tab{display:none}
+.tab.on{display:block;animation:fade .3s}
+
+/* quick check */
+.qc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
+.qc .q{font-weight:700;margin-bottom:8px}
+.qc .q::before{content:'QUICK CHECK  ';font-family:var(--mono);font-size:.7rem;color:var(--acc);letter-spacing:1px}
+.qc .opts{display:grid;gap:6px}
+.qc .opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.qc .opts button:hover{border-color:var(--acc)}
+.qc .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.qc .opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.qc .fb{display:none;margin-top:8px;font-size:.92rem;color:#cfd8e3}
+.qc.done .fb{display:block}
+
+/* step-through */
+.steps ol{padding-left:1.3em;margin:0}
+.steps li{display:none;margin:.45em 0}
+.steps li.show{display:list-item;animation:fade .35s}
+.steps .ctrl{margin-top:10px}
+
+/* hotspots */
+[data-tip]{cursor:pointer}
+svg [data-tip]:hover{filter:brightness(1.35)}
+.hot-sel{filter:drop-shadow(0 0 6px var(--acc))}
+.tipbox{min-height:64px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:.95rem;margin-top:10px}
+.tipbox:empty::before{content:'Click a highlighted element to learn more.';color:var(--dim)}
+
+/* classify */
+.classify .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg2)}
+.classify .item .txt{flex:1 1 260px}
+.classify .item button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 11px;cursor:pointer;font-size:.85rem;font-weight:600}
+.classify .item.ok{border-color:var(--good)}
+.classify .item.no{border-color:var(--bad)}
+.classify .item .why{flex-basis:100%;font-size:.85rem;color:var(--mute);display:none}
+.classify .item.ok .why,.classify .item.no .why{display:block}
+.classify .score{font-family:var(--mono);font-size:.8rem;color:var(--acc)}
+
+/* sliders / readouts */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--panel2);border-radius:6px;outline:none;margin:10px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);cursor:pointer}
+.readout{font-family:var(--mono);font-size:.9rem;color:var(--acc)}
+.verdict{padding:8px 12px;border-radius:10px;font-weight:700;margin-top:8px;border:1px solid var(--line)}
+.verdict.good{color:var(--good);border-color:var(--good)}
+.verdict.warn{color:var(--warn);border-color:var(--warn)}
+.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s,background .25s}
+select{max-width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:.95rem}
+label.chk{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}
+
+/* cover */
+.cover{display:flex!important;flex-direction:column;justify-content:center;min-height:100%}
+.slide.cover:not(.active){display:none!important}
+.cover .kicker{font-family:var(--mono);font-size:.8rem;color:var(--acc);letter-spacing:2px}
+.cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.25em 0}
+.cover .sub{font-size:1.25rem;color:var(--mute);max-width:60ch}
+.cover .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.cover .art{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(40vw,460px);opacity:.9;pointer-events:none}
+@media(max-width:900px){.cover .art{position:static;transform:none;width:100%;max-width:340px;margin-top:20px}}
+.disclaimer{font-size:.75rem;color:var(--dim);max-width:70ch;margin-top:26px}
+
+</style>
+</head>
+<body data-key="baird-m7-L1">
+<div class="app">
+  <header class="top">
+    <div class="brand">BAIRD · <b>M7</b> · Surgery → Restoration</div>
+    <nav class="chapters" aria-label="Chapters"></nav>
+  </header>
+  <main class="stage">
+<!-- L1 slides 1-10 -->
+<section class="slide cover" data-chapter="Opening" data-title="Cover">
+  <div class="kicker">BAIRD ACADEMY · MODULE 7 · RESTORATIVE DAY 2 · LECTURE 1 OF 3</div>
+  <h1>From Surgery<br>to the <em>Final Crown</em></h1>
+  <p class="sub">The crown is the report card on your surgery. How assessment, guided placement, profile drills and soft-tissue decisions set up — or sabotage — the restoration you'll prescribe.</p>
+  <div class="meta"><span class="pill acc">Planning</span><span class="pill acc">Guided sinus lift</span><span class="pill acc">Soft tissue</span><span class="pill acc">Profile drills</span><span class="pill acc">Emergence profile</span><span class="pill acc">Maintenance</span></div>
+  <p class="disclaimer">Built from a lightly edited transcript of the 23 October teaching day. Figures, product names and opinions are the lecturer's; slide-dependent references were reconstructed. Verify torque values and protocols against manufacturer IFUs and current evidence. Use ← → or swipe; press F for full screen.</p>
+  <svg class="art" viewBox="0 0 300 380" aria-hidden="true">
+    <defs><linearGradient id="c1t" x1="0" x2="1"><stop offset="0" stop-color="#7f8a98"/><stop offset=".5" stop-color="#d7dde5"/><stop offset="1" stop-color="#7f8a98"/></linearGradient>
+    <linearGradient id="c1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#e3dccb"/></linearGradient></defs>
+    <rect x="20" y="200" width="260" height="170" rx="18" fill="#3a3226"/>
+    <rect x="20" y="200" width="260" height="22" rx="10" fill="#c9b48a"/>
+    <path d="M20 150 Q150 120 280 150 L280 208 L20 208Z" fill="#c9737b" opacity=".85"/>
+    <g><rect x="118" y="196" width="64" height="150" rx="10" fill="url(#c1t)"/>
+      <g stroke="#59636f" stroke-width="3">
+        <line x1="112" y1="222" x2="188" y2="214"/><line x1="112" y1="246" x2="188" y2="238"/><line x1="112" y1="270" x2="188" y2="262"/><line x1="114" y1="294" x2="186" y2="286"/><line x1="118" y1="318" x2="182" y2="310"/></g></g>
+    <path d="M128 196 Q132 160 112 150 L188 150 Q168 160 172 196Z" fill="#b7c0ca"/>
+    <path d="M78 150 Q70 60 110 40 Q150 25 190 40 Q230 60 222 150 Q150 165 78 150Z" fill="url(#c1c)"/>
+    <path d="M110 70 Q150 90 190 70" stroke="#cfc6b2" stroke-width="3" fill="none"/>
+    <circle cx="150" cy="20" r="5" style="fill:var(--acc)"/>
+  </svg>
+</section>
+
+<section class="slide" data-chapter="Opening" data-title="Why the lab ticket matters">
+  <h2>Lab technicians are operators — not decision-makers</h2>
+  <p class="lead">Once you accept a crown from the lab and fit it, it is <b>yours</b>. Today's goal: leave able to write a lab ticket so detailed there is no room for things to go wrong.</p>
+  <div class="grid2">
+    <div>
+      <div data-toggle-group="l1s2"><button class="btn" data-state="vague">"Lab, do whatever you fancy"</button><button class="btn" data-state="detail">Detailed prescription</button></div>
+      <div id="l1s2" class="card" style="margin-top:10px">
+        <div class="st-vague"><h4>The 80% route</h4><p>"Screw-retained crown on this implant, please." The lab chooses the abutment — often the cheapest that fits. You fit it, it looks fine on the day, and problems surface months later.</p><div class="callout bad">If you dislike it after fitting, the lab can fairly say <i>"you didn't give me instructions"</i> — and charge you for the remake.</div></div>
+        <div class="st-detail"><h4>The obsessive route</h4><p>You specify the <b>tooth</b>, <b>method of retention</b>, <b>index</b>, <b>abutment material</b>, <b>method of manufacture</b>, and the <b>emergence/soft-tissue support</b> you want.</p><div class="callout good">The chance of receiving your "perfect restoration" rises sharply — and responsibility is clearly shared.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Why before how</h4>
+      <p>The day is built on the course principle: understand <em>why</em> and <em>when</em> before <em>how</em>.</p>
+      <ol style="padding-left:1.2em"><li>Restorative principles &amp; how surgery shapes the prosthesis <span class="small">(this lecture)</span></li><li>Connections &amp; biomechanics <span class="small">(Lecture 2)</span></li><li>Abutment choice &amp; writing the lab ticket <span class="small">(Lecture 3)</span></li></ol>
+      <button class="reveal btn">What does the lab want?</button>
+      <div class="reveal-body callout warn">The lecturer's blunt view: labs want to keep you happy so you send more work — which usually means something that <b>fits</b> and is <b>cheap</b>. Without instructions, "cheap and fits" is what you get.</div>
+    </div>
+  </div>
+  <style>#l1s2[data-state=vague] .st-detail,#l1s2[data-state=detail] .st-vague{display:none}</style>
+</section>
+
+<section class="slide" data-chapter="Opening" data-title="FP and RP prostheses">
+  <h2>Where this day sits: fixed vs removable prostheses</h2>
+  <p class="lead">Tomorrow covers implant overdentures — which have their own placement and restorative principles. Overdentures are <b>RP</b> prostheses, not FP. Flip each card.</p>
+  <div class="grid5">
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">Fixed</span><h4>FP1</h4></div><div class="fb">Replaces the <b>crown only</b>; looks like a natural tooth. Needs ideal hard &amp; soft tissue.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">Fixed</span><h4>FP2</h4></div><div class="fb">Crown <b>plus part of the root</b> — teeth look elongated in the gingival third.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill acc">Fixed</span><h4>FP3</h4></div><div class="fb">Replaces crowns <b>and soft tissue</b> — pink ceramic/acrylic replaces lost gingiva.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill">Removable</span><h4>RP4</h4></div><div class="fb">Overdenture <b>fully implant-supported</b>.</div></div></div>
+    <div class="flip"><div class="in"><div class="fa"><span class="pill">Removable</span><h4>RP5</h4></div><div class="fb">Overdenture supported by <b>implants and soft tissue</b>.</div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="callout">Well-made implant overdentures are efficient and <b>easy to clean</b>: a perio patient may keep implants longer, and a patient lacking lip support may look better than with a fixed full arch.</div>
+    <div class="card"><h4>Course roadmap mentioned</h4><span class="pill">Tomorrow: overdentures</span><span class="pill">Next module: soft-tissue grafting · full-arch restoring · fitting crowns</span><span class="pill">Module 9: digital day, then exam</span></div>
+  </div>
+  <p class="note">FP/RP descriptors follow Misch's prosthetic classification, summarised here for context.</p>
+</section>
+
+<section class="slide" data-chapter="Assessment" data-title="The crown is the report card">
+  <h2>The crown is the report card on your surgery</h2>
+  <div class="grid2 g-60">
+    <div>
+      <p class="lead">Patients have no idea what diameter or position you chose. They see — and judge — the crown. The fit appointment is where your surgery is <b>marked</b>.</p>
+      <div class="card"><h4>Case: upper 6, delayed placement</h4><p>Papilla-preserving flap, CBCT and periapical taken. The trainee's first comment on the PA was not the gap but the <b>heavily restored dentition</b> — exactly the right instinct.</p></div>
+      <div class="qc" data-answer="2"><div class="q">On a pre-op PA for a single implant, what should you comment on first?</div>
+        <div class="opts"><button>The available bone height at the gap</button><button>The implant diameter you'll need</button><button>The whole picture — the other teeth and pathology, not just the gap</button></div>
+        <div class="fb">Don't be distracted by the gap. You have a duty to diagnose everything you can see; then move on to bone height, sinus position and planning.</div></div>
+    </div>
+    <div class="svgbox hot">
+      <svg viewBox="0 0 400 260">
+        <rect width="400" height="260" fill="#111" rx="10"/>
+        <g fill="#cfcfcf" opacity=".85">
+          <path d="M30 40 h70 v70 q-10 90 -35 120 q-25 -30 -35 -120z"/>
+          <path d="M290 40 h80 v70 q-12 90 -40 120 q-28 -30 -40 -120z"/>
+        </g>
+        <rect x="45" y="40" width="40" height="40" fill="#fff" data-tip="<b>Large restoration</b> — note it, assess caries risk and prognosis."/>
+        <rect x="305" y="40" width="50" height="45" fill="#fff" data-tip="<b>Heavily restored neighbour</b> — check for recurrent caries/apical pathology; a neighbour's infection can compromise early osseointegration."/>
+        <path d="M110 120 Q200 105 280 120 L280 250 L110 250Z" fill="#6b6b6b" opacity=".55" data-tip="<b>Edentulous ridge</b> — on a PA you can't judge sinus position or buccolingual width. That's what the CBCT is for."/>
+        <path d="M100 60 Q200 30 300 60 L300 95 Q200 80 100 95Z" fill="#2a2a2a" opacity=".9" data-tip="<b>Sinus floor</b> — reduced vertical height here led to planning an internal sinus lift."/>
+        <text x="200" y="20" fill="#888" font-size="12" text-anchor="middle" font-family="monospace">schematic PA — click regions</text>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Assessment" data-title="Duty to diagnose">
+  <h2>Duty to diagnose — and what must be fixed first</h2>
+  <p class="lead">Do a full dental chart even when you've only been asked for one implant. You don't need "full dental fitness" before every implant — but some problems must be resolved first.</p>
+  <div class="grid2">
+    <div class="classify">
+      <p class="small">Sort each finding: <b>Before placement</b> or <b>During the 12–16 week integration</b>? <span class="score"></span></p>
+      <div class="item" data-a="b"><span class="txt">Periapical infection on the tooth <b>adjacent</b> to the implant site</span><button data-v="b">Before</button><button data-v="d">During</button><span class="why">Neighbouring infection can compromise early osseointegration — treat first.</span></div>
+      <div class="item" data-a="d"><span class="txt">Recurrent caries on an upper tooth on the <b>other side</b></span><button data-v="b">Before</button><button data-v="d">During</button><span class="why">Diagnose and plan it (with you or their GDP) — it won't affect the implant.</span></div>
+      <div class="item" data-a="b"><span class="txt">Active, untreated <b>periodontitis</b></span><button data-v="b">Before</button><button data-v="d">During</button><span class="why">The exception: periodontal pathogens travel. You can't place now and "maintain the perio later".</span></div>
+      <div class="item" data-a="d"><span class="txt">Endo needed on a lower molar in the opposite quadrant</span><button data-v="b">Before</button><button data-v="d">During</button><span class="why">Can be done while the implant integrates.</span></div>
+      <div class="item" data-a="b"><span class="txt">Recurrent caries on the tooth <b>next to</b> the gap</span><button data-v="b">Before</button><button data-v="d">During</button><span class="why">Adjacent pathology can affect the implant — resolve first.</span></div>
+      <button class="btn reset">Reset</button>
+    </div>
+    <div class="card">
+      <h4>The principle</h4>
+      <ul><li><b>Diagnose everything</b> — document it.</li><li><b>Recommend</b> a plan for non-implant problems, with you or their dentist.</li><li><b>Adjacent pathology</b> (apical infection, recurrent caries) — resolve before placing.</li><li><b>Distant problems</b> — treat in parallel during integration to avoid delaying care (important when accepting referrals).</li><li><b>Periodontal disease</b> — always stabilise first.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Assessment" data-title="Digital planning is the minimum">
+  <h2>Digital planning: "no excuse, for every single case"</h2>
+  <div class="grid2">
+    <div>
+      <p class="lead">The lecturer's verdict: CBCT + surface scan merged into a plan is the <b>absolute minimum</b> now. Whether you then use a surgical guide or a prosthetic guide is your choice.</p>
+      <div class="steps card">
+        <ol>
+          <li><b>Digital wax-up</b> — shows the patient what they'll get. It is effectively part of your <em>consent</em>.</li>
+          <li><b>Surface data</b> — intraoral scan; or no scanner? Alginate impression → lab casts it → lab scans the model to an STL.</li>
+          <li><b>CBCT</b> — shows true bone volume, sinus position and density (a PA cannot).</li>
+          <li><b>Merge</b> STL + CBCT: tooth vs opposing teeth, future gingival line, and how many millimetres of bone you really have.</li>
+          <li><b>Decide</b> — here only ~4 mm below the sinus: plan an internal sinus lift and guided placement.</li>
+        </ol>
+        <div class="ctrl"><button class="btn" data-act="next">Next step ›</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Reset</button></div>
+      </div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 360 260" id="l1s6svg">
+        <rect width="360" height="260" rx="10" fill="#0c1118"/>
+        <g class="lay" data-n="1"><path d="M120 40 Q180 10 240 40 Q250 90 235 110 L125 110 Q110 90 120 40Z" fill="none" stroke="#f1e7cf" stroke-width="2.5" stroke-dasharray="6 4"/><text x="180" y="65" fill="#f1e7cf" font-size="11" text-anchor="middle">wax-up</text></g>
+        <g class="lay" data-n="2"><path d="M20 120 Q90 110 140 118 L220 118 Q290 110 340 120" fill="none" stroke="#6aa8e8" stroke-width="3"/><text x="300" y="108" fill="#6aa8e8" font-size="10">STL surface</text></g>
+        <g class="lay" data-n="3"><rect x="20" y="125" width="320" height="120" rx="8" fill="#3a3226"/><path d="M20 210 Q180 170 340 210 L340 245 L20 245Z" fill="#1d2633"/><text x="300" y="238" fill="#97a5b8" font-size="10">sinus</text></g>
+        <g class="lay" data-n="4"><line x1="160" y1="125" x2="160" y2="185" stroke="#e9b94e" stroke-dasharray="3 3"/><text x="166" y="160" fill="#e9b94e" font-size="11">≈4 mm</text></g>
+        <g class="lay" data-n="5"><rect x="168" y="122" width="24" height="86" rx="5" style="fill:var(--acc)" opacity=".85"/><path d="M155 208 Q180 180 205 208" style="fill:var(--acc)" opacity=".3"/></g>
+      </svg>
+      <div class="cap">Layers appear as you step through the workflow.</div>
+    </div>
+  </div>
+  <script>(function(){var w=document.currentScript.parentElement.querySelector('.steps'),g=document.querySelectorAll('#l1s6svg .lay');function u(n){g.forEach(function(l){l.style.opacity=(+l.getAttribute('data-n')<=n)?1:0.06;l.style.transition='opacity .4s';});}w.addEventListener('step',function(e){u(e.detail);});u(0);})();</script>
+</section>
+
+<section class="slide" data-chapter="Sinus" data-title="Guided internal sinus lift">
+  <h2>Two guides, one freehand step</h2>
+  <p class="lead">Everything that benefits from precision is guided; the one step that relies on <b>touch</b> is not.</p>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 360 280" id="l1s7svg">
+        <rect width="360" height="280" rx="10" fill="#0c1118"/>
+        <path d="M0 40 Q180 20 360 40 L360 140 Q180 120 0 140Z" fill="#1d2633"/>
+        <text x="20" y="70" fill="#6aa8e8" font-size="11">maxillary sinus</text>
+        <path d="M0 140 Q180 120 360 140" stroke="#f0e6d0" stroke-width="3" fill="none"/>
+        <rect x="0" y="140" width="360" height="110" fill="#3a3226"/>
+        <path d="M0 230 Q180 215 360 230 L360 280 L0 280Z" fill="#c9737b" opacity=".8"/>
+        <g class="ph ph1"><rect x="160" y="128" width="40" height="122" fill="#0c1118"/><rect x="150" y="250" width="60" height="22" rx="3" fill="#97a5b8"/><text x="230" y="265" fill="#97a5b8" font-size="10">guide 1 sleeve</text></g>
+        <g class="ph ph2"><path d="M150 128 Q180 78 210 128Z" fill="#e7d6a8"/><path d="M152 128 Q180 76 208 128" fill="none" stroke="#f0e6d0" stroke-width="2"/><text x="215" y="95" fill="#e7d6a8" font-size="10">membrane lifted + allograft</text></g>
+        <g class="ph ph3"><rect x="164" y="100" width="32" height="150" rx="6" fill="#b9c2cc"/><g stroke="#6b7684" stroke-width="2"><line x1="160" y1="120" x2="200" y2="114"/><line x1="160" y1="140" x2="200" y2="134"/><line x1="160" y1="160" x2="200" y2="154"/><line x1="160" y1="180" x2="200" y2="174"/><line x1="160" y1="200" x2="200" y2="194"/></g><text x="215" y="190" fill="#b9c2cc" font-size="10">guide 2: implant</text></g>
+      </svg>
+      <div data-toggle-group="l1s7svg"><button class="btn" data-state="1">1 · Guided osteotomy to floor</button><button class="btn" data-state="2">2 · Freehand lift</button><button class="btn" data-state="3">3 · Guided placement</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Step logic</h4>
+        <p><b>Guide 1</b> — drill to just short of the sinus floor (≈4 mm here) in the perfect orientation.</p>
+        <p><b>Freehand</b> — internal sinus elevation with osseodensifying burs; you are literally "poking" the floor and feeling it. Too much force → perforation.</p>
+        <p><b>Guide 2</b> — implant at the planned position, depth and orientation.</p></div>
+      <div class="callout warn">Why not guide the lift? A guide removes <b>tactile sensation</b>: you can't tell whether resistance comes from bone or from the sleeve.</div>
+    </div>
+  </div>
+  <style>#l1s7svg .ph{opacity:.06;transition:opacity .4s}#l1s7svg[data-state="1"] .ph1,#l1s7svg[data-state="2"] .ph1,#l1s7svg[data-state="2"] .ph2,#l1s7svg[data-state="3"] .ph2,#l1s7svg[data-state="3"] .ph3{opacity:1}#l1s7svg[data-state="3"] .ph1{opacity:.06}</style>
+</section>
+
+<section class="slide" data-chapter="Sinus" data-title="Don't trust guided torque">
+  <h2>Never trust the torque reading through a guide</h2>
+  <div class="grid2">
+    <div>
+      <p class="lead">Friction against the sleeve inflates the reading. The lecturer has seen <b>50 Ncm</b> through the guide become <b>25 Ncm</b> once the guide was removed.</p>
+      <div class="card">
+        <label>Reading through the guide: <span class="readout" id="l1g-v">50</span> Ncm</label>
+        <input type="range" min="10" max="70" value="50" id="l1g">
+        <label class="chk"><input type="checkbox" id="l1g-il" checked> Planning immediate loading (single implant)</label>
+        <label class="chk"><input type="checkbox" id="l1g-rm"> Guide removed and re-tested with torque wrench</label>
+        <div class="verdict" id="l1g-out"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>The practical test</h4>
+      <ul><li>Minimum for immediate loading a single implant: <b>35 Ncm</b> (lecturer's threshold).</li><li>If immediate loading matters, <b>remove the guide</b>, set the wrench to 35 and turn.</li><li>If the implant doesn't move, you're above 35 — that's all you need to know (pass/fail, not an exact value).</li><li>Not immediately loading? A guided "50" is probably ~25 — still enough for many protocols.</li></ul>
+      <div class="callout bad">Trusting the guided reading and loading immediately risks early failure.</div>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l1g'),il=document.getElementById('l1g-il'),rm=document.getElementById('l1g-rm'),o=document.getElementById('l1g-out'),v=document.getElementById('l1g-v');
+  function u(){v.textContent=r.value;var t=+r.value;
+   if(!il.checked){o.className='verdict good';o.textContent='Not loading immediately: the exact figure matters less — follow your healing protocol (submerged or transmucosal).';return;}
+   if(!rm.checked){o.className='verdict bad';o.textContent='Unverified: a guided '+t+' Ncm may be far lower in reality. Remove the guide and test at 35 Ncm before immediate loading.';return;}
+   if(t>=35){o.className='verdict good';o.textContent='Verified ≥35 Ncm without the guide — immediate loading criterion met (single implant).';}else{o.className='verdict warn';o.textContent='Below 35 Ncm when verified — do not load immediately; choose a healing protocol.';}}
+  [r,il,rm].forEach(function(e){e.addEventListener('input',u);e.addEventListener('change',u);});u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Sinus" data-title="Allograft vs xenograft in the sinus">
+  <h2>Why allograft, not xenograft, for an internal lift?</h2>
+  <p class="lead">Xenograft gives better long-term volume — so why not use it? Flip the three reasons.</p>
+  <div class="grid3">
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">Reason 1</span><h4>It's a contained defect</h4></div><div class="fb">Under an elevated membrane the graft is <b>contained</b>, so volume stability — xenograft's big advantage — matters less.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">Reason 2</span><h4>Undetected perforation</h4></div><div class="fb">If particles escape into the sinus, <b>allograft resorbs</b> (lecturer: months) whereas xenograft persists indefinitely — and remains visible on future radiographs.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">Reason 3 — the key one</span><h4>Bone–implant contact</h4></div><div class="fb">With ~4 mm in native bone and ~4 mm in the lifted space, you want the <b>apical half integrated to true bone</b>. Xenograft acts more as a space-filler, reducing true BIC.</div></div></div>
+  </div>
+  <div class="qc" data-answer="1"><div class="q">Which property makes xenograft the better choice in an open lateral-window or onlay situation, but less important here?</div>
+    <div class="opts"><button>Faster resorption</button><button>Long-term volume maintenance</button><button>Higher radiolucency</button></div>
+    <div class="fb">Xenograft maintains volume. In a contained internal lift, volume is less critical than true bone formation and the consequences of a missed perforation.</div></div>
+</section>
+
+<section class="slide" data-chapter="Sinus" data-title="Osseodensification and the dome sign">
+  <h2>Osseodensification burs &amp; reading the post-op radiograph</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Densifying burs (e.g. Versah)</h4>
+      <ul><li>Run in the <b>densifying (counter-clockwise) direction</b> with a bouncing, up-and-down "pumping" motion.</li><li>Expands the ridge and compacts bone laterally — and can push the sinus lining up <b>without perforating</b> it.</li><li>The membrane drops back if nothing supports it — that's why you <b>pack graft</b> to tent it.</li><li>Manufacturer guidance quoted: beginners ~<b>3 mm</b> gain safely; experienced operators considerably more.</li></ul>
+      <div class="callout">An extra 3 mm can be the difference between accepting and referring a case.</div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 320 240" id="l1dome">
+        <rect width="320" height="240" rx="10" fill="#111"/>
+        <path d="M0 110 Q160 95 320 110" stroke="#ddd" stroke-width="3" fill="none"/>
+        <rect x="0" y="110" width="320" height="130" fill="#777" opacity=".5"/>
+        <rect x="146" y="80" width="28" height="140" rx="5" fill="#f4f4f4"/>
+        <path class="dome" d="M128 110 Q160 50 192 110Z" fill="#cfcfcf" opacity=".75"/>
+        <path class="dome" d="M128 110 Q160 48 192 110" stroke="#fff" stroke-width="2.5" fill="none"/>
+        <path class="chim" d="M140 110 Q150 70 146 20 Q160 5 176 20 Q170 70 180 110Z" fill="#cfcfcf" opacity=".6"/>
+        <circle class="chim" cx="130" cy="40" r="4" fill="#ddd"/><circle class="chim" cx="200" cy="30" r="3" fill="#ddd"/><circle class="chim" cx="188" cy="55" r="3" fill="#ddd"/>
+      </svg>
+      <div data-toggle-group="l1dome"><button class="btn" data-state="dome">Dome shape</button><button class="btn" data-state="chim">"Chimney smoke"</button></div>
+      <div class="verdict" id="l1dome-v"></div>
+    </div>
+  </div>
+  <style>#l1dome .dome,#l1dome .chim{transition:opacity .3s}#l1dome[data-state=dome] .chim,#l1dome[data-state=chim] .dome{opacity:0}</style>
+  <script>(function(){var s=document.getElementById('l1dome'),v=document.getElementById('l1dome-v');s.addEventListener('state',function(e){if(e.detail==='dome'){v.className='verdict good';v.textContent='Contained, dome-shaped graft — membrane intact; the lift worked. (Allograft looks only mildly radiopaque.)';}else{v.className='verdict bad';v.textContent='Graft streaming upwards like chimney smoke — suggests perforation with graft escaping into the sinus.';}});})();</script>
+</section>
+
+<!-- L1 slides 11-20 -->
+<section class="slide" data-chapter="Healing" data-title="Submerged or transmucosal?">
+  <h2>Submerged or transmucosal? Judge the patient, not just the torque</h2>
+  <p class="lead">Guided kits use a carrier that fits the 5 mm sleeve with no wobble and a depth line acting like a stopper. With <b>&gt;25 Ncm</b> you have the luxury of choice — but torque alone doesn't decide.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Patient profile</h4>
+      <label class="chk"><input type="checkbox" class="l1h" data-w="s"> Older patient / reduced healing capacity (e.g. 70-year-old)</label>
+      <label class="chk"><input type="checkbox" class="l1h" data-w="s"> May need soft-tissue grafting or a roll flap at exposure</label>
+      <label class="chk"><input type="checkbox" class="l1h" data-w="t"> Nervous patient — wants to avoid a second surgery</label>
+      <label class="chk"><input type="checkbox" class="l1h" data-w="t"> Fit, healthy, non-diabetic 45-year-old</label>
+      <label class="chk"><input type="checkbox" class="l1h" data-w="x"> Insertion torque below 25 Ncm</label>
+      <div class="verdict" id="l1h-out"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h4>Submerged — advantages</h4><ul><li>Protects the implant during healing</li><li>Safer where healing is uncertain</li><li>Exposure stage = chance to graft soft tissue / roll flap</li></ul></div>
+      <div class="card"><h4>Transmucosal — advantages</h4><ul><li>One-stage protocol</li><li>No second injection or surgery</li><li>Soft tissue starts maturing around the healing abutment</li></ul></div>
+    </div>
+  </div>
+  <script>(function(){var cs=document.querySelectorAll('.l1h'),o=document.getElementById('l1h-out');function u(){var s=0,t=0,x=0;cs.forEach(function(c){if(c.checked){var w=c.getAttribute('data-w');if(w==='s')s++;else if(w==='t')t++;else x++;}});
+  if(x){o.className='verdict bad';o.textContent='Below 25 Ncm: submerge — you no longer have the luxury of choice.';}
+  else if(!s&&!t){o.className='verdict';o.textContent='Tick the factors that apply to your patient.';}
+  else if(s>=t){o.className='verdict warn';o.textContent='Lean towards SUBMERGED — protection, plus a second chance to manage the soft tissue at exposure.';}
+  else{o.className='verdict good';o.textContent='TRANSMUCOSAL is reasonable — one stage, no second surgery.';}}
+  cs.forEach(function(c){c.addEventListener('change',u);});u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Healing" data-title="Paracrestal incision">
+  <h2>In the maxilla, go paracrestal — not midcrestal</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 340 240" id="l1inc">
+        <rect width="340" height="240" rx="10" fill="#0c1118"/>
+        <text x="20" y="22" fill="#97a5b8" font-size="11">BUCCAL</text><text x="270" y="22" fill="#97a5b8" font-size="11">PALATAL</text>
+        <path d="M30 230 L30 120 Q60 60 170 55 Q280 60 310 120 L310 230Z" fill="#3a3226"/>
+        <path d="M22 230 L22 118 Q55 45 170 40 Q285 45 318 118 L318 230" fill="none" stroke="#c9737b" stroke-width="14" opacity=".9"/>
+        <path d="M95 62 Q170 40 318 118" fill="none" stroke="#f2b8bf" stroke-width="6" opacity=".9"/>
+        <text x="235" y="58" fill="#f2b8bf" font-size="10">keratinised mucosa</text>
+        <line class="mid" x1="170" y1="25" x2="170" y2="58" stroke="#e9b94e" stroke-width="3"/>
+        <line class="para" x1="215" y1="30" x2="205" y2="62" stroke="#e9b94e" stroke-width="3"/>
+        <rect x="156" y="70" width="28" height="140" rx="5" fill="#b9c2cc"/>
+        <path class="para" d="M60 120 Q60 80 120 70" fill="none" stroke="#5ec8c0" stroke-width="2.5" marker-end="url(#ar1)"/>
+        <defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#5ec8c0"/></marker></defs>
+      </svg>
+      <div data-toggle-group="l1inc"><button class="btn" data-state="para">Paracrestal (palatal)</button><button class="btn" data-state="mid">Midcrestal</button></div>
+    </div>
+    <div>
+      <div class="card" id="l1inc-t"></div>
+      <div class="callout warn" style="margin-top:12px"><b>Does it hold?</b> It depends on <b>stability</b>. A mobile buccal flap shrinks and the gain is lost; a well-supported, well-sutured flap keeps it.</div>
+      <div class="qc" data-answer="0"><div class="q">Why care about moving keratinised mucosa buccally but not palatally?</div><div class="opts"><button>The palate is already full of keratinised mucosa; buccally there is often very little</button><button>Palatal tissue heals faster</button><button>Buccal tissue is thicker</button></div><div class="fb">The palate is all keratinised; the buccal side is where it's scarce and where it matters for cleansability.</div></div>
+    </div>
+  </div>
+  <style>#l1inc .mid,#l1inc .para{transition:opacity .3s}#l1inc[data-state=para] .mid,#l1inc[data-state=mid] .para{opacity:0}</style>
+  <script>(function(){var s=document.getElementById('l1inc'),t=document.getElementById('l1inc-t');s.addEventListener('state',function(e){t.innerHTML=e.detail==='para'?'<h4>Paracrestal (slightly palatal)</h4><ul><li>If you submerge: sutures sit <b>away from the implant</b>.</li><li>If you go transmucosal: the band of keratinised mucosa is <b>pushed buccally</b>, where it matters.</li></ul>':'<h4>Midcrestal</h4><ul><li>Incision line lies <b>directly over the implant</b> if submerged.</li><li>Keratinised tissue is split, not gained buccally — a missed opportunity when buccal KM is thin.</li></ul>';});})();</script>
+</section>
+
+<section class="slide" data-chapter="Soft tissue" data-title="The 3 + 2 rule">
+  <h2>The "3 + 2" rule for peri-implant soft-tissue stability</h2>
+  <div class="grid2">
+    <div class="card">
+      <p>Around an implant we call it <b>mucosa</b>, not gingiva. Target:</p>
+      <label>Mucosal height: <span class="readout" id="l1m-h">3.0</span> mm</label><input type="range" id="l1m-hr" min="1" max="5" step=".5" value="3">
+      <label>Mucosal thickness: <span class="readout" id="l1m-t">2.0</span> mm</label><input type="range" id="l1m-tr" min=".5" max="4" step=".5" value="2">
+      <label>Keratinised mucosa width: <span class="readout" id="l1m-k">2.0</span> mm</label><input type="range" id="l1m-kr" min="0" max="5" step=".5" value="2">
+      <div class="verdict" id="l1m-out"></div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 300 260">
+        <rect width="300" height="260" rx="10" fill="#0c1118"/>
+        <rect x="0" y="170" width="300" height="90" fill="#3a3226"/><rect x="0" y="170" width="300" height="8" fill="#e8dcc0"/>
+        <rect x="134" y="150" width="32" height="110" rx="5" fill="#b9c2cc"/>
+        <path id="l1m-muc" d="" fill="#c9737b" opacity=".9"/>
+        <path id="l1m-km" d="" fill="#f2b8bf"/>
+        <path d="M134 150 Q120 110 112 70 L188 70 Q180 110 166 150Z" fill="#9aa7b5"/>
+        <path d="M95 70 Q100 10 150 8 Q200 10 205 70Z" fill="#efe8d8"/>
+        <text id="l1m-lh" x="18" y="0" fill="#e9b94e" font-size="11"></text>
+      </svg>
+      <div class="cap">Schematic buccal view of mucosa around an abutment.</div>
+    </div>
+  </div>
+  <script>(function(){var h=document.getElementById('l1m-hr'),t=document.getElementById('l1m-tr'),k=document.getElementById('l1m-kr'),m=document.getElementById('l1m-muc'),km=document.getElementById('l1m-km'),o=document.getElementById('l1m-out');
+  function u(){var H=+h.value,T=+t.value,K=+k.value;document.getElementById('l1m-h').textContent=H.toFixed(1);document.getElementById('l1m-t').textContent=T.toFixed(1);document.getElementById('l1m-k').textContent=K.toFixed(1);
+  var top=170-H*25,w=T*14;m.setAttribute('d','M'+(112-w)+' 178 L'+(112-w)+' '+(top+10)+' Q'+(112-w)+' '+top+' 120 '+top+' L180 '+top+' Q'+(188+w)+' '+top+' '+(188+w)+' '+(top+10)+' L'+(188+w)+' 178Z');
+  var kh=Math.min(K*12,170-top);km.setAttribute('d','M'+(112-w)+' '+(top+kh)+' L'+(112-w)+' '+(top+10)+' Q'+(112-w)+' '+top+' 120 '+top+' L126 '+top+' L126 '+(top+kh)+'Z');
+  var f=[];if(H<3)f.push('height <3 mm');if(T<2)f.push('thickness <2 mm');if(K<2)f.push('KM <2 mm');
+  if(!f.length){o.className='verdict good';o.textContent='Meets 3 + 2 with ≥2 mm keratinised mucosa — favourable for stability and comfortable brushing.';}else{o.className='verdict '+(f.length>1?'bad':'warn');o.textContent='Risk: '+f.join(', ')+'. Expect recession/bone remodelling or uncomfortable hygiene — consider soft-tissue augmentation.';}}
+  [h,t,k].forEach(function(e){e.addEventListener('input',u);});u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Soft tissue" data-title="Blanching at crown fit">
+  <h2>Blanching at the fit: the five-minute rule</h2>
+  <div class="grid2">
+    <div>
+      <div class="card"><h4>Use the five minutes</h4><ol style="padding-left:1.2em"><li>Seat and torque the crown — it blanches.</li><li>Take the radiograph.</li><li>Take the clinical photograph.</li><li>Check contacts and occlusion.</li><li>Re-look: is the blanching fading?</li></ol></div>
+      <div class="card" style="margin-top:12px">
+        <label>Minutes since seating: <span class="readout" id="l1b-m">0</span></label><input type="range" id="l1b-r" min="0" max="10" value="0">
+        <label class="chk"><input type="checkbox" id="l1b-p" checked> Blanching still present</label>
+        <div class="verdict" id="l1b-o"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><span class="pill acc">Cause 1</span><h4>Elastic recoil</h4></div><div class="fb">Mucosa is full of elastic fibres. Remove the healing abutment and it contracts — seating the crown is like a <b>tight shoe</b>. Patients feel pressure too.</div></div></div>
+      <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><span class="pill acc">Cause 2</span><h4>Intentional displacement</h4></div><div class="fb">You asked for a custom abutment <b>wider</b> than the healing abutment to push the tissue. Some blanching is expected.</div></div></div>
+      <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><span class="pill">Problem</span><h4>Convex all the way</h4></div><div class="fb">If the subgingival contour is convex throughout, blanching persists &gt;5 min — <b>overcontoured</b>; return to the lab to reduce the subgingival contour.</div></div></div>
+      <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><span class="pill">FAQ</span><h4>No blanching?</h4></div><div class="fb">That's fine — the lab matched the existing profile. Blanching relates to <b>contour</b>, not to the torque you used.</div></div></div>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l1b-r'),p=document.getElementById('l1b-p'),o=document.getElementById('l1b-o');function u(){var m=+r.value;document.getElementById('l1b-m').textContent=m;
+  if(!p.checked){o.className='verdict good';o.textContent='Blanching resolved — happy days.';}else if(m<5){o.className='verdict warn';o.textContent='Expected so far. Carry on with X-ray, photo and contacts.';}else{o.className='verdict bad';o.textContent='Persisting beyond ~5 minutes: subgingival overcontour. Send back to reduce the subgingival contour.';}}
+  r.addEventListener('input',u);p.addEventListener('change',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Soft tissue" data-title="Screw torque is system-specific">
+  <h2>Know your system's prosthetic torque</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Implant system (figures as quoted in the lecture)</label><br>
+      <select id="l1t-s"><option value="35">Straumann</option><option value="35">MegaGen</option><option value="30">Osstem</option><option value="25">Astra Tech</option></select>
+      <label style="display:block;margin-top:12px">Torque applied: <span class="readout" id="l1t-v">25</span> Ncm</label>
+      <input type="range" id="l1t-r" min="10" max="50" value="25">
+      <svg viewBox="0 0 300 160" style="width:100%"><path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="#26334a" stroke-width="16"/><path id="l1t-arc" d="" fill="none" stroke-width="16"/><line id="l1t-n" x1="150" y1="140" x2="150" y2="40" stroke="#e9eef4" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="140" r="8" fill="#e9eef4"/><text id="l1t-tx" x="150" y="125" text-anchor="middle" fill="#97a5b8" font-size="12"></text></svg>
+      <div class="verdict" id="l1t-o"></div>
+    </div>
+    <div>
+      <div class="card"><h4>Under-torque</h4><p>Loose crown/screw within a week or two — and worse, <b>inflamed mucosa</b>: mobility opens the gate for bacteria.</p></div>
+      <div class="card" style="margin-top:10px"><h4>Over-torque</h4><p>Strip the screw head (no longer a perfect hex) or fracture the screw.</p></div>
+      <p class="note">Always confirm against the specific component's IFU — values differ between connections and abutment types within the same system.</p>
+    </div>
+  </div>
+  <script>(function(){var s=document.getElementById('l1t-s'),r=document.getElementById('l1t-r'),o=document.getElementById('l1t-o'),n=document.getElementById('l1t-n'),a=document.getElementById('l1t-arc');
+  function pt(v){var ang=Math.PI*(1-(v-10)/40);return [150+120*Math.cos(ang),140-120*Math.sin(ang)];}
+  function u(){var t=+r.value,tg=+s.value;document.getElementById('l1t-v').textContent=t;var p=pt(t);n.setAttribute('x2',p[0]);n.setAttribute('y2',p[1]);var p0=pt(10);a.setAttribute('d','M'+p0[0]+' '+p0[1]+' A120 120 0 0 1 '+p[0]+' '+p[1]);document.getElementById('l1t-tx').textContent='target '+tg+' Ncm';
+  var d=t-tg;if(Math.abs(d)<=1){o.className='verdict good';a.setAttribute('stroke','#4fbf8f');o.textContent='On target for this system.';}else if(d<0){o.className='verdict warn';a.setAttribute('stroke','#e9b94e');o.textContent='Under-torqued by '+(-d)+' Ncm — expect loosening and mucosal inflammation.';}else{o.className='verdict bad';a.setAttribute('stroke','#e36a60');o.textContent='Over-torqued by '+d+' Ncm — risk of stripped head or screw fracture.';}}
+  s.addEventListener('change',u);r.addEventListener('input',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Profile drills" data-title="Why profile drills">
+  <h2>Profile drills: two jobs, not one</h2>
+  <p class="lead">Also called crestal, cortical or countersink-type drills — used at the end of the sequence to open the coronal emergence.</p>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 340 250" id="l1pd">
+        <rect width="340" height="250" rx="10" fill="#0c1118"/>
+        <rect x="0" y="120" width="340" height="130" fill="#3a3226"/>
+        <path class="noprof" d="M0 120 L145 120 L145 112 L195 112 L195 120 L340 120 L340 132 L0 132Z" fill="#e8dcc0"/>
+        <path class="prof" d="M0 120 L120 120 Q140 122 150 142 L190 142 Q200 122 220 120 L340 120 L340 132 L222 132 Q206 134 196 150 L144 150 Q134 134 118 132 L0 132Z" fill="#e8dcc0"/>
+        <rect x="150" y="128" width="40" height="110" rx="5" fill="#b9c2cc"/>
+        <path d="M0 120 Q60 70 120 60 L220 60 Q280 70 340 120" fill="none" stroke="#c9737b" stroke-width="10" opacity=".8"/>
+        <path class="prof" d="M150 128 Q125 95 118 60 L222 60 Q215 95 190 128Z" fill="#9aa7b5" opacity=".95"/>
+        <path class="noprof" d="M150 128 Q125 95 118 60 L222 60 Q215 95 190 128Z" fill="#9aa7b5" opacity=".35" stroke="#e36a60" stroke-dasharray="4 3"/>
+        <circle class="noprof" cx="146" cy="118" r="10" fill="none" stroke="#e36a60" stroke-width="2.5"/><circle class="noprof" cx="194" cy="118" r="10" fill="none" stroke="#e36a60" stroke-width="2.5"/>
+        <text class="noprof" x="170" y="40" fill="#e36a60" font-size="11" text-anchor="middle">wide-based abutment clashes with crestal bone</text>
+        <text class="prof" x="170" y="40" fill="#4fbf8f" font-size="11" text-anchor="middle">room for a tulip-shaped emergence</text>
+      </svg>
+      <div data-toggle-group="l1pd"><button class="btn" data-state="noprof">Without profile drill</button><button class="btn" data-state="prof">With profile drill</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Job 1 — biology</h4><p>Stops the implant collar compressing the <b>cortical plate</b>.</p><h4>Job 2 — prosthetics</h4><p>Creates space so you can restore with a <b>nicely designed, wide-based abutment</b> instead of a narrow neck.</p></div>
+      <div class="qc" data-answer="1"><div class="q">Could tapping the cortical bone replace the profile drill?</div><div class="opts"><button>Yes — both relieve cortical pressure, so they're interchangeable</button><button>Only for job 1; tapping doesn't widen the emergence, so you're still left with a narrow neck</button><button>No — tapping should never be used</button></div><div class="fb">Tapping deals with cortical compression but not with abutment design. The profile drill does both.</div></div>
+    </div>
+  </div>
+  <style>#l1pd .prof,#l1pd .noprof{transition:opacity .3s}#l1pd[data-state=prof] .noprof,#l1pd[data-state=noprof] .prof{opacity:0}</style>
+</section>
+
+<section class="slide" data-chapter="Profile drills" data-title="Case: the forgotten profile">
+  <h2>Case: guided, subcrestal — and no profile drill</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <ol>
+        <li>Upper 3 and 5 placed guided — a "10/10" placement, intentionally <b>subcrestal</b> because of the wax-up.</li>
+        <li>Common trap: <b>guided kits often lack a profile drill</b>, so the step is forgotten.</li>
+        <li>Only a <b>3.3 mm healing abutment</b> would seat on a 3.7 mm implant; later a scan body wouldn't seat — the mesial and distal <b>bone peaks</b> were in the way.</li>
+        <li>Consequence for the bridge: narrow neck, big crown → <b>lollipop</b>, impossible to clean. Bone may remodel off polished titanium — but maybe in a year, too late for next month's fit.</li>
+        <li>Fix: <b>bone profiler kit</b>. A guide seats on the implant with a ~0.5 mm base that shields the platform; the profile drill follows the guide's angle and stops on the base, not the implant.</li>
+        <li>Then fit a <b>wider healing abutment</b> to support the mucosa. Scan body and bridge now seat easily.</li>
+        <li>Better: profile before placement (or remove the bone with a rongeur and use it as graft) — and spare the patient a second procedure.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 320 240" id="l1bp">
+        <rect width="320" height="240" rx="10" fill="#0c1118"/>
+        <rect x="0" y="110" width="320" height="130" fill="#3a3226"/>
+        <path id="l1bp-bone" d="M0 110 L120 110 L130 92 L140 110 L180 110 L190 92 L200 110 L320 110 L320 122 L0 122Z" fill="#e8dcc0"/>
+        <rect x="140" y="118" width="40" height="110" rx="5" fill="#b9c2cc"/>
+        <rect id="l1bp-ha" x="150" y="60" width="20" height="58" rx="3" fill="#9aa7b5"/>
+        <g id="l1bp-guide" opacity="0"><rect x="134" y="112" width="52" height="5" fill="#e9b94e"/><rect x="146" y="40" width="28" height="72" fill="none" stroke="#e9b94e" stroke-dasharray="4 3"/><text x="192" y="60" fill="#e9b94e" font-size="10">profiler guide</text></g>
+        <text x="160" y="25" fill="#97a5b8" font-size="11" text-anchor="middle" id="l1bp-lab">narrow healing abutment, bone peaks</text>
+      </svg>
+    </div>
+  </div>
+  <script>(function(){var w=document.currentScript.parentElement.querySelector('.steps'),b=document.getElementById('l1bp-bone'),g=document.getElementById('l1bp-guide'),h=document.getElementById('l1bp-ha'),l=document.getElementById('l1bp-lab');
+  w.addEventListener('step',function(e){var n=e.detail;g.setAttribute('opacity',n===5?1:0);
+  if(n>=5){b.setAttribute('d','M0 110 L110 110 Q128 112 136 124 L184 124 Q192 112 210 110 L320 110 L320 122 L0 122Z');}else{b.setAttribute('d','M0 110 L120 110 L130 92 L140 110 L180 110 L190 92 L200 110 L320 110 L320 122 L0 122Z');}
+  if(n>=6){h.setAttribute('x',136);h.setAttribute('width',48);l.textContent='profiled bone + wide healing abutment';}else{h.setAttribute('x',150);h.setAttribute('width',20);l.textContent=n===5?'profiling through the guide':'narrow healing abutment, bone peaks';}});})();</script>
+</section>
+
+<section class="slide" data-chapter="Profile drills" data-title="When to profile">
+  <h2>When should you profile?</h2>
+  <div class="grid2">
+    <div class="card">
+      <label>Platform depth below crest: <span class="readout" id="l1d-v">1.0</span> mm</label>
+      <input type="range" id="l1d-r" min="0" max="4" step=".5" value="1">
+      <div class="verdict" id="l1d-o"></div>
+      <p class="small" style="margin-top:10px">Emergence starts narrow and flares. You can "get away" with ~1 mm of narrow emergence; you can't stay narrow for 3 mm.</p>
+    </div>
+    <div>
+      <div class="card"><h4>Extra benefits raised by delegates</h4><ul><li>Evens the bone edges — future radiographs show bone around the <b>implant</b>, not the healing abutment, making bone-level monitoring clearer.</li><li>Easier seating of scan bodies and final components.</li></ul></div>
+      <div class="callout warn">"Does profiling reduce primary stability?" Ideally primary stability comes from the <b>middle and apical thirds</b>; profiling only opens the coronal third. But there is an important exception — next slide.</div>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l1d-r'),o=document.getElementById('l1d-o');function u(){var d=+r.value;document.getElementById('l1d-v').textContent=d.toFixed(1);
+  if(d<=1){o.className='verdict good';o.textContent='≤1 mm subcrestal: a narrow start to the emergence is acceptable — profiling optional.';}else{o.className='verdict warn';o.textContent=d+' mm subcrestal: profile the bone so the abutment can flare (unless the bone-density exception applies).';}}r.addEventListener('input',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Profile drills" data-title="The soft-cancellous exception">
+  <h2>Breaking the rule: thick cortex over "butter" cancellous bone</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 320 260" id="l1sc">
+        <rect width="320" height="260" rx="10" fill="#0c1118"/>
+        <rect x="20" y="40" width="280" height="200" rx="14" fill="#2a2319"/>
+        <rect x="20" y="40" width="280" height="22" rx="8" fill="#e8dcc0"/>
+        <g fill="#4a3f30">
+          <circle cx="60" cy="110" r="16"/><circle cx="110" cy="150" r="22"/><circle cx="220" cy="120" r="20"/><circle cx="260" cy="180" r="18"/><circle cx="80" cy="200" r="18"/><circle cx="200" cy="200" r="24"/><circle cx="150" cy="95" r="14"/>
+        </g>
+        <text x="30" y="34" fill="#e8dcc0" font-size="10">≈2 mm dense cortex</text>
+        <text x="30" y="252" fill="#97a5b8" font-size="10">large medullary spaces</text>
+        <g id="l1sc-imp"><rect x="140" y="24" width="40" height="120" rx="6" fill="#b9c2cc"/><g stroke="#6b7684" stroke-width="2"><line x1="136" y1="60" x2="184" y2="54"/><line x1="136" y1="85" x2="184" y2="79"/><line x1="136" y1="110" x2="184" y2="104"/></g></g>
+      </svg>
+      <div data-toggle-group="l1sc"><button class="btn" data-state="text">Textbook (profile + no cortical pressure)</button><button class="btn" data-state="cort">Rely on the cortex</button></div>
+      <div class="verdict" id="l1sc-o"></div>
+    </div>
+    <div>
+      <p>Lower 6s are usually <b>D2</b> (thick cortex + thick cancellous). Occasionally the CBCT shows dense cortex over almost empty cancellous bone. Following the textbook, one delegate's implant <b>dropped into the medullary space</b> and had to be surgically retrieved.</p>
+      <div class="card"><h4>What to do instead</h4><ul><li><b>Read density on the CBCT</b> — don't assume "lower 6 = D2".</li><li>You can't under-prepare air or butter; osseodensification has little to densify.</li><li><b>Skip the profile drill</b> and engage the cortex.</li><li>Or a <b>tissue-level / cuff implant</b>: the wide polished collar acts as a plug while the threads integrate.</li><li>Give extra healing time (lecturer: triple the usual).</li></ul></div>
+    </div>
+  </div>
+  <style>#l1sc-imp{transition:transform 1s cubic-bezier(.5,0,.8,.4)}#l1sc[data-state=text] #l1sc-imp{transform:translateY(95px)}</style>
+  <script>(function(){var s=document.getElementById('l1sc'),o=document.getElementById('l1sc-o');s.addEventListener('state',function(e){if(e.detail==='text'){o.className='verdict bad';o.textContent='No engagement in soft cancellous bone — the implant can be lost into the medullary space.';}else{o.className='verdict good';o.textContent='Engage the cortex (no profiling, consider a wide collar/tissue-level design) and allow longer healing.';}});})();</script>
+</section>
+
+<section class="slide" data-chapter="Profile drills" data-title="Tissue-level and cuff implants">
+  <h2>Tissue-level implants &amp; the "cuff" concept</h2>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 300 260">
+        <rect width="300" height="260" rx="10" fill="#0c1118"/>
+        <rect x="0" y="120" width="300" height="140" fill="#3a3226"/><rect x="0" y="120" width="300" height="8" fill="#e8dcc0"/>
+        <path d="M0 120 Q40 70 100 64 L200 64 Q260 70 300 120Z" fill="#c9737b" opacity=".85"/>
+        <rect x="120" y="66" width="60" height="64" rx="4" fill="#e3e8ee" data-tip="<b>Polished collar / cuff</b> — smooth surface tolerated in soft tissue. Available as 2, 4 or 6 mm cuffs (BD Cuff). Acts as a plug for stability in poor cancellous bone."/>
+        <rect x="128" y="130" width="44" height="110" rx="6" fill="#8e99a6" data-tip="<b>Rough, threaded body</b> — osseointegrates in bone."/>
+        <rect x="128" y="58" width="44" height="8" rx="2" fill="#5ec8c0" data-tip="<b>Cover screw</b> — a tissue-level implant can still be buried: the collar replaces the healing abutment and sits ~1 mm supracrestal under the flap."/>
+        <g stroke="#6b7684" stroke-width="2"><line x1="124" y1="150" x2="176" y2="144"/><line x1="124" y1="175" x2="176" y2="169"/><line x1="124" y1="200" x2="176" y2="194"/></g>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <div class="flip" style="min-height:140px"><div class="in"><div class="fa"><h4>Can it be submerged?</h4></div><div class="fb">Yes. Choose the cuff height, place a cover screw and close — the polished collar stands in for the healing abutment.</div></div></div>
+      <div class="flip" style="min-height:140px;margin-top:12px"><div class="in"><div class="fa"><h4>What if crestal bone resorbs?</h4></div><div class="fb">Acceptable — the collar is designed to live in soft tissue, so you can under-prepare the cortex with a wide implant without fearing exposed rough surface.</div></div></div>
+      <div class="flip" style="min-height:140px;margin-top:12px"><div class="in"><div class="fa"><h4>Downside?</h4></div><div class="fb">A fixed collar = a fixed emergence profile with little vertical room to shape it (covered again in Lecture 3).</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- L1 slides 21-30 -->
+<section class="slide" data-chapter="Complications" data-title="When things go wrong">
+  <h2>When surgery goes wrong: reverse first, restore later</h2>
+  <p class="lead">The implant lost into the medullary space: should you retrieve it and place another the same day? Graft? Sort each action.</p>
+  <div class="grid2">
+    <div class="classify">
+      <p class="small">Do or don't? <span class="score"></span></p>
+      <div class="item" data-a="do"><span class="txt">Retrieve the displaced implant</span><button data-v="do">Do</button><button data-v="dont">Don't</button><span class="why">Solve the problem you created first — that's what an expert would expect.</span></div>
+      <div class="item" data-a="dont"><span class="txt">Place a new implant in the same visit</span><button data-v="do">Do</button><button data-v="dont">Don't</button><span class="why">If numbness/pain follows, nobody can tell whether the first or second implant caused it.</span></div>
+      <div class="item" data-a="dont"><span class="txt">Pack bone graft into the defect</span><button data-v="do">Do</button><button data-v="dont">Don't</button><span class="why">It's no longer a defined osteotomy — graft could migrate towards the mental nerve. Aim for a radiograph that shows "nothing".</span></div>
+      <div class="item" data-a="do"><span class="txt">Tell the patient what happened and apologise</span><button data-v="do">Do</button><button data-v="dont">Don't</button><span class="why">Candour is the absolute minimum.</span></div>
+      <div class="item" data-a="do"><span class="txt">Offer a full refund and practical support</span><button data-v="do">Do</button><button data-v="dont">Don't</button><span class="why">In the case described the dentist even drove the patient to the specialist and home again. Angry patients complain; cared-for patients rarely do.</span></div>
+      <button class="btn reset">Reset</button>
+    </div>
+    <div class="card">
+      <h4>Principle: bring everything back to zero</h4>
+      <p>Be seen to care about the patient more than your pocket. Reverse the harm, document, then plan definitive treatment once things have settled.</p>
+      <div class="callout">Outcome in the case: temporary (not permanent) altered sensation after retrieval.</div>
+      <h4>Mentor support</h4><p class="small">Course "code": call; if no answer, text "urgent" — the lecturer will stop and reply.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Emergence" data-title="Three zones of the emergence profile">
+  <h2>The three zones of the transmucosal emergence</h2>
+  <p class="lead">Osseointegration is the first challenge; <b>maintaining</b> it is the real one. Bone stability depends heavily on the connection — and soft-tissue stability on thickness, bone support and the <b>shape</b> you give the abutment and crown.</p>
+  <div class="grid2">
+    <div class="svgbox hot">
+      <svg viewBox="0 0 320 300">
+        <rect width="320" height="300" rx="10" fill="#0c1118"/>
+        <rect x="0" y="220" width="320" height="80" fill="#3a3226"/><rect x="0" y="220" width="320" height="6" fill="#e8dcc0"/>
+        <rect x="138" y="222" width="44" height="78" rx="4" fill="#8e99a6"/>
+        <path d="M0 220 L0 120 Q40 90 95 86 L95 220Z M320 220 L320 120 Q280 90 225 86 L225 220Z" fill="#c9737b" opacity=".85"/>
+        <path d="M142 222 L142 206 Q140 175 118 150 Q104 130 100 92 L220 92 Q216 130 202 150 Q180 175 178 206 L178 222Z" fill="#b9c2cc"/>
+        <path d="M100 92 Q92 40 160 30 Q228 40 220 92Z" fill="#efe8d8"/>
+        <rect x="120" y="200" width="80" height="22" fill="#6aa8e8" opacity=".35" data-tip="<b>C zone — crestal</b>. ~1 mm next to the platform: <b>straight and narrow</b>. You don't want bacteria or inflammatory infiltrate reaching here — this is where mucositis becomes peri-implantitis."/>
+        <rect x="104" y="128" width="112" height="72" fill="#e9b94e" opacity=".28" data-tip="<b>B zone — bounded/biological</b>. Should be <b>concave</b> (or at worst straight) so the mucosa is <b>thick</b>. Connective-tissue fibres run parallel; epithelium attaches via hemidesmosomes."/>
+        <rect x="96" y="92" width="128" height="36" fill="#5ec8c0" opacity=".3" data-tip="<b>E zone — esthetic</b>. The last ~1 mm subgingivally is <b>convex</b>: it seals, supports a rolled mucosal margin and looks natural. Without it, biofilm tracks down."/>
+        <text x="236" y="114" fill="#5ec8c0" font-size="11">E</text><text x="236" y="168" fill="#e9b94e" font-size="11">B</text><text x="236" y="214" fill="#6aa8e8" font-size="11">C</text>
+      </svg>
+      <div class="tipbox"></div>
+    </div>
+    <div>
+      <div class="card"><h4>Shorthand</h4><p><b>Straight &amp; narrow → concave → convex.</b></p><p>"Subgingival concavity" is accurate up to the last subgingival millimetre, which should be slightly convex.</p></div>
+      <div class="callout warn">Shape can't rescue thin, receded mucosa: <b>get the pink right for the white to be right.</b></div>
+      <div class="qc" data-answer="2"><div class="q">Which zone should be concave to maximise tissue thickness?</div><div class="opts"><button>Crestal (C)</button><button>Esthetic (E)</button><button>Bounded (B)</button></div><div class="fb">The B zone: concavity creates room for thick mucosa — the zone where connection and thickness matter most.</div></div>
+    </div>
+  </div>
+  <p class="note">Zone terminology follows the E/B/C emergence-profile framework referred to in the lecture.</p>
+</section>
+
+<section class="slide" data-chapter="Emergence" data-title="Peri-implant soft-tissue biology">
+  <h2>Peri-implant mucosa is not gingiva</h2>
+  <div class="grid4">
+    <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><h4>Fibre direction</h4></div><div class="fb">No periodontal ligament. Connective-tissue fibres run <b>parallel</b> to the abutment, not inserting at ~90° as into cementum.</div></div></div>
+    <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><h4>Attachment</h4></div><div class="fb">Epithelium adheres via <b>hemidesmosomes</b>. Pinpoint bleeding when removing a healing abutment from pink tissue = ruptured hemidesmosomal attachment — normal.</div></div></div>
+    <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><h4>No true sulcus</h4></div><div class="fb">Cement, bacteria and other irritants <b>spread faster</b> along an implant than along a tooth.</div></div></div>
+    <div class="flip" style="min-height:200px"><div class="in"><div class="fa"><h4>Probing</h4></div><div class="fb">The lecturer avoids routinely probing through the crown (risk of disrupting the seal) and probes after crown removal when disease is suspected. Many guidelines advise gentle baseline and periodic probing — follow your practice protocol.</div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h4>Numbers to remember</h4><p><span class="big">3</span> mm mucosal height &nbsp; <span class="big">2</span> mm thickness &nbsp; <span class="big">2</span> mm keratinised mucosa</p></div>
+    <div class="callout">Bleeding spots on pink tissue ≠ heavy bleeding from inflamed, granulomatous-looking tissue. Learn the visual difference — you'll use it at every crown removal.</div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Emergence" data-title="Case: the lollipop molar">
+  <h2>Case: the neighbour's lower 6 — "the worst thing I've done"</h2>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 320 260" id="l1lp">
+        <rect width="320" height="260" rx="10" fill="#0c1118"/>
+        <rect x="0" y="170" width="320" height="90" fill="#3a3226"/><rect x="0" y="170" width="320" height="6" fill="#e8dcc0"/>
+        <rect x="136" y="172" width="48" height="88" rx="5" fill="#8e99a6"/>
+        <path d="M0 170 L0 120 Q30 100 70 98 L70 170Z M320 170 L320 120 Q290 100 250 98 L250 170Z" fill="#c9737b" opacity=".85"/>
+        <g class="ti"><rect x="150" y="110" width="20" height="62" fill="#b9c2cc"/><path d="M150 112 Q110 110 78 98 L78 40 Q160 20 242 40 L242 98 Q210 110 170 112Z" fill="#efe8d8"/><path d="M80 100 Q115 118 150 140 L150 172 L70 172 L70 100Z M240 100 Q205 118 170 140 L170 172 L250 172 L250 100Z" fill="#c9737b" opacity=".35"/><circle cx="110" cy="130" r="6" fill="#e9b94e"/><circle cx="210" cy="128" r="5" fill="#e9b94e"/><text x="160" y="250" fill="#e36a60" font-size="11" text-anchor="middle">food trap under the "potato on a stick"</text></g>
+        <g class="cad"><path d="M138 172 Q130 140 96 112 L224 112 Q190 140 182 172Z" fill="#b9c2cc"/><path d="M96 112 Q78 98 78 40 Q160 20 242 40 Q242 98 224 112Z" fill="#efe8d8"/><path d="M70 100 Q90 110 100 116 Q128 140 136 170 L70 170Z M250 100 Q230 110 220 116 Q192 140 184 170 L250 170Z" fill="#c9737b" opacity=".85"/><text x="160" y="250" fill="#4fbf8f" font-size="11" text-anchor="middle">wide titanium CAD/CAM: tissue supported, sealed</text></g>
+      </svg>
+      <div data-toggle-group="l1lp"><button class="btn" data-state="ti">Original: Ti-base + zirconia</button><button class="btn" data-state="cad">Remake: CAD/CAM titanium</button></div>
+    </div>
+    <div>
+      <p>Implant position, GBR, emergence space — all good. The associate's ticket said only <i>"screw-retained crown on this implant"</i>. The lab chose a <b>Ti-base</b>: narrow, one diameter, about half the price of a CAD/CAM abutment.</p>
+      <ul><li>Zirconia subgingivally — even polished, soft tissue attaches less well than to titanium (lecturer's view).</li><li>Wide crown, narrow base → food packing, flossing down-and-up.</li><li>Remake with a wide <b>CAD/CAM titanium</b> abutment: patient flosses, food no longer trapped.</li></ul>
+      <div class="card"><h4>The lecturer's lab rule</h4><p>Central incisors and molars are <b>always CAD/CAM</b>. If a client asks for a Ti-base on a molar, the lab phones to ask "are you sure?"</p><p class="small">Lab bills quoted in the story: ~£350 (Ti-base) vs ~£500 (CAD/CAM).</p></div>
+      <div class="callout bad">Take-home: don't compromise, and don't let your lab compromise on your behalf.</div>
+    </div>
+  </div>
+  <style>#l1lp .ti,#l1lp .cad{transition:opacity .35s}#l1lp[data-state=ti] .cad,#l1lp[data-state=cad] .ti{opacity:0}</style>
+</section>
+
+<section class="slide" data-chapter="Emergence" data-title="The ideal (tulip) emergence profile">
+  <h2>Golden rules of the "tulip" emergence profile</h2>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <label>Emergence angle (implant axis → abutment/crown wall): <span class="readout" id="l1ea-v">25</span>°</label>
+        <input type="range" id="l1ea" min="5" max="90" value="25">
+        <svg viewBox="0 0 300 190" style="width:100%"><rect width="300" height="190" fill="#0c1118" rx="10"/><rect x="0" y="150" width="300" height="40" fill="#3a3226"/><rect x="130" y="150" width="40" height="40" fill="#8e99a6"/><line x1="150" y1="190" x2="150" y2="30" stroke="#5f6d80" stroke-dasharray="4 4"/><path id="l1ea-p" d="" fill="#b9c2cc"/><path id="l1ea-a" d="" fill="none" stroke="#e9b94e" stroke-width="2"/></svg>
+        <div class="verdict" id="l1ea-o"></div>
+      </div>
+    </div>
+    <div class="steps card">
+      <h4>Four rules</h4>
+      <ol>
+        <li><b>Symmetrical</b> mesiodistally — only possible if the implant is in the correct mesiodistal position.</li>
+        <li><b>Subgingival concavity</b> — creating the C/B/E zones and thick mucosa.</li>
+        <li><b>Gradual flare</b> — emergence angles above ~30° were associated with higher peri-implantitis risk; a ridge-lap is effectively 90°.</li>
+        <li><b>Abutment base matches the crown base</b> — no "potato on a stick".</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next rule ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+      <p class="small" style="margin-top:10px">In the past: "stay within the prosthetic envelope". Now: <b>place the implant according to the ideal emergence profile</b>.</p>
+    </div>
+  </div>
+  <script>(function(){var r=document.getElementById('l1ea'),p=document.getElementById('l1ea-p'),a=document.getElementById('l1ea-a'),o=document.getElementById('l1ea-o');
+  function u(){var d=+r.value;document.getElementById('l1ea-v').textContent=d;var rad=d*Math.PI/180,h=90,dx=Math.min(h*Math.tan(rad),140);var top=150-(d>=85?8:h);
+  p.setAttribute('d','M130 150 L'+(130-dx)+' '+top+' L'+(170+dx)+' '+top+' L170 150Z');a.setAttribute('d','M150 '+(150-40)+' A40 40 0 0 0 '+(150-40*Math.sin(rad))+' '+(150-40*Math.cos(rad)));
+  if(d<=30){o.className='verdict good';o.textContent='≤30°: gradual flare — favourable.';}else if(d<60){o.className='verdict warn';o.textContent='>30°: associated with higher peri-implantitis risk (narrow Ti-base, missing profile drill, or poor design).';}else{o.className='verdict bad';o.textContent='Approaching a 90° ridge-lap — uncleansable; the bone pays the price.';}}
+  r.addEventListener('input',u);u();})();</script>
+</section>
+
+<section class="slide" data-chapter="Emergence" data-title="Convex profiles and the origin of problems">
+  <h2>Convex subgingival profiles — and where poor profiles come from</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Why convex is dangerous</h4>
+      <p>Convex subgingival profiles were associated with <b>higher peri-implantitis risk</b> than straight or concave ones: the abutment crowds the bone and the mucosa between them becomes <b>thin</b>. The bone pays the price → remodelling, exposed threads.</p>
+      <div class="callout warn">You won't see instant damage. It fits, it's on you — and problems appear a year later. Don't assume the lab knows; some labs are "de-skilled" by clients who don't care, which can make you seem like the difficult one.</div>
+    </div>
+    <div class="classify">
+      <p class="small">Surgical or prosthetic origin? <span class="score"></span></p>
+      <div class="item" data-a="s"><span class="txt">Implant too mesial — asymmetric emergence</span><button data-v="s">Surgical</button><button data-v="p">Prosthetic</button><span class="why">Position errors can't be fully fixed by the abutment.</span></div>
+      <div class="item" data-a="p"><span class="txt">Perfect position, but a narrow stock Ti-base under a molar</span><button data-v="s">Surgical</button><button data-v="p">Prosthetic</button><span class="why">Abutment choice created the lollipop.</span></div>
+      <div class="item" data-a="s"><span class="txt">Subcrestal placement without profiling — only a 3.3 mm healing abutment fits</span><button data-v="s">Surgical</button><button data-v="p">Prosthetic</button><span class="why">A surgical omission forced a narrow neck.</span></div>
+      <div class="item" data-a="p"><span class="txt">Lab builds the subgingival part convex all the way down</span><button data-v="s">Surgical</button><button data-v="p">Prosthetic</button><span class="why">Design error — specify concavity on the ticket.</span></div>
+      <div class="item" data-a="s"><span class="txt">Implant placed lingually to "stay in bone" — ridge-lap crown</span><button data-v="s">Surgical</button><button data-v="p">Prosthetic</button><span class="why">Following the bone instead of the emergence profile.</span></div>
+      <button class="btn reset">Reset</button>
+    </div>
+  </div>
+  <p class="small">"The difference between failure and success is a fine line: are you indifferent, or obsessive?"</p>
+</section>
+
+<section class="slide" data-chapter="Emergence" data-title="Why graft?">
+  <h2>"You over-graft" — three reasons not to skip it</h2>
+  <div class="grid3">
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">1</span><h4>Cover exposed threads</h4></div><div class="fb">Rough surface left exposed is a peri-implantitis risk and a hygiene problem.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">2</span><h4>1 mm won't last</h4></div><div class="fb">A thin 1 mm buccal plate is unlikely to survive remodelling — the lecturer aims to make it ~2 mm.</div></div></div>
+    <div class="flip" style="min-height:190px"><div class="in"><div class="fa"><span class="pill acc">3</span><h4>Better prosthesis</h4></div><div class="fb">Thin ridge + thin mucosa forces a <b>ridge-lap</b>. A thick ridge lets you afford a proper emergence profile.</div></div></div>
+  </div>
+  <div class="callout" style="margin-top:16px">Example from social media: a "bragging" case that was effectively a ridge-lap. Patients either complain — or, worse, don't, and lose bone silently.</div>
+  <div class="qc" data-answer="0"><div class="q">Thin ridges mainly force which compromise?</div><div class="opts"><button>A ridge-lap / steep-angled prosthetic design</button><button>A shorter implant</button><button>Cement retention</button></div><div class="fb">Thin ridges leave no room for a gradual, concave-then-convex emergence.</div></div>
+</section>
+
+<section class="slide" data-chapter="Maintenance" data-title="Hygiene and maintenance protocol">
+  <h2>Maintenance: what the hygienist does — and doesn't do</h2>
+  <div class="grid2">
+    <div class="steps card">
+      <h4>The lecturer's hygiene visit</h4>
+      <ol>
+        <li>Full periodontal chart.</li>
+        <li>Thorough ultrasonic debridement of the dentition.</li>
+        <li>Around implants: <b>air-polishing with a fine, low-abrasive powder</b> suitable subgingivally (e.g. Perio-Flow type) to flush biofilm.</li>
+        <li>Hygienist trained to <b>recognise mucositis and peri-implantitis</b>.</li>
+        <li>Problem found → book with the implant dentist, who removes the crown, probes, irrigates and applies chlorhexidine.</li>
+      </ol>
+      <div class="ctrl"><button class="btn" data-act="next">Next ›</button><button class="btn" data-act="all">All</button><button class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div>
+      <div class="card"><h4>Why hygienists don't remove crowns</h4><p>Under- or over-torque on replacement → "to save me 20 minutes, they create a 2-hour job".</p></div>
+      <div class="card" style="margin-top:10px"><h4>Recall (lecturer's anecdotal rule)</h4><p>≥3 implants → hygienist <b>four times a year</b>; otherwise as prescribed (2–4×). Annual review with the implant dentist.</p></div>
+      <div class="card" style="margin-top:10px"><h4>Open-flap decontamination</h4><p class="small">Mechanical cleaning first (ultrasonic, scrubbing), then adjuncts. The lecturer also uses an electrolytic cleaning device (GalvoSurge) as a finisher — promising but not yet proven to remove bacteria, and requires a flap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Maintenance" data-title="Fees, warranty and attendance">
+  <h2>Fees, warranty and conditional guarantees (one practice's model)</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>As described by the lecturer</h4>
+      <ul><li>Implant crown fee raised over time: ~£900 → £1150 → <b>£1300</b>, partly to cover remakes.</li><li>Lab gives a <b>2-year</b> warranty; patient is told <b>1 year</b> covers faulty screws/components — those show early.</li><li>After year 1, problems relate to habits, cleaning and attendance.</li><li>If the patient attends annual reviews and the prescribed hygiene: warranty honoured <b>for life</b>, charging only the lab bill.</li></ul>
+      <p class="small">Not advice on pricing — included to illustrate how attendance can be tied to guarantees.</p>
+    </div>
+    <div class="classify">
+      <p class="small">Under this model, what does the patient pay? <span class="score"></span></p>
+      <div class="item" data-a="free"><span class="txt">Screw fracture at 8 months, regular attender</span><button data-v="free">No charge</button><button data-v="lab">Lab bill only</button><button data-v="full">Full fee</button><span class="why">Component faults show in year 1 — covered.</span></div>
+      <div class="item" data-a="lab"><span class="txt">Chipped crown at year 4; attends every review and hygiene visit</span><button data-v="free">No charge</button><button data-v="lab">Lab bill only</button><button data-v="full">Full fee</button><span class="why">Lifetime warranty for attenders — lab bill only.</span></div>
+      <div class="item" data-a="full"><span class="txt">Crown failure at year 3; no reviews for 2 years</span><button data-v="free">No charge</button><button data-v="lab">Lab bill only</button><button data-v="full">Full fee</button><span class="why">Warranty conditional on attendance.</span></div>
+      <button class="btn reset">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-chapter="Maintenance" data-title="Lecture 1 summary">
+  <h2>Lecture 1 — take-home messages</h2>
+  <div class="grid2">
+    <ul>
+      <li><b>Write the ticket yourself</b> — the lab is an operator; once fitted, it's yours.</li>
+      <li><b>Diagnose the whole mouth</b>; fix adjacent pathology and perio before placing.</li>
+      <li><b>Digital planning</b> (CBCT + scan + wax-up) is the minimum.</li>
+      <li>Guide the osteotomy and placement; <b>freehand the sinus lift</b>; never trust guided torque for immediate loading.</li>
+      <li><b>Allograft</b> for internal lifts; dome = success, chimney = perforation.</li>
+      <li>Submerged vs transmucosal is a <b>patient</b> decision once you exceed 25 Ncm.</li>
+      <li><b>3 + 2</b> rule and ≥2 mm keratinised mucosa; paracrestal incisions in the maxilla.</li>
+      <li><b>Profile</b> subcrestal implants — except over very soft cancellous bone.</li>
+      <li>Emergence: <b>straight → concave → convex</b>, ≤30°, symmetrical, base matches crown.</li>
+    </ul>
+    <div>
+      <div class="card"><h4>Self-test</h4>
+        <button class="reveal btn">Blanching still there after 5 minutes means…</button><div class="reveal-body">Subgingival overcontour — send it back to reduce the contour.</div><br>
+        <button class="reveal btn">Two jobs of a profile drill?</button><div class="reveal-body">Relieve cortical compression and create room for a wide, well-designed abutment.</div><br>
+        <button class="reveal btn">Which teeth always get CAD/CAM abutments (lecturer's rule)?</button><div class="reveal-body">Molars and central incisors.</div><br>
+        <button class="reveal btn">After displacing an implant into soft bone, what do you do?</button><div class="reveal-body">Retrieve it, don't graft, don't re-place; apologise, refund, support — then plan later.</div>
+      </div>
+      <div class="callout" style="margin-top:12px">Next: <b>Lecture 2 — Connections, Biomechanics &amp; Positioning</b>, then try Quiz 1.</div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="bottom">
+    <button class="navbtn" id="prev" aria-label="Previous slide">‹ Prev</button>
+    <span class="counter">1 / 1</span>
+    <div class="prog"><i></i></div>
+    <span class="stitle"></span>
+    <span class="kbd">← → · F</span>
+    <button class="navbtn" id="next" aria-label="Next slide">Next ›</button>
+  </footer>
+</div>
+<script>
+/* BAIRD Module 7 — lecture engine (navigation, progress, generic interactives) */
+(function(){
+  var KEY = document.body.getAttribute('data-key') || 'baird-m7';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  store.seen = store.seen || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} }
+
+  /* chapter strip */
+  var chapWrap = document.querySelector('.chapters');
+  var chapters = [];
+  slides.forEach(function(s, idx){
+    var c = s.getAttribute('data-chapter') || 'Slides';
+    if (!chapters.length || chapters[chapters.length-1].name !== c) chapters.push({name:c, start:idx, end:idx});
+    else chapters[chapters.length-1].end = idx;
+  });
+  chapters.forEach(function(c){
+    var b = document.createElement('button');
+    b.textContent = c.name; b.onclick = function(){ go(c.start); };
+    c.btn = b; chapWrap.appendChild(b);
+  });
+
+  var cur = 0;
+  var counter = document.querySelector('.counter'), bar = document.querySelector('.prog i'),
+      stitle = document.querySelector('.stitle'), prev = document.getElementById('prev'), next = document.getElementById('next');
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length-1, n));
+    slides[cur].classList.remove('active');
+    cur = n;
+    var s = slides[cur];
+    s.classList.add('active'); s.scrollTop = 0;
+    store.seen[cur] = 1; store.last = cur; save();
+    counter.textContent = (cur+1) + ' / ' + slides.length;
+    bar.style.width = ((cur+1)/slides.length*100) + '%';
+    stitle.textContent = s.getAttribute('data-title') || '';
+    prev.disabled = cur === 0; next.disabled = cur === slides.length-1;
+    chapters.forEach(function(c){
+      c.btn.classList.toggle('on', cur >= c.start && cur <= c.end);
+      var all = true; for (var k=c.start;k<=c.end;k++) if(!store.seen[k]) all=false;
+      c.btn.classList.toggle('seen', all);
+    });
+    var on = chapters.filter(function(c){return c.btn.classList.contains('on');})[0];
+    if (on) { var b=on.btn; chapWrap.scrollLeft = b.offsetLeft - chapWrap.offsetLeft - (chapWrap.clientWidth - b.offsetWidth)/2; }
+    if (history.replaceState) history.replaceState(null,'','#'+(cur+1));
+    s.dispatchEvent(new CustomEvent('slideshow'));
+  }
+  prev.onclick = function(){ go(cur-1); };
+  next.onclick = function(){ go(cur+1); };
+  document.addEventListener('keydown', function(e){
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(cur+1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(cur-1); e.preventDefault(); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length-1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+  });
+  var tx=0, ty=0;
+  document.querySelector('.stage').addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+  document.querySelector('.stage').addEventListener('touchend', function(e){
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if (e.target.closest && e.target.closest('input,svg,.nosw')) return;
+    if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(cur + (dx<0?1:-1));
+  }, {passive:true});
+
+  /* ---------- generic interactives ---------- */
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  // flip cards
+  each('.flip', function(f){ f.addEventListener('click', function(){ f.classList.toggle('on'); }); });
+
+  // tabs: [data-tabs] > .tabbar button[data-t] + .tab[data-t]
+  each('[data-tabs]', function(w){
+    var bs = w.querySelectorAll(':scope > .tabbar button'), ps = w.querySelectorAll(':scope > .tab');
+    function show(t){
+      Array.prototype.forEach.call(bs, function(b){ b.classList.toggle('on', b.getAttribute('data-t')===t); });
+      Array.prototype.forEach.call(ps, function(p){ p.classList.toggle('on', p.getAttribute('data-t')===t); });
+    }
+    Array.prototype.forEach.call(bs, function(b){ b.onclick = function(){ show(b.getAttribute('data-t')); }; });
+    if (bs[0]) show(bs[0].getAttribute('data-t'));
+  });
+
+  // reveal: button.reveal -> next .reveal-body sibling (or data-target id)
+  each('button.reveal', function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-target');
+      var body = id ? document.getElementById(id) : b.nextElementSibling;
+      if (body) { body.classList.toggle('show'); b.classList.toggle('on'); }
+    });
+  });
+
+  // quick checks: .qc[data-answer="index"] .opts button ; .fb
+  each('.qc', function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var bs = q.querySelectorAll('.opts button');
+    Array.prototype.forEach.call(bs, function(b, i){
+      b.addEventListener('click', function(){
+        if (q.classList.contains('done')) return;
+        q.classList.add('done');
+        b.classList.add(i===ans ? 'ok' : 'no');
+        bs[ans].classList.add('ok');
+      });
+    });
+  });
+
+  // step-through: .steps with ol>li and .ctrl buttons [data-act=next|reset|all]
+  each('.steps', function(w){
+    var lis = w.querySelectorAll('li'), n = 0;
+    function upd(){ Array.prototype.forEach.call(lis, function(l,i){ l.classList.toggle('show', i<n); }); w.setAttribute('data-n', n); w.dispatchEvent(new CustomEvent('step',{detail:n})); }
+    w.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var a = b.getAttribute('data-act');
+        if (a==='next') n = Math.min(lis.length, n+1);
+        else if (a==='reset') n = 0;
+        else if (a==='all') n = lis.length;
+        upd();
+      });
+    });
+    upd();
+  });
+
+  // hotspots: elements with data-tip inside .hot ; tip shown in .tipbox within same .hot
+  each('.hot', function(w){
+    var box = w.querySelector('.tipbox');
+    w.querySelectorAll('[data-tip]').forEach(function(el){
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        w.querySelectorAll('.hot-sel').forEach(function(x){ x.classList.remove('hot-sel'); });
+        el.classList.add('hot-sel');
+        if (box) box.innerHTML = el.getAttribute('data-tip');
+      });
+    });
+  });
+
+  // classify: .classify .item[data-a] button[data-v]; .why ; .score
+  each('.classify', function(w){
+    var items = w.querySelectorAll('.item'), sc = w.querySelector('.score');
+    function score(){
+      var ok = w.querySelectorAll('.item.ok').length, done = w.querySelectorAll('.item.ok,.item.no').length;
+      if (sc) sc.textContent = ok + ' / ' + items.length + ' correct' + (done===items.length ? ' — complete' : '');
+    }
+    items.forEach(function(it){
+      it.querySelectorAll('button[data-v]').forEach(function(b){
+        b.addEventListener('click', function(){
+          if (it.classList.contains('ok') || it.classList.contains('no')) return;
+          var right = b.getAttribute('data-v') === it.getAttribute('data-a');
+          it.classList.add(right ? 'ok' : 'no');
+          b.classList.add('on');
+          score();
+        });
+      });
+    });
+    var r = w.querySelector('.reset');
+    if (r) r.onclick = function(){ items.forEach(function(it){ it.classList.remove('ok','no'); it.querySelectorAll('.on').forEach(function(x){x.classList.remove('on');}); }); score(); };
+    score();
+  });
+
+  // toggle groups: [data-toggle] buttons set data-state on a target, CSS/JS reacts
+  each('[data-toggle-group]', function(g){
+    var target = document.getElementById(g.getAttribute('data-toggle-group'));
+    var bs = g.querySelectorAll('button[data-state]');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      bs.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+      if (target) { target.setAttribute('data-state', b.getAttribute('data-state')); target.dispatchEvent(new CustomEvent('state',{detail:b.getAttribute('data-state')})); }
+    }); });
+    if (bs[0]) bs[0].click();
+  });
+
+  /* start */
+  var h = parseInt((location.hash||'').slice(1),10);
+  var start = (!isNaN(h) && h>=1 && h<=slides.length) ? h-1 : (store.last || 0);
+  slides[0].classList.add('active');
+  go(start);
+})();
+
+</script>
+</body>
+</html>

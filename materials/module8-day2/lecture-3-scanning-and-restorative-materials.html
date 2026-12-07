@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 3 · Intraoral Scanning & Restorative Materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121922;--panel2:#18212c;--line:#253142;--ink:#ece7dc;--muted:#98a4b1;--gold:#c9a45c;--acc:#9d8cf0;--ok:#5cc08f;--bad:#e2706a;--warn:#e5b55a;--r:14px;
+--serif:'Cormorant Garamond',Georgia,serif;--ui:Rajdhani,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 18.5px/1.5 var(--ui)}
+body{display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1100px 560px at 85% -12%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),var(--bg)}
+header{display:flex;align-items:center;gap:16px;padding:9px 18px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.82);backdrop-filter:blur(8px);z-index:5}
+.brand{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--gold);white-space:nowrap}
+.brand small{color:var(--muted);font-family:var(--ui);font-size:.8rem;margin-left:8px;font-weight:600}
+.chapters{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;justify-content:flex-end}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{all:unset;cursor:pointer;padding:5px 12px;border-radius:99px;font-weight:600;font-size:.88rem;color:var(--muted);border:1px solid transparent;white-space:nowrap;transition:.2s}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:var(--bg);background:var(--acc)}
+.chapters button.done:not(.on){color:var(--ink)}
+main{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:30px max(26px,calc((100vw - 1200px)/2)) 36px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+footer{display:flex;align-items:center;gap:12px;padding:8px 18px;border-top:1px solid var(--line);background:rgba(10,14,19,.85);position:relative}
+footer .prog{position:absolute;left:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--acc));transition:width .35s}
+footer .ttl{flex:1;color:var(--muted);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer .cnt{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.nb{all:unset;cursor:pointer;padding:6px 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--ink);font-size:.92rem;transition:.2s}
+.nb:hover{border-color:var(--acc);color:var(--acc)}
+.nb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;line-height:1.12}
+h2{font-size:2.35rem;margin-bottom:6px}
+h2 em{color:var(--acc);font-style:italic}
+h3{font-size:1.38rem;color:var(--gold);margin-bottom:6px}
+h4{font-size:1.15rem;margin-bottom:4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:78ch;margin:0 0 18px}
+.mono{font-family:var(--mono)}
+.acc{color:var(--acc)}.gold{color:var(--gold)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g64{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.g46{display:grid;grid-template-columns:1fr 1.5fr;gap:18px}
+@media(max-width:1500px){.brand small{display:none}}
+@media(max-width:860px){.grid2,.grid3,.grid4,.g64,.g46{grid-template-columns:1fr}h2{font-size:1.9rem}.brand small{display:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card.hl{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.card ul,.card ol{margin:4px 0 0;padding-left:20px}.card li{margin:3px 0}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:6px 0;border-bottom:1px dashed var(--line)}ul.clean li:last-child{border:0}
+.callout{border-left:3px solid var(--acc);background:var(--panel2);padding:11px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.callout.warn{border-color:var(--warn)}.callout.bad{border-color:var(--bad)}.callout.gold{border-color:var(--gold)}
+.flag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--panel2);border:1px solid var(--line);margin:2px 4px 2px 0}
+.pill.a{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+.big{font-family:var(--mono);font-size:2.2rem;font-weight:600;color:var(--acc);line-height:1}
+table.t{width:100%;border-collapse:collapse;font-size:.97rem}
+table.t th{font-family:var(--ui);text-align:left;color:var(--gold);font-weight:700;border-bottom:1px solid var(--line);padding:7px 8px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:7px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:.95rem;transition:.18s;margin:3px 6px 3px 0;text-align:center}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.sm{padding:4px 10px;font-size:.85rem}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number]{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:600 1rem var(--mono);width:100px}
+label.rl{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-top:8px}
+label.rl b{font-family:var(--mono);color:var(--acc)}
+svg{max-width:100%;height:auto;display:block}
+.fig svg{max-height:56vh;margin:0 auto;width:auto}.fig svg[viewBox]{width:100%}
+svg text{font-family:var(--ui);fill:var(--ink)}
+svg .lbl{font-size:13px;fill:var(--muted);font-weight:600}
+.fig{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.cap{font-size:.88rem;color:var(--muted);margin-top:6px}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.flip{cursor:pointer;display:grid;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s;min-height:120px}
+.flip:hover{border-color:var(--acc);transform:translateY(-2px)}
+.flip>.front,.flip>.back{grid-area:1/1;padding:15px 16px;transition:opacity .3s,transform .3s}
+.flip>.front{display:flex;flex-direction:column;justify-content:center}
+.flip>.front h4{color:var(--gold)}
+.flip>.front::after{content:'tap to reveal';font-size:.75rem;color:var(--muted);margin-top:6px}
+.flip>.back{opacity:0;transform:rotateX(70deg);font-size:.96rem}
+.flip.on{background:var(--panel2);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.flip.on>.front{opacity:0;transform:rotateX(-70deg)}
+.flip.on>.back{opacity:1;transform:none}
+/* tabs */
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabbar button{all:unset;cursor:pointer;padding:6px 14px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:.95rem;background:var(--panel)}
+.tabbar button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.pane{display:none;animation:fade .3s}.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* mcq */
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.mcq .q{font-weight:700;font-size:1.06rem;margin-bottom:10px}
+.mcq .opt{all:unset;cursor:pointer;display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel2);transition:.15s}
+.mcq .opt:hover{border-color:var(--acc)}
+.mcq .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.mcq .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.mcq .fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:.96rem}
+.mcq.done .fb{display:block}
+/* classify */
+.classify .ci{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel)}
+.classify .ci>span{flex:1;min-width:180px}
+.classify .ci.right{border-color:var(--ok)}.classify .ci.wrong{border-color:var(--bad)}
+.classify .ci .why{flex-basis:100%;font-size:.9rem;color:var(--muted);display:none}
+.classify .ci.right .why,.classify .ci.wrong .why{display:block}
+.cscore{font-family:var(--mono);color:var(--acc);margin-top:6px}
+/* order */
+.order .oi{cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel);transition:.15s}
+.order .oi:hover{border-color:var(--acc)}
+.order .oi b{font-family:var(--mono);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-size:.85rem}
+.order .oi.picked b{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.order .oi.right{border-color:var(--ok)}.order .oi.wrong{border-color:var(--bad)}
+.order .ores{margin-top:6px;font-weight:700}
+/* hotspots */
+[data-hs]{cursor:pointer;transition:opacity .2s,filter .2s}
+[data-hs]:hover{filter:brightness(1.35)}
+.hson{filter:drop-shadow(0 0 6px var(--acc)) brightness(1.3)}
+.hspanel{min-height:70px}
+.hspanel:empty::before{content:'Click a highlighted part of the diagram.';color:var(--muted)}
+/* stepper */
+.stepctl{display:flex;align-items:center;gap:8px;margin:8px 0}
+.stepctl .sl{font-family:var(--mono);color:var(--muted);font-size:.85rem}
+[data-s]{transition:opacity .45s,transform .45s}
+.stepper [data-s]:not(.shown){opacity:0;pointer-events:none}
+.stepper [data-cap]{display:none}.stepper [data-cap].shown{display:block;animation:fade .3s}
+details.acc{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.acc summary{cursor:pointer;padding:10px 0;font-weight:700;list-style:none}
+details.acc summary::before{content:'＋ ';color:var(--acc)}details.acc[open] summary::before{content:'－ '}
+details.acc>div{padding:0 0 12px}
+.revbody{display:none;animation:fade .3s}.revbody.on{display:block}
+/* notes */
+.note{display:none;margin-top:16px;border:1px dashed color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;padding:10px 14px;font-size:.93rem;color:var(--muted);background:rgba(201,164,92,.05)}
+.note::before{content:'Teaching notes';display:block;font-family:var(--serif);font-size:1.05rem;color:var(--gold);margin-bottom:4px}
+body.notes .note{display:block}
+/* cover */
+.cover{min-height:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.cover h1{font-size:3.05rem;line-height:1.02}
+.cover h1 em{color:var(--acc)}
+.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cover .rule{width:90px;height:2px;background:linear-gradient(90deg,var(--gold),var(--acc));margin:16px 0}
+@media(max-width:860px){.cover{grid-template-columns:1fr}.cover h1{font-size:2.5rem}}
+.help{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:20}
+.help.on{display:grid}
+.help .card{max-width:420px}
+kbd{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BAIRD Academy<small>5 December · Full-arch prosthetics, scanning &amp; materials</small></div>
+  <nav class="chapters" id="chapters"></nav>
+</header>
+<main id="deck">
+<!-- L3 part1: slides 1–10 -->
+<section class="slide" id="l3s01" data-ch="Accuracy" data-title="Cover">
+<div class="cover">
+  <div>
+    <div class="pill a">Lecture 3 of 3 · Digital records &amp; materials</div>
+    <h1>From light to bite: <em>intraoral scanning</em> &amp; restorative materials</h1>
+    <div class="rule"></div>
+    <p class="lead">How a scanner turns light into a mesh, where accuracy is lost, and how to match zirconia, lithium disilicate and hybrids to the load, space and aesthetics of each case.</p>
+    <div class="meta"><span class="pill">Dr Aziz (PhD on zirconia, Leeds)</span><span class="pill">Evidence-led</span><span class="pill">30 slides</span></div>
+    <div class="card" style="max-width:580px"><h3>By the end you should be able to</h3><ul><li>Separate trueness from precision and explain stitching error</li><li>Run a single-implant scan and troubleshoot it chairside</li><li>Explain 3Y / 4Y / 5Y zirconia and why veneers chip</li><li>Choose a material for single, multi-unit and full-arch cases</li></ul></div>
+  </div>
+  <div class="fig"><svg viewBox="0 0 420 330">
+    <defs><marker id="l3ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#98a4b1"/></marker>
+    <linearGradient id="l3beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9d8cf0" stop-opacity=".7"/><stop offset="1" stop-color="#9d8cf0" stop-opacity=".05"/></linearGradient></defs>
+    <rect x="150" y="20" width="120" height="60" rx="14" fill="#18212c" stroke="#9d8cf0"/><text x="210" y="56" text-anchor="middle" style="font-weight:700">scanner tip</text>
+    <path d="M170 80 L120 200 L300 200 L250 80Z" fill="url(#l3beam)"/>
+    <path d="M110 260 Q120 190 160 200 Q210 170 260 200 Q300 190 310 260Z" fill="#ece7dc" opacity=".9"/>
+    <g id="l3cpts"></g>
+    <text x="210" y="300" text-anchor="middle" style="font-family:var(--serif);font-size:20px;fill:#c9a45c">light in · geometry out</text>
+  </svg></div>
+</div>
+
+</section>
+
+<section class="slide" id="l3s02" data-ch="Accuracy" data-title="Accuracy = trueness + precision">
+<h2>Accuracy = <em>trueness</em> + <em>precision</em></h2>
+<p class="lead"><b>Trueness</b>: how closely the record reflects the real mouth. <b>Precision</b>: how repeatable it is. Accuracy needs both, and is reported as a deviation — lower numbers are better. Each dot is one scan.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 360 300" id="l3s2svg"></svg></div>
+<div class="card"><button class="btn on" data-v="0">True + precise</button><button class="btn" data-v="1">Precise, not true</button><button class="btn" data-v="2">True, not precise</button><button class="btn" data-v="3">Neither</button>
+<p id="l3s2o" style="margin-top:10px"></p></div></div>
+
+</section>
+
+<section class="slide" id="l3s03" data-ch="How IOS works" data-title="From light to mesh in four steps">
+<h2>From light to mesh: <em>four steps</em></h2>
+<div class="stepper g64" data-max="3">
+<div class="fig"><svg viewBox="0 0 520 280">
+  <path d="M80 240 Q100 140 180 160 Q260 120 340 160 Q420 140 440 240Z" fill="#ece7dc" opacity=".18"/>
+  <g data-s="0" data-only><g stroke="#9d8cf0" stroke-width="3" opacity=".8"><path d="M60 120 Q260 100 460 120"/><path d="M60 150 Q180 140 260 128 Q340 140 460 150"/><path d="M60 180 Q160 170 230 150 Q300 168 460 180"/><path d="M60 210 Q150 205 200 180 Q280 200 460 210"/></g><text x="260" y="40" text-anchor="middle" style="font-weight:700;fill:#9d8cf0">projected light bends over cusps</text></g>
+  <g data-s="1" data-only id="l3s3pts"><text x="260" y="40" text-anchor="middle" style="font-weight:700;fill:#9d8cf0">point cloud</text></g>
+  <g data-s="2" data-only><rect x="110" y="110" width="170" height="110" fill="none" stroke="#9d8cf0" stroke-width="3"/><rect x="240" y="120" width="170" height="110" fill="none" stroke="#c9a45c" stroke-width="3"/><rect x="240" y="120" width="40" height="100" fill="#9d8cf0" opacity=".25"/><text x="260" y="40" text-anchor="middle" style="font-weight:700;fill:#9d8cf0">frames stitched on their overlap</text></g>
+  <g data-s="3" data-only id="l3s3mesh"><text x="260" y="40" text-anchor="middle" style="font-weight:700;fill:#9d8cf0">triangulated mesh (+ colour)</text></g>
+</svg><div class="stepctl"></div></div>
+<div class="card">
+<div data-cap="0"><h3>1 · Light projection <span class="pill">hardware</span></h3><p>The tip projects a known light pattern. Straight lines on flat surfaces; bent lines over cusps and undercuts — that distortion encodes shape.</p></div>
+<div data-cap="1"><h3>2 · Dots <span class="pill">hardware</span></h3><p>Each frame records thousands of 3D points — a point cloud.</p></div>
+<div data-cap="2"><h3>3 · Stitching <span class="pill a">software</span></h3><p>Frames are joined by matching overlapping reference features. Each join is slightly imperfect — and the errors add up.</p></div>
+<div data-cap="3"><h3>4 · Mesh <span class="pill a">software</span></h3><p>Points are connected into triangles; colour can be added. Stitching error in full arches is mainly a <b>software</b> problem, not the camera.</p></div>
+</div></div>
+
+</section>
+
+<section class="slide" id="l3s04" data-ch="How IOS works" data-title="Triangulation vs confocal">
+<h2>Two ways to capture: <em>triangulation</em> and <em>confocal</em></h2>
+<div class="tabs"><div class="tabbar"><button>Triangulation</button><button>Confocal</button></div>
+<div class="pane"><div class="g64"><div class="fig"><svg viewBox="0 0 460 240">
+  <rect x="40" y="30" width="60" height="30" rx="6" fill="#18212c" stroke="#9d8cf0"/><text x="70" y="22" text-anchor="middle" class="lbl">projector</text>
+  <rect x="300" y="30" width="60" height="30" rx="6" fill="#18212c" stroke="#c9a45c"/><text x="330" y="22" text-anchor="middle" class="lbl">camera</text>
+  <path d="M120 210 Q200 150 280 210" fill="#ece7dc" opacity=".85"/><circle cx="200" cy="168" r="5" fill="#9d8cf0"/>
+  <line x1="70" y1="60" x2="200" y2="168" stroke="#9d8cf0" stroke-width="2"/><line x1="330" y1="60" x2="200" y2="168" stroke="#c9a45c" stroke-width="2"/><line x1="70" y1="60" x2="330" y2="60" stroke="#98a4b1" stroke-dasharray="4 3"/>
+  <text x="200" y="80" text-anchor="middle" class="lbl">known baseline + angles → depth</text></svg></div>
+<div class="card"><p>A projector and a camera a known distance apart. Where the light lands is seen from a different angle; the software solves the triangle for each point.</p><p class="muted">The maths lives in the software — you don't need to.</p></div></div></div>
+<div class="pane"><div class="g64"><div class="fig"><svg viewBox="0 0 460 240">
+  <rect x="200" y="20" width="60" height="30" rx="6" fill="#18212c" stroke="#9d8cf0"/>
+  <path d="M230 50 L190 150 L270 150Z" fill="#9d8cf0" opacity=".18"/><path d="M190 150 L230 190 L270 150" fill="#9d8cf0" opacity=".35"/>
+  <path d="M120 230 Q230 160 340 230" fill="#ece7dc" opacity=".85"/><circle cx="230" cy="190" r="6" fill="#c9a45c"/>
+  <text x="290" y="194" class="lbl">sharpest focus = surface</text>
+  <g stroke="#98a4b1" stroke-dasharray="3 4"><line x1="150" x2="310" y1="120" y2="120"/><line x1="150" x2="310" y1="160" y2="160"/></g><text x="320" y="124" class="lbl">out of focus</text></svg></div>
+<div class="card"><p>Light is focused through a range of depths; the depth at which each point is sharpest is recorded as the surface.</p></div></div></div></div>
+<div class="callout">Both produce the same thing: a <b>point cloud</b> of thousands of 3D dots per frame.</div>
+</section>
+
+<section class="slide" id="l3s05" data-ch="How IOS works" data-title="Field of view, frames and stitching">
+<h2>Wider view → fewer frames → <em>fewer stitches</em></h2>
+<p class="lead">A scanner with a wider capture area needs fewer frames to cover an arch, so it is faster and has fewer joins to get wrong. (Example given: iTero Lumina's wide field versus Primescan's smaller one — manufacturer claims, not yet independent evidence.)</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 260" id="l3s5svg"></svg></div>
+<div class="card"><label class="rl">Capture field width <b id="l3s5v"></b></label><input type="range" id="l3s5r" min="8" max="30" value="14">
+<p style="margin-top:10px">Frames for this arch: <span class="big" id="l3s5f"></span></p><p>Stitch joins: <b class="mono" id="l3s5j"></b></p><p class="muted" style="font-size:.9rem">Illustrative model: more joins, more opportunity for cumulative error.</p></div></div>
+
+</section>
+
+<section class="slide" id="l3s06" data-ch="How IOS works" data-title="How stitching error accumulates">
+<h2>How stitching error <em>accumulates</em></h2>
+<p class="lead">Each overlap is "almost" perfect. Across a single implant it doesn't matter; across a full arch with nothing to grip, small errors walk away from the truth.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 560 260" id="l3s6svg"></svg></div>
+<div class="card"><label class="rl">Span scanned <b id="l3s6v"></b></label><input type="range" id="l3s6s" min="2" max="14" value="4">
+<div style="margin-top:8px"><button class="btn on" data-ref="1">Teeth / scan bodies to grip</button><button class="btn" data-ref="3">Edentulous, mobile mucosa</button></div>
+<button class="btn" id="l3s6go">Re-scan</button><p id="l3s6o" style="margin-top:8px"></p></div></div>
+
+</section>
+
+<section class="slide" id="l3s07" data-ch="How IOS works" data-title="Which file format?">
+<h2>Which <em>file format</em>?</h2>
+<div class="g46">
+<div class="card"><h3>What do you need?</h3><button class="btn" data-f="stl">Fast, light — implant work</button><button class="btn" data-f="ply">Finish lines visible to the lab</button><button class="btn" data-f="obj">Texture for high aesthetics / patient explanation</button><button class="btn" data-f="dcm">Staying in the Trios ecosystem</button><p id="l3s7o" style="margin-top:10px" class="muted">Pick a need.</p></div>
+<table class="t" id="l3s7t"><tr><th>Format</th><th>Geometry</th><th>Colour</th><th>Texture</th><th>Open?</th><th>Size</th></tr>
+<tr data-r="stl"><td><b>STL</b> — standard tessellation (tiling) language</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>Smallest</td></tr>
+<tr data-r="ply"><td><b>PLY</b> — polygon</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>Larger</td></tr>
+<tr data-r="obj"><td><b>OBJ</b> — object</td><td>✓</td><td>✓</td><td>✓</td><td>✓ any CAD</td><td>Larger</td></tr>
+<tr data-r="dcm"><td><b>DCM</b> — 3Shape colour mesh</td><td>✓</td><td>✓</td><td>✓</td><td>Own software only</td><td>—</td></tr></table></div>
+
+</section>
+
+<section class="slide" id="l3s08" data-ch="How IOS works" data-title="Lab scanners, and why chairside scanning wins for single implants">
+<h2>Lab scanner vs intraoral — and the <em>advantages</em></h2>
+<div class="g46">
+<div class="card"><h3>Detail</h3><p>Zoomed in, a lab scanner records far more points than an intraoral scanner — about <b>60-fold</b> more detail was quoted <span class="flag">as stated</span>. Conventional impressions are still digitised: the lab scans the impression or the poured model.</p><p class="muted">Even an "analogue" practice is sending work into a digital lab.</p></div>
+<div class="flips">
+<div class="flip"><div class="front"><h4>Accurate where it counts</h4></div><div class="back">Single units and short spans with good references.</div></div>
+<div class="flip"><div class="front"><h4>Patient comfort</h4></div><div class="back">Preferred by most, especially gaggers — but tip size matters (a large, heavy head far back can still cause gagging).</div></div>
+<div class="flip"><div class="front"><h4>Time</h4></div><div class="back">Clinician and lab time saved, no postage, no lost impressions.</div></div>
+<div class="flip"><div class="front"><h4>Cost</h4></div><div class="back">One study found about 18% lower cost for a single-implant restoration; scanners are much cheaper than they were.</div></div>
+</div></div>
+</section>
+
+<section class="slide" id="l3s09" data-ch="How IOS works" data-title="Limitations of intraoral scanning">
+<h2>Where the scanner <em>struggles</em></h2>
+<div class="hswrap g64">
+<div class="fig"><svg viewBox="0 0 520 300">
+  <path d="M60 280 Q60 70 260 60 Q460 70 460 280" fill="none" stroke="#c46f6f" stroke-width="50" opacity=".4"/>
+  <g data-hs="<h4>Span length</h4>The longer the span, the more stitches — and the more accumulated error."><path d="M110 250 Q110 110 200 86" fill="none" stroke="#9d8cf0" stroke-width="8" stroke-linecap="round"/></g>
+  <g data-hs="<h4>Edentulous / mobile mucosa</h4>Flat, featureless, movable tissue gives the software nothing reliable to stitch to."><ellipse cx="400" cy="200" rx="40" ry="22" fill="#e5b55a" opacity=".6"/></g>
+  <g data-hs="<h4>Depth and angulation</h4>A deep implant leaves only a sliver of scan body above the tissue — the lab sees nothing else. Use a longer scan body, scan at MUA level, or take a conventional impression."><rect x="250" y="70" width="20" height="14" fill="#9d8cf0"/><rect x="250" y="84" width="20" height="40" fill="#98a4b1" opacity=".5"/></g>
+  <g data-hs="<h4>Scan body selection</h4>The wrong scan body (e.g. narrow vs regular connection) transfers the wrong connection to the lab — the commonest cause of a crown that fits the model but not the mouth."><rect x="170" y="140" width="22" height="30" rx="4" fill="#e2706a"/></g>
+  <g data-hs="<h4>Ambient light</h4>Debated. Dr Aziz found it a real issue with Primescan (switch the operating light off) and much less so with other scanners. For full arches, scan under room light rather than chair light."><circle cx="260" cy="200" r="24" fill="#c9a45c" opacity=".7"/></g>
+  <g data-hs="<h4>Saliva, reflection, fogging</h4>Dry everything, including the scan body. In cold weather warm the tip to stop fogging."><circle cx="330" cy="120" r="14" fill="#7fc7ff" opacity=".8"/></g>
+</svg></div>
+<div class="card hspanel"></div></div>
+</section>
+
+<section class="slide" id="l3s10" data-ch="How IOS works" data-title="Full-arch scanning: what the evidence says">
+<h2>Full arch: the <em>evidence</em></h2>
+<div class="grid2">
+<div class="card hl"><h3>Photogrammetry vs intraoral scanning</h3><p>A 2025 review (transcribed as "Fosi et al.") found photogrammetry more accurate than intraoral scanning in <b>10 of 15</b> full-arch studies <span class="flag">as stated</span>.</p>
+<div id="l3s10bars"></div></div>
+<div class="card"><h3>Angular error vs passivity</h3>
+<svg viewBox="0 0 320 140"><rect x="20" y="30" width="280" height="20" rx="6" fill="#18212c"/><rect x="20" y="30" width="160" height="20" rx="6" fill="#5cc08f" opacity=".6"/><line x1="180" x2="180" y1="20" y2="60" stroke="#5cc08f" stroke-width="2"/><text x="180" y="14" text-anchor="middle" style="font-size:12px;fill:#5cc08f;font-weight:700">~1° target</text>
+<rect x="20" y="80" width="278" height="20" rx="6" fill="#e2706a" opacity=".7"/><text x="300" y="122" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#e2706a">max IOS error 1.74°</text></svg>
+<p class="muted" style="font-size:.9rem">As transcribed: passivity needs an angular error under about 1°; the worst intraoral error in the review reached 1.74°.</p></div></div>
+<div class="callout"><b>Recommendations:</b> IOS alone is not recommended for full-arch implant positions — use photogrammetry, or splinted / prefabricated landmarks (some link scan bodies with rigid connectors to give the scanner something continuous to follow). Scan under room light. Verify with a rigid prototype (e.g. PMMA) before committing to a zirconia final that may cost the lab around £3,000.</div>
+
+</section>
+
+<!-- L3 part2: slides 11–20 -->
+<section class="slide" id="l3s11" data-ch="Clinical scanning" data-title="Scanning a single implant: the protocol">
+<h2>Single implant: the <em>scan protocol</em></h2>
+<p class="lead">The lab only knows what you send. Capture as much as you can — especially the emergence profile before the tissue collapses. Order the steps.</p>
+<div class="g64">
+<div class="order">
+  <div class="oi" data-n="1">Base scan with the healing abutment still in place</div>
+  <div class="oi" data-n="2">Remove the healing abutment and immediately scan the emergence profile</div>
+  <div class="oi" data-n="3">Fit the correct scan body (check the connection) and hand-tighten it</div>
+  <div class="oi" data-n="4">Confirm full seating with a radiograph</div>
+  <div class="oi" data-n="5">Scan the scan body completely — no holes — plus the adjacent teeth</div>
+  <div class="oi" data-n="6">Record the bite</div>
+</div>
+<div class="card"><h3>Details from the Q&amp;A</h3><ul><li>Two scans? Yes — one of the emergence profile, one with the scan body.</li><li>Where to start? Doesn't matter; starting on the neighbouring tooth gives the software a reference.</li><li>Radiograph to confirm seating is "controversial" — Dr Aziz always takes one.</li><li>A quadrant may be enough for one implant, but a full arch scan only adds about 30 seconds.</li></ul></div></div>
+</section>
+
+<section class="slide" id="l3s12" data-ch="Clinical scanning" data-title="Case: two molars, one doesn't fit">
+<h2>Case: two molars, <em>one doesn't fit</em></h2>
+<p class="lead">Two single implant crowns on regular-connection (RC) implants, scanned at the same visit, deliberately not splinted. The 7 fitted perfectly. The 6 would not seat — repeated tries, several radiographs, a call to the lab.</p>
+<div class="g64">
+<div class="mcq"><div class="q">The lab's model looks perfect and the 6 crown fits it. What is the most likely cause?</div>
+<button class="opt">Soft tissue not transferred, so the crown is blocked by gum</button>
+<button class="opt">Bone growing over the implant platform</button>
+<button class="opt" data-ok>The wrong scan body was used — a narrow-connection (NC) body on an RC implant</button>
+<button class="opt">The scanner's stitching error between two adjacent molars</button>
+<div class="fb">Checking the packaging and lot number showed an NC scan body had been opened for the 6. The lab built an NC connection. The fix: rescan with the correct scan body. Scan body selection should be your first suspect when a crown fits the model but not the mouth.</div></div>
+<div class="card hl"><h3>Prevent it</h3><ul><li>Name the system <b>and</b> connection when asking for components (e.g. "Megagen BlueDiamond, regular").</li><li>Check the pack before it touches the patient.</li><li>Keep the packaging until the scan is accepted.</li><li>Scan bodies are colour-coded or labelled for a reason — check them.</li></ul></div></div>
+</section>
+
+<section class="slide" id="l3s13" data-ch="Clinical scanning" data-title="Chairside troubleshooting">
+<h2>Chairside <em>troubleshooting</em></h2>
+<p class="lead">Pick what you see on the screen.</p>
+<div class="g46">
+<div class="card" id="l3s13b"></div>
+<div class="card hl" id="l3s13o"><p class="muted">Choose a symptom.</p></div></div>
+
+</section>
+
+<section class="slide" id="l3s14" data-ch="Clinical scanning" data-title="Digital vs conventional: evidence at a glance">
+<h2>Digital vs conventional: <em>at a glance</em></h2>
+<div class="grid2">
+<div class="card"><h3>Chairside adjustment of a crown</h3>
+<svg viewBox="0 0 320 90"><text x="0" y="28" class="lbl">model-free digital</text><rect x="120" y="14" width="60" height="20" rx="5" fill="#9d8cf0"/><text x="186" y="29" style="font-family:var(--mono);font-size:13px">≤2 min</text>
+<text x="0" y="70" class="lbl">conventional</text><rect x="120" y="56" width="180" height="20" rx="5" fill="#98a4b1"/><text x="306" y="71" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#0a0e13">≤6 min</text></svg>
+<h3 style="margin-top:10px">Three-unit zirconia, start to finish</h3>
+<svg viewBox="0 0 320 130"><text x="0" y="28" class="lbl">digital</text><rect x="120" y="14" width="95" height="20" rx="5" fill="#9d8cf0"/><text x="220" y="29" style="font-family:var(--mono);font-size:13px">~100 min</text>
+<text x="0" y="70" class="lbl">conventional</text><rect x="120" y="56" width="161" height="20" rx="5" fill="#98a4b1"/><text x="286" y="71" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#0a0e13">~170</text>
+<text x="0" y="112" class="lbl">some digital</text><rect x="120" y="98" width="180" height="20" rx="5" fill="#e5b55a" opacity=".7"/><text x="306" y="113" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#0a0e13">up to 190</text></svg>
+<p class="muted" style="font-size:.9rem">Not every digital workflow is faster — systems differ.</p></div>
+<div class="card hl"><h3>The summary</h3><table class="t"><tr><td><b>Single implant</b></td><td>Go digital — recommended for routine use; ~18% cheaper</td></tr><tr><td><b>Short span</b></td><td>Digital with care — reliable when implants are close; accuracy falls as the distance between them grows</td></tr><tr><td><b>Full arch</b></td><td>Hybrid — photogrammetry for positions, IOS for teeth and tissue, verify with a prototype</td></tr></table>
+<div class="callout">Operator experience made no difference in the studies cited — <b>provided</b> both operators were properly trained. Follow the manufacturer's scanning path and make it a habit.</div></div></div>
+</section>
+
+<section class="slide" id="l3s15" data-ch="Materials science" data-title="Meet Helen">
+<h2>Meet <em>Helen</em></h2>
+<p class="lead">A patient from Dr Aziz's imagination, with four problems. We'll choose a material for each by the end of the lecture. Click each site.</p>
+<div class="hswrap g64">
+<div class="fig"><svg viewBox="0 0 520 300">
+  <text x="260" y="22" text-anchor="middle" class="lbl">upper</text><text x="260" y="292" text-anchor="middle" class="lbl">lower</text>
+  <g id="l3s15u"></g><g id="l3s15l"></g>
+  <g data-hs="<h4>LR6 — single posterior implant</h4>Opposed by a natural tooth. High load, low aesthetic demand. → slide 16 onwards; decided in the plan builder."><rect x="68" y="196" width="40" height="44" rx="8" fill="none" stroke="#9d8cf0" stroke-width="3"/></g>
+  <g data-hs="<h4>UR1 — veneered implant crown, chipped twice</h4>A high-aesthetic site where the current material has already failed twice."><rect x="218" y="58" width="40" height="48" rx="8" fill="none" stroke="#e2706a" stroke-width="3"/></g>
+  <g data-hs="<h4>UL4–UL6 — three missing teeth, two implants</h4>A short-span bridge: connector design decides survival."><rect x="376" y="58" width="122" height="48" rx="8" fill="none" stroke="#e5b55a" stroke-width="3"/></g>
+  <g data-hs="<h4>Lower arch — terminal dentition</h4>Full-arch replacement. The material depends on FP class, prosthetic space, parafunction, repairability and budget."><rect x="20" y="186" width="480" height="64" rx="12" fill="#9d8cf0" fill-opacity=".06" stroke="#9d8cf0" stroke-dasharray="6 4"/></g>
+</svg></div>
+<div class="card hspanel"></div></div>
+
+</section>
+
+<section class="slide" id="l3s16" data-ch="Materials science" data-title="Survival is not success">
+<h2>Survival is not <em>success</em></h2>
+<p class="lead">Most of the literature reports <b>survival</b> (still in the mouth and functioning). <b>Success</b> means no problems at all. Classify each case.</p>
+<div class="classify" data-cats="Success|Survival|Failure">
+  <div class="ci" data-c="Survival">An implant crown with two porcelain chip repairs; the patient isn't fully happy<span class="why">Still functioning — survived, not successful.</span></div>
+  <div class="ci" data-c="Survival">A PFM implant bridge in place 24 years, never removed; chipping; bone stable bar one thread on one implant<span class="why">Remarkable survival; with chipping and patient dissatisfaction, not "success" in strict terms.</span></div>
+  <div class="ci" data-c="Failure">A two-year-old zirconia-on-bar full arch (patient paid £25,000) with veneer fracture that cannot be repaired chairside; lab remake estimated around £8,000<span class="why">Chairside composite would be a "DIY job" with no guarantee — the prosthesis has failed.</span></div>
+  <div class="ci" data-c="Success">A monolithic crown with healthy tissues, no complications and a satisfied patient<span class="why">No issue whatsoever — success.</span></div>
+  <div class="ci" data-c="Survival">A full-arch acrylic-on-metal bridge that keeps chipping but is repaired and still worn<span class="why">Functioning but maintenance-heavy — survival.</span></div>
+</div>
+<div class="callout gold">When a paper says "96% survival", ask what the complication rate was.</div>
+</section>
+
+<section class="slide" id="l3s17" data-ch="Materials science" data-title="Implant biomechanics: stress lives in the connectors">
+<h2>Implant biomechanics: stress lives in the <em>connectors</em></h2>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 560 260" id="l3s17svg">
+  <defs><radialGradient id="l3hot"><stop offset="0" stop-color="#e2706a" stop-opacity=".95"/><stop offset="1" stop-color="#e2706a" stop-opacity="0"/></radialGradient></defs>
+  <rect x="0" y="170" width="560" height="90" fill="#2a3442"/>
+  <g id="l3s17sup"></g>
+  <rect x="80" y="80" width="400" height="70" rx="16" fill="#ece7dc" opacity=".9"/>
+  <g id="l3s17heat"></g>
+  <path d="M280 30 v40" stroke="#c9a45c" stroke-width="4" marker-end="url(#l3ar)"/><text x="292" y="44" style="font-weight:700;fill:#c9a45c">load</text>
+</svg></div>
+<div class="card"><button class="btn on" data-m="t">Tooth-supported</button><button class="btn" data-m="i">Implant-supported</button><p id="l3s17o" style="margin-top:10px"></p></div></div>
+
+</section>
+
+<section class="slide" id="l3s18" data-ch="Materials science" data-title="Ceramic families: strength vs translucency">
+<h2>Three ceramic families: <em>strength</em> vs <em>translucency</em></h2>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 560 220" id="l3s18svg">
+  <defs><linearGradient id="l3sp" x1="0" x2="1"><stop offset="0" stop-color="#f3efe6"/><stop offset="1" stop-color="#6c6a78"/></linearGradient></defs>
+  <rect x="30" y="90" width="500" height="26" rx="13" fill="url(#l3sp)"/>
+  <text x="30" y="70" class="lbl">more translucent / aesthetic</text><text x="530" y="70" text-anchor="end" class="lbl">stronger / more opaque</text>
+  <circle id="l3s18k" cx="30" cy="103" r="15" fill="#9d8cf0" stroke="#0a0e13" stroke-width="3"/>
+</svg></div>
+<div class="card"><label class="rl">Material <b id="l3s18v"></b></label><input type="range" id="l3s18r" min="0" max="4" value="0"><div id="l3s18o" style="margin-top:10px"></div></div></div>
+
+</section>
+
+<section class="slide" id="l3s19" data-ch="Materials science" data-title="Zirconia: stabilisation, toughening and ageing">
+<h2>Zirconia: stabilised, toughened — and <em>ageing</em></h2>
+<div class="stepper g64" data-max="3">
+<div class="fig"><svg viewBox="0 0 520 260">
+  <g id="l3s19g"></g>
+  <g data-s="1"><path d="M60 70 L200 130" stroke="#e2706a" stroke-width="3"/><text x="40" y="58" class="lbl" style="fill:#e2706a">crack</text></g>
+  <g data-s="2"><path d="M200 130 L300 166" stroke="#e2706a" stroke-width="3"/></g>
+  <g data-s="3"><path d="M300 166 L470 230" stroke="#e2706a" stroke-width="4"/><text x="470" y="250" text-anchor="end" style="font-weight:700;fill:#e2706a">fracture</text></g>
+</svg><div class="stepctl"></div></div>
+<div class="card">
+<div data-cap="0"><h3>Stabilised with yttria</h3><p>Pure zirconia is monoclinic at room temperature; its high-strength tetragonal (and cubic) phases are only stable when an oxide — <b>yttria</b> — is added. How much yttria decides the grade.</p></div>
+<div data-cap="1"><h3>A crack starts</h3><p>From adjustment, a flaw or loading. Tetragonal grains at the crack tip sense the stress.</p></div>
+<div data-cap="2"><h3>Transformation toughening</h3><p>Grains at the tip transform to the larger monoclinic form and squeeze the crack shut — why zirconia is so tough.</p></div>
+<div data-cap="3"><h3>Low-temperature degradation</h3><p>Over long use the transformation keeps spreading. Eventually the crack runs through: zirconia tends to fail <b>catastrophically</b>, not by chipping. (Much of this evidence is laboratory-based.)</p></div>
+</div></div>
+
+</section>
+
+<section class="slide" id="l3s20" data-ch="Materials science" data-title="3Y, 4Y, 5Y: know what your lab mills">
+<h2>3Y, 4Y, 5Y: know what your lab <em>mills</em></h2>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 260" id="l3s20svg"></svg></div>
+<div class="card"><label class="rl">Yttria content <b id="l3s20v"></b></label><input type="range" id="l3s20r" min="3" max="6" value="3">
+<div id="l3s20o" style="margin-top:8px"></div></div></div>
+<div class="callout warn">Multilayer "pucks" may blend grades within one disc. If you chose zirconia for strength and receive 5Y or 6Y, you might as well have chosen e.max — which is more aesthetic. Specify the grade <b>and</b> whether you want monolithic or layered on every prescription.</div>
+
+</section>
+
+<!-- L3 part3: slides 21–30 -->
+<section class="slide" id="l3s21" data-ch="Evidence" data-title="Bonding to zirconia">
+<h2>Why zirconia is so <em>slippery</em></h2>
+<p class="lead">A delegate asked why zirconia crowns debond more. Answer: zirconia <b>cannot be etched</b>.</p>
+<div class="grid2">
+<div class="flips">
+<div class="flip"><div class="front"><h4>Resin cement?</h4></div><div class="back">Not a rescue for poor retention. Fine if you already have good mechanical retention; Dr Aziz would otherwise lute zirconia crowns with glass ionomer.</div></div>
+<div class="flip"><div class="front"><h4>"Etchable" zirconia, MDP, APC protocols</h4></div><div class="back">Mostly laboratory evidence. Making zirconia etchable means changing its composition — usually at the cost of strength.</div></div>
+<div class="flip"><div class="front"><h4>Onlays and overlays</h4></div><div class="back">He uses e.max (or composite) — never zirconia, which "will debond sooner or later".</div></div>
+<div class="flip"><div class="front"><h4>Access-hole fillings</h4></div><div class="back">One of the commonest zirconia implant-crown complications: the composite over the screw can't bond, so it relies on shape and gravity. A nuisance, not a disaster.</div></div>
+</div>
+<div class="mcq"><div class="q">A Cardiff study of resin-bonded bridges with zirconia wings was quoted. What happened to debonding by six months?</div>
+<button class="opt">About 10% debonded</button><button class="opt">About half debonded</button><button class="opt" data-ok>All of them debonded</button><button class="opt">None debonded</button>
+<div class="fb">As quoted on the day, every zirconia-winged bridge failed by debonding — use metal wings for resin-bonded bridges <span class="flag">as stated</span>. Use zirconia only where mechanical retention is achievable.</div></div></div>
+</section>
+
+<section class="slide" id="l3s22" data-ch="Evidence" data-title="Monolithic, layered and micro-veneered">
+<h2>Monolithic, layered — or <em>micro-veneered</em></h2>
+<div class="tabs" id="l3s22t"><div class="tabbar"><button>Monolithic</button><button>Layered (veneered)</button><button>Micro-veneered</button></div>
+<div class="pane"><div class="g46"><div class="fig"><svg viewBox="0 0 260 240"><path d="M70 220 L60 90 Q60 30 130 26 Q200 30 200 90 L190 220Z" fill="#cfc8e8"/><text x="130" y="130" text-anchor="middle" style="font-weight:700;fill:#0a0e13">zirconia</text></svg></div>
+<div class="card"><p>One material throughout — no veneer to chip. The <b>lowest chipping rate</b> of the zirconia options. Polish it well.</p></div></div></div>
+<div class="pane"><div class="g46"><div class="fig"><svg viewBox="0 0 260 240"><path d="M70 220 L60 90 Q60 30 130 26 Q200 30 200 90 L190 220Z" fill="#f1ece0"/><path d="M84 214 L76 98 Q78 52 130 48 Q182 52 184 98 L176 214Z" fill="#cfc8e8"/><text x="130" y="140" text-anchor="middle" style="font-weight:700;fill:#0a0e13">core</text><text x="130" y="40" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#0a0e13">veneer</text></svg></div>
+<div class="card"><p>A zirconia core covered in weaker veneering porcelain, including the biting surface. The veneer takes the load — and chips.</p></div></div></div>
+<div class="pane"><div class="g46"><div class="fig"><svg viewBox="0 0 260 240"><path d="M70 220 L60 90 Q60 30 130 26 Q200 30 200 90 L190 220Z" fill="#cfc8e8"/><path d="M64 120 Q62 60 130 56 L130 190 L70 190Z" fill="#f1ece0" opacity=".95"/><line x1="40" x2="220" y1="50" y2="50" stroke="#e5b55a" stroke-dasharray="4 3"/><text x="226" y="46" text-anchor="end" style="font-size:11px;font-weight:700;fill:#e5b55a">1–1.5 mm unveneered</text><text x="100" y="140" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#0a0e13">labial window</text></svg></div>
+<div class="card"><p>A window cut back on the labial face only, layered for aesthetics; the incisal edge and functional surfaces stay zirconia. Can be done on strong 3Y.</p><p class="callout warn">Tell the lab explicitly. Ask for "veneer" and they will veneer everything; Dr Aziz asks for at least 1–1.5 mm from the incisal edge to be left unveneered.</p></div></div></div></div>
+</section>
+
+<section class="slide" id="l3s23" data-ch="Evidence" data-title="Why veneering ceramic chips">
+<h2>Why veneers <em>chip</em></h2>
+<p class="lead">Chipping is one of the commonest problems with any layered indirect restoration — and avoidable. Sort the causes.</p>
+<div class="classify" data-cats="Material|Design|Patient / implant">
+  <div class="ci" data-c="Material">Veneering ceramic is brittle, with low tensile strength (about 120 MPa quoted) sitting on a far stronger core<span class="why">The weak layer takes the load.</span></div>
+  <div class="ci" data-c="Material">Residual thermal stress from the firing and cooling cycle<span class="why">Locked-in stress between layers releases under load.</span></div>
+  <div class="ci" data-c="Material">Mismatch in the coefficient of thermal expansion between core and veneer<span class="why">Each expands differently per degree during firing — a permanent stress zone at the interface.</span></div>
+  <div class="ci" data-c="Material">Weak core–veneer bond<span class="why">Delamination starts at the interface.</span></div>
+  <div class="ci" data-c="Design">Framework that doesn't support the veneer; excessive veneer thickness<span class="why">Unsupported porcelain fails.</span></div>
+  <div class="ci" data-c="Design">Poor anatomical form and connector design<span class="why">Stress concentrates where the design is thin or sharp.</span></div>
+  <div class="ci" data-c="Patient / implant">Clenching or grinding, with no protective splint<span class="why">Offer a splint and warn of the chipping risk.</span></div>
+  <div class="ci" data-c="Patient / implant">Implant opposing implant, without adequate clearance<span class="why">Neither moves; both take full impact.</span></div>
+  <div class="ci" data-c="Patient / implant">No periodontal ligament shock absorption<span class="why">Implant-specific: all force goes into the restoration.</span></div>
+</div>
+</section>
+
+<section class="slide" id="l3s24" data-ch="Evidence" data-title="Chipping: what the evidence says">
+<h2>Chipping: what the <em>evidence</em> says</h2>
+<div class="grid2">
+<div class="card"><h3>Veneered zirconia vs metal-ceramic</h3><p class="muted" style="font-size:.9rem">Systematic review (Sailer et al., 2018 — as quoted)</p>
+<svg viewBox="0 0 320 110"><text x="0" y="30" class="lbl">metal-ceramic</text><rect x="120" y="16" width="190" height="20" rx="5" fill="#c9a45c"/><text x="300" y="31" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#0a0e13">98%</text>
+<text x="0" y="74" class="lbl">veneered zirconia</text><rect x="120" y="60" width="180" height="20" rx="5" fill="#9d8cf0"/><text x="290" y="75" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#0a0e13">93%</text>
+<text x="0" y="104" class="lbl">survival</text></svg>
+<p>Annual failure rate around 1.4% for veneered zirconia — higher than metal-ceramic.</p></div>
+<div class="card"><h3>Veneered vs monolithic implant crowns</h3><p class="muted" style="font-size:.9rem">Pjetursson et al., 2021 (transcribed "Peterson") — as quoted</p>
+<svg viewBox="0 0 320 110"><text x="0" y="30" class="lbl">monolithic</text><rect x="120" y="16" width="38" height="20" rx="5" fill="#5cc08f"/><text x="166" y="31" style="font-family:var(--mono);font-size:13px">0.39 %/yr</text>
+<text x="0" y="74" class="lbl">veneered</text><rect x="120" y="60" width="165" height="20" rx="5" fill="#e2706a"/><text x="278" y="75" text-anchor="end" style="font-family:var(--mono);font-size:13px;fill:#0a0e13">1.65 %/yr</text>
+<text x="0" y="104" class="lbl">structural complications</text></svg>
+<p>Survival similar (~96%) — behaviour very different.</p></div></div>
+<div class="flips" style="margin-top:12px">
+<div class="flip"><div class="front"><h4>Veneered zirconia</h4></div><div class="back">Significantly more chipping.</div></div>
+<div class="flip"><div class="front"><h4>Monolithic zirconia</h4></div><div class="back">Most stable; fewest complications.</div></div>
+<div class="flip"><div class="front"><h4>Lithium disilicate</h4></div><div class="back">Main issue: core fracture, more than monolithic zirconia.</div></div>
+<div class="flip"><div class="front"><h4>Metal-ceramic (PFM)</h4></div><div class="back">Still the predictable benchmark — decades of data.</div></div>
+</div>
+<div class="note">Figures are as quoted in the lecture; check the original papers before citing. A later Pjetursson review found the design (splinted vs pontic) made no difference to these outcomes.</div>
+</section>
+
+<section class="slide" id="l3s25" data-ch="Evidence" data-title="Does zirconia wear the opposing tooth?">
+<h2>Does zirconia <em>wear</em> the opposing tooth?</h2>
+<p class="lead">A long-running worry. Recent clinical studies help answer it.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 240" id="l3s25svg"></svg></div>
+<div class="card"><button class="btn on" data-t="0">At 6 months</button><button class="btn" data-t="1">Later follow-up</button><p id="l3s25o" style="margin-top:10px"></p></div></div>
+<div class="callout"><b>Recommendation:</b> monolithic zirconia, <b>polished</b>. It removes the veneer-chipping problem and keeps antagonist wear low. Adjusting chairside? Fine diamond with plenty of water, then polish; if it needs a lot of adjustment, send it back to be polished — or remake.</div>
+
+</section>
+
+<section class="slide" id="l3s26" data-ch="Selection" data-title="Prosthetic space checker">
+<h2>Many material failures are <em>space</em> failures</h2>
+<p class="lead">The three drivers of material choice: biomechanics, aesthetics — and prosthetic space. Without the thickness it needs, any material fails. Enter the space you measured.</p>
+<div class="g46">
+<div class="card"><label class="rl">Restoration type</label>
+<div><button class="btn on" data-r="single">Single / short span</button><button class="btn" data-r="arch">Full arch</button></div>
+<label class="rl" style="margin-top:12px">Available prosthetic space <b id="l3s26v"></b></label><input type="range" id="l3s26r" min="3" max="20" step=".5" value="8"></div>
+<div class="card hl" id="l3s26o"></div></div>
+<p class="muted" style="font-size:.88rem;margin-top:8px">Values as given in the lecture; the screw-retained minimum was transcribed as "45 millimetre", interpreted here as 4–5 mm. Check your system's and lab's minimums.</p>
+
+<div class="note">Dr Aziz's closing advice was that with too little space for zirconia he would fall back to metal-acrylic (strength from the metal). Hybrids also need generous space — reconcile this with the 15–17 mm figure before teaching it.</div>
+</section>
+
+<section class="slide" id="l3s27" data-ch="Selection" data-title="Connector design calculator">
+<h2>Connectors: <em>height</em> beats width</h2>
+<p class="lead">Most zirconia bridge fractures start at a connector (or by a screw hole) that is thinner than that grade requires. Bending strength rises with width × height², so a taller connector helps far more than a wider one. A larger embrasure radius (an oval, not a sharp rectangle) also adds strength.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 260" id="l3s27svg"></svg></div>
+<div class="card">
+<label class="rl">Height <b id="l3s27hv"></b></label><input type="range" id="l3s27h" min="2" max="5" step=".25" value="3">
+<label class="rl">Width <b id="l3s27wv"></b></label><input type="range" id="l3s27w" min="2" max="5" step=".25" value="2.5">
+<div style="margin-top:6px"><button class="btn on" data-g="3">3Y</button><button class="btn" data-g="4">4Y</button><button class="btn" data-g="5">5Y</button> <button class="btn on" data-u="3">2–3 units</button><button class="btn" data-u="4">4+ units</button></div>
+<div id="l3s27o" style="margin-top:8px"></div></div></div>
+<div class="note">The transcript gives connector "sizes" of 7, 9 and 12 "millimetres"; these match commonly quoted <b>cross-sectional areas in mm²</b> (3Y: ~7 mm² for 2–3 units, ~9 mm² for 4+; higher-translucency grades ~12 mm², short spans only). Verify against the slides and your zirconia manufacturer.</div>
+
+</section>
+
+<section class="slide" id="l3s28" data-ch="Selection" data-title="Full-arch materials by FP class">
+<h2>Full arch: a <em>prosthetic philosophy</em> decision</h2>
+<p class="lead">Not a crown decision. Ask: how much tissue is replaced? Which complications can I manage? How much space? How repairable must it be? What can the patient afford?</p>
+<div class="tabs"><div class="tabbar"><button>Options by FP class</button><button>Zirconia evidence</button><button>Hybrids &amp; metal-acrylic</button></div>
+<div class="pane"><table class="t"><tr><th>Class</th><th>Space</th><th>Material options given</th></tr>
+<tr><td><b>FP1</b></td><td>Crown-level</td><td>Monolithic or micro-veneered zirconia; metal-ceramic</td></tr>
+<tr><td><b>FP2</b></td><td>Long crowns</td><td>Zirconia; metal-ceramic</td></tr>
+<tr><td><b>FP3</b></td><td>Teeth + pink</td><td>Metal-acrylic; zirconia; titanium bar + zirconia hybrid</td></tr></table>
+<p class="muted" style="margin-top:8px">Cost to the patient matters too: a zirconia arch was quoted around £8,000 versus £3–4,000 for PMMA on metal.</p></div>
+<div class="pane"><div class="grid2"><div class="card"><h3>Why attractive</h3><p>Rigid, aesthetic, simple digital workflow.</p><h3 style="margin-top:8px">Risks</h3><p>Catastrophic framework fracture; chipping if veneered; access-hole filling loss; hard to repair chairside.</p></div>
+<div class="card"><h3>Figures quoted <span class="flag">verify</span></h3><ul><li>Prosthesis survival up to ~98% (2024), but ~82% in another 2024 study</li><li>Framework fracture ~4.4% (under 5–7 years) vs 17.7% in another series</li><li>Large review of 2,841 prostheses: survival ~99%; chipping the commonest technical complication (~27%)</li><li>Fractures cluster at the <b>distal cantilever connector</b> — limit cantilevers</li></ul></div></div></div>
+<div class="pane"><div class="grid2"><div class="card"><h3>Titanium bar + zirconia</h3><p>Zirconia cemented onto a milled titanium bar: lower risk of catastrophic fracture, and the lab can remake just the zirconia. Needs 15–17 mm. Metal-ceramic full-arch survival quoted at ~98–100% at 5–10 years; chipping remains the main complication.</p></div>
+<div class="card"><h3>Metal-acrylic</h3><p>Cheap, repairable chairside, useful to test FP3 pink aesthetics — but maintenance-heavy: failure rates quoted at 29% (2014), 32% (2022, 84 arches) and all within 6 months in one 2020 study. Tooth debonding, base fracture, plaque. Graphene-reinforced PMMA looks promising but has little data.</p></div></div></div></div>
+<div class="callout gold">No universal winner. "One size doesn't fit all."</div>
+</section>
+
+<section class="slide" id="l3s29" data-ch="Selection" data-title="Helen's plan — build it">
+<h2>Build <em>Helen's</em> plan</h2>
+<p class="lead">Choose a material for each site, then check against Dr Aziz's reasoning.</p>
+<div class="g64">
+<div class="card" id="l3s29f"></div>
+<div class="card hl" id="l3s29o"><p class="muted">Make your choices and press Check.</p></div></div>
+
+</section>
+
+<section class="slide" id="l3s30" data-ch="Selection" data-title="Take-home and self-check">
+<h2>Take-home: right material, <em>right scenario</em></h2>
+<div class="g46">
+<div class="card hl"><ul class="clean">
+<li><b class="acc">Accuracy</b> = trueness + precision; precise-but-wrong is the full-arch trap.</li>
+<li><b class="acc">Stitching error</b> is a software problem that grows with span and featureless tissue.</li>
+<li><b class="acc">Scan protocol</b>: emergence profile immediately, correct scan body, complete capture.</li>
+<li><b class="acc">Zirconia</b>: more yttria → more translucent, weaker. Know your grade.</li>
+<li><b class="acc">Monolithic, polished</b> beats veneered for complications and antagonist wear.</li>
+<li><b class="acc">Space and connectors</b> decide survival; height beats width.</li>
+<li><b class="acc">Full arch</b>: no universal winner — FP class, space, repairability, budget.</li></ul></div>
+<div class="flips">
+<div class="flip"><div class="front"><h4>STL vs PLY?</h4></div><div class="back">STL geometry only, light; PLY adds colour for finish lines.</div></div>
+<div class="flip"><div class="front"><h4>Crown fits model, not mouth?</h4></div><div class="back">First suspect: wrong scan body / connection.</div></div>
+<div class="flip"><div class="front"><h4>Why can't you etch zirconia?</h4></div><div class="back">It has no glass phase; "etchable" versions trade away strength.</div></div>
+<div class="flip"><div class="front"><h4>Micro-veneer instruction to the lab?</h4></div><div class="back">Labial window only; leave 1–1.5 mm of incisal zirconia unveneered.</div></div>
+<div class="flip"><div class="front"><h4>Survival vs success?</h4></div><div class="back">Still functioning vs no complications at all.</div></div>
+<div class="flip"><div class="front"><h4>4Y/5Y for a 4-unit bridge?</h4></div><div class="back">No — 3Y for 4+ units.</div></div>
+</div></div>
+</section>
+
+</main>
+<footer>
+  <div class="prog" id="prog"></div>
+  <button class="nb" id="prev" aria-label="Previous slide">‹ Prev</button>
+  <span class="cnt" id="cnt"></span>
+  <span class="ttl" id="ttl"></span>
+  <button class="nb" id="notesBtn" title="Teaching notes (N)">Notes</button>
+  <button class="nb" id="helpBtn" title="Keyboard help (?)">?</button>
+  <button class="nb" id="next" aria-label="Next slide">Next ›</button>
+</footer>
+<div class="help" id="help"><div class="card"><h3>Navigating</h3>
+<p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> first/last</p>
+<p><kbd>N</kbd> teaching notes · <kbd>F</kbd> full screen · swipe on touch screens</p>
+<p class="muted">Your position and visited slides are remembered on this device.</p>
+<button class="btn" onclick="this.closest('.help').classList.remove('on')">Close</button></div></div>
+<script>
+(function(){
+const KEY='baird-5dec-L3';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=[...document.querySelectorAll('.slide')];
+const $=id=>document.getElementById(id);
+let i=0;const visited=new Set(store.get(KEY+':visited',[]));
+const chs=[];S.forEach((s,k)=>{const c=s.dataset.ch||'';if(!chs.length||chs[chs.length-1].name!==c)chs.push({name:c,start:k})});
+chs.forEach((c,k)=>{c.end=k<chs.length-1?chs[k+1].start-1:S.length-1;const b=document.createElement('button');b.textContent=c.name;b.onclick=()=>go(c.start);c.btn=b;$('chapters').appendChild(b)});
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('active');i=n;const s=S[i];s.classList.add('active');s.scrollTop=0;
+visited.add(i);store.set(KEY+':visited',[...visited]);store.set(KEY+':pos',i);
+$('cnt').textContent=String(i+1).padStart(2,'0')+' / '+S.length;$('ttl').textContent=s.dataset.title||'';
+$('prog').style.width=((i+1)/S.length*100)+'%';
+chs.forEach(c=>{c.btn.classList.toggle('on',i>=c.start&&i<=c.end);let all=true;for(let k=c.start;k<=c.end;k++)if(!visited.has(k))all=false;c.btn.classList.toggle('done',all)});
+const ab=chs.find(c=>i>=c.start&&i<=c.end);if(ab)ab.btn.scrollIntoView({block:'nearest',inline:'nearest'});
+try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+s.dispatchEvent(new CustomEvent('enter'));}
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('notesBtn').onclick=()=>{document.body.classList.toggle('notes');$('notesBtn').classList.toggle('on')};
+$('helpBtn').onclick=()=>$('help').classList.toggle('on');
+document.addEventListener('keydown',e=>{const t=e.target;if(t.matches&&t.matches('input,textarea,select'))return;
+if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!t.matches('button'))){e.preventDefault();go(i+1)}
+else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}
+else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+else if(e.key==='n'||e.key==='N')$('notesBtn').click();
+else if(e.key==='?')$('help').classList.toggle('on');
+else if(e.key==='Escape')$('help').classList.remove('on');
+else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(err){}}});
+let tx=0,ty=0,ok=true;$('deck').addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;ok=!e.target.closest('input,svg[data-drag]')},{passive:true});
+$('deck').addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(i+(dx<0?1:-1))},{passive:true});
+/* ---- generic components ---- */
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+document.querySelectorAll('.flip').forEach(f=>{f.tabIndex=0;f.addEventListener('click',()=>f.classList.toggle('on'));f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('on')})});
+document.querySelectorAll('.tabs').forEach(tb=>{const bs=[...tb.querySelectorAll(':scope>.tabbar>button')],ps=[...tb.querySelectorAll(':scope>.pane')];
+const set=k=>{bs.forEach((b,j)=>b.classList.toggle('on',j===k));ps.forEach((p,j)=>p.classList.toggle('on',j===k));tb.dispatchEvent(new CustomEvent('tab',{detail:k}))};
+bs.forEach((b,k)=>b.onclick=()=>set(k));set(0)});
+document.querySelectorAll('.mcq').forEach(m=>{const os=[...m.querySelectorAll('.opt')];os.forEach(o=>o.onclick=()=>{if(m.classList.contains('done'))return;m.classList.add('done');
+os.forEach(x=>{if(x.hasAttribute('data-ok'))x.classList.add('right')});if(!o.hasAttribute('data-ok'))o.classList.add('wrong');
+const fb=m.querySelector('.fb');if(fb)fb.insertAdjacentHTML('afterbegin',o.hasAttribute('data-ok')?'<b class="ok">Correct. </b>':'<b class="bad">Not quite. </b>')});
+const r=document.createElement('button');r.className='btn sm';r.textContent='Reset';r.style.marginTop='8px';r.onclick=()=>{m.classList.remove('done');os.forEach(x=>x.classList.remove('right','wrong'));const fb=m.querySelector('.fb');if(fb&&fb.firstChild&&fb.firstChild.tagName==='B')fb.firstChild.remove()};m.appendChild(r)});
+document.querySelectorAll('.classify').forEach(c=>{const cats=c.dataset.cats.split('|');const items=shuffle([...c.querySelectorAll('.ci')]);items.forEach(it=>c.appendChild(it));
+const sc=document.createElement('div');sc.className='cscore';c.appendChild(sc);let got=0,done=0;
+items.forEach(it=>{const sp=document.createElement('span');while(it.firstChild&&!(it.firstChild.classList&&it.firstChild.classList.contains('why')))sp.appendChild(it.firstChild);it.prepend(sp);
+const why=it.querySelector('.why');cats.forEach(ct=>{const b=document.createElement('button');b.className='btn sm';b.textContent=ct;b.onclick=()=>{if(it.dataset.ans)return;it.dataset.ans=ct;done++;
+const r=ct===it.dataset.c;if(r)got++;it.classList.add(r?'right':'wrong');b.classList.add('on');if(!r)b.insertAdjacentHTML('beforeend',' ✗');
+sc.textContent=got+' / '+done+' correct'+(done===items.length?(got===items.length?' — perfect.':' — review the red items.'):'')};why?it.insertBefore(b,why):it.appendChild(b)})})});
+document.querySelectorAll('.order').forEach(o=>{const its=[...o.querySelectorAll('.oi')];const res=document.createElement('div');res.className='ores';
+const reset=document.createElement('button');reset.className='btn sm';reset.textContent='Reset';let seq=[];
+const init=()=>{seq=[];shuffle(its).forEach(it=>{o.insertBefore(it,res.parentNode===o?res:null);it.classList.remove('picked','right','wrong');it.querySelector('b').textContent='·'});res.textContent='Tap the steps in the correct order.';res.className='ores muted'};
+its.forEach(it=>{it.insertAdjacentHTML('afterbegin','<b>·</b>');it.onclick=()=>{if(it.classList.contains('picked'))return;seq.push(it);it.classList.add('picked');it.querySelector('b').textContent=seq.length;
+if(seq.length===its.length){let good=0;seq.forEach((x,k)=>{const r=+x.dataset.n===k+1;if(r)good++;x.classList.add(r?'right':'wrong');if(!r)x.querySelector('b').textContent=x.dataset.n});
+res.className='ores';res.innerHTML=good===its.length?'<span class="ok">Correct sequence.</span>':'<span class="warn">'+good+' / '+its.length+' in the right place.</span> <span class="muted">Red items now show their correct position — the list below is re-sorted.</span>';
+if(good!==its.length)setTimeout(()=>{its.slice().sort((a,b)=>a.dataset.n-b.dataset.n).forEach(x=>o.insertBefore(x,res))},900)}}});
+o.appendChild(res);reset.onclick=init;o.appendChild(reset);init()});
+document.querySelectorAll('.hswrap').forEach(w=>{const p=w.querySelector('.hspanel');w.querySelectorAll('[data-hs]').forEach(h=>h.addEventListener('click',()=>{w.querySelectorAll('.hson').forEach(x=>x.classList.remove('hson'));h.classList.add('hson');p.innerHTML=h.dataset.hs}))});
+document.querySelectorAll('.stepper').forEach(st=>{const max=+st.dataset.max||st.querySelectorAll('[data-cap]').length-1;let k=0;const ctl=st.querySelector('.stepctl');
+const pv=document.createElement('button'),nx=document.createElement('button'),lb=document.createElement('span'),pl=document.createElement('button');pv.className=nx.className=pl.className='btn sm';pv.textContent='‹ Back';nx.textContent='Step ›';pl.textContent='▶ Play';lb.className='sl';
+const set=n=>{k=Math.max(0,Math.min(max,n));st.dataset.step=k;st.querySelectorAll('[data-s]').forEach(e=>{const s=+e.dataset.s;e.classList.toggle('shown',e.hasAttribute('data-only')?s===k:s<=k)});st.querySelectorAll('[data-cap]').forEach(e=>e.classList.toggle('shown',+e.dataset.cap===k));lb.textContent='step '+(k+1)+' / '+(max+1);st.dispatchEvent(new CustomEvent('step',{detail:k}))};
+let tm=null;pl.onclick=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent='▶ Play';return}set(0);pl.textContent='❚❚ Pause';tm=setInterval(()=>{if(k>=max){clearInterval(tm);tm=null;pl.textContent='▶ Play';return}set(k+1)},1700)};
+st._set=n=>set(n==null?k:n);pv.onclick=()=>set(k-1);nx.onclick=()=>set(k+1);if(ctl){ctl.append(pv,nx,pl,lb)}set(0)});
+document.querySelectorAll('.revbtn').forEach(b=>b.addEventListener('click',()=>{const n=b.nextElementSibling;if(n)n.classList.toggle('on')}));
+window.LEC={store,go,shuffle};
+const h=parseInt((location.hash||'').slice(1));go(!isNaN(h)&&h>0?h-1:store.get(KEY+':pos',0));
+})();
+</script>
+<script>
+(function(){try{
+const g=document.getElementById('l3cpts');let h='';for(let k=0;k<70;k++){const x=120+Math.random()*180,y=200+Math.random()*50;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#9d8cf0"/>`}g.innerHTML=h;
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sv=document.getElementById('l3s2svg'),o=document.getElementById('l3s2o');
+const V=[[0,0,8,'<b class="ok">Accurate.</b> Scans cluster on the true position.'],[60,-40,8,'<b class="warn">The trap.</b> Repeat scans agree beautifully — and are all wrong. Consistent error from technique or, most often, full-arch stitching. Repeating the scan will not reveal it.'],[0,0,48,'<b class="warn">Scattered around the truth.</b> On average right, individually unreliable — this is what multiple-scan overlay catches.'],[55,45,45,'<b class="bad">Neither.</b> Unusable as a record.']];
+function draw(k){const [cx,cy,sp,t]=V[k];let h='';[120,90,60,30].forEach((r,j)=>h+=`<circle cx="180" cy="150" r="${r}" fill="${j%2?'#18212c':'#121922'}" stroke="#253142"/>`);h+='<circle cx="180" cy="150" r="5" fill="#c9a45c"/>';
+for(let i=0;i<9;i++){const a=Math.random()*6.28,d=Math.random()*sp;h+=`<circle cx="${180+cx+Math.cos(a)*d}" cy="${150+cy+Math.sin(a)*d}" r="6" fill="#9d8cf0" opacity=".85"/>`}sv.innerHTML=h;o.innerHTML=t;
+document.querySelectorAll('#l3s02 [data-v]').forEach((b,j)=>b.classList.toggle('on',j===k))}
+document.querySelectorAll('#l3s02 [data-v]').forEach(b=>b.onclick=()=>draw(+b.dataset.v));draw(0);
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+let h='';for(let k=0;k<160;k++){const x=90+Math.random()*340;const base=240-Math.sin((x-80)/360*Math.PI)*90-(Math.abs(Math.sin(x/18))*14);h+=`<circle cx="${x.toFixed(0)}" cy="${(base+Math.random()*60).toFixed(0)}" r="2" fill="#9d8cf0"/>`}document.getElementById('l3s3pts').insertAdjacentHTML('beforeend',h);
+let m='';const P=[];for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=100+i*40,y=150+j*25-Math.sin(i/8*Math.PI)*40+(i%2)*6;P.push([x,y])}
+for(let i=0;i<8;i++)for(let j=0;j<3;j++){const a=P[i*4+j],b=P[(i+1)*4+j],c=P[i*4+j+1],d=P[(i+1)*4+j+1];m+=`<path d="M${a} L${b} L${c}Z M${b} L${d} L${c}Z" fill="#9d8cf0" fill-opacity="${.12+((i+j)%3)*.08}" stroke="#9d8cf0" stroke-width="1"/>`}
+document.getElementById('l3s3mesh').insertAdjacentHTML('beforeend',m);document.querySelector('#l3s03 .stepper')._set();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const r=document.getElementById('l3s5r'),sv=document.getElementById('l3s5svg');
+function u(){const w=+r.value;document.getElementById('l3s5v').textContent=w+' mm';const arch=140;const n=Math.ceil(arch/(w*.7));document.getElementById('l3s5f').textContent=n;document.getElementById('l3s5j').textContent=n-1;
+let h='<path d="M60 220 Q60 50 260 40 Q460 50 460 220" fill="none" stroke="#ece7dc" stroke-width="26" opacity=".25"/>';
+for(let k=0;k<n;k++){const t=k/(Math.max(n-1,1));const a=Math.PI*(1-t);const x=260+200*Math.cos(a),y=220-175*Math.sin(a);const s=w*3.2;h+=`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="4" fill="#9d8cf0" fill-opacity=".1" stroke="#9d8cf0" stroke-width="1.5" transform="rotate(${90-a*180/Math.PI} ${x} ${y})"/>`}sv.innerHTML=h}
+r.oninput=u;u();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sv=document.getElementById('l3s6svg'),s=document.getElementById('l3s6s'),o=document.getElementById('l3s6o');let ref=1;
+function u(){const n=+s.value;document.getElementById('l3s6v').textContent=n+' units';let x=40,y=130,ty=130,h='<line x1="40" x2="520" y1="130" y2="130" stroke="#c9a45c" stroke-width="2" stroke-dasharray="6 4"/><text x="520" y="120" text-anchor="end" class="lbl" style="fill:#c9a45c">true arch</text>';
+const step=480/n;let d='M40 130';let drift=0;for(let k=0;k<n;k++){drift+=(Math.random()-.45)*ref*2.2;y+=drift;x+=step;d+=` L${x.toFixed(0)} ${y.toFixed(0)}`;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="4" fill="#9d8cf0"/>`}
+h+=`<path d="${d}" fill="none" stroke="#9d8cf0" stroke-width="3"/>`;const err=Math.abs(y-130);h+=`<line x1="${x}" x2="${x}" y1="130" y2="${y}" stroke="#e2706a" stroke-width="2"/>`;sv.innerHTML=h;
+o.innerHTML=`End-of-arch deviation (display units): <b class="mono ${err>25?'bad':err>10?'warn':'ok'}">${err.toFixed(0)}</b>. `+(n<=4&&ref===1?'Short span with references — small and manageable.':ref===3&&n>=10?'This is the full-arch problem: long span, flat featureless tissue, moving mucosa.':'Error grows with span and with fewer references.')}
+s.oninput=u;document.getElementById('l3s6go').onclick=u;document.querySelectorAll('#l3s06 [data-ref]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l3s06 [data-ref]').forEach(x=>x.classList.remove('on'));b.classList.add('on');ref=+b.dataset.ref;u()});u();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+const M={stl:'<b>STL</b> — the oldest and most common; fast to send and quick for CAD/CAM. "STL is fine" for implants.',ply:'<b>PLY</b> — adds colour so the technician can see finish lines (crowns, veneers, onlays). Most current scanners export it.',obj:'<b>OBJ</b> — geometry, colour and texture; an open format for high-aesthetic work and showing patients.',dcm:'<b>DCM</b> — similar richness, but opens only in its own software.'};
+document.querySelectorAll('#l3s07 [data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l3s07 [data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('l3s7o').innerHTML=M[b.dataset.f];document.querySelectorAll('#l3s7t tr[data-r]').forEach(tr=>tr.style.background=tr.dataset.r===b.dataset.f?'rgba(157,140,240,.15)':'')});
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+document.getElementById('l3s10bars').innerHTML='<div style="display:flex;gap:4px;margin-top:6px">'+Array.from({length:15},(_,k)=>`<div title="study ${k+1}" style="flex:1;height:34px;border-radius:5px;background:${k<10?'#9d8cf0':'#253142'}"></div>`).join('')+'</div><p class="muted" style="font-size:.88rem;margin-top:6px"><span class="acc">■</span> photogrammetry more accurate &nbsp; <span style="color:#253142">■</span> other findings</p>';
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const T=[['Holes in the scan body','Incomplete capture','Rescan the scan body until complete. Never let the software "fill" a scan body — it has no idea what belongs there.'],
+['Steps or double surfaces','Stitching error','Repeat the scan, following one consistent scanning path.'],
+['Noisy, glossy patches','Saliva or reflection','Dry, retract, rescan. Dry the scan body too.'],
+['Wrong occlusal contacts','Bite registration error','Redo the bite scan.'],
+['Scan body barely above the tissue','Deep implant','Longer scan body, scan at MUA level, or take a conventional impression.'],
+['Flat emergence profile','Tissue collapsed after removing the healing abutment','Scan the emergence profile immediately after removal.'],
+['Blurred, fogged image','Cold tip fogging','Warm the tip before scanning.'],
+['Crown fits the model, not the mouth','Wrong scan body or connection','Check the pack and lot number; rescan with the right one.']];
+const b=document.getElementById('l3s13b'),o=document.getElementById('l3s13o');b.innerHTML=T.map((t,k)=>`<button class="btn" data-k="${k}" style="display:block;width:100%;text-align:left;box-sizing:border-box">${t[0]}</button>`).join('');
+b.querySelectorAll('button').forEach(x=>x.onclick=()=>{b.querySelectorAll('button').forEach(y=>y.classList.remove('on'));x.classList.add('on');const t=T[+x.dataset.k];o.innerHTML=`<h3>${t[0]}</h3><p><b class="acc">Cause:</b> ${t[1]}</p><p><b class="acc">Fix:</b> ${t[2]}</p>`});
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+let u='',l='';for(let k=0;k<12;k++){const x=30+k*39;const miss=(k===9||k===10||k===11);u+=miss?`<rect x="${x}" y="62" width="34" height="40" rx="7" fill="none" stroke="#253142" stroke-dasharray="3 3"/>`:`<rect x="${x}" y="62" width="34" height="40" rx="7" fill="#ece7dc" opacity="${k===5?.95:.75}"/>`;
+l+=k===1?`<rect x="${x}" y="200" width="34" height="36" rx="7" fill="none" stroke="#253142" stroke-dasharray="3 3"/>`:`<rect x="${x}" y="200" width="34" height="36" rx="7" fill="#b9ae96" opacity=".55"/>`}
+document.getElementById('l3s15u').innerHTML=u;document.getElementById('l3s15l').innerHTML=l;
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sup=document.getElementById('l3s17sup'),heat=document.getElementById('l3s17heat'),o=document.getElementById('l3s17o');
+function set(m){document.querySelectorAll('#l3s17 [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+sup.innerHTML=[130,430].map(x=>m==='t'?`<path d="M${x-22} 150 Q${x-24} 220 ${x} 250 Q${x+24} 220 ${x+22} 150Z" fill="#e8e0cf"/><path d="M${x-27} 160 Q${x-28} 226 ${x} 256 Q${x+28} 226 ${x+27} 160" fill="none" stroke="#e5b55a" stroke-dasharray="3 3" stroke-width="3"/>`:`<rect x="${x-14}" y="150" width="28" height="100" rx="6" fill="#8f99a6"/>`).join('');
+const r=m==='t'?26:44;heat.innerHTML=[205,355].map(x=>`<circle cx="${x}" cy="115" r="${r}" fill="url(#l3hot)"/>`).join('');
+o.innerHTML=m==='t'?'Teeth move slightly in their ligaments and give proprioceptive feedback — a zirconia bridge on teeth is more forgiving.':'<b>No ligament, no proprioception.</b> The implant is rigid in bone, so more stress goes straight into the restoration — concentrated at the connectors, the commonest failure site in multi-unit restorations. Patients may also bite harder without feeling it.'}
+document.querySelectorAll('#l3s17 [data-m]').forEach(b=>b.onclick=()=>set(b.dataset.m));set('t');
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const M=[['Feldspathic porcelain','Glass-based','The most aesthetic and translucent, and the weakest. Used for high-aesthetic veneers and as the layering ceramic over cores.'],
+['Lithium disilicate (e.max)','Particle-filled glass','"The ceramic that changed dentistry" — highly aesthetic, good strength, long clinical record, easy digital workflow. Excellent for single units.'],
+['5Y zirconia','Polycrystalline','Most translucent zirconia grade, lowest strength of the grades — roughly in lithium disilicate territory.'],
+['4Y zirconia','Polycrystalline','Intermediate translucency and strength.'],
+['3Y zirconia','Polycrystalline','The original high-strength zirconia (quoted about 1,200 MPa, roughly three times e.max), least translucent.']];
+const r=document.getElementById('l3s18r');function u(){const k=+r.value;document.getElementById('l3s18v').textContent=M[k][0];document.getElementById('l3s18k').setAttribute('cx',30+k*125);
+document.getElementById('l3s18o').innerHTML=`<span class="pill a">${M[k][1]}</span><p style="margin-top:6px">${M[k][2]}</p>`}r.oninput=u;u();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+let h='';for(let i=0;i<10;i++)for(let j=0;j<5;j++){const x=50+i*45,y=40+j*45;h+=`<rect class="gr" x="${x}" y="${y}" width="40" height="40" rx="8" fill="#9d8cf0" fill-opacity=".35" stroke="#9d8cf0"/>`}
+document.getElementById('l3s19g').innerHTML=h;
+const st=document.querySelector('#l3s19 .stepper');const grs=[...st.querySelectorAll('.gr')];
+st.addEventListener('step',e=>{const k=e.detail;grs.forEach(g=>{const x=+g.getAttribute('x')+20,y=+g.getAttribute('y')+20;const lineY=x<200?70+(x-60)*60/140:x<300?130+(x-200)*.36:166+(x-300)*.376;const near=Math.abs(y-lineY)<40;const reach=k===1?x<200:k===2?x<300:k>=3;g.setAttribute('fill',near&&reach&&k>0?'#c9a45c':'#9d8cf0');g.setAttribute('width',near&&reach&&k>1?44:40)})});
+st._set();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const r=document.getElementById('l3s20r'),sv=document.getElementById('l3s20svg');
+const D={3:['tetragonal, fine grains','Strongest, least translucent. Long-span bridges and high-load posterior work.'],4:['tetragonal + some cubic','A compromise: more translucent, less strong.'],5:['more cubic, larger grains','Translucent, aesthetic; much weaker — short anterior/premolar spans only.'],6:['highest cubic content','The most translucent offering; lowest strength.']};
+function u(){const y=+r.value;document.getElementById('l3s20v').textContent=y+'Y';const tr=(y-3)/3,str=1-tr*.6;
+let h='<text x="20" y="30" class="lbl">grain structure</text>';const gs=14+tr*16;for(let i=0;i<Math.floor(220/gs);i++)for(let j=0;j<Math.floor(150/gs);j++)h+=`<rect x="${20+i*gs}" y="${45+j*gs}" width="${gs-2}" height="${gs-2}" rx="2" fill="#9d8cf0" fill-opacity="${.25+((i*7+j*3)%5)*.08}"/>`;
+h+=`<text x="300" y="60" class="lbl">translucency</text><rect x="300" y="70" width="200" height="16" rx="8" fill="#18212c"/><rect x="300" y="70" width="${60+tr*140}" height="16" rx="8" fill="#ece7dc"/>`;
+h+=`<text x="300" y="130" class="lbl">flexural strength</text><rect x="300" y="140" width="200" height="16" rx="8" fill="#18212c"/><rect x="300" y="140" width="${200*str}" height="16" rx="8" fill="#9d8cf0"/>`;
+h+=`<text x="300" y="200" style="font-size:14px">${D[y][0]}</text>`;sv.innerHTML=h;document.getElementById('l3s20o').innerHTML=`<p>${D[y][1]}</p><p class="muted" style="font-size:.9rem">Bigger cubic grains scatter less light — more translucency — at the cost of strength. Bars are relative, not data.</p>`}
+r.oninput=u;u();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sv=document.getElementById('l3s25svg'),o=document.getElementById('l3s25o');
+const D=[[['Porcelain',.8],['Glazed zirconia',.3],['Polished zirconia',.28]],[['Porcelain',.9],['Glazed zirconia',.62],['Polished zirconia',.32]]];
+function set(k){document.querySelectorAll('#l3s25 [data-t]').forEach((b,j)=>b.classList.toggle('on',j===k));let h='<text x="20" y="24" class="lbl">relative wear of the opposing natural tooth (illustrative)</text>';
+D[k].forEach(([n,v],i)=>{const y=50+i*62;h+=`<text x="20" y="${y+22}" style="font-weight:700">${n}</text><rect x="190" y="${y+6}" width="300" height="24" rx="6" fill="#18212c"/><rect x="190" y="${y+6}" width="${300*v}" height="24" rx="6" fill="${i===0?'#c9a45c':i===1?'#e5b55a':'#9d8cf0'}" style="transition:width .6s"/>`});sv.innerHTML=h;
+o.innerHTML=k===0?'A 2021 clinical study: zirconia caused <b>less</b> antagonist wear than porcelain. A 2023 study: polished vs glazed zirconia were not significantly different at 6 months.':'Beyond 6 months the <b>glazed</b> zirconia wore the opposing teeth more — once the glaze wears through, a rough surface is left. Porcelain remains the most abrasive.'}
+document.querySelectorAll('#l3s25 [data-t]').forEach(b=>b.onclick=()=>set(+b.dataset.t));set(0);
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+let mode='single';const r=document.getElementById('l3s26r'),o=document.getElementById('l3s26o');
+function u(){const s=+r.value;document.getElementById('l3s26v').textContent=s+' mm';let rows;
+if(mode==='single')rows=[['Screw-retained implant crown','≥ 4–5 mm',s>=4],['Cement-retained implant crown','≥ 7–8 mm',s>=7]];
+else rows=[['Monolithic zirconia full arch','≥ ~12 mm',s>=12],['Hybrid (titanium bar + zirconia; metal-acrylic)','≥ 15–17 mm',s>=15]];
+o.innerHTML='<table class="t"><tr><th>Option</th><th>Needs</th><th></th></tr>'+rows.map(x=>`<tr><td>${x[0]}</td><td class="mono">${x[1]}</td><td>${x[2]?'<span class="ok">✓ space</span>':'<span class="bad">✗ too little</span>'}</td></tr>`).join('')+'</table>'+
+(mode==='arch'&&s<12?'<p class="callout bad" style="margin-top:10px">Don\'t force zirconia into too little space — you will get catastrophic fracture. Consider whether vertical dimension or bone reduction can create space, and what alternative the space allows.</p>':mode==='single'&&s<4?'<p class="callout bad" style="margin-top:10px">Too little space for a reliable implant crown — re-plan.</p>':'')}
+r.oninput=u;document.querySelectorAll('#l3s26 [data-r]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l3s26 [data-r]').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.r;r.value=mode==='single'?6:13;u()});u();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+let g=3,un=3;const H=document.getElementById('l3s27h'),W=document.getElementById('l3s27w'),o=document.getElementById('l3s27o'),sv=document.getElementById('l3s27svg');
+function u(){const h=+H.value,w=+W.value;document.getElementById('l3s27hv').textContent=h+' mm';document.getElementById('l3s27wv').textContent=w+' mm';
+const area=Math.PI/4*h*w;const need=g===3?(un===3?7:9):12;const allowed=!(g!==3&&un===4);const rel=(w*h*h)/(2.5*9);
+let s='';const S=34;s+=`<ellipse cx="150" cy="130" rx="${w*S/2}" ry="${h*S/2}" fill="#9d8cf0" fill-opacity=".35" stroke="#9d8cf0" stroke-width="3"/><text x="150" y="250" text-anchor="middle" class="lbl">cross-section (oval)</text>`;
+s+=`<line x1="${150+w*S/2+16}" x2="${150+w*S/2+16}" y1="${130-h*S/2}" y2="${130+h*S/2}" stroke="#c9a45c" stroke-width="2"/><text x="${150+w*S/2+24}" y="134" style="font-family:var(--mono);font-size:13px;fill:#c9a45c">h</text>`;
+s+=`<text x="330" y="70" class="lbl">area</text><text x="330" y="100" style="font-family:var(--mono);font-size:26px;fill:${area>=need?'#5cc08f':'#e2706a'}">${area.toFixed(1)} mm²</text><text x="330" y="124" class="lbl">needed: ${need} mm²</text>`;
+s+=`<text x="330" y="170" class="lbl">relative bending strength</text><rect x="330" y="180" width="160" height="14" rx="7" fill="#18212c"/><rect x="330" y="180" width="${Math.min(160,rel*80)}" height="14" rx="7" fill="#c9a45c"/>`;sv.innerHTML=s;
+o.innerHTML=!allowed?`<b class="bad">${g}Y is not for 4+ unit spans.</b> Use 3Y for longer bridges.`:area>=need?`<b class="ok">Meets ${g}Y guidance for ${un===3?'2–3':'4+'} units.</b>`+(g===5?' <span class="warn">5Y: short premolar/anterior spans only.</span>':''):`<b class="bad">Under-sized for ${g}Y.</b> Increase height first.`}
+H.oninput=W.oninput=u;document.querySelectorAll('#l3s27 [data-g]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l3s27 [data-g]').forEach(x=>x.classList.remove('on'));b.classList.add('on');g=+b.dataset.g;u()});
+document.querySelectorAll('#l3s27 [data-u]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l3s27 [data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');un=+b.dataset.u;u()});u();
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const Q=[['LR6 single implant, opposing natural tooth',['Monolithic polished zirconia','Veneered zirconia','Feldspathic porcelain'],0,'Monolithic zirconia — any grade will do for a single unit; polished; no veneer to chip; CAD/CAM abutment or Ti-base (custom abutments preferred posteriorly for emergence and to avoid a "lollipop" design).'],
+['UR1 — veneered crown chipped twice',['Fully veneered zirconia again','Lithium disilicate or micro-veneered zirconia','Monolithic 5Y without characterisation'],1,'High aesthetic demand with controlled load → lithium disilicate. Higher load or parafunction → micro-veneered zirconia on a Ti-base with the incisal edge left in zirconia.'],
+['UL4–UL6 bridge on two implants',['Lithium disilicate bridge','Monolithic zirconia with adequate connectors','5Y zirconia, thin connectors'],1,'Zirconia becomes more defensible as span increases; e.max is for single units. Monolithic, 3Y (or 4Y for 3 units) with connectors meeting the area guidance.'],
+['Lower terminal dentition (full arch)',['Decide by FP class, space and budget','Always monolithic zirconia','Always metal-acrylic'],0,'Without the prosthetic-space measurement Helen\'s arch can\'t be finalised: ≥12 mm suits monolithic zirconia; 15–17 mm allows a Ti-bar hybrid; large tissue replacement or uncertainty → start with metal-acrylic/PMMA to test the design.']];
+const f=document.getElementById('l3s29f');f.innerHTML=Q.map((q,k)=>`<div style="margin-bottom:12px"><b>${q[0]}</b><div>${q[1].map((a,j)=>`<button class="btn sm" data-q="${k}" data-a="${j}">${a}</button>`).join('')}</div></div>`).join('')+'<button class="btn" id="l3s29c">Check</button>';
+const pick={};f.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q;f.querySelectorAll(`[data-q="${k}"]`).forEach(x=>x.classList.remove('on'));b.classList.add('on');pick[k]=+b.dataset.a});
+document.getElementById('l3s29c').onclick=()=>{let n=0;document.getElementById('l3s29o').innerHTML=Q.map((q,k)=>{const ok=pick[k]===q[2];if(ok)n++;return `<p><b class="${ok?'ok':'bad'}">${ok?'✓':'✗'} ${q[0]}</b><br><span class="muted">${q[3]}</span></p>`}).join('')+`<p class="big">${n}/4</p>`};
+
+}catch(e){console.error('L3 slide script',e)}})();
+</script>
+</body>
+</html>

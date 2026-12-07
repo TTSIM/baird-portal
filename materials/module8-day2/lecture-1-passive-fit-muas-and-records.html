@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 1 · Passive Fit, Multi-Unit Abutments & Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121922;--panel2:#18212c;--line:#253142;--ink:#ece7dc;--muted:#98a4b1;--gold:#c9a45c;--acc:#4cc9c0;--ok:#5cc08f;--bad:#e2706a;--warn:#e5b55a;--r:14px;
+--serif:'Cormorant Garamond',Georgia,serif;--ui:Rajdhani,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 18.5px/1.5 var(--ui)}
+body{display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1100px 560px at 85% -12%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),var(--bg)}
+header{display:flex;align-items:center;gap:16px;padding:9px 18px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.82);backdrop-filter:blur(8px);z-index:5}
+.brand{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--gold);white-space:nowrap}
+.brand small{color:var(--muted);font-family:var(--ui);font-size:.8rem;margin-left:8px;font-weight:600}
+.chapters{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;justify-content:flex-end}
+.chapters::-webkit-scrollbar{display:none}
+.chapters button{all:unset;cursor:pointer;padding:5px 12px;border-radius:99px;font-weight:600;font-size:.88rem;color:var(--muted);border:1px solid transparent;white-space:nowrap;transition:.2s}
+.chapters button:hover{color:var(--ink);border-color:var(--line)}
+.chapters button.on{color:var(--bg);background:var(--acc)}
+.chapters button.done:not(.on){color:var(--ink)}
+main{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:30px max(26px,calc((100vw - 1200px)/2)) 36px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+footer{display:flex;align-items:center;gap:12px;padding:8px 18px;border-top:1px solid var(--line);background:rgba(10,14,19,.85);position:relative}
+footer .prog{position:absolute;left:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--acc));transition:width .35s}
+footer .ttl{flex:1;color:var(--muted);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer .cnt{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.nb{all:unset;cursor:pointer;padding:6px 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--ink);font-size:.92rem;transition:.2s}
+.nb:hover{border-color:var(--acc);color:var(--acc)}
+.nb.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;line-height:1.12}
+h2{font-size:2.35rem;margin-bottom:6px}
+h2 em{color:var(--acc);font-style:italic}
+h3{font-size:1.38rem;color:var(--gold);margin-bottom:6px}
+h4{font-size:1.15rem;margin-bottom:4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:78ch;margin:0 0 18px}
+.mono{font-family:var(--mono)}
+.acc{color:var(--acc)}.gold{color:var(--gold)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g64{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.g46{display:grid;grid-template-columns:1fr 1.5fr;gap:18px}
+@media(max-width:860px){.grid2,.grid3,.grid4,.g64,.g46{grid-template-columns:1fr}h2{font-size:1.9rem}.brand small{display:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card.hl{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.card ul,.card ol{margin:4px 0 0;padding-left:20px}.card li{margin:3px 0}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:6px 0;border-bottom:1px dashed var(--line)}ul.clean li:last-child{border:0}
+.callout{border-left:3px solid var(--acc);background:var(--panel2);padding:11px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.callout.warn{border-color:var(--warn)}.callout.bad{border-color:var(--bad)}.callout.gold{border-color:var(--gold)}
+.flag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,transparent);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--panel2);border:1px solid var(--line);margin:2px 4px 2px 0}
+.pill.a{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+.big{font-family:var(--mono);font-size:2.2rem;font-weight:600;color:var(--acc);line-height:1}
+table.t{width:100%;border-collapse:collapse;font-size:.97rem}
+table.t th{font-family:var(--ui);text-align:left;color:var(--gold);font-weight:700;border-bottom:1px solid var(--line);padding:7px 8px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:7px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:.95rem;transition:.18s;margin:3px 6px 3px 0;text-align:center}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.sm{padding:4px 10px;font-size:.85rem}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number]{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font:600 1rem var(--mono);width:100px}
+label.rl{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-top:8px}
+label.rl b{font-family:var(--mono);color:var(--acc)}
+svg{max-width:100%;height:auto;display:block}
+.fig svg{max-height:56vh;margin:0 auto;width:auto}.fig svg[viewBox]{width:100%}
+svg text{font-family:var(--ui);fill:var(--ink)}
+svg .lbl{font-size:13px;fill:var(--muted);font-weight:600}
+.fig{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.cap{font-size:.88rem;color:var(--muted);margin-top:6px}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.flip{cursor:pointer;display:grid;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s;min-height:120px}
+.flip:hover{border-color:var(--acc);transform:translateY(-2px)}
+.flip>.front,.flip>.back{grid-area:1/1;padding:15px 16px;transition:opacity .3s,transform .3s}
+.flip>.front{display:flex;flex-direction:column;justify-content:center}
+.flip>.front h4{color:var(--gold)}
+.flip>.front::after{content:'tap to reveal';font-size:.75rem;color:var(--muted);margin-top:6px}
+.flip>.back{opacity:0;transform:rotateX(70deg);font-size:.96rem}
+.flip.on{background:var(--panel2);border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.flip.on>.front{opacity:0;transform:rotateX(-70deg)}
+.flip.on>.back{opacity:1;transform:none}
+/* tabs */
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabbar button{all:unset;cursor:pointer;padding:6px 14px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:.95rem;background:var(--panel)}
+.tabbar button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.pane{display:none;animation:fade .3s}.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* mcq */
+.mcq{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.mcq .q{font-weight:700;font-size:1.06rem;margin-bottom:10px}
+.mcq .opt{all:unset;cursor:pointer;display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel2);transition:.15s}
+.mcq .opt:hover{border-color:var(--acc)}
+.mcq .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.mcq .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.mcq .fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:.96rem}
+.mcq.done .fb{display:block}
+/* classify */
+.classify .ci{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel)}
+.classify .ci>span{flex:1;min-width:180px}
+.classify .ci.right{border-color:var(--ok)}.classify .ci.wrong{border-color:var(--bad)}
+.classify .ci .why{flex-basis:100%;font-size:.9rem;color:var(--muted);display:none}
+.classify .ci.right .why,.classify .ci.wrong .why{display:block}
+.cscore{font-family:var(--mono);color:var(--acc);margin-top:6px}
+/* order */
+.order .oi{cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel);transition:.15s}
+.order .oi:hover{border-color:var(--acc)}
+.order .oi b{font-family:var(--mono);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-size:.85rem}
+.order .oi.picked b{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.order .oi.right{border-color:var(--ok)}.order .oi.wrong{border-color:var(--bad)}
+.order .ores{margin-top:6px;font-weight:700}
+/* hotspots */
+[data-hs]{cursor:pointer;transition:opacity .2s,filter .2s}
+[data-hs]:hover{filter:brightness(1.35)}
+.hson{filter:drop-shadow(0 0 6px var(--acc)) brightness(1.3)}
+.hspanel{min-height:70px}
+.hspanel:empty::before{content:'Click a highlighted part of the diagram.';color:var(--muted)}
+/* stepper */
+.stepctl{display:flex;align-items:center;gap:8px;margin:8px 0}
+.stepctl .sl{font-family:var(--mono);color:var(--muted);font-size:.85rem}
+[data-s]{transition:opacity .45s,transform .45s}
+.stepper [data-s]:not(.shown){opacity:0;pointer-events:none}
+.stepper [data-cap]{display:none}.stepper [data-cap].shown{display:block;animation:fade .3s}
+details.acc{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.acc summary{cursor:pointer;padding:10px 0;font-weight:700;list-style:none}
+details.acc summary::before{content:'＋ ';color:var(--acc)}details.acc[open] summary::before{content:'－ '}
+details.acc>div{padding:0 0 12px}
+.revbody{display:none;animation:fade .3s}.revbody.on{display:block}
+/* notes */
+.note{display:none;margin-top:16px;border:1px dashed color-mix(in srgb,var(--gold) 50%,transparent);border-radius:12px;padding:10px 14px;font-size:.93rem;color:var(--muted);background:rgba(201,164,92,.05)}
+.note::before{content:'Teaching notes';display:block;font-family:var(--serif);font-size:1.05rem;color:var(--gold);margin-bottom:4px}
+body.notes .note{display:block}
+/* cover */
+.cover{min-height:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.cover h1{font-size:3.05rem;line-height:1.02}
+.cover h1 em{color:var(--acc)}
+.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cover .rule{width:90px;height:2px;background:linear-gradient(90deg,var(--gold),var(--acc));margin:16px 0}
+@media(max-width:860px){.cover{grid-template-columns:1fr}.cover h1{font-size:2.5rem}}
+.help{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:20}
+.help.on{display:grid}
+.help .card{max-width:420px}
+kbd{font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BAIRD Academy<small>5 December · Full-arch prosthetics, scanning &amp; materials</small></div>
+  <nav class="chapters" id="chapters"></nav>
+</header>
+<main id="deck">
+<!-- L1 part1: slides 1–10 -->
+<section class="slide" id="l1s01" data-ch="Context" data-title="Cover">
+<div class="cover">
+  <div>
+    <div class="pill a">Lecture 1 of 3 · Implant prosthetics</div>
+    <h1>Passive fit: <em>multi-unit abutments</em>, records &amp; verification</h1>
+    <div class="rule"></div>
+    <p class="lead">Why multi-unit prostheses must seat on every implant at once, how to test for it, and the workflows that make the test unnecessary.</p>
+    <div class="meta"><span class="pill">Lecture: Ahmed (implant prosthetics)</span><span class="pill">Discussion: Hassan</span><span class="pill">30 slides</span></div>
+    <div class="card" style="max-width:560px"><h3>By the end you should be able to</h3>
+      <ul><li>Define misfit and its vertical, horizontal and angular parts</li><li>Run and critique the Sheffield and modified Sheffield tests</li><li>Choose straight vs angled MUAs and respect their screw torques</li><li>Verify short-span scans and capture full-arch records (the "data tripod")</li></ul></div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 420 330" aria-label="Bridge seated on four multi-unit abutments">
+      <defs><linearGradient id="l1cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4cc9c0" stop-opacity=".35"/><stop offset="1" stop-color="#4cc9c0" stop-opacity="0"/></linearGradient></defs>
+      <path d="M20 200 Q210 170 400 200 L400 330 L20 330Z" fill="#1d2633"/>
+      <path d="M20 200 Q210 170 400 200" fill="none" stroke="#c46f6f" stroke-width="10" opacity=".55"/>
+      <g id="l1cimp"></g>
+      <rect x="40" y="112" width="340" height="52" rx="18" fill="#ece7dc" opacity=".92"/>
+      <g fill="#cfc8ba">
+        <rect x="52" y="96" width="36" height="34" rx="9"/><rect x="92" y="94" width="36" height="36" rx="9"/><rect x="132" y="92" width="36" height="38" rx="9"/><rect x="172" y="90" width="36" height="40" rx="9"/><rect x="212" y="90" width="36" height="40" rx="9"/><rect x="252" y="92" width="36" height="38" rx="9"/><rect x="292" y="94" width="36" height="36" rx="9"/><rect x="332" y="96" width="36" height="34" rx="9"/></g>
+      <rect x="40" y="164" width="340" height="6" fill="url(#l1cg)"/>
+      <text x="210" y="40" text-anchor="middle" style="font-family:var(--serif);font-size:22px;fill:#c9a45c">one prosthesis · four implants · zero force</text>
+    </svg>
+    <p class="cap">Every interface must close at the same moment — without the screw doing the work.</p>
+  </div>
+</div>
+
+</section>
+
+<section class="slide" id="l1s02" data-ch="Context" data-title="Getting your first implants placed: three mentoring routes">
+<h2>Before the science: <em>three routes</em> to your first cases</h2>
+<p class="lead">Hassan opened the day with a challenge: delegates who place more implants are the ones who go looking for cases. These routes run for roughly six months after graduation.</p>
+<div class="tabs">
+  <div class="tabbar"><button>Bring your own patient</button><button>Allocated patient</button><button>Overseas trip</button><button>Restorative stage</button></div>
+  <div class="pane"><div class="g64"><div class="card hl"><h3>Your patient, our clinic, a mentor beside you</h3>
+    <ul><li>Bring a suitable patient to the course clinic and place with a mentor.</li><li>The patient pays the treatment fee (stated as £1,500); the delegate pays nothing extra.</li><li>Implant sponsorship from Megagen was stated as up to five implants per delegate.</li><li>Alternative: arrange a GDC-registered local mentor at your own practice — one delegate had already placed her first implant this way.</li></ul></div>
+    <div class="card"><div class="big">5</div><p class="muted">sponsored implants per delegate (as stated)</p><div class="big" style="margin-top:12px">6 mo</div><p class="muted">window after graduation</p></div></div></div>
+  <div class="pane"><div class="card hl"><h3>Waiting-list patient allocated to you</h3>
+    <ul><li>For delegates who live far away or cannot find a patient willing to travel.</li><li>Priority given to those living furthest away.</li><li>You pay a mentoring fee (stated as £1,500). The course covers the implant, surgery costs and digital planning.</li><li>You place the implant with a mentor, then return to restore it with a mentor.</li></ul></div></div>
+  <div class="pane"><div class="card hl"><h3>Mentored overseas programme (early May bank holiday)</h3>
+    <ul><li>Place around six implants and assist on about twelve more.</li><li>Every case signed off by a UK, GDC-registered mentor.</li><li>Builds a portfolio you can show a principal or corporate group when asking to treat solo.</li></ul>
+    <p class="callout gold">"Do not wait for us to knock on your door." The message: the course gives the skill; the hunger to find cases is yours.</p></div></div>
+  <div class="pane"><div class="card hl"><h3>Restorative mentoring is lighter-touch</h3>
+    <ul><li>You rarely need a chairside mentor for the restorative phase.</li><li>Typical model: scan, send to the lab, the lab designs, and the mentor reviews the design remotely.</li><li>Problems usually come from a poor lab or poor design — that is where to involve your mentor.</li></ul></div></div>
+</div>
+<div class="note">Fees and sponsorship numbers are quoted as spoken on the day; confirm current terms with the course office before publishing.</div>
+</section>
+
+<section class="slide" id="l1s03" data-ch="Misfit" data-title="Single unit vs multi-unit: the seating problem">
+<h2>One implant is easy. <em>Four at once</em> is the problem.</h2>
+<p class="lead">A single crown only has to meet one implant. A bridge has to meet every implant <b>simultaneously</b> — with no periodontal ligament to hide a small error.</p>
+<div class="g64">
+  <div class="fig"><svg viewBox="0 0 560 260" id="l1s3svg">
+    <rect x="0" y="170" width="560" height="90" fill="#1d2633"/>
+    <g id="l1s3imps"></g>
+    <g id="l1s3pros" style="transition:transform .8s cubic-bezier(.3,1.4,.5,1)"></g>
+    <g id="l1s3gaps"></g>
+    <text id="l1s3lab" x="280" y="30" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#c9a45c"></text>
+  </svg></div>
+  <div class="card"><h3>Try it</h3>
+    <button class="btn on" data-m="single">Single crown</button><button class="btn" data-m="pass">4-unit · passive</button><button class="btn" data-m="mis">4-unit · misfit</button>
+    <p id="l1s3txt" style="margin-top:10px"></p>
+    <div class="callout">The concept is easy to explain and difficult to achieve. Everything else in this lecture is a workflow for achieving it.</div></div>
+</div>
+<div class="note">Ahmed: single units are straightforward if emergence and occlusion are right. Multi-unit prosthetics introduce the requirement for simultaneous, passive seating — harder still at four to six units.</div>
+
+</section>
+
+<section class="slide" id="l1s04" data-ch="Misfit" data-title="What is misfit? Vertical, horizontal and angular">
+<h2>Misfit: the <em>gap</em> between restoration and implant</h2>
+<p class="lead">Misfit is a gap, mismatch or lack of passive fit between the restoration and the underlying implant or abutment. It has three components — and in practice it is almost always a combination.</p>
+<div class="grid2">
+  <div class="fig"><svg viewBox="0 0 360 280">
+    <rect x="0" y="200" width="360" height="80" fill="#1d2633"/>
+    <rect x="150" y="170" width="60" height="30" rx="4" fill="#4cc9c0"/><rect x="152" y="200" width="56" height="70" rx="6" fill="#8f99a6"/>
+    <line x1="150" x2="210" y1="170" y2="170" stroke="#c9a45c" stroke-dasharray="4 3"/>
+    <g id="l1s4fw" style="transition:transform .6s ease;transform-origin:180px 170px"><rect x="110" y="90" width="140" height="80" rx="12" fill="#ece7dc" opacity=".9"/><rect x="150" y="150" width="60" height="20" fill="#cfc8ba"/></g>
+    <text id="l1s4t" x="180" y="40" text-anchor="middle" style="font-size:18px;font-weight:700;fill:#4cc9c0">passive</text>
+  </svg></div>
+  <div class="card">
+    <button class="btn on" data-v="0">Passive</button><button class="btn" data-v="1">Vertical</button><button class="btn" data-v="2">Horizontal</button><button class="btn" data-v="3">Angular</button><button class="btn" data-v="4">Combined</button>
+    <p id="l1s4d" style="margin-top:12px"></p>
+    <div class="callout warn">"A misfit is a misfit" — the type matters less than recognising that one exists and finding its source.</div>
+  </div>
+</div>
+
+</section>
+
+<section class="slide" id="l1s05" data-ch="Misfit" data-title="Teeth vs implants: no periodontal ligament">
+<h2>Why implants are <em>less forgiving</em> than teeth</h2>
+<p class="lead">Force a slightly inaccurate bridge onto teeth and a tooth can shift a fraction, compressing its periodontal ligament. An osseointegrated implant cannot move — the strain stays in the components.</p>
+<div class="g64">
+  <div class="fig"><svg viewBox="0 0 560 280" id="l1s5svg">
+    <style>#l1s5svg .mv{transition:transform .7s ease}#l1s5svg.load .tooth{transform:translateX(6px) rotate(2deg)}#l1s5svg .bolt{opacity:0;transition:opacity .4s}#l1s5svg.load .bolt{opacity:1}#l1s5svg.load .pdl{stroke-width:2}</style>
+    <rect x="0" y="150" width="560" height="130" fill="#1d2633"/>
+    <text x="140" y="28" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#c9a45c">Natural tooth</text>
+    <text x="420" y="28" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#c9a45c">Implant</text>
+    <path class="pdl" d="M108 150 Q104 230 140 268 Q176 230 172 150" fill="none" stroke="#e5b55a" stroke-width="5" stroke-dasharray="3 3"/>
+    <g class="mv tooth" style="transform-origin:140px 260px"><path d="M112 150 Q108 228 140 262 Q172 228 168 150Z" fill="#e8e0cf"/><rect x="104" y="70" width="72" height="82" rx="18" fill="#ece7dc"/></g>
+    <rect x="404" y="128" width="32" height="22" fill="#4cc9c0"/><rect x="406" y="150" width="28" height="104" rx="7" fill="#8f99a6"/>
+    <rect x="384" y="70" width="72" height="60" rx="16" fill="#ece7dc"/>
+    <g class="bolt"><path d="M470 110 l-14 22 h10 l-10 22" fill="none" stroke="#e2706a" stroke-width="3"/><text x="478" y="150" style="font-size:13px;fill:#e2706a;font-weight:700">strain → screw, framework, bone</text>
+    <text x="190" y="120" style="font-size:13px;fill:#e5b55a;font-weight:700">PDL compresses</text></g>
+    <path d="M230 98 h80" stroke="#98a4b1" stroke-width="2" marker-end="url(#l1ar)"/><defs><marker id="l1ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#98a4b1"/></marker></defs>
+  </svg></div>
+  <div class="card"><h3>Apply a forced fit</h3><button class="btn" id="l1s5b">Tighten an inaccurate bridge</button>
+    <ul class="clean" style="margin-top:10px"><li><b class="gold">Tooth:</b> micro-movement within the PDL absorbs small discrepancies.</li><li><b class="gold">Implant:</b> no shock absorber, no proprioception — rigid components meet rigid bone.</li><li><b class="acc">So:</b> passive fit is essential on multiple implants, not a refinement.</li></ul></div>
+</div>
+
+</section>
+
+<section class="slide" id="l1s06" data-ch="Misfit" data-title="Consequences of misfit: mechanical vs biological">
+<h2>The bill arrives <em>later</em></h2>
+<p class="lead">On fit day a misfitting bridge can screw down and look fine. The consequences appear months later, in two families. Sort each one.</p>
+<div class="g64">
+<div class="classify" data-cats="Mechanical|Biological">
+  <div class="ci" data-c="Mechanical">Screw loosening — especially repeated loosening<span class="why">Rigid parts under constant preload; the first loosening should prompt a passivity check.</span></div>
+  <div class="ci" data-c="Mechanical">Prosthetic screw fracture<span class="why">All the strain ends in the screw. Retrieval can take a whole afternoon with magnification and an ultrasonic tip.</span></div>
+  <div class="ci" data-c="Mechanical">Framework fracture — even zirconia on titanium<span class="why">Misfit flexes the prosthesis; flexure leads to fracture regardless of material.</span></div>
+  <div class="ci" data-c="Mechanical">Acrylic or composite teeth "pinging off"<span class="why">Flexure of a non-passive framework debonds the teeth.</span></div>
+  <div class="ci" data-c="Mechanical">Implant body fracture<span class="why">Concentrated load on one part of the implant can split it — bone loss and replacement follow.</span></div>
+  <div class="ci" data-c="Biological">Bacterial ingress into micro-gaps<span class="why">Patients cannot clean a gap under a bridge they already find hard to clean.</span></div>
+  <div class="ci" data-c="Biological">Marginal bone loss<span class="why">Reported with misfit; whether pressure or bacteria drives it is debated, but the association is accepted.</span></div>
+</div>
+<div class="card"><h3>Prevention beats retrieval</h3><p>A fractured screw stuck in an abutment or implant means magnification, gentle ultrasonic work counter-clockwise, and hours of chair time.</p><div class="callout bad">If you're unscrewing broken screws, the passivity problem happened months earlier.</div></div>
+</div>
+</section>
+
+<section class="slide" id="l1s07" data-ch="Misfit" data-title="Screw loosening is a red flag">
+<h2>Repeated loosening is a <em>diagnosis</em>, not an inconvenience</h2>
+<div class="g64">
+<div class="mcq"><div class="q">A four-implant screw-retained bridge comes back with a loose prosthetic screw for the second time in three months. What should you do first?</div>
+<button class="opt">Retighten it to a higher torque than the manufacturer recommends</button>
+<button class="opt">Replace the screw with a new one and retighten to the same torque</button>
+<button class="opt" data-ok>Question the passivity of the prosthesis — remove it and assess fit before simply retightening</button>
+<button class="opt">Provide a night guard and review in six months</button>
+<div class="fb">From the first episode of loosening you should ask whether the prosthesis is passive; repeated loosening is "a very big red flag". Over-torquing small prosthetic screws risks fracture, and a new screw treats the symptom, not the cause.</div></div>
+<div class="card"><h3>Check-list on the loosened case</h3><ul><li>Is the bridge seating on every abutment with one screw in? (Sheffield)</li><li>Radiographs: any open interfaces?</li><li>Any rocking, flexure, chipped teeth?</li><li>Were records verified — or was a single unverified scan used?</li><li>Occlusion and parafunction as contributors</li></ul></div>
+</div>
+</section>
+
+<section class="slide" id="l1s08" data-ch="Misfit" data-title="Where misfit comes from: records, processing, fabrication">
+<h2>Three places misfit is <em>introduced</em></h2>
+<p class="lead">Diagnose the source before you fix it. Click each stage.</p>
+<div class="hswrap g64">
+<div class="fig"><svg viewBox="0 0 600 200">
+  <g data-hs="<h4>1 · Impression / scan (records)</h4>Inaccurate pick-up, an unverified intraoral scan with stitching error, components moving in the impression. <b>Fix:</b> retake or verify the record.">
+    <rect x="10" y="60" width="160" height="80" rx="14" fill="#18212c" stroke="#4cc9c0" stroke-width="2"/><text x="90" y="96" text-anchor="middle" style="font-weight:700;font-size:17px">Records</text><text x="90" y="118" text-anchor="middle" class="lbl">impression · scan</text></g>
+  <g data-hs="<h4>2 · Processing</h4>Analogue: casting the impression into a model introduces expansion/shrinkage. Digital: printing a model from the scan adds its own error. <b>Check:</b> the model against the mouth with a jig.">
+    <rect x="220" y="60" width="160" height="80" rx="14" fill="#18212c" stroke="#c9a45c" stroke-width="2"/><text x="300" y="96" text-anchor="middle" style="font-weight:700;font-size:17px">Processing</text><text x="300" y="118" text-anchor="middle" class="lbl">cast / printed model</text></g>
+  <g data-hs="<h4>3 · Fabrication</h4>The model is accurate but the framework was made with distortion. If the prosthesis does not fit the verified model, it is a fabrication problem — <b>no need for a new impression</b>.">
+    <rect x="430" y="60" width="160" height="80" rx="14" fill="#18212c" stroke="#e09f5a" stroke-width="2"/><text x="510" y="96" text-anchor="middle" style="font-weight:700;font-size:17px">Fabrication</text><text x="510" y="118" text-anchor="middle" class="lbl">framework · bridge</text></g>
+  <path d="M172 100h44M382 100h44" stroke="#98a4b1" stroke-width="2" marker-end="url(#l1ar)"/>
+</svg></div>
+<div class="card hspanel"></div>
+</div>
+<div class="mcq" style="margin-top:14px"><div class="q">A verification jig confirms the lab model matches the mouth. The finished bridge rocks on that model. Where is the error?</div>
+<button class="opt">Records — retake the impression</button><button class="opt">Processing — reprint the model</button><button class="opt" data-ok>Fabrication — the prosthesis itself</button>
+<div class="fb">An accurate model plus a prosthesis that doesn't fit the model = fabrication error. Send it back; the impression is not the problem.</div></div>
+</section>
+
+<section class="slide" id="l1s09" data-ch="Assessing" data-title="Roadmap: assessing vs achieving passivity">
+<h2>Two questions: <em>assess</em> and <em>achieve</em></h2>
+<p class="lead">The aim is to take records good enough that you stop depending on subjective fit tests. Click any node to jump to that part of the lecture.</p>
+<div class="grid2">
+  <div class="card"><h3>How do we assess passivity?</h3>
+    <button class="btn" onclick="LEC.go(9)">Sheffield test (1993) →</button><button class="btn" onclick="LEC.go(10)">Modified Sheffield →</button><button class="btn" onclick="LEC.go(11)">Why the tests are limited →</button>
+    <p class="muted" style="margin-top:8px">Tactile rocking, visual margin check, probing, radiographs.</p></div>
+  <div class="card hl"><h3>How do we achieve passivity?</h3>
+    <button class="btn" onclick="LEC.go(12)">1 · Multi-unit abutments →</button><button class="btn" onclick="LEC.go(20)">2 · Accurate records →</button><button class="btn" onclick="LEC.go(21)">Short span: verified IOS →</button><button class="btn" onclick="LEC.go(24)">Long span: data tripod →</button></div>
+</div>
+<div class="callout gold">The best passivity test is the one your workflow makes almost unnecessary.</div>
+</section>
+
+<section class="slide" id="l1s10" data-ch="Assessing" data-title="The Sheffield (one-screw) test — simulator">
+<h2>The <em>Sheffield</em> test, hands-on</h2>
+<p class="lead">Described by a Sheffield consultant in 1993: screw in <b>one terminal</b> abutment only, then check the remaining interfaces. Then swap to the opposite terminal and repeat.</p>
+<div class="g64">
+  <div class="fig"><svg viewBox="0 0 600 260" id="l1s10svg"></svg><p class="cap" id="l1s10cap"></p></div>
+  <div class="card">
+    <h3>1 · Case</h3><button class="btn on" data-case="0">Passive bridge</button><button class="btn" data-case="1">Mystery bridge</button>
+    <h3 style="margin-top:10px">2 · Screw in</h3><button class="btn" data-sc="0">Left terminal</button><button class="btn" data-sc="3">Right terminal</button>
+    <h3 style="margin-top:10px">3 · Check</h3><button class="btn" data-ck="rock">Finger rock</button><button class="btn" data-ck="xr">Periapicals</button>
+    <p id="l1s10out" style="margin-top:8px"></p>
+  </div>
+</div>
+<div class="note">Ahmed prefers periapicals over two OPGs because he can do his tactile and visual checks between films. Probing for a gap is the least reliable check.</div>
+
+</section>
+
+<!-- L1 part2: slides 11–20 -->
+<section class="slide" id="l1s11" data-ch="Assessing" data-title="The modified Sheffield test">
+<h2>The <em>modified</em> Sheffield test</h2>
+<p class="lead">The flaw in the original: with only one screw in, the bridge may never have fully seated. The modification seats it first. Put the steps in order.</p>
+<div class="g64">
+<div class="order">
+  <div class="oi" data-n="1">Seat the bridge and lightly tighten <b>all</b> screws by finger (about 5 Ncm) so it is fully home</div>
+  <div class="oi" data-n="2">Remove every screw except one terminal screw</div>
+  <div class="oi" data-n="3">Check the other interfaces: rocking, retracted visual check, radiographs</div>
+  <div class="oi" data-n="4">Swap to the opposite terminal screw only and repeat the checks</div>
+  <div class="oi" data-n="5">Decide: passive → proceed; not passive → find the source (records, processing or fabrication)</div>
+</div>
+<div class="card"><h3>Original vs modified</h3><table class="t"><tr><th></th><th>Sheffield</th><th>Modified</th></tr>
+<tr><td>Initial seating</td><td>One screw only</td><td>All screws, light pressure</td></tr><tr><td>Then</td><td>Check the rest</td><td>Remove all bar one, check</td></tr><tr><td>Risk</td><td>Bridge not fully seated</td><td>Still subjective</td></tr></table></div>
+</div>
+</section>
+
+<section class="slide" id="l1s12" data-ch="Assessing" data-title="Why the tests are not enough">
+<h2>"Do I have 100% confidence?" <em>No.</em></h2>
+<p class="lead">The Sheffield test is in the literature and you must know it — but in practice its value is limited. Tap each card.</p>
+<div class="flips">
+  <div class="flip"><div class="front"><h4>Subjective</h4></div><div class="back">There is no threshold reading. "Barely perceptible" rocking means different things to different hands.</div></div>
+  <div class="flip"><div class="front"><h4>Operator dependent</h4></div><div class="back">Hand the same bridge on the same model to a room of dentists: some will call it passive, some will not.</div></div>
+  <div class="flip"><div class="front"><h4>Technique sensitive</h4></div><div class="back">Screw sequence, finger pressure, film angulation and retraction all change what you see.</div></div>
+  <div class="flip"><div class="front"><h4>Probing is weak</h4></div><div class="back">Probing for a step at the margin was listed for completeness; it is not an accurate check.</div></div>
+  <div class="flip"><div class="front"><h4>The real lesson</h4></div><div class="back">Take records good enough that you are not relying on the test — especially with three or more implants.</div></div>
+</div>
+<div class="callout">Know the test; don't build your workflow on it.</div>
+</section>
+
+<section class="slide" id="l1s13" data-ch="MUAs" data-title="Anatomy of a straight multi-unit abutment">
+<h2>Anatomy of a <em>multi-unit abutment</em></h2>
+<p class="lead">An MUA screws into the implant and creates a new, standardised platform that the bridge screws onto. Click each part.</p>
+<div class="hswrap g64">
+<div class="fig"><svg viewBox="0 0 420 380">
+  <rect x="0" y="210" width="420" height="170" fill="#1d2633"/><path d="M0 200 Q210 185 420 200 L420 222 Q210 207 0 222Z" fill="#c46f6f" opacity=".45"/>
+  <g data-hs="<h4>Implant</h4>Bone-level implant placed about 3–4 mm deep so there is enough soft tissue over it. The MUA brings its restorative level up to the tissue."><rect x="170" y="250" width="80" height="120" rx="12" fill="#8f99a6"/>
+  <g stroke="#6c7682" stroke-width="3"><line x1="164" x2="256" y1="268" y2="274"/><line x1="164" x2="256" y1="290" y2="296"/><line x1="164" x2="256" y1="312" y2="318"/><line x1="164" x2="256" y1="334" y2="340"/></g></g>
+  <g data-hs="<h4>Connection into the implant</h4>On a straight MUA this part is <b>not indexed</b> — the whole abutment rotates as you drive it in, and it is torqued to a higher value than an angled MUA (check your system's figure)."><path d="M190 250 L196 212 L224 212 L230 250Z" fill="#4cc9c0" opacity=".8"/></g>
+  <g data-hs="<h4>Driver feature</h4>Looks like a hex but is not an index — it only lets the dedicated driver turn the abutment."><rect x="186" y="176" width="48" height="36" fill="#4cc9c0"/><path d="M186 186h48M186 202h48" stroke="#0a0e13" stroke-width="2"/></g>
+  <g data-hs="<h4>Restorative platform (non-engaging)</h4>A conical, non-indexed platform at tissue level. Non-engaging means divergent implants can share one prosthesis — the source of MUAs' <b>divergence tolerance</b>."><path d="M176 176 L190 140 L230 140 L244 176Z" fill="#66dbd2"/></g>
+  <g data-hs="<h4>Prosthetic screw</h4>Tiny, weak and torqued low (about 10–15 Ncm, system dependent). Easy to drop, easy to snap if you apply implant-abutment muscle memory."><rect x="203" y="70" width="14" height="80" rx="3" fill="#c9a45c"/><rect x="196" y="62" width="28" height="12" rx="3" fill="#c9a45c"/></g>
+  <g data-hs="<h4>Bridge cylinder / framework</h4>The prosthesis sits on the platform and is clamped by the prosthetic screw. Interfaces are above the gum — visible, X-ray friendly, and swapped without disturbing soft tissue."><path d="M150 140 L164 60 L256 60 L270 140Z" fill="#ece7dc" opacity=".35" stroke="#ece7dc"/></g>
+  <text x="300" y="100" class="lbl">bridge</text><text x="300" y="155" class="lbl">platform</text><text x="300" y="196" class="lbl">driver feature</text><text x="300" y="300" class="lbl">implant</text>
+</svg></div>
+<div class="card hspanel"></div>
+</div>
+</section>
+
+<section class="slide" id="l1s14" data-ch="MUAs" data-title="Why we use multi-unit abutments">
+<h2>Why use <em>MUAs</em> at all?</h2>
+<p class="lead">Ahmed's rule: to achieve passivity on multiple implants, always use a multi-unit abutment. Four reasons.</p>
+<div class="flips">
+  <div class="flip"><div class="front"><h4>1 · Divergence tolerance</h4></div><div class="back">Non-indexed conical platforms allow a single path of insertion over divergent implants.</div></div>
+  <div class="flip"><div class="front"><h4>2 · Angulation correction</h4></div><div class="back">Angled MUAs (e.g. 17°/30°) re-align tilted implants placed to avoid the sinus or mental nerve, so screw access and path of insertion line up.</div></div>
+  <div class="flip"><div class="front"><h4>3 · Platform at tissue level</h4></div><div class="back">Turns a bone-level implant into something like a tissue-level one: repeated try-ins happen above the gum, interfaces are visible, X-rays are easier to read.</div></div>
+  <div class="flip"><div class="front"><h4>4 · Component flexibility</h4></div><div class="back">Most systems share a standard ~4.1 platform, so third-party screws (e.g. for 3D-printed temporaries) can be used. Hassan noted Straumann uses a different diameter.</div></div>
+</div>
+<div class="callout gold">Hassan's summary: "It's worth paying extra for every MUA" — once you have seen what misfit costs.</div>
+</section>
+
+<section class="slide" id="l1s15" data-ch="MUAs" data-title="Straight vs angled MUAs">
+<h2><em>Straight</em> vs <em>angled</em> multi-units</h2>
+<div class="tabs">
+<div class="tabbar"><button>Compare</button><button>On a radiograph</button></div>
+<div class="pane"><div class="g46">
+  <div class="fig"><svg viewBox="0 0 360 260">
+    <rect x="0" y="180" width="360" height="80" fill="#1d2633"/>
+    <rect x="70" y="180" width="40" height="76" rx="7" fill="#8f99a6"/><path d="M66 180 L74 140 L106 140 L114 180Z" fill="#4cc9c0"/><rect x="85" y="96" width="10" height="50" fill="#c9a45c"/>
+    <text x="90" y="40" text-anchor="middle" style="font-weight:700">Straight</text><text x="90" y="60" text-anchor="middle" class="lbl">1 screw channel</text>
+    <g transform="rotate(28 270 200)"><rect x="250" y="180" width="40" height="76" rx="7" fill="#8f99a6"/><rect x="265" y="150" width="10" height="40" fill="#e5b55a"/></g>
+    <path d="M240 186 L250 140 L290 140 L300 176 Z" fill="#4cc9c0"/><rect x="264" y="96" width="10" height="50" fill="#c9a45c"/>
+    <text x="270" y="40" text-anchor="middle" style="font-weight:700">Angled</text><text x="270" y="60" text-anchor="middle" class="lbl">2 screw channels</text>
+    <text x="320" y="220" class="lbl" style="fill:#e5b55a">abutment screw</text>
+  </svg></div>
+  <table class="t"><tr><th></th><th>Straight</th><th>Angled</th></tr>
+  <tr><td>Screw channels</td><td>One — bridge to MUA</td><td>Two — MUA to implant, then bridge to MUA</td></tr>
+  <tr><td>Indexed?</td><td>No — whole abutment turns</td><td>Yes — once seated only the screw turns</td></tr>
+  <tr><td>Insertion torque</td><td>Higher</td><td>Lower — hollow, can snap if over-torqued</td></tr>
+  <tr><td>Cost (as stated)</td><td>~£50–60</td><td>~£70–80</td></tr>
+  <tr><td>Typical use</td><td>Upright anterior implants</td><td>Tilted posterior implants (sinus, mental nerve)</td></tr></table>
+</div><div class="callout">Prefer straight where possible: simpler surgery, simpler prosthetics, cheaper. Know your system's torque values for each.</div></div>
+<div class="pane"><div class="g46"><div class="fig"><svg viewBox="0 0 360 240" style="background:#0d0d0d;border-radius:10px">
+  <g opacity=".95"><rect x="60" y="120" width="30" height="100" rx="6" fill="#d9d9d9"/><path d="M56 120 L62 90 L88 90 L94 120Z" fill="#f2f2f2"/><rect x="71" y="60" width="8" height="40" fill="#fff"/>
+  <g transform="rotate(25 260 170)"><rect x="245" y="120" width="30" height="100" rx="6" fill="#d9d9d9"/><rect x="256" y="96" width="8" height="40" fill="#fff"/></g>
+  <path d="M232 128 L240 90 L272 90 L282 118Z" fill="#f2f2f2"/><rect x="252" y="56" width="8" height="40" fill="#fff"/>
+  <rect x="30" y="40" width="290" height="26" rx="6" fill="#bdbdbd" opacity=".6"/></g>
+  <text x="75" y="236" text-anchor="middle" style="fill:#98a4b1;font-size:12px">straight: one screw</text><text x="260" y="236" text-anchor="middle" style="fill:#98a4b1;font-size:12px">angled: two screws visible</text></svg></div>
+<div class="card"><h3>Reading the film</h3><p>On an angled MUA you can see the screw holding the MUA into the implant <b>and</b> the separate prosthetic screw holding the bridge onto the MUA. Two screws = angled.</p></div></div></div>
+</div>
+</section>
+
+<section class="slide" id="l1s16" data-ch="MUAs" data-title="Angulation correction — choose the MUA">
+<h2>Correcting a <em>tilted</em> implant</h2>
+<p class="lead">A posterior implant tilted to avoid the sinus will not accept a bridge alongside upright implants on straight MUAs. Pick the MUA that brings it back towards parallel. Angles available depend on your system (here 0°, 17°, 30°).</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 300" id="l1s16svg"></svg></div>
+<div class="card">
+  <label class="rl">Implant tilt <b id="l1s16tv">25°</b></label><input type="range" id="l1s16t" min="0" max="40" value="25">
+  <div style="margin-top:10px"><button class="btn" data-mu="0">0° straight</button><button class="btn on" data-mu="17">17°</button><button class="btn" data-mu="30">30°</button></div>
+  <p id="l1s16o" style="margin-top:10px"></p>
+  <p class="muted" style="font-size:.92rem">Planning software shows exactly where each option exits — choose it before surgery, not with the flap open.</p>
+</div></div>
+
+</section>
+
+<section class="slide" id="l1s17" data-ch="MUAs" data-title="Collar heights and digital selection">
+<h2>Choosing the <em>height</em></h2>
+<p class="lead">Catalogues offer straight MUAs from about 0.8 mm up to 5.5 mm. Ahmed uses almost only <b>2.5 mm</b> and <b>3.5 mm</b>, occasionally 4.5 mm — because implants placed to leave adequate soft tissue sit about 3–4 mm deep anyway.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 280" id="l1s17svg"></svg></div>
+<div class="card"><label class="rl">Soft tissue height over the implant <b id="l1s17v">3.0 mm</b></label><input type="range" id="l1s17r" min="1" max="6" step=".5" value="3">
+<p id="l1s17o" style="margin-top:10px"></p>
+<div class="callout"><b>Then vs now.</b> Analogue: look at the tissue, guess, open an abutment, check it against the guide. Digital: the planned MUA height and angle are chosen in the software before surgery.</div></div></div>
+
+<div class="note">Heights and angle options are system-specific (Ahmed cited 17° and 30° for his system). The rule of thumb here is a teaching simplification, not a manufacturer recommendation.</div>
+</section>
+
+<section class="slide" id="l1s18" data-ch="MUAs" data-title="Advantage: the platform moves to the tissue">
+<h2>Lifting the platform <em>to the tissue</em></h2>
+<div class="stepper g64" data-max="3">
+<div class="fig"><svg viewBox="0 0 520 300">
+  <rect x="0" y="210" width="520" height="90" fill="#2a3442"/><rect x="0" y="160" width="520" height="50" fill="#c46f6f" opacity=".45"/>
+  <rect x="236" y="210" width="48" height="80" rx="8" fill="#8f99a6"/>
+  <g data-s="0" data-only><ellipse cx="260" cy="210" rx="34" ry="8" fill="none" stroke="#e2706a" stroke-width="2"/><text x="300" y="235" class="lbl" style="fill:#e2706a">interface 3–4 mm subgingival</text></g>
+  <g data-s="1"><path d="M236 210 L240 166 L280 166 L284 210Z" fill="#4cc9c0" opacity=".8"/><path d="M232 166 L242 150 L278 150 L288 166Z" fill="#66dbd2"/></g>
+  <g data-s="2"><rect x="200" y="60" width="120" height="86" rx="16" fill="#ece7dc" opacity=".85"/><text x="340" y="100" class="lbl">on · off · on · off</text><path d="M260 40 v14" stroke="#98a4b1" stroke-width="2" marker-end="url(#l1ar)"/></g>
+  <g data-s="3"><rect x="150" y="130" width="220" height="40" fill="none" stroke="#e5b55a" stroke-dasharray="5 4"/><text x="260" y="124" text-anchor="middle" class="lbl" style="fill:#e5b55a">visible · X-ray friendly</text></g>
+</svg><div class="stepctl"></div></div>
+<div class="card">
+  <div data-cap="0"><h3>Bone-level implant</h3><p>Without an MUA the restorative interface sits deep in the soft tissue — hard to see, hard to clean, disturbed every time something is removed.</p></div>
+  <div data-cap="1"><h3>Add the MUA</h3><p>The platform now sits at tissue level — a bone-level implant behaves like a tissue-level one.</p></div>
+  <div data-cap="2"><h3>Repeated removal, no damage</h3><p>Records, try-ins, trial and fit: the bridge comes off many times. All of it happens above the soft tissue, which is left undisturbed.</p></div>
+  <div data-cap="3"><h3>You can see the fit</h3><p>Margins can be inspected directly and radiographs (periapicals or an OPG) read easily — impossible at implant level.</p></div>
+</div></div>
+</section>
+
+<section class="slide" id="l1s19" data-ch="MUAs" data-title="Disadvantages — and the torque trap">
+<h2>The downsides — and the <em>torque trap</em></h2>
+<div class="grid2">
+<div class="card"><h3>Disadvantages of MUAs</h3><ul>
+<li><b>Cost</b> — roughly £50–60 per straight, £70–80 per angled (as stated); Hassan estimated ~£400 extra on a full-arch lab bill.</li>
+<li><b>Restorative space</b> — MUAs consume height; watch posterior sectional three-unit bridges.</li>
+<li><b>Tiny prosthetic screws</b> — dropped easily, weak, may fracture and become stuck in the MUA (sometimes forcing MUA replacement and new records).</li>
+<li><b>Access</b> — long channels (e.g. lower anterior with lingual access) make retrieval hard.</li></ul></div>
+<div class="card hl"><h3>Set the prosthetic screw torque</h3>
+<label class="rl">Torque <b id="l1s19v">30 Ncm</b></label><input type="range" id="l1s19r" min="0" max="35" value="30">
+<svg viewBox="0 0 300 70" style="margin-top:8px"><rect x="10" y="30" width="280" height="12" rx="6" fill="#18212c"/><rect x="90" y="30" width="40" height="12" fill="#5cc08f"/><rect x="130" y="30" width="27" height="12" fill="#e5b55a"/><rect x="157" y="30" width="133" height="12" rx="0" fill="#e2706a" opacity=".7"/><circle id="l1s19k" cx="250" cy="36" r="9" fill="#ece7dc"/><text x="110" y="62" text-anchor="middle" class="lbl">10–15</text><text x="10" y="22" class="lbl">0</text><text x="280" y="22" class="lbl">35</text></svg>
+<p id="l1s19o"></p></div></div>
+
+</section>
+
+<section class="slide" id="l1s20" data-ch="MUAs" data-title="Shortcuts, exceptions, and identifying components">
+<h2>Shortcuts, exceptions and <em>which part is which</em></h2>
+<div class="grid2">
+<div class="card"><h3>The non-indexed shortcut</h3><p>Some clinicians make a two-implant bridge with one abutment non-indexed. Ahmed avoids it: you lose full seating into the connection, create gaps, and transfer stress to the screw.</p>
+<h3 style="margin-top:10px">Ahmed's only exceptions</h3><ul><li>External-hex implants — the platform already behaves like a multi-unit.</li><li>Some soft-tissue-level implants.</li></ul></div>
+<div class="classify" data-cats="Implant level|MUA level">
+  <div class="ci" data-c="Implant level">Scan body with an internal hex that goes inside the implant<span class="why">It follows the internal connection — implant-level.</span></div>
+  <div class="ci" data-c="MUA level">Scan body that sits over a conical platform<span class="why">Abutment-level record — needed once MUAs are fitted.</span></div>
+  <div class="ci" data-c="Implant level">Temporary cylinder with an index that fits into the implant<span class="why">Implant-level component.</span></div>
+  <div class="ci" data-c="MUA level">Photogrammetry scan flags<span class="why">Photogrammetry is always at MUA level (no implant-level systems, per Ahmed).</span></div>
+  <div class="ci" data-c="MUA level">MUA replicas in the lab model<span class="why">Full-arch models use MUA replicas, not implant replicas.</span></div>
+</div></div>
+<div class="callout warn">Owning a scan body from single-unit work does not mean it fits an MUA. Order the abutment-level version.</div>
+</section>
+
+<!-- L1 part3: slides 21–30 -->
+<section class="slide" id="l1s21" data-ch="Records" data-title="Records: short span vs long span">
+<h2>Accurate records: <em>how many implants?</em></h2>
+<p class="lead">Both short and long spans need full passivity, but long spans need far more accurate records to get there. Slide to see the route.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 560 200" id="l1s21svg"></svg></div>
+<div class="card"><label class="rl">Implants in the prosthesis <b id="l1s21v">2</b></label><input type="range" id="l1s21r" min="2" max="6" value="2"><div id="l1s21o" style="margin-top:10px"></div></div>
+</div>
+<div class="callout bad"><b>Is an intraoral scan on its own accurate enough?</b> No — not even for a short-span bridge. It must be verified.</div>
+
+</section>
+
+<section class="slide" id="l1s22" data-ch="Records" data-title="Digital verification: three scans, keep the two that agree">
+<h2>Digital verification: <em>three scans</em>, keep two</h2>
+<p class="lead">Scan 1: full upper, lower and bite. Scans 2 and 3: just the implant arch with scan bodies — about five minutes. The technician overlays them; two that agree are your verified record.</p>
+<div class="g64">
+<div class="fig"><svg viewBox="0 0 520 260" id="l1s22svg"></svg><p class="cap">Overlay of three scans of the same two scan bodies (deviation exaggerated for display).</p></div>
+<div class="card"><button class="btn" id="l1s22new">Take three scans</button>
+<p style="margin-top:8px">Which two scans match best?</p><div id="l1s22pairs"></div><p id="l1s22o"></p>
+<p class="muted" style="font-size:.9rem">Hassan's lab uses software that reports agreement chairside and asks for a fourth scan when no two match. With scanners that allow only one extra scan, save them as separate projects (e.g. "Patient 1, 2, 3") for the lab to download together.</p></div></div>
+
+</section>
+
+<section class="slide" id="l1s23" data-ch="Records" data-title="Physical verification: milled jig from the scan">
+<h2>Verify the <em>scan</em>, not the model</h2>
+<p class="lead">A verification jig must be milled directly from the same digital record the bridge will be made from. A jig built on a printed model verifies the model — not your scan.</p>
+<div class="tabs"><div class="tabbar"><button>✓ Milled from the scan</button><button>✗ Made on a printed model</button></div>
+<div class="pane"><div class="fig"><svg viewBox="0 0 640 120"><g style="font-weight:700"><rect x="10" y="30" width="150" height="60" rx="12" fill="#18212c" stroke="#4cc9c0"/><text x="85" y="66" text-anchor="middle">Intraoral scan</text>
+<rect x="245" y="30" width="150" height="60" rx="12" fill="#18212c" stroke="#4cc9c0"/><text x="320" y="66" text-anchor="middle">Milled aluminium jig</text>
+<rect x="480" y="30" width="150" height="60" rx="12" fill="#18212c" stroke="#5cc08f"/><text x="555" y="66" text-anchor="middle">Tests the scan ✓</text></g>
+<path d="M162 60h78M397 60h78" stroke="#98a4b1" stroke-width="2" marker-end="url(#l1ar)"/></svg></div></div>
+<div class="pane"><div class="fig"><svg viewBox="0 0 640 120"><g style="font-weight:700"><rect x="5" y="30" width="130" height="60" rx="12" fill="#18212c" stroke="#98a4b1"/><text x="70" y="66" text-anchor="middle">Scan</text>
+<rect x="170" y="30" width="140" height="60" rx="12" fill="#18212c" stroke="#e2706a"/><text x="240" y="66" text-anchor="middle">Printed model</text>
+<rect x="345" y="30" width="130" height="60" rx="12" fill="#18212c" stroke="#98a4b1"/><text x="410" y="66" text-anchor="middle">Jig on model</text>
+<rect x="510" y="30" width="125" height="60" rx="12" fill="#18212c" stroke="#e2706a"/><text x="572" y="66" text-anchor="middle">Tests model ✗</text></g>
+<path d="M137 60h28M312 60h28M477 60h28" stroke="#98a4b1" stroke-width="2" marker-end="url(#l1ar)"/></svg></div><p class="cap">The analogue habit of making jigs on models carried over into digital labs. Ask your technician to mill from the scan.</p></div></div>
+<div class="grid3" style="margin-top:12px">
+<div class="card"><h3>Why aluminium</h3><p>Cheap, rigid — and on a radiograph you can still see the internal components. A radiopaque jig only shows the outer platform; Ahmed has seen platforms look closed while the internals were off.</p></div>
+<div class="card"><h3>If it isn't passive</h3><p>The technician can add notches. Either rescan, or go analogue: section it with a handpiece, re-join intraorally and take a pick-up impression.</p></div>
+<div class="card"><h3>Ahmed's preference</h3><p>Stay digital: take more scans, re-verify, and only then proceed.</p></div></div>
+</section>
+
+<section class="slide" id="l1s24" data-ch="Records" data-title="The short-span bridge appointment sequence">
+<h2>Short-span bridge: <em>the sequence</em></h2>
+<p class="lead">Patients expect an implant crown to be "scan and fit". Bridges take three to four visits — say so at consent. Order the workflow.</p>
+<div class="g64">
+<div class="order">
+  <div class="oi" data-n="1">Explain to the patient that a bridge needs 3–4 restorative appointments</div>
+  <div class="oi" data-n="2">Full scan with bite, plus two implant-arch scans with scan bodies</div>
+  <div class="oi" data-n="3">Try the milled aluminium jig, ideally alongside a try-in</div>
+  <div class="oi" data-n="4">Adjust occlusion on the try-in, then rescan with it in place</div>
+  <div class="oi" data-n="5">Fit the definitive bridge; prosthetic screws at 10–15 Ncm</div>
+</div>
+<div class="card"><h3>What the try-in checks</h3><ul><li>Aesthetics</li><li>Emergence</li><li>Occlusion — trim it in the mouth, then scan it so the lab copies the corrected version</li></ul><p class="muted">Some labs add occlusal stops to the jig so it doubles as an occlusal check.</p></div></div>
+</section>
+
+<section class="slide" id="l1s25" data-ch="Full arch" data-title="Full-arch records: the data tripod">
+<h2>Full arch: the <em>data tripod</em></h2>
+<p class="lead">Scenario: the patient was immediately loaded, has healed, and wears the temporary bridge. One 90-minute appointment gathers everything for the definitive. Click each leg.</p>
+<div class="hswrap g64">
+<div class="fig"><svg viewBox="0 0 460 320">
+  <circle cx="230" cy="80" r="44" fill="#18212c" stroke="#c9a45c" stroke-width="2"/><text x="230" y="76" text-anchor="middle" style="font-family:var(--serif);font-size:18px;fill:#c9a45c">definitive</text><text x="230" y="96" text-anchor="middle" style="font-family:var(--serif);font-size:18px;fill:#c9a45c">bridge</text>
+  <g data-hs="<h4>Leg 1 · Occlusion</h4>A simple intraoral scan of upper and lower with the temporary bridge in situ. Gives the lab the opposing arch and how the teeth meet."><line x1="200" y1="118" x2="70" y2="290" stroke="#4cc9c0" stroke-width="10" stroke-linecap="round"/><text x="40" y="310" style="font-weight:700;fill:#4cc9c0">1 · Occlusion</text></g>
+  <g data-hs="<h4>Leg 2 · Implant positions</h4>Photogrammetry, or an analogue route (primary record → sectioned jig → secondary impression). Never the intraoral scanner alone for more than two implants."><line x1="230" y1="124" x2="230" y2="290" stroke="#c9a45c" stroke-width="10" stroke-linecap="round"/><text x="230" y="310" text-anchor="middle" style="font-weight:700;fill:#c9a45c">2 · Positions</text></g>
+  <g data-hs="<h4>Leg 3 · Soft tissue + fitted bridge</h4>Scan bodies on the healed tissue, the temporary scanned 360°, and an occlusion scan that places the bridge on the tissue. The lab can copy the aesthetics you already refined."><line x1="260" y1="118" x2="390" y2="290" stroke="#e09f5a" stroke-width="10" stroke-linecap="round"/><text x="420" y="310" text-anchor="end" style="font-weight:700;fill:#e09f5a">3 · Tissue + bridge</text></g>
+</svg></div>
+<div class="card hspanel"></div></div>
+<div class="callout gold">"I book 90 minutes. I take all the records I need. After that I'm doing one thing only — a trial." Usually one or two trials are enough.</div>
+</section>
+
+<section class="slide" id="l1s26" data-ch="Full arch" data-title="Photogrammetry">
+<h2><em>Photogrammetry</em>: implant positions in seconds</h2>
+<div class="g46">
+<div class="card"><h3>Scanner price trend (as stated)</h3>
+<svg viewBox="0 0 300 200"><g style="font-family:var(--mono)">
+<rect x="30" y="30" width="56" height="140" rx="4" fill="#4cc9c0" opacity=".5"/><text x="58" y="22" text-anchor="middle" style="font-size:13px">£50k</text><text x="58" y="190" text-anchor="middle" class="lbl">past</text>
+<rect x="120" y="92" width="56" height="78" rx="4" fill="#4cc9c0" opacity=".75"/><text x="148" y="84" text-anchor="middle" style="font-size:13px">£28k</text><text x="148" y="190" text-anchor="middle" class="lbl">now</text>
+<rect x="210" y="142" width="56" height="28" rx="4" fill="#4cc9c0"/><text x="238" y="134" text-anchor="middle" style="font-size:13px">~£10k</text><text x="238" y="190" text-anchor="middle" class="lbl">new entrant</text></g></svg>
+<p class="muted" style="font-size:.9rem">Labs may loan a unit; Ahmed's lab charged a per-case fee (stated as £150).</p>
+<p><span class="big">~5 µm</span> <span class="flag">as stated</span></p><p class="muted">"There is no absolute passivity" — but an error of a few microns is acceptable.</p></div>
+<div class="stepper card" data-max="4"><div class="stepctl"></div>
+<div data-cap="0"><h3>1 · Fit the scan flags</h3><p>Large coded flags ("dominoes") screw onto the MUAs by hand until resistance — no driver needed.</p></div>
+<div data-cap="1"><h3>2 · Tell it the arch</h3><p>Select upper or lower so it knows which way round to capture.</p></div>
+<div data-cap="2"><h3>3 · Calibrate — every time</h3><p>Move the scanner over the calibration plate immediately before scanning. Any switch-off, new room or temperature change means recalibrating.</p></div>
+<div data-cap="3"><h3>4 · Number of posts and capture</h3><p>Enter how many implants, start the scan and sweep — it takes seconds. (In the demo a white model confused it; it is easier in the mouth.)</p></div>
+<div data-cap="4"><h3>5 · Export and merge</h3><p>Output is implant position only — <b>no soft tissue</b>. Export to the implant library; the lab converts it to scan bodies and merges it with your soft-tissue scan.</p></div>
+<div class="callout" style="margin-top:12px">Compare: an analogue full-arch impression meant 60–90 minutes of screwing components, splinting, two impressions and waiting for material to set.</div></div>
+</div>
+</section>
+
+<section class="slide" id="l1s27" data-ch="Full arch" data-title="No photogrammetry? The analogue sectioned-jig route">
+<h2>No photogrammetry? <em>Two impressions</em> and a sectioned jig</h2>
+<div class="stepper g64" data-max="4">
+<div class="fig"><svg viewBox="0 0 520 260">
+  <path d="M30 200 Q260 120 490 200" fill="none" stroke="#c46f6f" stroke-width="14" opacity=".5"/>
+  <g id="l1s27p"></g>
+  <g data-s="1"><rect x="78" y="118" width="110" height="22" rx="6" fill="#e5b55a" opacity=".85"/><rect x="200" y="100" width="120" height="22" rx="6" fill="#e5b55a" opacity=".85"/><rect x="332" y="118" width="110" height="22" rx="6" fill="#e5b55a" opacity=".85"/><text x="260" y="80" text-anchor="middle" class="lbl">pre-set resin segments from the lab</text></g>
+  <g data-s="2"><rect x="186" y="110" width="16" height="22" fill="#4cc9c0"/><rect x="318" y="110" width="16" height="22" fill="#4cc9c0"/><text x="260" y="160" text-anchor="middle" class="lbl" style="fill:#4cc9c0">join gaps with light-cured composite</text></g>
+  <g data-s="3"><text x="260" y="40" text-anchor="middle" style="font-weight:700;fill:#5cc08f">check fit: Sheffield · radiographs</text></g>
+  <g data-s="4"><path d="M60 100 Q260 30 460 100 L470 150 Q260 90 50 150Z" fill="#98a4b1" opacity=".35"/><text x="260" y="250" text-anchor="middle" class="lbl">putty + light body pick-up</text></g>
+</svg><div class="stepctl"></div></div>
+<div class="card">
+<div data-cap="0"><h3>1 · Primary record</h3><p>An intraoral scan or a simple pick-up impression → the lab's primary model.</p></div>
+<div data-cap="1"><h3>2 · Sectioned jig</h3><p>The lab makes a jig in segments on temporary cylinders. Duralay takes 24–48 hours to finish shrinking — made in the lab, it is fully set before it reaches you.</p></div>
+<div data-cap="2"><h3>3 · Join in the mouth</h3><p>Screw each segment in and bridge the small gaps with light-cured composite: it is set by the time you unscrew. (A one-piece composite splint across the whole arch would use several syringes.)</p></div>
+<div data-cap="3"><h3>4 · Verify</h3><p>The joined jig is your verification jig: remove it, check its fit, do a Sheffield test if you wish.</p></div>
+<div data-cap="4"><h3>5 · Secondary impression</h3><p>Pick up the jig in putty and light body and send it. The mouth is now the reference — the lab builds a new model from it, in the same visit.</p></div>
+<div class="callout warn" style="margin-top:12px"><b>Why not scan the joined jig?</b> Temporary cylinders carry no library data — the lab cannot convert them to abutment positions the way it can with scan bodies or photogrammetry flags.</div></div></div>
+
+</section>
+
+<section class="slide" id="l1s28" data-ch="Full arch" data-title="The bridge-360 occlusion-scan trick">
+<h2>Tricking the scanner: the <em>bridge-360</em> scan</h2>
+<p class="lead">You worked hard on the temporary's aesthetics. This sequence gives the lab the temporary seated on the healed tissue, so the trial looks like what the patient already approved.</p>
+<div class="stepper g64" data-max="3">
+<div class="fig"><svg viewBox="0 0 520 280">
+  <g data-s="0" data-only><text x="260" y="30" text-anchor="middle" style="font-weight:700;fill:#c9a45c">"Upper jaw" slot</text><path d="M80 210 Q260 70 440 210" fill="none" stroke="#c46f6f" stroke-width="30" opacity=".5"/>
+   <rect x="120" y="140" width="22" height="40" rx="4" fill="#4cc9c0"/><rect x="200" y="110" width="22" height="40" rx="4" fill="#4cc9c0"/><rect x="298" y="110" width="22" height="40" rx="4" fill="#4cc9c0"/><rect x="378" y="140" width="22" height="40" rx="4" fill="#4cc9c0"/><text x="260" y="250" text-anchor="middle" class="lbl">scan bodies on MUAs + healed soft tissue</text></g>
+  <g data-s="1" data-only><text x="260" y="30" text-anchor="middle" style="font-weight:700;fill:#c9a45c">"Lower jaw" slot</text><path d="M90 200 Q260 80 430 200" fill="none" stroke="#ece7dc" stroke-width="34" opacity=".85"/><path d="M200 230 a60 20 0 1 0 120 0" fill="none" stroke="#98a4b1" stroke-width="2" marker-end="url(#l1ar)"/><text x="260" y="268" text-anchor="middle" class="lbl">temporary bridge out of the mouth, scanned 360° (teeth + fitting surface)</text></g>
+  <g data-s="2" data-only><text x="260" y="30" text-anchor="middle" style="font-weight:700;fill:#c9a45c">Occlusion (bite) scan</text><path d="M80 210 Q260 70 440 210" fill="none" stroke="#c46f6f" stroke-width="30" opacity=".5"/><path d="M90 196 Q260 80 430 196" fill="none" stroke="#ece7dc" stroke-width="30" opacity=".85"/><rect x="230" y="120" width="60" height="40" fill="none" stroke="#4cc9c0" stroke-dasharray="4 3"/><text x="260" y="250" text-anchor="middle" class="lbl">bridge refitted; software matches it to the tissue (palate as reference)</text></g>
+  <g data-s="3" data-only><text x="260" y="30" text-anchor="middle" style="font-weight:700;fill:#5cc08f">What the lab now has</text><text x="260" y="90" text-anchor="middle">fitting surface of the bridge</text><text x="260" y="130" text-anchor="middle">healed soft tissue</text><text x="260" y="170" text-anchor="middle">the bridge seated on that tissue</text><text x="260" y="210" text-anchor="middle" class="lbl">+ separate upper/lower scan for occlusion + implant positions</text></g>
+</svg><div class="stepctl"></div></div>
+<div class="card">
+<div data-cap="0"><h3>Step 1</h3><p>In the scanner's <b>upper</b> slot: scan bodies on the MUAs and the healed soft tissue (needed anyway to merge photogrammetry).</p></div>
+<div data-cap="1"><h3>Step 2</h3><p>In the <b>lower</b> slot — even though it is the upper bridge — scan the temporary 360° outside the mouth. Yes, you press "lower jaw".</p></div>
+<div data-cap="2"><h3>Step 3</h3><p>Remove the scan bodies, refit the bridge and take one occlusion scan. The scanner "finds" the bridge and matches it onto the tissue. One side is enough.</p></div>
+<div data-cap="3"><h3>Why bother?</h3><p>Ahmed's trials used to look nothing like the temporary the patient was happy with. Now midline, incisal edges, tooth shape and the tissue contact transfer directly. Run it as a separate scanner project.</p></div>
+</div></div>
+</section>
+
+<section class="slide" id="l1s29" data-ch="Full arch" data-title="Three ways to verify — and why temporaries forgive">
+<h2>Ranking the <em>jig techniques</em></h2>
+<div class="grid2">
+<div><p class="lead" style="margin-bottom:8px">Order from <b>most</b> to <b>least</b> accurate (Hassan's summary).</p>
+<div class="order">
+  <div class="oi" data-n="1">Photogrammetry — no jig needed</div>
+  <div class="oi" data-n="2">At least three scans (scan flags better than scan bodies), best two overlaid, aluminium jig milled from the scan</div>
+  <div class="oi" data-n="3">Cast or printed model, with a Duralay jig made on it in the lab</div>
+</div></div>
+<div class="card hl"><h3>Temporary fitted ≠ final will fit</h3>
+<p>A PMMA temporary is flexible and was said to tolerate roughly <b class="mono">50–100 µm</b> of discrepancy <span class="flag">as stated</span>. A zirconia final tolerates far less.</p>
+<p>Hassan reused the temporary's model for a final bridge: the temporary fitted, the final did not — screws not engaging, because of vertical, mesio-distal or bucco-lingual error.</p>
+<div class="callout bad">Never assume the records that made a good temporary are good enough for the definitive.</div>
+<p class="muted" style="font-size:.92rem">Scan flags (L-shaped, horizontal) shorten the distance the scanner must stitch between bodies compared with plain cylinders.</p></div></div>
+</section>
+
+<section class="slide" id="l1s30" data-ch="Full arch" data-title="Summary and self-check">
+<h2>Take-home: <em>passive fit</em> is a workflow</h2>
+<div class="g46">
+<div class="card hl"><ul class="clean">
+<li><b class="acc">No PDL</b> — implants cannot absorb misfit; screws, frameworks and bone do.</li>
+<li><b class="acc">Diagnose the source</b> — records, processing or fabrication.</li>
+<li><b class="acc">Sheffield tests</b> — know them; don't depend on them.</li>
+<li><b class="acc">Always MUAs</b> for multi-unit work (exceptions: external hex, some tissue-level).</li>
+<li><b class="acc">Prosthetic screws ~10–15 Ncm</b> — not 30–35.</li>
+<li><b class="acc">Short span</b> — verified IOS + milled jig. <b class="acc">Long span</b> — photogrammetry or a sectioned analogue jig.</li>
+<li><b class="acc">Full arch</b> is a prosthetic procedure with a surgical component.</li></ul></div>
+<div><div class="flips">
+<div class="flip"><div class="front"><h4>Three types of misfit?</h4></div><div class="back">Vertical, horizontal, angular — usually combined.</div></div>
+<div class="flip"><div class="front"><h4>Straight vs angled MUA screw channels?</h4></div><div class="back">One vs two. The angled MUA is indexed and torqued lower.</div></div>
+<div class="flip"><div class="front"><h4>Why mill the jig from the scan?</h4></div><div class="back">A jig on a printed model verifies the model, not the record.</div></div>
+<div class="flip"><div class="front"><h4>The data tripod?</h4></div><div class="back">Occlusion scan · implant positions · soft tissue with the fitted bridge.</div></div>
+<div class="flip"><div class="front"><h4>Why section the Duralay jig?</h4></div><div class="back">Shrinkage over 24–48 h; segments joined intraorally with light-cured composite are set and accurate.</div></div>
+<div class="flip"><div class="front"><h4>What does photogrammetry miss?</h4></div><div class="back">Soft tissue — it must be merged with a tissue scan.</div></div>
+</div><p class="muted" style="margin-top:10px">Next: Quiz 1 tests this lecture. Lecture 2 covers planning, FP classes, loading and maintenance.</p></div></div>
+</section>
+
+</main>
+<footer>
+  <div class="prog" id="prog"></div>
+  <button class="nb" id="prev" aria-label="Previous slide">‹ Prev</button>
+  <span class="cnt" id="cnt"></span>
+  <span class="ttl" id="ttl"></span>
+  <button class="nb" id="notesBtn" title="Teaching notes (N)">Notes</button>
+  <button class="nb" id="helpBtn" title="Keyboard help (?)">?</button>
+  <button class="nb" id="next" aria-label="Next slide">Next ›</button>
+</footer>
+<div class="help" id="help"><div class="card"><h3>Navigating</h3>
+<p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> first/last</p>
+<p><kbd>N</kbd> teaching notes · <kbd>F</kbd> full screen · swipe on touch screens</p>
+<p class="muted">Your position and visited slides are remembered on this device.</p>
+<button class="btn" onclick="this.closest('.help').classList.remove('on')">Close</button></div></div>
+<script>
+(function(){
+const KEY='baird-5dec-L1';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=[...document.querySelectorAll('.slide')];
+const $=id=>document.getElementById(id);
+let i=0;const visited=new Set(store.get(KEY+':visited',[]));
+const chs=[];S.forEach((s,k)=>{const c=s.dataset.ch||'';if(!chs.length||chs[chs.length-1].name!==c)chs.push({name:c,start:k})});
+chs.forEach((c,k)=>{c.end=k<chs.length-1?chs[k+1].start-1:S.length-1;const b=document.createElement('button');b.textContent=c.name;b.onclick=()=>go(c.start);c.btn=b;$('chapters').appendChild(b)});
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('active');i=n;const s=S[i];s.classList.add('active');s.scrollTop=0;
+visited.add(i);store.set(KEY+':visited',[...visited]);store.set(KEY+':pos',i);
+$('cnt').textContent=String(i+1).padStart(2,'0')+' / '+S.length;$('ttl').textContent=s.dataset.title||'';
+$('prog').style.width=((i+1)/S.length*100)+'%';
+chs.forEach(c=>{c.btn.classList.toggle('on',i>=c.start&&i<=c.end);let all=true;for(let k=c.start;k<=c.end;k++)if(!visited.has(k))all=false;c.btn.classList.toggle('done',all)});
+const ab=chs.find(c=>i>=c.start&&i<=c.end);if(ab)ab.btn.scrollIntoView({block:'nearest',inline:'nearest'});
+try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+s.dispatchEvent(new CustomEvent('enter'));}
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('notesBtn').onclick=()=>{document.body.classList.toggle('notes');$('notesBtn').classList.toggle('on')};
+$('helpBtn').onclick=()=>$('help').classList.toggle('on');
+document.addEventListener('keydown',e=>{const t=e.target;if(t.matches&&t.matches('input,textarea,select'))return;
+if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&!t.matches('button'))){e.preventDefault();go(i+1)}
+else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}
+else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+else if(e.key==='n'||e.key==='N')$('notesBtn').click();
+else if(e.key==='?')$('help').classList.toggle('on');
+else if(e.key==='Escape')$('help').classList.remove('on');
+else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(err){}}});
+let tx=0,ty=0,ok=true;$('deck').addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;ok=!e.target.closest('input,svg[data-drag]')},{passive:true});
+$('deck').addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(i+(dx<0?1:-1))},{passive:true});
+/* ---- generic components ---- */
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+document.querySelectorAll('.flip').forEach(f=>{f.tabIndex=0;f.addEventListener('click',()=>f.classList.toggle('on'));f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('on')})});
+document.querySelectorAll('.tabs').forEach(tb=>{const bs=[...tb.querySelectorAll(':scope>.tabbar>button')],ps=[...tb.querySelectorAll(':scope>.pane')];
+const set=k=>{bs.forEach((b,j)=>b.classList.toggle('on',j===k));ps.forEach((p,j)=>p.classList.toggle('on',j===k));tb.dispatchEvent(new CustomEvent('tab',{detail:k}))};
+bs.forEach((b,k)=>b.onclick=()=>set(k));set(0)});
+document.querySelectorAll('.mcq').forEach(m=>{const os=[...m.querySelectorAll('.opt')];os.forEach(o=>o.onclick=()=>{if(m.classList.contains('done'))return;m.classList.add('done');
+os.forEach(x=>{if(x.hasAttribute('data-ok'))x.classList.add('right')});if(!o.hasAttribute('data-ok'))o.classList.add('wrong');
+const fb=m.querySelector('.fb');if(fb)fb.insertAdjacentHTML('afterbegin',o.hasAttribute('data-ok')?'<b class="ok">Correct. </b>':'<b class="bad">Not quite. </b>')});
+const r=document.createElement('button');r.className='btn sm';r.textContent='Reset';r.style.marginTop='8px';r.onclick=()=>{m.classList.remove('done');os.forEach(x=>x.classList.remove('right','wrong'));const fb=m.querySelector('.fb');if(fb&&fb.firstChild&&fb.firstChild.tagName==='B')fb.firstChild.remove()};m.appendChild(r)});
+document.querySelectorAll('.classify').forEach(c=>{const cats=c.dataset.cats.split('|');const items=shuffle([...c.querySelectorAll('.ci')]);items.forEach(it=>c.appendChild(it));
+const sc=document.createElement('div');sc.className='cscore';c.appendChild(sc);let got=0,done=0;
+items.forEach(it=>{const sp=document.createElement('span');while(it.firstChild&&!(it.firstChild.classList&&it.firstChild.classList.contains('why')))sp.appendChild(it.firstChild);it.prepend(sp);
+const why=it.querySelector('.why');cats.forEach(ct=>{const b=document.createElement('button');b.className='btn sm';b.textContent=ct;b.onclick=()=>{if(it.dataset.ans)return;it.dataset.ans=ct;done++;
+const r=ct===it.dataset.c;if(r)got++;it.classList.add(r?'right':'wrong');b.classList.add('on');if(!r)b.insertAdjacentHTML('beforeend',' ✗');
+sc.textContent=got+' / '+done+' correct'+(done===items.length?(got===items.length?' — perfect.':' — review the red items.'):'')};why?it.insertBefore(b,why):it.appendChild(b)})})});
+document.querySelectorAll('.order').forEach(o=>{const its=[...o.querySelectorAll('.oi')];const res=document.createElement('div');res.className='ores';
+const reset=document.createElement('button');reset.className='btn sm';reset.textContent='Reset';let seq=[];
+const init=()=>{seq=[];shuffle(its).forEach(it=>{o.insertBefore(it,res.parentNode===o?res:null);it.classList.remove('picked','right','wrong');it.querySelector('b').textContent='·'});res.textContent='Tap the steps in the correct order.';res.className='ores muted'};
+its.forEach(it=>{it.insertAdjacentHTML('afterbegin','<b>·</b>');it.onclick=()=>{if(it.classList.contains('picked'))return;seq.push(it);it.classList.add('picked');it.querySelector('b').textContent=seq.length;
+if(seq.length===its.length){let good=0;seq.forEach((x,k)=>{const r=+x.dataset.n===k+1;if(r)good++;x.classList.add(r?'right':'wrong');if(!r)x.querySelector('b').textContent=x.dataset.n});
+res.className='ores';res.innerHTML=good===its.length?'<span class="ok">Correct sequence.</span>':'<span class="warn">'+good+' / '+its.length+' in the right place.</span> <span class="muted">Red items now show their correct position — the list below is re-sorted.</span>';
+if(good!==its.length)setTimeout(()=>{its.slice().sort((a,b)=>a.dataset.n-b.dataset.n).forEach(x=>o.insertBefore(x,res))},900)}}});
+o.appendChild(res);reset.onclick=init;o.appendChild(reset);init()});
+document.querySelectorAll('.hswrap').forEach(w=>{const p=w.querySelector('.hspanel');w.querySelectorAll('[data-hs]').forEach(h=>h.addEventListener('click',()=>{w.querySelectorAll('.hson').forEach(x=>x.classList.remove('hson'));h.classList.add('hson');p.innerHTML=h.dataset.hs}))});
+document.querySelectorAll('.stepper').forEach(st=>{const max=+st.dataset.max||st.querySelectorAll('[data-cap]').length-1;let k=0;const ctl=st.querySelector('.stepctl');
+const pv=document.createElement('button'),nx=document.createElement('button'),lb=document.createElement('span'),pl=document.createElement('button');pv.className=nx.className=pl.className='btn sm';pv.textContent='‹ Back';nx.textContent='Step ›';pl.textContent='▶ Play';lb.className='sl';
+const set=n=>{k=Math.max(0,Math.min(max,n));st.dataset.step=k;st.querySelectorAll('[data-s]').forEach(e=>{const s=+e.dataset.s;e.classList.toggle('shown',e.hasAttribute('data-only')?s===k:s<=k)});st.querySelectorAll('[data-cap]').forEach(e=>e.classList.toggle('shown',+e.dataset.cap===k));lb.textContent='step '+(k+1)+' / '+(max+1);st.dispatchEvent(new CustomEvent('step',{detail:k}))};
+let tm=null;pl.onclick=()=>{if(tm){clearInterval(tm);tm=null;pl.textContent='▶ Play';return}set(0);pl.textContent='❚❚ Pause';tm=setInterval(()=>{if(k>=max){clearInterval(tm);tm=null;pl.textContent='▶ Play';return}set(k+1)},1700)};
+pv.onclick=()=>set(k-1);nx.onclick=()=>set(k+1);if(ctl){ctl.append(pv,nx,pl,lb)}set(0)});
+document.querySelectorAll('.revbtn').forEach(b=>b.addEventListener('click',()=>{const n=b.nextElementSibling;if(n)n.classList.toggle('on')}));
+window.LEC={store,go,shuffle};
+const h=parseInt((location.hash||'').slice(1));go(!isNaN(h)&&h>0?h-1:store.get(KEY+':pos',0));
+})();
+</script>
+<script>
+(function(){try{
+
+const g=document.getElementById('l1cimp');[70,160,260,350].forEach((x,k)=>{const tilt=k===0?-14:k===3?14:0;
+g.insertAdjacentHTML('beforeend',`<g transform="rotate(${tilt} ${x} 176)"><rect x="${x-9}" y="166" width="18" height="12" rx="2" fill="#4cc9c0"/><rect x="${x-8}" y="190" width="16" height="78" rx="4" fill="#8f99a6"/>${[0,1,2,3,4,5].map(j=>`<line x1="${x-11}" x2="${x+11}" y1="${198+j*11}" y2="${202+j*11}" stroke="#6c7682" stroke-width="2"/>`).join('')}<rect x="${x-7}" y="176" width="14" height="16" fill="#b9c2cc"/></g>`)});
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const imps=document.getElementById('l1s3imps'),pros=document.getElementById('l1s3pros'),gaps=document.getElementById('l1s3gaps'),lab=document.getElementById('l1s3lab'),txt=document.getElementById('l1s3txt');
+const imp=x=>`<rect x="${x-10}" y="150" width="20" height="20" rx="3" fill="#4cc9c0"/><rect x="${x-9}" y="170" width="18" height="74" rx="5" fill="#8f99a6"/>`;
+const M={single:{xs:[280],w:70,txt:'One interface. If it seats on the implant and the occlusion and emergence are right, problems are rare.',lab:'single unit · one interface'},
+pass:{xs:[100,220,340,460],w:420,txt:'All four interfaces close together under finger pressure. The screws only clamp — they do not pull the framework down.',lab:'passive · all interfaces close together'},
+mis:{xs:[100,220,340,460],w:420,txt:'Seat one side and the far abutment stays open. Tightening the screw will "close" it — by bending metal and loading the screw, implant and bone.',lab:'misfit · one interface open'}};
+function draw(m){const c=M[m];imps.innerHTML=c.xs.map(imp).join('');const x0=c.xs[0]-c.w/2+(m==='single'?0:-10),w=m==='single'?c.w:c.w+20;
+pros.innerHTML=`<rect x="${x0}" y="96" width="${w}" height="54" rx="14" fill="#ece7dc" opacity=".93"/>`;
+pros.style.transform='translateY(-60px)';gaps.innerHTML='';lab.textContent='';txt.textContent=c.txt;
+setTimeout(()=>{pros.style.transform=m==='mis'?'rotate(-2.2deg)':'translateY(0)';pros.style.transformOrigin='100px 150px';lab.textContent=c.lab;
+if(m==='mis')gaps.innerHTML='<line x1="440" x2="480" y1="138" y2="138" stroke="#e2706a" stroke-width="2"/><text x="485" y="130" style="font-size:14px;fill:#e2706a;font-weight:700">gap</text>'},60)}
+document.querySelectorAll('#l1s03 [data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l1s03 [data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.m)});
+draw('single');document.getElementById('l1s03').addEventListener('enter',()=>draw(document.querySelector('#l1s03 [data-m].on').dataset.m));
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const fw=document.getElementById('l1s4fw'),t=document.getElementById('l1s4t'),d=document.getElementById('l1s4d');
+const V=[['','passive','Framework and abutment platforms meet completely; nothing is strained when the screw is tightened.'],
+['translateY(-12px)','vertical','The framework sits short of the platform — an open margin seen on radiographs or felt as a "step". The screw will try to pull it down.'],
+['translateX(10px)','horizontal','The framework is displaced sideways; the platforms overlap unevenly and the screw is pulled off-axis.'],
+['rotate(7deg)','angular','The framework meets the platform at an angle — one side touches, the other is open. Often from incorrect angulation captured in the record.'],
+['translate(8px,-9px) rotate(5deg)','combined','The usual clinical reality: a mixture of vertical, horizontal and angular error.']];
+document.querySelectorAll('#l1s04 [data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l1s04 [data-v]').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=V[+b.dataset.v];fw.style.transform=v[0];t.textContent=v[1];t.style.fill=+b.dataset.v?'#e2706a':'#4cc9c0';d.textContent=v[2]});
+d.textContent=V[0][2];
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+const s=document.getElementById('l1s5svg'),b=document.getElementById('l1s5b');b.onclick=()=>{s.classList.toggle('load');b.classList.toggle('on');b.textContent=s.classList.contains('load')?'Release':'Tighten an inaccurate bridge'};
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const svg=document.getElementById('l1s10svg'),out=document.getElementById('l1s10out'),cap=document.getElementById('l1s10cap');
+const xs=[90,230,370,510];let cs=0,screw=null,gapsL=[0,0,0,0],gapsR=[0,0,0,0];
+function newCase(){if(cs===0){gapsL=[0,0,0,0];gapsR=[0,0,0,0]}else{const a=.6+Math.random()*.6;gapsL=[0,a*.35,a*.7,a];gapsR=[a*.5,a*.25,a*.1,0];if(Math.random()<.5){gapsL=[0,.05,.1,.15];gapsR=[.3,.15,.05,0]}}}
+function draw(xr){const g=screw===null?[0,0,0,0]:(screw===0?gapsL:gapsR);let h='<rect x="0" y="170" width="600" height="90" fill="#1d2633"/>';
+xs.forEach((x,k)=>{h+=`<rect x="${x-12}" y="150" width="24" height="20" rx="3" fill="#4cc9c0"/><rect x="${x-10}" y="170" width="20" height="78" rx="5" fill="#8f99a6"/>`});
+const y=k=>150-(screw===null?30:g[k]*22);
+h+=`<path d="M40 ${y(0)-50} L${xs.map((x,k)=>`${x} ${y(k)-50}`).join(' L')} L560 ${y(3)-50} L560 ${y(3)} L${xs.slice().reverse().map((x,k)=>`${x} ${y(3-k)}`).join(' L')} L40 ${y(0)} Z" fill="#ece7dc" opacity=".9"/>`;
+if(screw!==null){h+=`<rect x="${xs[screw]-4}" y="${y(screw)-50}" width="8" height="50" fill="#c9a45c"/><text x="${xs[screw]}" y="${y(screw)-58}" text-anchor="middle" style="font-size:13px;fill:#c9a45c;font-weight:700">screw</text>`;
+xs.forEach((x,k)=>{if(g[k]>0.08){h+=`<line x1="${x-14}" x2="${x+14}" y1="${(y(k)+150)/2}" y2="${(y(k)+150)/2}" stroke="#e2706a" stroke-width="2"/>`;if(xr)h+=`<rect x="${x-40}" y="120" width="80" height="60" fill="none" stroke="#e5b55a" stroke-dasharray="4 3"/><text x="${x}" y="196" text-anchor="middle" style="font-size:12px;fill:#e5b55a;font-weight:700">open margin</text>`}})}
+svg.innerHTML=h}
+function check(type){if(screw===null){out.innerHTML='<span class="warn">Screw in one terminal abutment first.</span>';return}const g=screw===0?gapsL:gapsR;const bad=g.filter(v=>v>0.08).length;
+if(type==='xr'){draw(true);out.innerHTML=bad?`<b class="bad">${bad} interface(s) open on periapicals.</b> Not passive — find the source.`:'<b class="ok">All interfaces closed on this side.</b> Now swap to the opposite terminal screw.'}
+else out.innerHTML=bad?(Math.max(...g)>.5?'<b class="bad">Rocks clearly.</b> Gross misfit.':'<b class="warn">Hard to say — barely perceptible.</b> This is why the test is subjective. Take radiographs.'):'<b class="ok">No rocking felt.</b> Confirm radiographically.'}
+document.querySelectorAll('#l1s10 [data-case]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l1s10 [data-case]').forEach(x=>x.classList.remove('on'));b.classList.add('on');cs=+b.dataset.case;newCase();screw=null;out.textContent='';cap.textContent=cs?'A new random bridge — may or may not be passive.':'A passive bridge for reference.';draw()});
+document.querySelectorAll('#l1s10 [data-sc]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l1s10 [data-sc]').forEach(x=>x.classList.remove('on'));b.classList.add('on');screw=+b.dataset.sc;out.textContent='';draw()});
+document.querySelectorAll('#l1s10 [data-ck]').forEach(b=>b.onclick=()=>check(b.dataset.ck));
+newCase();cap.textContent='A passive bridge for reference.';draw();
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sv=document.getElementById('l1s16svg'),t=document.getElementById('l1s16t'),tv=document.getElementById('l1s16tv'),o=document.getElementById('l1s16o');let mu=17;
+function draw(){const a=+t.value;tv.textContent=a+'°';const res=a-mu;const ab=Math.abs(res);
+let h='<rect x="0" y="170" width="520" height="130" fill="#1d2633"/>';
+h+=`<rect x="110" y="170" width="28" height="100" rx="6" fill="#8f99a6"/><path d="M106 170 L112 140 L136 140 L142 170Z" fill="#4cc9c0"/><line x1="124" x2="124" y1="140" y2="30" stroke="#4cc9c0" stroke-width="2" stroke-dasharray="6 4"/><text x="124" y="22" text-anchor="middle" class="lbl">anterior, straight MUA</text>`;
+h+=`<g transform="rotate(${a} 360 190)"><rect x="346" y="170" width="28" height="100" rx="6" fill="#8f99a6"/></g>`;
+h+=`<g transform="rotate(${res} 360 170)"><path d="M344 172 L350 140 L370 140 L376 172Z" fill="${ab<=5?'#5cc08f':ab<=12?'#e5b55a':'#e2706a'}"/><line x1="360" x2="360" y1="140" y2="30" stroke="${ab<=5?'#5cc08f':ab<=12?'#e5b55a':'#e2706a'}" stroke-width="2" stroke-dasharray="6 4"/></g>`;
+h+=`<text x="360" y="292" text-anchor="middle" class="lbl">tilted posterior implant</text>`;sv.innerHTML=h;
+const best=[0,17,30].reduce((p,c)=>Math.abs(a-c)<Math.abs(a-p)?c:p,0);
+o.innerHTML=`Residual angle vs the anterior axis: <b class="mono">${ab}°</b>. `+(ab<=5?'<span class="ok">Near-parallel — straightforward path of insertion.</span>':ab<=12?'<span class="warn">Workable, but a closer MUA angle exists?</span>':'<span class="bad">Poor parallelism — expect insertion and passivity problems.</span>')+(best!==mu?` <br>Closest available option: <b>${best}°</b>.`:'');}
+t.oninput=draw;document.querySelectorAll('#l1s16 [data-mu]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#l1s16 [data-mu]').forEach(x=>x.classList.remove('on'));b.classList.add('on');mu=+b.dataset.mu;draw()});draw();
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sv=document.getElementById('l1s17svg'),r=document.getElementById('l1s17r'),v=document.getElementById('l1s17v'),o=document.getElementById('l1s17o');
+function draw(){const th=+r.value;v.textContent=th.toFixed(1)+' mm';const opts=[2.5,3.5,4.5];const pick=opts.find(x=>x>=th)||4.5;const s=26;
+const top=200-th*s;let h=`<rect x="0" y="200" width="520" height="80" fill="#2a3442"/><rect x="0" y="${top}" width="520" height="${th*s}" fill="#c46f6f" opacity=".45"/>`;
+h+=`<rect x="236" y="200" width="48" height="76" rx="8" fill="#8f99a6"/><text x="300" y="250" class="lbl">implant (bone level)</text>`;
+const mt=200-pick*s;h+=`<path d="M236 200 L240 ${mt+12} L280 ${mt+12} L284 200Z" fill="#4cc9c0" opacity=".75"/><path d="M232 ${mt+12} L242 ${mt} L278 ${mt} L288 ${mt+12}Z" fill="#66dbd2"/>`;
+h+=`<line x1="120" x2="220" y1="${top}" y2="${top}" stroke="#c9a45c" stroke-dasharray="4 3"/><text x="20" y="${top+4}" class="lbl">gingival margin</text>`;
+h+=`<text x="300" y="${mt+10}" class="lbl" style="fill:#4cc9c0">${pick} mm collar</text>`;sv.innerHTML=h;
+o.innerHTML=`Suggested collar: <b class="acc">${pick} mm</b> — the platform finishes at or just above the tissue, so the bridge interface is visible and cleansable.`+(th>4.5?' <span class="warn">Thick tissue: reconsider implant depth or use a taller option your system offers.</span>':'');}
+r.oninput=draw;draw();
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const r=document.getElementById('l1s19r'),v=document.getElementById('l1s19v'),k=document.getElementById('l1s19k'),o=document.getElementById('l1s19o');
+function u(){const x=+r.value;v.textContent=x+' Ncm';k.setAttribute('cx',10+x*8);
+o.innerHTML=x<8?'<span class="warn">Under-tightened — screw may loosen.</span>':x<=15?'<span class="ok">Within the typical MUA prosthetic screw range (about 10–15 Ncm; check your system).</span> Ahmed hand-tightens full arches — he has measured his hand torque at about 10–15 Ncm.':x<=19?'<span class="warn">Above most systems\' value — check the IFU.</span>':'<span class="bad">Snap risk.</span> This is implant-abutment muscle memory (30–35 Ncm). On a tiny MUA screw it can fracture instantly.'}
+r.oninput=u;u();
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const r=document.getElementById('l1s21r'),v=document.getElementById('l1s21v'),o=document.getElementById('l1s21o'),sv=document.getElementById('l1s21svg');
+function u(){const n=+r.value;v.textContent=n;let h='<path d="M20 150 Q280 70 540 150" fill="none" stroke="#c46f6f" stroke-width="14" opacity=".5"/>';
+for(let k=0;k<n;k++){const t=n===1?.5:k/(n-1),x=80+t*400,y=150-Math.sin(Math.PI*(.15+.7*t))*58;h+=`<rect x="${x-9}" y="${y-8}" width="18" height="30" rx="4" fill="#4cc9c0"/>`}
+sv.innerHTML=h+`<text x="280" y="190" text-anchor="middle" class="lbl">${n===2?'short span':'long span / full arch'}</text>`;
+o.innerHTML=n===2?'<h3>Short span (2 implants)</h3><ul><li>Intraoral scan + two extra implant-arch scans (digital verification)</li><li>Milled aluminium verification jig (physical verification)</li><li>Optional try-in alongside the jig</li></ul>':
+'<h3>'+n+' implants</h3><ul><li><b>Do not rely on the intraoral scanner for implant position.</b></li><li>Photogrammetry (MUA level) <i>or</i></li><li>Analogue: primary record → sectioned jig joined intraorally → secondary pick-up impression</li><li>Plus soft-tissue and occlusal scans (the data tripod)</li></ul><p class="muted">A middle implant can leave the bridge "floating" even when the two ends are passive.</p>'}
+r.oninput=u;u();
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+
+const sv=document.getElementById('l1s22svg'),pr=document.getElementById('l1s22pairs'),o=document.getElementById('l1s22o');const C=['#4cc9c0','#c9a45c','#e2706a'];let sc=[];
+const rnd=a=>(Math.random()-.5)*2*a;
+function take(){const bad=Math.floor(Math.random()*3);sc=[0,1,2].map(k=>{const e=k===bad?14:3;return{dx1:rnd(e),dy1:rnd(e),dx2:rnd(e),dy2:rnd(e),a:rnd(k===bad?9:2)}});
+let h='<rect width="520" height="260" fill="none"/>';sc.forEach((s,k)=>{h+=`<g opacity=".75"><rect x="${150+s.dx1}" y="${90+s.dy1}" width="34" height="70" rx="6" fill="none" stroke="${C[k]}" stroke-width="3" transform="rotate(${s.a} ${167+s.dx1} ${125+s.dy1})"/><rect x="${336+s.dx2}" y="${90+s.dy2}" width="34" height="70" rx="6" fill="none" stroke="${C[k]}" stroke-width="3" transform="rotate(${-s.a} ${353+s.dx2} ${125+s.dy2})"/><text x="${40}" y="${40+k*22}" style="fill:${C[k]};font-weight:700">Scan ${k+1}</text></g>`});
+sv.innerHTML=h;o.textContent='';
+pr.innerHTML=[[0,1],[0,2],[1,2]].map(p=>`<button class="btn" data-p="${p}">Scans ${p[0]+1} + ${p[1]+1}</button>`).join('');
+const d=(a,b)=>Math.hypot(a.dx1-b.dx1,a.dy1-b.dy1)+Math.hypot(a.dx2-b.dx2,a.dy2-b.dy2)+Math.abs(a.a-b.a)*2;
+const scores=[[0,1],[0,2],[1,2]].map(p=>({p,v:d(sc[p[0]],sc[p[1]])}));const best=scores.reduce((a,b)=>a.v<b.v?a:b);
+pr.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.p===String(best.p);b.classList.add(ok?'on':'');o.innerHTML=ok?'<b class="ok">Yes.</b> These two agree — that agreement is the verification. The outlier shows how far a single unverified scan could have been off.':'<b class="bad">Look again.</b> One scan is the outlier — the matching pair excludes it.'})}
+document.getElementById('l1s22new').onclick=take;take();
+
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+<script>
+(function(){try{
+document.getElementById('l1s27p').innerHTML=[90,200,320,430].map((x,k)=>`<rect x="${x-8}" y="${(k===0||k===3)?136:120}" width="16" height="44" rx="3" fill="#8f99a6"/>`).join('');
+}catch(e){console.error('L1 slide script',e)}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Occlusal Foundations & Records — BAIRD Implant Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1014;--bg2:#131920;--panel:#182028;--line:#26313b;--ink:#e6e1d6;--ink2:#a7a297;--muted:#6f7a84;--acc:#c9a45c;--acc2:#e6d3a3;--ok:#7fc99a;--bad:#e8615f;--warn:#e6b45c;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Rajdhani','Segoe UI',sans-serif;--mono:'JetBrains Mono',Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px}
+header .sup{font-family:var(--mono);color:var(--acc);font-size:14px}
+header h1{font:600 46px/1.05 var(--serif);margin:8px 0 6px}
+header p{color:var(--ink2);max-width:64ch;margin:0 0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pill{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.prog{height:3px;background:var(--line);border-radius:2px;margin:6px 0 22px}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+.tag{font-size:14px;color:var(--acc);margin-bottom:8px}
+.q{font:600 26px/1.25 var(--serif);margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);font-size:17px;transition:border-color .15s}
+.opts button:hover{border-color:var(--acc)}
+.opts button.right{border-color:var(--ok);background:rgba(127,201,154,.12)}
+.opts button.wrong{border-color:var(--bad);background:rgba(232,97,95,.12)}
+.opts button:disabled{cursor:default}
+.fb{display:none;margin-top:16px;padding:14px 16px;border-left:3px solid var(--acc);color:var(--ink2);font-size:16px;background:rgba(255,255,255,.03)}
+.card.done .fb{display:block}
+.fb b{color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:20px;justify-content:space-between}
+.btn{padding:9px 18px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);font-weight:500;font-size:16px}
+.btn:hover{background:var(--acc);color:#0c1014}.btn.ghost{border-color:var(--line);color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin:22px 0}
+.grid button{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.grid button.cur{border-color:var(--acc);color:var(--acc)}.grid button.r{background:rgba(127,201,154,.2);color:var(--ok)}.grid button.w{background:rgba(232,97,95,.2);color:var(--bad)}
+#result{display:none}#result .big{font:600 72px/1 var(--serif);color:var(--acc)}
+.topics{display:grid;grid-template-columns:1fr auto;gap:6px 18px;font-size:16px;margin:18px 0}
+.topics .bar{height:8px;background:var(--line);border-radius:4px;align-self:center;min-width:160px}.topics .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+@media(max-width:600px){header h1{font-size:34px}.q{font-size:22px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="sup">BAIRD Implant Course · Occlusion module · Quiz 1</div><h1>Occlusal Foundations & Records</h1><p>30 questions on conformative and reorganised approaches, static contact assessment, tooth morphology, articulators, facebow records and cast mounting.</p></header>
+<div class="top"><span class="pill" id="score">0 correct · 0 answered</span><button class="btn ghost" id="restart">Restart quiz</button></div>
+<div class="prog"><i id="pb"></i></div>
+<div class="grid" id="grid"></div>
+<div class="card" id="card"><div class="tag" id="tag"></div><div class="q" id="qt"></div><div class="opts" id="opts"></div><div class="fb" id="fb"></div><div class="nav"><button class="btn ghost" id="prev">‹ Previous</button><button class="btn" id="next">Next ›</button></div></div>
+<div class="card" id="result"><div class="tag">Result</div><div class="big" id="pct"></div><p id="rsum"></p><div class="topics" id="topics"></div><div class="nav"><button class="btn ghost" id="review">Review answers</button><button class="btn" id="again">Try again</button></div></div>
+</div>
+<script>
+const QUESTIONS=[
+{t:'Approaches',q:'The course reduced the practical objective of occlusion to which two aims?',o:['Canine guidance and a Class I relationship','A stable bite and freedom from unwanted interference','Maximum intercuspation and tripodisation','Balanced articulation and a flat occlusal plane'],a:1,e:'A stable bite and freedom from unwanted interference. Everything else — contact position, morphology, movement — serves those two aims.'},
+{t:'Approaches',q:'A patient with a Class III relationship and reproducible intercuspation needs a single implant crown. The conformative approach implies:',o:['Convert to Class I before restoring the implant','Preserve the existing stable contacts and guidance','Reorganise to centric relation because an implant is involved','Create bilateral canine guidance for symmetry'],a:1,e:'Conformative treatment adds to a usable existing scheme. A Class III relationship does not automatically need conversion before an implant is restored.'},
+{t:'Approaches',q:'Which new contact did the lecturer repeatedly single out as the one to avoid, especially combined with parafunction?',o:['A working-side canine contact','A new non-working-side posterior interference','A protrusive incisal contact','A mesiopalatal cusp contact in the central fossa'],a:1,e:'A new posterior interference, particularly on the non-working side, was highlighted as the most concerning change — worse still in a parafunctional patient.'},
+{t:'Approaches',q:'Which situation is most likely to call for a reorganised rather than a conformative approach?',o:['A posterior composite in a patient with reproducible ICP','A single crown on a tooth with a stable contact','Severe generalised tooth wear with several apparent closing positions','Group function on one side and canine guidance on the other'],a:2,e:'Reorganisation is relevant when there is no reliable occlusion to copy or when the plan deliberately changes the bite. Worn dentitions with variable closing positions need a reproducible reference — the lecturer\'s was centric relation.'},
+{t:'Approaches',q:'What did the lecturer say about canine guidance versus group function as targets for a reorganised scheme?',o:['Canine guidance is biologically superior and should always be built','Group function is superior for implant patients','Both can be acceptable; evidence does not establish one as universally superior','Neither should be used; balanced occlusion is the goal'],a:2,e:'He described canine guidance as easier to construct but explicitly said the evidence does not establish either scheme as universally biologically superior.'},
+{t:'Approaches',q:'An OVD increase of about 4 mm measured at the incisors produces approximately how much posteriorly, according to the course\'s "rule of thirds" example?',o:['About 4 mm — the same','About 2 mm or less','About 6 mm — more','Zero — the posteriors do not open'],a:1,e:'Because the mandible rotates about a hinge axis, an anterior increase is reduced posteriorly. This was an explanatory approximation, not a patient-specific calculation.'},
+{t:'Approaches',q:'The lecturer used the term "occlusally hypervigilant" for patients who:',o:['Grind heavily at night','Notice very small changes in their bite','Cannot feel a high restoration','Have a large RCP–ICP slide'],a:1,e:'Some patients report a restoration as "not right" despite acceptable marks. The practical message was to reduce avoidable alterations rather than assume adaptation will resolve every problem.'},
+{t:'Static contacts',q:'What did the lecturer criticise about the habit of "place the restoration, mark it, then grind until the patient is comfortable"?',o:['It uses too much articulating paper','Without a baseline you cannot tell whether a contact was lost, moved or newly introduced','It takes too long','It relies on shimstock rather than paper'],a:1,e:'Record the pre-existing contacts before preparation or restoration; otherwise there is no way to know what the treatment changed.'},
+{t:'Static contacts',q:'In the conventional relationship discussed, which cusps are the supporting (stamp) cusps?',o:['Upper buccal and lower lingual','Upper palatal and lower buccal','Upper and lower buccal','Upper and lower lingual'],a:1,e:'Upper palatal cusps and lower buccal cusps maintain intercuspation. "Functional cusp" was used in teaching, but all cusps have a function; supporting or stamp cusp is more precise.'},
+{t:'Static contacts',q:'What articulating paper thickness did the course generally recommend?',o:['200 µm or thicker for clear marks','100 µm','40 µm or thinner','Thickness does not matter if the teeth are dry'],a:2,e:'Thin paper, generally 40 µm or thinner, reduces artefactual marking. An 8 µm material was mentioned as a thin option but not made an absolute requirement.'},
+{t:'Static contacts',q:'The lecturer\'s preferred method of drying the teeth before marking was:',o:['Chlorhexidine wipe','A clean paper tissue the patient bites on briefly','Rubber dam','Ethanol spray'],a:1,e:'Cotton rolls and air were also suggested, but he preferred a clean tissue held securely because it dried the surfaces effectively.'},
+{t:'Static contacts',q:'Does a darker or "bull\'s-eye" mark quantify contact force?',o:['Yes — darkness is proportional to force','No — mark appearance alone does not quantify force','Only with 8 µm paper','Only on ceramic surfaces'],a:1,e:'Editorial clarification: mark size and darkness do not quantify force by themselves. In the clinical examples "heavy" was interpreted alongside distribution, repeat examination and patient feedback.'},
+{t:'Static contacts',q:'When checking ICP with articulating paper, the course advocated:',o:['One side at a time','Bilateral placement','Anterior only','Posterior only'],a:1,e:'Bilateral placement. The one-sided technique seen in a splint video was explicitly identified as a shortcut beginners should not copy — and appeared as a recorded quiz item.'},
+{t:'Static contacts',q:'For each opposing pair, the shimstock record classifies the foil as:',o:['Present or absent','Held / dragged / free','Heavy / light','Anterior / posterior'],a:1,e:'Held firmly, dragged with resistance, or pulled through freely. The lecturer\'s example: second molar held, first molar dragged, premolar free.'},
+{t:'Static contacts',q:'When a fractured lower first molar cannot provide a baseline, the lecturer preferred to record:',o:['Only the adjacent second molar','Only the premolar','The whole arch where possible','No baseline — restore and adjust'],a:2,e:'Use remaining teeth as reference contacts, and prefer the whole arch to only the neighbours for more reliable verification.'},
+{t:'Static contacts',q:'Would a separated centric-relation record be expected to reproduce the same shimstock pattern as the ICP record?',o:['Yes — they should match exactly','No — the shimstock comparison concerns ICP','Only if a facebow was used','Only in Class I patients'],a:1,e:'A CR record taken with the teeth separated is not expected to reproduce the tooth-to-tooth ICP shimstock pattern.'},
+{t:'Static contacts',q:'The principal contact emphasised in the first-molar drawing exercise was:',o:['Upper mesiobuccal cusp into the lower buccal groove','Upper mesiopalatal cusp into the lower first molar\'s central fossa','Lower distobuccal cusp onto the upper marginal ridge','Upper distopalatal cusp into the lower distal fossa'],a:1,e:'The mesiopalatal cusp of the upper first molar contacting the central fossa of the lower first molar. Not every numbered dot on the worksheet could be reconstructed from the recording.'},
+{t:'Static contacts',q:'Tripodisation was presented as:',o:['An essential target for every posterior composite','A useful concept, not an essential target for every posterior composite','Obsolete since gold restorations','Only relevant to complete dentures'],a:1,e:'Useful for stability, but time-consuming; an elaborate composite contact pattern may change with wear. The historical emphasis was linked to wear-resistant metal restorations.'},
+{t:'Static contacts',q:'Why did the lecturer warn against adjusting a restoration until it is completely out of contact?',o:['It wastes material','The opposing natural tooth may move or over-erupt, creating a new contact or interference','It makes the restoration look worse','It invalidates the facebow record'],a:1,e:'Initial relief can be followed by opposing tooth movement. Controlled light implant contact (~30 µm) is a different concept from gross infraocclusion.'},
+{t:'Static contacts',q:'The lecturer\'s view of T-Scan and OccluSense was that they:',o:['Replace articulating paper','Are adjuncts, not a substitute for understanding occlusion and verifying clinically','Should be used at every fitting','Measure absolute bite force accurately'],a:1,e:'They give relative loading and, depending on system, timing. He used them to investigate a disproportionately loaded small contact and to verify posterior disclusion, alongside paper and shimstock.'},
+{t:'Morphology',q:'When a patient says a restored tooth is "sensitive", the first thing to do is:',o:['Book root canal treatment','Clarify whether they mean thermal/spontaneous sensitivity or tenderness on biting','Replace the restoration','Take a facebow'],a:1,e:'Patients use the same word for both. Biting tenderness points to an occlusal check; spontaneous or thermal pain to a pulpal assessment. The "100% occlusion" phrase in the recording is too absolute.'},
+{t:'Morphology',q:'In the amalgam-replacement case, what finally resolved the patient\'s persistent inability to bite on the tooth?',o:['Reducing all the occlusal marks','Relieving a very small contact on a cusp incline','Root canal treatment','Replacing the composite with amalgam'],a:1,e:'The lecturer identified a tiny incline contact and asked for that specific area to be relieved. Contact location can matter more than apparent mark size — a case anecdote, not a rule.'},
+{t:'Morphology',q:'In the morphology exercise, the palatal cusp of the upper first premolar should be directed towards:',o:['The embrasure between the lower premolars','The distal fossa of the lower first premolar','The mesial fossa of the lower second premolar','The buccal cusp of the lower first premolar'],a:1,e:'The stated course answer: towards the distal fossa of the lower first premolar, with the cusp tip carried mesially rather than a symmetrical embrasure-pointing cusp.'},
+{t:'Morphology',q:'When crowning a tooth that already carries an interference, the preparation must:',o:['Reproduce the interference so the patient adapts','Provide enough clearance for the technician to alter the occlusal form in the relevant excursions','Be kept minimal so the crown copies the existing shape','Include the adjacent teeth'],a:1,e:'Asking the technician to remove an interference without providing space leaves no satisfactory way to do it. Check clearance in excursions, not only static closure.'},
+{t:'Articulators',q:'A bite record relates the arches to each other. A facebow additionally records:',o:['The intercuspal position','The orientation of the maxilla relative to an approximation of the hinge axis and an anterior reference','The condylar guidance angle','The patient\'s vertical dimension'],a:1,e:'Without an orientation record the laboratory mounts the casts at an arbitrary or average inclination, even though intercuspation is unchanged.'},
+{t:'Articulators',q:'Which of the following was NOT among the clearest course indications for facebow transfer?',o:['Extensive rehabilitation','Increasing OVD','A single conformative crown with a reproducible ICP','A stabilisation splint made in centric relation'],a:2,e:'The course accepted a facebow may make little practical difference for a straightforward single crown, alongside the lecturer\'s personal preference to use one for more involved semi-adjustable work.'},
+{t:'Articulators',q:'On lateral excursion, the non-working (orbiting) condyle moves:',o:['Backwards, upwards and laterally','Forwards, downwards and medially','Purely rotates in place','Laterally only'],a:1,e:'The working condyle mainly rotates and may shift laterally (Bennett movement); the non-working condyle travels forward, down and medially. The Bennett angle is the angle of that path to the sagittal plane.'},
+{t:'Articulators',q:'The average settings demonstrated on the articulator were approximately:',o:['Condylar guidance 45°, side shift 20°','Condylar guidance 25°, progressive side shift 5–10°, immediate side shift 0','Condylar guidance 10°, side shift 15°','Condylar guidance 60°, immediate side shift 2 mm'],a:1,e:'Condylar guidance ~25° (25–30° discussed), Bennett angle 5–10° (7–10° mentioned), immediate side shift 0 — settings for the demonstrated instrument, not measured patient values.'},
+{t:'Facebow record',q:'The Denar manual specifies the anterior reference point as:',o:['Nasion','43 mm above the incisal edge of the right central or lateral incisor','The infraorbital foramen','The commissure of the lips'],a:1,e:'43 mm above the incisal edge of the right central or lateral incisor; lower border of the upper lip at rest for an edentulous patient. Manufacturer-defined points should replace improvised substitutions. [E1]'},
+{t:'Facebow record',q:'Why should an interocclusal record NOT capture deep indentations and full fissure detail?',o:['It uses too much material','A cast that does not reproduce every feature identically may fail to seat fully, causing a mounting discrepancy and a high restoration','Deep records are harder to disinfect','The facebow cannot be attached to a detailed record'],a:1,e:'A light, stable, trimmed index that seats reliably is the goal. This was also a recorded quiz item. Material on compressible soft tissue should be trimmed for the same reason.'}
+];
+(function(){
+const KEY='baird-occ-quiz1';
+let ans=JSON.parse(localStorage.getItem(KEY)||'{}'),i=0;
+const $=id=>document.getElementById(id);
+const grid=$('grid');QUESTIONS.forEach((q,n)=>{const b=document.createElement('button');b.textContent=n+1;b.onclick=()=>show(n);grid.appendChild(b);});
+function save(){localStorage.setItem(KEY,JSON.stringify(ans));}
+function stats(){let c=0,a=0;for(const k in ans){a++;if(ans[k]===QUESTIONS[k].a)c++;}return{c,a};}
+function paint(){const{c,a}=stats();$('score').textContent=c+' correct · '+a+' answered of '+QUESTIONS.length;$('pb').style.width=(a/QUESTIONS.length*100)+'%';[...grid.children].forEach((b,n)=>{b.className=(n===i?'cur ':'')+(ans[n]==null?'':ans[n]===QUESTIONS[n].a?'r':'w');});}
+function show(n){i=n;$('result').style.display='none';$('card').style.display='block';const q=QUESTIONS[i];$('tag').textContent='Question '+(i+1)+' · '+q.t;$('qt').textContent=q.q;const o=$('opts');o.innerHTML='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(k);o.appendChild(b);});$('fb').innerHTML='';$('card').classList.remove('done');if(ans[i]!=null)mark();paint();$('next').textContent=i===QUESTIONS.length-1?'See result':'Next ›';}
+function pick(k){if(ans[i]!=null)return;ans[i]=k;save();mark();paint();}
+function mark(){const q=QUESTIONS[i],bs=$('opts').children;[...bs].forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===ans[i])b.classList.add('wrong');});$('fb').innerHTML='<b>'+(ans[i]===q.a?'Correct.':'Not quite.')+'</b> '+q.e;$('card').classList.add('done');}
+function result(){$('card').style.display='none';$('result').style.display='block';const{c,a}=stats();const p=Math.round(c/QUESTIONS.length*100);$('pct').textContent=p+'%';$('rsum').textContent=c+' of '+QUESTIONS.length+' correct'+(a<QUESTIONS.length?' ('+(QUESTIONS.length-a)+' unanswered)':'')+'.';const T={};QUESTIONS.forEach((q,n)=>{T[q.t]=T[q.t]||[0,0];T[q.t][1]++;if(ans[n]===q.a)T[q.t][0]++;});const el=$('topics');el.innerHTML='';for(const t in T){el.insertAdjacentHTML('beforeend','<span>'+t+' — '+T[t][0]+'/'+T[t][1]+'</span><div class="bar"><i style="width:'+(T[t][0]/T[t][1]*100)+'%"></i></div>');}}
+$('next').onclick=()=>i===QUESTIONS.length-1?result():show(i+1);$('prev').onclick=()=>show(Math.max(0,i-1));
+$('review').onclick=()=>show(0);
+const reset=()=>{if(!confirm('Clear all answers and start again?'))return;ans={};save();show(0);};
+$('restart').onclick=reset;$('again').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();const k=parseInt(e.key);if(k>=1&&k<=4&&ans[i]==null)pick(k-1);});
+let first=0;for(let n=0;n<QUESTIONS.length;n++){if(ans[n]==null){first=n;break;}first=n;}
+show(first);
+})();
+</script>
+</body>
+</html>

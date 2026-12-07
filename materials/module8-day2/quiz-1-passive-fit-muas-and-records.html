@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 1 · Passive Fit, MUAs & Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121922;--panel2:#18212c;--line:#253142;--ink:#ece7dc;--muted:#98a4b1;--gold:#c9a45c;--acc:#4cc9c0;--ok:#5cc08f;--bad:#e2706a;--warn:#e5b55a;--r:14px;
+--serif:'Cormorant Garamond',Georgia,serif;--ui:Rajdhani,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 18.5px/1.5 var(--ui)}
+body{background:radial-gradient(1100px 560px at 85% -12%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.brand{font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--gold);flex:1}
+.brand small{color:var(--muted);font-family:var(--ui);font-size:.8rem;margin-left:8px;font-weight:600}
+.hs{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 22px 60px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.12}
+h1{font-size:2.8rem}h1 em{color:var(--acc)}
+h2{font-size:1.75rem;margin-bottom:10px}
+h3{font-size:1.3rem;color:var(--gold);margin-bottom:6px}
+.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0}
+.btn{all:unset;cursor:pointer;display:inline-block;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:700;transition:.18s;margin:4px 8px 4px 0}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.p:hover{filter:brightness(1.1);color:var(--bg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.bar{height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc));transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.92rem;font-weight:600}
+.topic{color:var(--acc)}
+.qtext{font-size:1.32rem;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel2);transition:.15s}
+.opt:hover{border-color:var(--acc)}
+.opt b{font-family:var(--mono);min-width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font-size:.85rem;flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.right b{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.opt.wrong b{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.locked .opt{cursor:default}
+.exp{display:none;margin-top:14px;padding:14px 16px;border-left:3px solid var(--acc);background:var(--panel2);border-radius:0 10px 10px 0}
+.locked .exp{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dots span{width:22px;height:22px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font:600 .65rem var(--mono);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.dots span.c{background:color-mix(in srgb,var(--ok) 30%,transparent);border-color:var(--ok);color:var(--ink)}
+.dots span.w{background:color-mix(in srgb,var(--bad) 30%,transparent);border-color:var(--bad);color:var(--ink)}
+.dots span.cur{outline:2px solid var(--acc)}
+.trow{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.trow .tb{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.trow .tb i{display:block;height:100%;background:var(--acc)}
+.trow .v{font-family:var(--mono);font-size:.85rem;text-align:right}
+@media(max-width:640px){.trow{grid-template-columns:1fr 60px}.trow .tb{grid-column:1/-1;order:3}h1{font-size:2.1rem}}
+.rv{border-bottom:1px solid var(--line);padding:12px 0}.rv:last-child{border:0}
+.rv .a{font-size:.95rem;margin-top:4px}
+.ring{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--panel2);border:1px solid var(--line);margin:3px 4px 3px 0}
+label.sw{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;margin-right:14px}
+input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
+kbd{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel2)}
+</style>
+</head>
+<body>
+<header><div class="brand">BAIRD Academy<small>5 December · Full-arch prosthetics, scanning &amp; materials</small></div><span class="hs" id="hs"></span></header>
+<div class="wrap" id="app"></div>
+<script>
+const QUIZ={"h1": "Quiz 1 · <em>Passive fit</em>, MUAs &amp; records", "intro": "Misfit and its consequences, Sheffield testing, multi-unit abutments, verification and full-arch records — from Lecture 1.", "questions": [{"t": "Misfit", "q": "Which definition of <b>misfit</b> matches the lecture?", "o": ["Any occlusal discrepancy on an implant bridge", "A gap, mismatch or lack of passive fit between the restoration and the underlying implant or abutment", "Loss of the screw-access filling", "Disagreement between the wax-up and the final bridge"], "a": 1, "e": "Misfit is the gap or mismatch between the restoration and the implant/abutment it sits on — a lack of passive fit."}, {"t": "Misfit", "q": "Misfit is described as having three components. Which set is correct?", "o": ["Mesial, distal and occlusal", "Static, dynamic and functional", "Vertical, horizontal and angular", "Primary, secondary and tertiary"], "a": 2, "e": "Vertical, horizontal and angular. Clinically it is usually a combination — 'a misfit is a misfit'."}, {"t": "Misfit", "q": "Why does passive fit matter more on multiple implants than on a bridge supported by teeth?", "o": ["Implants have no periodontal ligament to absorb small discrepancies", "Implant bridges are always heavier", "Teeth have no proprioception", "Implant screws are torqued lower than crown cement is strong"], "a": 0, "e": "A tooth can move slightly within its PDL when a bridge is forced on; an osseointegrated implant cannot, so the strain stays in the screw, framework and bone."}, {"t": "Misfit", "q": "Which of these is a <b>biological</b> rather than mechanical consequence of misfit?", "o": ["Repeated screw loosening", "Framework fracture", "Acrylic teeth debonding", "Marginal bone loss"], "a": 3, "e": "Bacterial ingress into micro-gaps and marginal bone loss are the biological consequences; whether pressure or bacteria drives the bone loss is debated."}, {"t": "Misfit", "q": "A four-implant bridge loosens a prosthetic screw for the second time. What is the right first response?", "o": ["Retighten to a higher torque", "Question and assess the passivity of the prosthesis", "Replace the screw and review in a year", "Add a night guard only"], "a": 1, "e": "From the first loosening you should ask whether the bridge is passive; repeated loosening is a big red flag. Over-torquing small screws risks fracture."}, {"t": "Misfit", "q": "A jig confirms the model matches the mouth, but the finished bridge does not seat on that model. Where is the error?", "o": ["In the impression — retake it", "In the patient's occlusion", "In fabrication of the prosthesis", "In the implant positions"], "a": 2, "e": "An accurate model plus a prosthesis that doesn't fit it means a fabrication problem. No new impression is needed."}, {"t": "Assessing fit", "q": "In the original Sheffield test you…", "o": ["screw in one terminal abutment only, then check the fit at the others", "tighten all screws to full torque and take an OPG", "seat the bridge without screws and look for rocking", "probe every margin before tightening"], "a": 0, "e": "One terminal screw, check the remaining interfaces (rocking, visual, radiographs), then repeat with the opposite terminal."}, {"t": "Assessing fit", "q": "What does the <b>modified</b> Sheffield test add?", "o": ["A second radiograph at a different angle", "Use of a torque wrench on the single screw", "Testing on the model rather than the mouth", "Lightly tightening all screws first so the bridge fully seats, then removing all but one"], "a": 3, "e": "With one screw only, the bridge may never fully seat. The modification seats it with all screws at about 5 Ncm finger pressure, then removes all bar one."}, {"t": "Assessing fit", "q": "What is the main criticism of the Sheffield tests?", "o": ["They take too long", "They are subjective, technique-sensitive and operator dependent", "They require photogrammetry", "They damage the abutments"], "a": 1, "e": "Give the same bridge to a room of dentists and some will call it passive, others not. The aim is records accurate enough not to rely on the test."}, {"t": "Assessing fit", "q": "Why did Ahmed prefer periapicals to two OPGs when checking fit?", "o": ["Periapicals are always more accurate than OPGs", "OPGs cannot show MUAs", "Between periapicals he can carry out his tactile and visual checks", "Periapicals avoid the need to swap screws"], "a": 2, "e": "Taking periapicals lets him combine radiographs with rocking and visual checks at each stage of the test."}, {"t": "MUAs", "q": "How do straight and angled multi-unit abutments differ in screw channels?", "o": ["Straight: one (bridge to MUA). Angled: two (MUA to implant, bridge to MUA)", "Both have two", "Straight: two. Angled: one", "Neither has a separate prosthetic screw"], "a": 0, "e": "On a radiograph of an angled MUA you can see both the screw fixing the MUA into the implant and the separate prosthetic screw."}, {"t": "MUAs", "q": "Which statement about a <b>straight</b> MUA is correct?", "o": ["It is indexed, so only the screw turns", "It is inserted at a lower torque than an angled MUA", "It has two screw channels", "The whole abutment turns as it is driven in, and it takes a higher insertion torque"], "a": 3, "e": "Straight MUAs are not indexed — the dedicated driver turns the whole abutment — and they are strong enough for a higher torque than hollow angled MUAs."}, {"t": "MUAs", "q": "What torque range was given for MUA <b>prosthetic</b> screws?", "o": ["30–35 Ncm", "20–25 Ncm", "About 10–15 Ncm (system dependent)", "5 Ncm"], "a": 2, "e": "About 10–15 Ncm. Beginners using implant-abutment muscle memory (30–35) snap them. Ahmed hand-tightens full arches, having measured his hand torque at 10–15 Ncm."}, {"t": "Full-arch records", "q": "In the 'bridge-360' scanning trick, what goes into the scanner's <b>lower jaw</b> slot?", "o": ["The patient's real lower arch", "The removed upper temporary bridge, scanned 360° outside the mouth", "The photogrammetry file", "A second scan of the scan bodies"], "a": 1, "e": "Upper slot: scan bodies and healed tissue. Lower slot: the temporary scanned all round. The occlusion scan then places the bridge onto the tissue."}, {"t": "MUAs", "q": "Which MUA heights did Ahmed say he uses almost exclusively?", "o": ["2.5 mm and 3.5 mm", "0.8 mm and 1.5 mm", "4.5 mm and 5.5 mm", "Whatever the kit contains"], "a": 0, "e": "2.5 and 3.5 mm, occasionally 4.5 — because implants placed with adequate soft tissue sit about 3–4 mm deep anyway."}, {"t": "MUAs", "q": "Which advantage of MUAs comes from bringing the restorative platform to tissue level?", "o": ["Higher implant stability", "Lower cost per unit", "Less vertical space needed", "The bridge can be removed repeatedly without disturbing the soft tissue, and the fit is visible"], "a": 3, "e": "Bone-level implants behave like tissue-level ones: try-ins happen above the gum, interfaces are visible and X-rays easy to read."}, {"t": "MUAs", "q": "Which were Ahmed's only exceptions to 'always use a multi-unit abutment' for multi-unit work?", "o": ["Zirconia bridges and short implants", "Narrow implants and posterior bridges", "External-hex implants and some soft-tissue-level implants", "Immediate loading and guided surgery"], "a": 2, "e": "External hex platforms already behave like a multi-unit; some tissue-level implants likewise."}, {"t": "MUAs", "q": "Why does Ahmed avoid making one abutment non-indexed to seat a two-implant bridge?", "o": ["It is more expensive", "It loses full seating into the connection, creates gaps and transfers stress to the screw", "It cannot be scanned", "It requires angled MUAs"], "a": 1, "e": "The index is what engages the implant; removing it transfers load to the screw and leaves gaps."}, {"t": "MUAs", "q": "You have a scan body left from single-implant work. Can you use it to record an MUA case?", "o": ["Not if it engages the implant's internal connection — you need an MUA-level scan body", "Yes, scan bodies are universal", "Yes, if you hand-tighten it", "Only with photogrammetry"], "a": 0, "e": "Implant-level components follow the internal connection; MUA-level ones sit over the conical platform. Order the right one."}, {"t": "Records", "q": "Is a single intraoral scan accurate enough for a short-span bridge on two implants?", "o": ["Yes, modern scanners are accurate to the micron", "Yes, if taken in room light", "Only with scan flags", "No — it must be verified"], "a": 3, "e": "Even for short spans, an intraoral scan on its own is not accurate enough. Verify it digitally and physically."}, {"t": "Records", "q": "How is digital verification done?", "o": ["Scan once, then print a model", "Ask the lab to check the STL file size", "Take three scans (one full with bite, two of the implant arch) and keep the two that overlay", "Scan the patient on two different scanners"], "a": 2, "e": "Three scans take about five minutes; the technician overlays them and the two that agree become the verified record."}, {"t": "Records", "q": "Why must a verification jig be milled directly from the scan?", "o": ["Milling is cheaper than printing", "A jig made on a printed model verifies the model, not the digital record", "Printed jigs cannot be screwed in", "Aluminium cannot be printed"], "a": 1, "e": "Nothing should sit between the record the bridge will be made from and the jig that tests it."}, {"t": "Records", "q": "Why does Ahmed prefer aluminium verification jigs?", "o": ["They are radiopaque, so the platform shows clearly", "They are flexible enough to seat with pressure", "They can be adjusted chairside with composite", "They are cheap, rigid and let you see the internal components on a radiograph"], "a": 3, "e": "A fully radiopaque jig shows only the outer platform; he has seen platforms look closed while the internals were off."}, {"t": "Records", "q": "What should patients be told about the restorative phase for an implant bridge, compared with a single crown?", "o": ["It needs about 3–4 appointments: scan, verification (± try-in), then fit", "It is the same: scan and fit", "It needs at least eight appointments", "It must be done in one long visit"], "a": 0, "e": "Crowns are usually scan and fit. Bridges need verification and ideally a try-in for aesthetics, emergence and occlusion."}, {"t": "Full-arch records", "q": "What are the three legs of Ahmed's full-arch 'data tripod'?", "o": ["CBCT, photographs and wax-up", "Impression, bite and shade", "Occlusion scan; accurate implant positions; soft tissue with the fitted bridge", "Jig, try-in and fit"], "a": 2, "e": "A simple upper/lower occlusion scan with the temporary in, implant positions (photogrammetry or analogue), and the tissue scan with the bridge seated on it — all in one 90-minute visit."}, {"t": "Full-arch records", "q": "What does photogrammetry capture?", "o": ["Implant positions and soft tissue together", "Implant positions only, at MUA level — no soft tissue", "Occlusion and tooth shade", "Bone density"], "a": 1, "e": "It must be merged with a soft-tissue scan. All photogrammetry systems Ahmed knows work at MUA level."}, {"t": "Full-arch records", "q": "When must a photogrammetry scanner be calibrated?", "o": ["Once, at installation", "Once a month", "Only if the scan fails", "Immediately before scanning, every time it is switched on or moved to a new environment"], "a": 3, "e": "Switching off, a different room or temperature change all mean recalibrating on the plate."}, {"t": "Full-arch records", "q": "In the analogue route, why use a lab-made <b>sectioned</b> jig joined in the mouth with light-cured composite?", "o": ["Duralay keeps shrinking for 24–48 h, whereas light-cured composite is fully set when you unscrew — the mouth becomes the reference", "Composite is stronger than titanium", "Sectioned jigs are cheaper to post", "It avoids the need for a secondary impression"], "a": 0, "e": "The joined jig is the verification; a putty and light-body impression picks it up so the lab builds a new, accurate model in the same visit."}, {"t": "Full-arch records", "q": "A delegate asked why not simply intraoral-scan the joined analogue jig. Why doesn't that work?", "o": ["Composite is invisible to scanners", "The jig is too long to scan", "Temporary cylinders carry no library data for the lab to convert into abutment positions", "It would take too long"], "a": 2, "e": "Scan bodies and photogrammetry flags can be converted to abutments 'at the click of a button'; a temporary cylinder cannot."}, {"t": "Full-arch records", "q": "A PMMA temporary made from a set of records fitted well. Why might a zirconia final made from the same records not fit?", "o": ["Zirconia shrinks after cementation", "PMMA is flexible and tolerates roughly 50–100 µm of error; a rigid final tolerates far less", "PMMA temporaries are always over-sized", "Implants move after loading"], "a": 1, "e": "Hassan reused the temporary's model for a final — the screws on one side would not engage. A good temporary is not proof of accurate records."}]};
+(function(){
+const KEY='baird-5dec-Q1';const Q=QUIZ.questions;const app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L='ABCDEF';
+let st=store.get(KEY+':state',null);
+const best=()=>store.get(KEY+':best',null);
+function save(){store.set(KEY+':state',st)}
+function hs(){const b=best();document.getElementById('hs').textContent=b!=null?'Best: '+b+' / '+Q.length:''}
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function newRun(ids,shuf){st={order:shuf?shuffle(ids.slice()):ids.slice(),ans:{},cur:0,done:false};save();render()}
+function topics(){const m={};Q.forEach(q=>{m[q.t]=(m[q.t]||0)+1});return m}
+function start(){hs();const tp=topics();const inprog=st&&!st.done&&Object.keys(st.ans).length>0;
+app.innerHTML=`<h1>${QUIZ.h1}</h1><p class="muted" style="font-size:1.1rem;margin-top:10px">${QUIZ.intro}</p>
+<div class="card"><h3>${Q.length} questions · instant feedback · explanations</h3><div>${Object.keys(tp).map(t=>`<span class="pill">${esc(t)} · ${tp[t]}</span>`).join('')}</div>
+<p class="muted" style="margin-top:12px">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>Enter</kbd>/<kbd>→</kbd> next · <kbd>←</kbd> back. Progress is saved on this device.</p>
+<label class="sw"><input type="checkbox" id="shuf"> Shuffle question order</label></div>
+${inprog?`<button class="btn p" id="resume">Resume (${Object.keys(st.ans).length} / ${st.order.length} answered)</button>`:''}
+<button class="btn ${inprog?'':'p'}" id="go">${inprog?'Start again':'Start quiz'}</button>`;
+const g=document.getElementById('go');g.onclick=()=>newRun(Q.map((_,k)=>k),document.getElementById('shuf').checked);
+const r=document.getElementById('resume');if(r)r.onclick=render;}
+function render(){if(!st)return start();if(st.done)return results();
+const qi=st.order[st.cur],q=Q[qi],a=st.ans[qi];const n=st.order.length;const answered=Object.keys(st.ans).length;
+app.innerHTML=`<div class="qmeta"><span>Question ${st.cur+1} of ${n}</span><span class="topic">${esc(q.t)}</span></div>
+<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+<div class="card ${a!=null?'locked':''}" id="qc"><div class="qtext">${q.q}</div>
+${q.o.map((o,k)=>`<button class="opt ${a!=null?(k===q.a?'right':(k===a?'wrong':'')):''}" data-k="${k}"><b>${L[k]}</b><span>${o}</span></button>`).join('')}
+<div class="exp">${a!=null?(a===q.a?'<b class="ok">Correct. </b>':'<b class="bad">Incorrect — the answer is '+L[q.a]+'. </b>'):''}${q.e}</div></div>
+<div class="nav"><div><button class="btn" id="bk" ${st.cur===0?'disabled':''}>‹ Back</button><button class="btn" id="home">Menu</button></div>
+<div><button class="btn p" id="nx" ${a==null?'disabled':''}>${st.cur===n-1?'See results':'Next ›'}</button></div></div>
+<div class="dots">${st.order.map((x,k)=>`<span data-j="${k}" class="${st.ans[x]!=null?(st.ans[x]===Q[x].a?'c':'w'):''} ${k===st.cur?'cur':''}">${k+1}</span>`).join('')}</div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+app.querySelectorAll('.dots span').forEach(d=>d.onclick=()=>{st.cur=+d.dataset.j;save();render()});
+document.getElementById('bk').onclick=()=>{st.cur--;save();render()};
+document.getElementById('home').onclick=start;
+document.getElementById('nx').onclick=next;window.scrollTo({top:0,behavior:'smooth'})}
+function pick(k){const qi=st.order[st.cur];if(st.ans[qi]!=null)return;st.ans[qi]=k;save();render()}
+function next(){const qi=st.order[st.cur];if(st.ans[qi]==null)return;if(st.cur<st.order.length-1){st.cur++;save();render()}else{finish()}}
+function finish(){const un=st.order.filter(x=>st.ans[x]==null);if(un.length){st.cur=st.order.indexOf(un[0]);save();render();return}
+st.done=true;save();if(st.order.length===Q.length){const sc=st.order.filter(x=>st.ans[x]===Q[x].a).length;const b=best();if(b==null||sc>b)store.set(KEY+':best',sc)}results()}
+function results(){hs();const ids=st.order;const sc=ids.filter(x=>st.ans[x]===Q[x].a).length;const pct=Math.round(sc/ids.length*100);
+const tp={};ids.forEach(x=>{const t=Q[x].t;tp[t]=tp[t]||[0,0];tp[t][1]++;if(st.ans[x]===Q[x].a)tp[t][0]++});
+const wrong=ids.filter(x=>st.ans[x]!==Q[x].a);const C=2*Math.PI*52;
+const msg=pct>=90?'Excellent — ready to teach this.':pct>=75?'Strong. Review the topics below the bar.':pct>=55?'Solid start — revisit the lecture chapters flagged below.':'Worth another pass through the lecture before retrying.';
+app.innerHTML=`<h2>Results</h2><div class="card ring"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="52" fill="none" stroke="#18212c" stroke-width="12"/>
+<circle cx="65" cy="65" r="52" fill="none" style="stroke:var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 65 65)"/>
+<text x="65" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="26" font-weight="600" fill="#ece7dc">${pct}%</text></svg>
+<div><div style="font-family:var(--serif);font-size:2rem">${sc} / ${ids.length}</div><p class="muted">${msg}</p>
+${wrong.length?'<button class="btn p" id="rw">Retry the '+wrong.length+' missed</button>':''}<button class="btn" id="ra">Restart all</button><button class="btn" id="mn">Menu</button></div></div>
+<div class="card"><h3>By topic</h3>${Object.keys(tp).map(t=>`<div class="trow"><span>${esc(t)}</span><span class="tb"><i style="width:${tp[t][0]/tp[t][1]*100}%"></i></span><span class="v">${tp[t][0]}/${tp[t][1]}</span></div>`).join('')}</div>
+<div class="card"><h3>Review</h3>${ids.map((x,k)=>{const q=Q[x],a=st.ans[x],r=a===q.a;return `<div class="rv"><b class="${r?'ok':'bad'}">${r?'✓':'✗'} ${k+1}.</b> ${q.q}
+<div class="a">${r?'':`<span class="bad">Your answer: ${L[a]}. ${q.o[a]}</span><br>`}<span class="ok">Answer: ${L[q.a]}. ${q.o[q.a]}</span></div><div class="a muted">${q.e}</div></div>`}).join('')}</div>`;
+const rw=document.getElementById('rw');if(rw)rw.onclick=()=>newRun(wrong,true);
+document.getElementById('ra').onclick=()=>newRun(Q.map((_,k)=>k),false);document.getElementById('mn').onclick=()=>{start()}}
+document.addEventListener('keydown',e=>{if(!st||st.done||!document.getElementById('qc'))return;const k=e.key.toUpperCase();
+let idx='1234'.indexOf(k);if(idx<0)idx='ABCD'.indexOf(k);if(idx>=0&&idx<Q[st.order[st.cur]].o.length){pick(idx);return}
+if(e.key==='Enter'||e.key==='ArrowRight')next();else if(e.key==='ArrowLeft'&&st.cur>0){st.cur--;save();render()}});
+start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 1 · Consultation, Case Selection & Planning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e13;--panel:#121a24;--panel2:#17212d;--line:#243244;--tx:#ebe6dc;--mu:#98a4b1;--gold:#c9a961;--ac:#4fd1c5;--ok:#5fd39a;--bad:#ef6f6c;
+--fh:'Cormorant Garamond',Georgia,serif;--fb:'Rajdhani','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:19px;font-weight:500;line-height:1.42}
+body{background:radial-gradient(1100px 650px at 90% -10%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(201,169,97,.07),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:rgba(10,14,19,.94);backdrop-filter:blur(6px)}
+header .t{font-family:var(--fh);font-size:1.2rem;color:var(--gold);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .t b{color:var(--tx);font-weight:600}
+.stat{font-family:var(--fm);font-size:.82rem;color:var(--mu)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--gold));transition:width .3s}
+main{max-width:920px;margin:0 auto;padding:26px 20px 60px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.kick{font-family:var(--fh);font-style:italic;color:var(--ac);font-size:1.15rem}
+.mu{color:var(--mu)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.btn{background:var(--panel2);border:1px solid color-mix(in srgb,var(--ac) 60%,var(--line));border-radius:99px;padding:8px 18px;font-weight:600}
+.btn:hover{background:color-mix(in srgb,var(--ac) 22%,var(--panel2))}
+.btn.pri{background:color-mix(in srgb,var(--ac) 30%,var(--panel2))}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{padding:3px 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:.85rem;color:var(--mu);font-weight:600}
+.qtag{font-size:.85rem;color:var(--ac);font-weight:700}
+.qnum{font-family:var(--fm);font-size:.8rem;color:var(--mu)}
+.qtext{font-family:var(--fh);font-size:1.7rem;font-weight:600;line-height:1.2;margin:8px 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:1.02rem}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--mu);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.82rem}
+.opt.ok{border-color:var(--ok);background:rgba(95,211,154,.11)}.opt.ok .k{background:var(--ok);color:#0a0e13;border-color:var(--ok)}
+.opt.no{border-color:var(--bad);background:rgba(239,111,108,.1)}.opt.no .k{background:var(--bad);color:#0a0e13;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;border-left:3px solid var(--gold);background:rgba(201,169,97,.07);padding:12px 16px;border-radius:0 12px 12px 0;display:none}
+.exp.on{display:block;animation:f .3s}
+.exp b{font-family:var(--fh);font-style:italic;font-size:1.15rem}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:22px}
+.navgrid button{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-family:var(--fm);font-size:.78rem;color:var(--mu)}
+.navgrid button.cur{outline:2px solid var(--ac);color:var(--tx)}
+.navgrid button.ok{background:rgba(95,211,154,.18);border-color:var(--ok);color:var(--tx)}
+.navgrid button.no{background:rgba(239,111,108,.16);border-color:var(--bad);color:var(--tx)}
+.big{font-family:var(--fh);font-size:4.4rem;color:var(--ac);line-height:1}
+.tb{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr auto;gap:10px;align-items:center;margin:7px 0;font-size:.95rem}
+.tb .m{height:10px;background:var(--line);border-radius:8px;overflow:hidden}.tb .m i{display:block;height:100%;background:var(--ac)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev .qtext{font-size:1.25rem;margin:4px 0 8px}
+.rev .a{font-size:.95rem}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.95rem;color:var(--mu);cursor:pointer}
+.hint{font-size:.8rem;color:var(--mu);margin-top:14px}
+@media(max-width:640px){.qtext{font-size:1.4rem}.tb{grid-template-columns:1fr auto}.tb .m{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="t"><b>24 October</b> · Quiz 1</div><span class="stat" id="stat"></span><button class="btn" id="home" style="padding:4px 12px;font-size:.85rem">Menu</button></header>
+<div class="bar"><i id="prog"></i></div>
+<main id="app"></main>
+<script>
+const QUIZ={"title": "Quiz 1 · Consultation, Case Selection & Planning", "brand": "<b>24 October<\/b> · Quiz 1", "kicker": "Consultation, case selection & prosthetically driven planning", "accent": "#4fd1c5", "key": "oct24-Q1", "out": "Overdentures Quiz 1 - Consultation and Planning.html", "intro": "Thirty questions on consultations, the evidence for implant overdentures, Misch classification, fixed versus removable decisions, restorative space, phonetics, the five planning categories and the digital reference denture workflow.", "questions": [{"t": "Consultation", "q": "At what point does the lecturer proactively raise rehabilitation options with a patient?", "o": ["When fewer than 20 natural teeth remain", "When fewer than ten pairs of occluding units remain", "As soon as any molar is lost", "After two unsuccessful partial dentures"], "a": 1, "e": "Fewer than ten pairs of occluding units is his trigger for discussing rehabilitation, citing evidence that it makes a difference."}, {"t": "Consultation", "q": "What did the lecturer learn from Hassan about structuring edentulous consultations?", "o": ["Present the three options and let the patient pick", "Always recommend the most secure option first", "Begin with costs so expectations are set early", "Frame each option by what it will solve — eating, health, confidence"], "a": 3, "e": "Rather than an off-the-shelf menu, discuss the knock-on effects: nutrition, general health, going out to eat, social confidence."}, {"t": "Evidence & NHS", "q": "What did the McGill and York consensus statements conclude about the edentulous mandible?", "o": ["A two-implant overdenture should be a first-choice option over a conventional denture", "Fixed full-arch prostheses should be first choice", "Conventional dentures are adequate for most patients", "Four implants are the minimum standard of care"], "a": 0, "e": "Both found a conventional mandibular denture suboptimal and supported the two-implant overdenture as first choice for suitable patients. Four is the course’s preference, not the consensus."}, {"t": "Evidence & NHS", "q": "According to the lecture, why did UK clinicians revisit the McGill consensus at York?", "o": ["To compare zirconia with acrylic overdentures", "To set NHS fees for implant overdentures", "Because routine implants for all edentulous patients had major NHS cost implications", "Because McGill excluded mandibular cases"], "a": 2, "e": "They re-examined the evidence because of what it would mean for the NHS — and reached the same conclusion, though funding did not follow."}, {"t": "Evidence & NHS", "q": "A complete-denture patient may fall within the RCS guidance for NHS implant assessment when…", "o": ["They are over 70 years of age", "They cannot tolerate a complete denture in the opinion of a consultant in restorative dentistry", "They have had dentures for more than ten years", "They request implants and can part-fund them"], "a": 1, "e": "Denture intolerance judged by a consultant in restorative dentistry is one category; falling into a category means assessment, not guaranteed treatment."}, {"t": "Consultation", "q": "Why does the Baird course regard two anterior implants as the minimum rather than the ideal in the edentulous mandible?", "o": ["The two implants form a fulcrum and the denture rocks posteriorly", "Two implants cannot be restored with Locators", "Two implants give poorer retention than a conventional denture", "The consensus statements recommend four"], "a": 0, "e": "Canine-region implants create an axis of rotation; posterior implants remove the anteroposterior rock."}, {"t": "Consultation", "q": "Which benefit of implant overdentures does the lecturer particularly stress for a patient with a family history of dementia?", "o": ["Immediate improvement in speech", "Lower long-term cost than a denture", "Elimination of all denture maintenance", "Securing the denture while bone is available, before health and cognition decline"], "a": 3, "e": "Bone continues to resorb; placing implants while it is present avoids very limited options later when health and denture control decline."}, {"t": "Misch classification", "q": "In Misch’s classification, an FP2 prosthesis…", "o": ["Replaces the crown only", "Is removable and fully implant supported", "Replaces the crown and part of the root contour without a flange", "Includes prosthetic gingiva"], "a": 2, "e": "FP2 typically follows recession: elongated clinical crowns, no pink."}, {"t": "Misch classification", "q": "Which description fits RP5?", "o": ["Fixed with pink acrylic", "Removable, supported by implants and mucosa, with implants mainly for retention", "Removable on a bar with no mucosal support", "Fixed, crown only"], "a": 1, "e": "RP5 shares support between implants and mucosa — e.g. a two-implant Locator overdenture."}, {"t": "Misch classification", "q": "What defines an FP3 prosthesis?", "o": ["It replaces lost soft and hard tissue with prosthetic gingiva (a flange)", "It is removable by the patient", "It is supported by a milled bar", "It restores a single tooth"], "a": 0, "e": "FP3 replaces crown plus tissue with pink — i.e. there is a flange."}, {"t": "Fixed vs removable", "q": "What is the first thing the lecturer assesses when choosing fixed full-arch versus an overdenture?", "o": ["Bone density on CBCT", "Number of implants the patient can afford", "Opposing dentition", "How much lip and facial support the patient needs"], "a": 3, "e": "More support needed → bigger flange → harder to clean → higher peri-implantitis risk."}, {"t": "Fixed vs removable", "q": "Why does a history of periodontitis push the lecturer towards a removable overdenture?", "o": ["Perio patients cannot tolerate titanium", "Bar overdentures are contraindicated after perio", "Higher peri-implantitis risk plus vertical bone loss that enlarges the flange", "Fixed prostheses cannot be made after extractions for perio"], "a": 2, "e": "Perio patients are at higher risk and their vertical loss means more lip support and a taller, harder-to-clean flange — a removable prosthesis can be taken out and cleaned."}, {"t": "Reference denture", "q": "What is the purpose of giving the patient a printed try-in to take home for about a week?", "o": ["To let the acrylic fully cure", "To evaluate appearance, speech and pressure areas properly, adjust objectively, and document approval", "To reduce laboratory costs", "To allow the patient to compare labs"], "a": 1, "e": "Patients rarely judge a set-up in 30 seconds; a week at home lets them show where it presses, and they sign approval before processing."}, {"t": "Fixed vs removable", "q": "How does the lecturer price a bar-retained overdenture relative to a fixed full arch?", "o": ["As much as, or more than, a fixed full arch", "About half the price", "The same as a Locator overdenture", "Cheaper, because no implants are splinted"], "a": 0, "e": "The lab bill and complexity are equivalent to — or exceed — fixed full-arch work, so it is not a budget option."}, {"t": "Fixed vs removable", "q": "What is the “oil-rig” (high-water) design?", "o": ["A removable denture with a metal palate", "A bar with secondary attachments", "A zirconia bridge with a convex flange", "A fixed framework held about 3–4 mm off the gum so debris washes underneath, mainly in the mandible"], "a": 3, "e": "The clearance aids hygiene; the maxilla rarely has the space, aesthetics or phonetics for it."}, {"t": "Clinical cases", "q": "In the failing-bridge case, why was the lecturer confident the patient would accept an overdenture after rejecting the fixed bridge?", "o": ["She had good bone for fixed implants", "She had got on well with her partial denture", "She preferred a cheaper option", "The fixed bridge had a cant"], "a": 1, "e": "A good history with a removable prosthesis predicts acceptance of a removable implant prosthesis — and the overdenture reproduced the lip support she liked."}, {"t": "Clinical cases", "q": "When would the lecturer extract sound posterior teeth in a full-arch plan?", "o": ["Always — natural teeth overload implants", "Only if the patient requests it", "When they have over-erupted into the occlusal plane or create an interference", "Never, under any circumstances"], "a": 2, "e": "Otherwise keep them: tooth-to-tooth contact gives proprioception and they don’t tend to overload the prosthesis."}, {"t": "Clinical cases", "q": "In the dental-tourist case, what happened after the palatal coverage was trimmed at the patient’s request?", "o": ["An implant became loose within about three weeks", "Retention improved and the case succeeded", "The metal palate fractured", "The patient developed a palatal ulcer only"], "a": 0, "e": "Anterior implants in poor (sinus) bone lost the palatal load-sharing and acted as a see-saw; an implant was removed."}, {"t": "Clinical cases", "q": "What protected the lecturer medicolegally in the dental-tourist case?", "o": ["A signed waiver from the overseas clinic", "Using a bar instead of Locators", "Referring her back to the original clinic", "Explaining the compromise clearly at the start and documenting it in letters"], "a": 3, "e": "Listen, explain compromises explicitly and record them — he had given letters explaining why palatal coverage was needed."}, {"t": "Restorative space", "q": "An inherited fixed full arch has chipped acrylic over a metal framework. The underlying cause highlighted is…", "o": ["Incorrect shade selection", "Insufficient restorative space for the required component thicknesses", "Over-torqued screws", "Bilateral balanced occlusion"], "a": 1, "e": "Implants were placed without planning where the teeth would go, so framework and acrylic were too thin."}, {"t": "Restorative space", "q": "For a bar overdenture to be cleansable, roughly how much clearance is needed between mucosa and the underside of the bar?", "o": ["0.5 mm", "1 mm", "3 mm", "6 mm"], "a": 2, "e": "About 3 mm — then the bar’s own thickness and space for the denture sleeve on top."}, {"t": "Restorative space", "q": "What is the starting point for any full-arch plan, fixed or removable?", "o": ["Intended incisal edge position and a comfortable OVD", "The implant system available", "The patient’s budget", "The bone height on the OPG"], "a": 0, "e": "Then measure from the planned incisal edge to the bone crest and budget the components."}, {"t": "OVD & phonetics", "q": "Why must OVD be corrected before measuring available bone for a prosthesis in an over-closed patient?", "o": ["OVD affects implant length selection", "Correcting OVD increases bone density", "Over-closure distorts the CBCT", "Much of the prosthetic space comes from restoring OVD; otherwise bone is removed unnecessarily"], "a": 3, "e": "Measuring against an over-closed bite makes the space look smaller than it really is."}, {"t": "OVD & phonetics", "q": "Asking the patient to count from 60 to 70 assesses…", "o": ["Lip support", "Closest speaking space — clicking suggests inadequate freeway space", "Incisal display at rest", "Midline position"], "a": 1, "e": "The repeated S sounds bring the teeth closest together; clicking indicates too little space."}, {"t": "OVD & phonetics", "q": "On F and V sounds (“fish fingers and vinegar”), what should happen?", "o": ["The tongue should touch the upper incisors", "The lips should not touch the teeth", "The upper incisal edges should contact the lower lip at the wet–dry border", "The lower incisors should touch the palate"], "a": 2, "e": "It is a check of incisal edge position."}, {"t": "OVD & phonetics", "q": "A patient’s S sounds come out as “sh” with their denture. The likely cause is…", "o": ["An excessively bulky palate", "Excess OVD", "Incisors set too short", "Lingualised occlusion"], "a": 0, "e": "Thick palatal contour alters sibilants; thin it."}, {"t": "Planning categories", "q": "An edentulous patient attends with dentures whose teeth are too long and whose OVD is wrong. Which planning category, and what next?", "o": ["Category 1 — scan and plan immediately", "Category 3 — use the existing denture as the reference", "Category 5 — make diagnostic dentures from scratch", "Category 4 — create a new reference set-up before planning"], "a": 3, "e": "Compromised existing dentures need correction (e.g. reference denture technique) before implant planning."}, {"t": "Planning categories", "q": "For implant planning, which two features of existing dentures matter most?", "o": ["Retention and base material", "Aesthetics (tooth position) and occlusion (bite/OVD)", "Age and shade", "Extension and post-dam"], "a": 1, "e": "The scanned denture is matched to the CBCT and implants planned for those tooth positions; fit can be improved later."}, {"t": "Reference denture", "q": "If a new definitive denture will be made from the reference-denture try-in, how should the printed try-in be prescribed?", "o": ["Exactly matching the old denture’s borders", "Overextended by 2 mm", "About 2 mm short of the sulcus, to border mould and take the master impression inside it", "In wax rather than resin"], "a": 2, "e": "The old denture may be overextended; a slightly short try-in allows a correctly extended master impression."}, {"t": "Reference denture", "q": "An immediate denture is needed and only anterior teeth remain. What does the lecturer recommend?", "o": ["Direct intraoral scan including the bite", "Alginate impression with no bite record", "A conventional five-stage denture", "A hybrid workflow: functional impressions and an existing prosthesis as the bite reference"], "a": 3, "e": "Without posterior teeth a scan can’t capture functional sulcus or a reliable anteroposterior bite."}]};
+(function(){
+const KEY=QUIZ.key,Q=QUIZ.questions,app=document.getElementById('app'),L='ABCD';
+let s=load()||fresh(false);
+function fresh(sh){const order=Q.map((_,i)=>i);if(sh)for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}
+ return {order,ans:{},cur:0,view:'start',shuffle:sh,opt:Object.fromEntries(Q.map((q,i)=>[i,sh?permute(q.o.length):[...Array(q.o.length).keys()]]))}}
+function permute(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+const esc=x=>x;
+function score(){return s.order.filter(i=>s.ans[i]!==undefined&&s.ans[i]===Q[i].a).length}
+function answered(){return s.order.filter(i=>s.ans[i]!==undefined).length}
+function hdr(){document.getElementById('stat').textContent=s.view==='q'||s.view==='res'?answered()+'/'+s.order.length+' answered · '+score()+' correct':'';document.getElementById('prog').style.width=(answered()/s.order.length*100)+'%'}
+function topics(){return [...new Set(Q.map(q=>q.t))]}
+function start(){
+ const has=answered()>0&&answered()<s.order.length;
+ app.innerHTML=`<div class="kick">${QUIZ.kicker}</div><h1>${QUIZ.title}</h1><p class="mu" style="max-width:720px;margin:12px 0 4px">${QUIZ.intro}</p>
+ <div class="chips">${topics().map(t=>'<span class="chip">'+t+'</span>').join('')}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><div><b>${Q.length} questions</b> <span class="mu">· single best answer · instant feedback with explanation</span></div></div>
+ <label class="toggle" style="margin-top:12px"><input type="checkbox" id="shf" ${s.shuffle?'checked':''}> Shuffle questions and options</label>
+ <div class="row" style="margin-top:16px">${has?'<button class="btn pri" id="res">Resume (question '+(s.cur+1)+')</button>':''}<button class="btn ${has?'':'pri'}" id="go">${has?'Start over':'Start quiz'}</button>${answered()===s.order.length?'<button class="btn" id="rs">View results</button>':''}</div></div>
+ <p class="hint">Keys: 1–4 or A–D to answer · Enter or → for next · ← previous. Progress saves automatically in this browser.</p>`;
+ document.getElementById('go').onclick=()=>{s=fresh(document.getElementById('shf').checked);s.view='q';save();render()};
+ const r=document.getElementById('res');if(r)r.onclick=()=>{s.view='q';save();render()};
+ const rs=document.getElementById('rs');if(rs)rs.onclick=()=>{s.view='res';save();render()};
+}
+function question(){
+ const qi=s.order[s.cur],q=Q[qi],perm=s.opt[qi],a=s.ans[qi];
+ app.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="qtag">${q.t}</span><span class="qnum">Question ${s.cur+1} of ${s.order.length}</span></div>
+ <div class="qtext">${q.q}</div><div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${L[k]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="exp" id="exp"></div>
+ <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="pv" ${s.cur===0?'disabled':''}>&#8592; Previous</button><button class="btn pri" id="nx">${s.cur===s.order.length-1?'See results':'Next &#8594;'}</button></div></div>
+ <div class="navgrid">${s.order.map((i,k)=>`<button data-k="${k}" class="${k===s.cur?'cur ':''}${s.ans[i]===undefined?'':(s.ans[i]===Q[i].a?'ok':'no')}">${k+1}</button>`).join('')}</div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.oi));
+ app.querySelectorAll('.navgrid button').forEach(b=>b.onclick=()=>{s.cur=+b.dataset.k;save();render()});
+ document.getElementById('pv').onclick=()=>{if(s.cur>0){s.cur--;save();render()}};
+ document.getElementById('nx').onclick=next;
+ if(a!==undefined)mark();
+}
+function pick(oi){const qi=s.order[s.cur];if(s.ans[qi]!==undefined)return;s.ans[qi]=oi;save();mark();hdr();
+ const nb=app.querySelector('.navgrid button.cur');if(nb)nb.classList.add(oi===Q[qi].a?'ok':'no')}
+function mark(){const qi=s.order[s.cur],q=Q[qi],a=s.ans[qi];
+ app.querySelectorAll('.opt').forEach(b=>{const oi=+b.dataset.oi;b.disabled=true;if(oi===q.a)b.classList.add('ok');else if(oi===a)b.classList.add('no')});
+ const e=document.getElementById('exp');e.innerHTML='<b>'+(a===q.a?'Correct.':'Not quite.')+'</b> '+q.e;e.classList.add('on')}
+function next(){if(s.cur<s.order.length-1){s.cur++;save();render()}else{s.view='res';save();render()}}
+function results(){
+ const sc=score(),n=s.order.length,pct=Math.round(sc/n*100);
+ const band=pct>=85?'Excellent — ready to apply this clinically.':pct>=70?'Solid grasp — review the misses below.':pct>=50?'Getting there — revisit the lecture chapters flagged below.':'Worth another pass through the lecture before retrying.';
+ const tp=topics().map(t=>{const qs=s.order.filter(i=>Q[i].t===t);const c=qs.filter(i=>s.ans[i]===Q[i].a).length;return {t,c,n:qs.length}});
+ const wrong=s.order.filter(i=>s.ans[i]!==Q[i].a);
+ app.innerHTML=`<div class="kick">Results</div><div class="row" style="gap:22px;margin:6px 0 10px"><div class="big">${pct}%</div><div><h2>${sc} of ${n} correct</h2><p class="mu" style="margin:4px 0 0">${band}</p></div></div>
+ <div class="card"><h3 style="font-size:1.4rem;margin-bottom:8px">By topic</h3>${tp.map(x=>`<div class="tb"><span>${x.t}</span><div class="m"><i style="width:${x.n?x.c/x.n*100:0}%;background:${x.c/x.n>=.7?'var(--ok)':x.c/x.n>=.5?'var(--gold)':'var(--bad)'}"></i></div><span class="qnum">${x.c}/${x.n}</span></div>`).join('')}
+ <div class="row" style="margin-top:16px">${wrong.length?'<button class="btn pri" id="rw">Retry the '+wrong.length+' missed</button>':''}<button class="btn" id="ra">Restart all</button><button class="btn" id="bk">Back to questions</button></div></div>
+ <h3 style="margin:26px 0 6px;font-size:1.5rem">${wrong.length?'Review: questions to revisit':'Every answer correct'}</h3>
+ ${wrong.map(i=>{const q=Q[i];return `<div class="rev"><span class="qtag">${q.t}</span><div class="qtext">${q.q}</div><div class="a"><span style="color:var(--bad)">${s.ans[i]===undefined?'Not answered':'Your answer: '+q.o[s.ans[i]]}</span><br><span style="color:var(--ok)">Correct: ${q.o[q.a]}</span></div><p class="mu" style="margin:6px 0 0">${q.e}</p></div>`}).join('')}`;
+ const rw=document.getElementById('rw');if(rw)rw.onclick=()=>{const keep=s.shuffle;const o=wrong.slice();s=fresh(keep);s.order=o;s.view='q';save();render()};
+ document.getElementById('ra').onclick=()=>{s=fresh(s.shuffle);s.view='q';save();render()};
+ document.getElementById('bk').onclick=()=>{s.view='q';s.cur=0;save();render()};
+}
+function render(){hdr();if(s.view==='q')question();else if(s.view==='res')results();else start();window.scrollTo(0,0)}
+document.getElementById('home').onclick=()=>{s.view='start';save();render()};
+document.addEventListener('keydown',e=>{if(s.view!=='q'||e.target.matches('input'))return;const k=e.key.toUpperCase();
+ const i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'ABCD'.indexOf(k);
+ if(i>=0&&k.length===1){const b=app.querySelectorAll('.opt')[i];if(b&&!b.disabled)b.click()}
+ else if(e.key==='Enter'||e.key==='ArrowRight'){if(s.ans[s.order[s.cur]]!==undefined)next()}
+ else if(e.key==='ArrowLeft'&&s.cur>0){s.cur--;save();render()}});
+render();
+})();
+</script>
+</body>
+</html>
