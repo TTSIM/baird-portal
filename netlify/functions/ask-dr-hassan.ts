@@ -11,6 +11,7 @@ import {
   validateChatRequest
 } from "./_shared/ask-dr-hassan-core.js";
 import { requireUser } from "./_shared/auth.js";
+import revision from "../../data/revision.json" with { type: "json" };
 import { allModuleIds, courseIdsForGrants } from "./_shared/course-catalog.js";
 import { consumeDailyQuestion, saveUsage } from "./_shared/data.js";
 import { env } from "./_shared/env.js";
@@ -44,7 +45,7 @@ export function buildFileSearchFilter(moduleIds: string[], courseIds: string[]):
         type: "and",
         filters: [
           { type: "eq", key: "scope", value: "module" },
-          { type: "in", key: "module_id", value: moduleIds }
+          { type: "in", key: "module_id", value: courseIds.includes(revision.courseId) ? [...moduleIds, revision.moduleId] : moduleIds }
         ]
       },
       {

@@ -1,3 +1,4 @@
+import revision from "../../../data/revision.json" with { type: "json" };
 import rawCatalog from "../../../data/course-catalog.json" with { type: "json" };
 import type { UserRecord } from "./models.js";
 import { hasFullCourseAccess } from "./roles.js";
@@ -105,6 +106,7 @@ for (const member of courseCatalog.faculty) {
 
 type MaterialAccess = { courseId: string; moduleId: string };
 const materialAccess = new Map<string, MaterialAccess>();
+materialAccess.set("/" + revision.file, { courseId: revision.courseId, moduleId: revision.moduleId });
 const materialPrefixes: Array<{ prefix: string; access: MaterialAccess }> = [];
 
 for (const module of courseCatalog.modules) {
@@ -150,7 +152,9 @@ export function resolveKnowledgeAccess(relativePath: string): MaterialAccess | n
 }
 
 export function userCanAccessModule(user: UserRecord, moduleId: string): boolean {
-  return hasFullCourseAccess(user.role) || user.grants.includes(moduleId);
+  return hasFullCourseAccess(user.role) || (moduleId === revision.moduleId
+    ? courseIdsForGrants(user.grants).includes(revision.courseId)
+    : user.grants.includes(moduleId));
 }
 
 export function buildPortalView(user: UserRecord) {
@@ -177,6 +181,7 @@ export function buildPortalView(user: UserRecord) {
   });
   const courses = courseCatalog.courses.map((course) => ({
     ...course,
+    revision: course.id === revision.courseId && enrolledCourseIds.has(course.id) ? revision : undefined,
     enrolled: enrolledCourseIds.has(course.id),
     availableItems: course.moduleIds.filter((moduleId) => granted.has(moduleId)).length,
     totalItems: course.moduleIds.length
@@ -199,7 +204,7 @@ export function buildPortalView(user: UserRecord) {
       enrolledCourses: enrolledCourseIds.size,
       availableItems: granted.size,
       faculty: courseCatalog.faculty.length,
-      materials: materialCount,
+      materials: materialCount + Number(enrolledCourseIds.has(revision.courseId)),
       yearsRunning: courseCatalog.academy.yearsRunning
     }
   };

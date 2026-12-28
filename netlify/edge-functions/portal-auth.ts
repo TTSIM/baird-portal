@@ -1,5 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/edge-functions";
+import revision from "../../data/revision.json" with { type: "json" };
 import rawCatalog from "../../data/course-catalog.json" with { type: "json" };
 
 type UserRole = "owner" | "admin" | "delegate";
@@ -26,8 +27,9 @@ type MaterialAccess = { courseId: string; moduleId: string };
 const materialAccess = new Map<string, MaterialAccess>();
 const materialPrefixes: Array<{ prefix: string; access: MaterialAccess }> = [];
 
+materialAccess.set("/" + revision.file, revision);
 for (const module of rawCatalog.modules) {
-  for (const file of module.knowledgeFiles || []) {
+  for (const file of ("knowledgeFiles" in module ? module.knowledgeFiles as string[] : [])) {
     materialAccess.set(`/${file.replace(/^\/+/, "")}`, {
       courseId: module.courseId,
       moduleId: module.id
@@ -171,9 +173,15 @@ export default async function portalAuth(request: Request, _context: Context) {
   }
 
   if (material) {
+    if (/^\/materials\/module3-day1\/(lecture|quiz)-[123]\.html$/.test(path)) {
+      return Response.redirect(new URL("/baird_implant_portal.html?course=" + revision.courseId + "#implant-module-3-day-1", url), 302);
+    }
     const access = resolveMaterialAccess(path);
     if (!access) return denied("This course resource is not registered.", 404);
-    if (!isStaffRole(user.role) && !user.grants.includes(access.moduleId)) {
+    const allowed = access.moduleId === revision.moduleId
+      ? rawCatalog.modules.some(m => m.courseId === revision.courseId && user.grants.includes(m.id))
+      : user.grants.includes(access.moduleId);
+    if (!isStaffRole(user.role) && !allowed) {
       return denied("This module has not been unlocked for your account.", 403);
     }
   }

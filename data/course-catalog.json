@@ -755,20 +755,10 @@
       "courseId": "implant-dentistry-2026",
       "title": "Module 3",
       "date": "15-17 May 2026",
-      "topics": "Risk Analysis, Periodontal Management, Bone Grafting Principles, Socket Grafting and Patient Selection in Implant Dentistry.",
-      "knowledgeFiles": [
-        "materials/lectures/module3_day1_lecture1_soft_tissue_fundamentals.html",
-        "materials/lectures/module3_day1_lecture2_soft_tissue_management.html",
-        "materials/lectures/module3_day1_lecture3_flap_design.html",
-        "materials/lectures/module3_day1_lecture4_anatomy_health_advanced_flap.html",
-        "materials/quizzes/module3_day1_quiz1_soft_tissue_fundamentals.html",
-        "materials/quizzes/module3_day1_quiz2_soft_tissue_management.html",
-        "materials/quizzes/module3_day1_quiz3_flap_design.html",
-        "materials/quizzes/module3_day1_quiz4_anatomy_health_advanced_flap.html"
-      ],
+      "topics": "Soft tissue management, flap design, post-extraction biology, socket preservation and bone grafting.",
       "days": [
         {
-          "title": "Day 1",
+          "title": "Day 1 · Soft Tissue and Flap Design",
           "copy": "Soft tissue and flap design day covering peri-implant tissue biology, grafting decisions, surgical access and anatomy-led flap planning.",
           "lectures": [
             {
@@ -779,14 +769,14 @@
                   "type": "Lecture",
                   "label": "Lecture 1: Soft Tissue Fundamentals in Implant Dentistry",
                   "summary": "Covers the biological foundations of peri-implant soft tissue, including mucosal health, keratinised tissue, tissue thickness and the clinical signs of stability.",
-                  "file": "materials/module3-day1/lecture-1.html",
+                  "file": "materials/lectures/module3_day1_lecture1_soft_tissue_fundamentals.html",
                   "protectedPrefixes": []
                 },
                 {
                   "type": "Quiz",
                   "label": "Quiz 1: Soft Tissue Fundamentals",
                   "summary": "Checks understanding of peri-implant tissue anatomy, health indicators, keratinised mucosa and soft tissue risk factors.",
-                  "file": "materials/module3-day1/quiz-1.html",
+                  "file": "materials/quizzes/module3_day1_quiz1_soft_tissue_fundamentals.html",
                   "protectedPrefixes": []
                 }
               ]
@@ -799,14 +789,14 @@
                   "type": "Lecture",
                   "label": "Lecture 2: Soft Tissue Management and Grafting",
                   "summary": "Reviews soft tissue augmentation principles, grafting indications, timing, recipient-site preparation and practical management around implants.",
-                  "file": "materials/module3-day1/lecture-2.html",
+                  "file": "materials/lectures/module3_day1_lecture2_soft_tissue_management.html",
                   "protectedPrefixes": []
                 },
                 {
                   "type": "Quiz",
                   "label": "Quiz 2: Soft Tissue Management and Grafting",
                   "summary": "Tests grafting indications, tissue-management choices, timing decisions and the clinical reasoning behind soft tissue augmentation.",
-                  "file": "materials/module3-day1/quiz-2.html",
+                  "file": "materials/quizzes/module3_day1_quiz2_soft_tissue_management.html",
                   "protectedPrefixes": []
                 }
               ]
@@ -819,15 +809,33 @@
                   "type": "Lecture",
                   "label": "Lecture 3: Flap Design and Surgical Decision-Making",
                   "summary": "Explains incision planning, flap elevation, release, visibility, blood supply preservation and choosing the right access for each implant scenario.",
-                  "file": "materials/module3-day1/lecture-3.html",
+                  "file": "materials/lectures/module3_day1_lecture3_flap_design.html",
                   "protectedPrefixes": []
                 },
                 {
                   "type": "Quiz",
                   "label": "Quiz 3: Flap Design and Decision-Making",
                   "summary": "Assesses flap design principles, incision placement, access decisions, closure strategy and surgical risk judgement.",
-                  "file": "materials/module3-day1/quiz-3.html",
+                  "file": "materials/quizzes/module3_day1_quiz3_flap_design.html",
                   "protectedPrefixes": []
+                }
+              ]
+            },
+            {
+              "title": "Lecture 4 · Peri-implant Anatomy, Health and Advanced Flap Design",
+              "copy": "Connect peri-implant anatomy and tissue health with advanced flap planning.",
+              "materials": [
+                {
+                  "type": "Lecture",
+                  "label": "Lecture 4: Peri-implant Anatomy, Health and Advanced Flap Design",
+                  "protectedPrefixes": [],
+                  "file": "materials/lectures/module3_day1_lecture4_anatomy_health_advanced_flap.html"
+                },
+                {
+                  "type": "Quiz",
+                  "label": "Quiz 4: Peri-implant Anatomy, Health and Advanced Flap Design",
+                  "protectedPrefixes": [],
+                  "file": "materials/quizzes/module3_day1_quiz4_anatomy_health_advanced_flap.html"
                 }
               ]
             }

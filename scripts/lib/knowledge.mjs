@@ -4,7 +4,7 @@ import path from "node:path";
 import { parse } from "acorn";
 import { load } from "cheerio";
 
-export const COURSE_MATERIAL_COUNT = 123;
+export const COURSE_MATERIAL_COUNT = 118;
 export const MANAGED_BY = "ask_dr_hassan";
 export const SUPPORTED_ADDITIONAL_EXTENSIONS = new Set([
   ".pdf", ".doc", ".docx", ".pptx", ".html", ".md", ".txt"
@@ -34,6 +34,7 @@ function encodeLocalHref(relativePath) {
 
 function inferType(relativePath) {
   const lower = relativePath.toLowerCase();
+  if (lower.endsWith("/implant-revision.html")) return "Mock exam";
   if (lower.includes("quiz")) return "Quiz";
   if (lower.includes("lecture")) return "Lecture";
   return "Course material";
@@ -150,6 +151,10 @@ export function extractEmbeddedCourseText(scriptText) {
 function normalizeQuestion(item) {
   if (!item || typeof item !== "object") return null;
   const question = item.q ?? item.question ?? item.prompt;
+  if (typeof question === "string" && ["T", "F"].includes(item.v) && typeof item.a === "string") {
+    return { question, options: ["True", "False"], correctAnswer: item.v === "T" ? "True" : "False",
+      explanation: item.a, topic: item.topic };
+  }
   const options = item.opts ?? item.options ?? item.o ?? item.answers;
   const answer = item.ans ?? item.answer ?? item.a ?? item.correct ?? item.c;
   const explanation = item.fb ?? item.feedback ?? item.e ?? item.explanation ?? item.rationale ?? item.exp ?? item.why;
@@ -305,6 +310,9 @@ export async function buildKnowledgeRecords(rootDirectory) {
   const additionalRoot = path.join(root, "knowledge", "additional");
   const catalog = JSON.parse(await fs.readFile(path.join(root, "data", "course-catalog.json"), "utf8"));
   const materialAssignments = new Map();
+  const revision = await fs.readFile(path.join(root, "data/revision.json"), "utf8")
+    .then(JSON.parse).catch(error => { if (error.code !== "ENOENT") throw error; });
+  if (revision) materialAssignments.set(revision.file, revision);
   for (const module of catalog.modules) {
     for (const file of module.knowledgeFiles || []) {
       materialAssignments.set(file, { courseId: module.courseId, moduleId: module.id });

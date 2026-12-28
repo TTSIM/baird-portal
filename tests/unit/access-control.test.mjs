@@ -118,7 +118,7 @@ test("builds a combined module and private-course file-search filter", () => {
   const courses = courseIdsForGrants(modules);
   const filter = buildFileSearchFilter(modules, courses);
   assert.equal(filter.type, "or");
-  assert.deepEqual(filter.filters[0].filters[1], { type: "in", key: "module_id", value: modules });
+  assert.deepEqual(filter.filters[0].filters[1], { type: "in", key: "module_id", value: [...modules, "implant-revision"] });
   assert.deepEqual(filter.filters[1].filters[1], { type: "in", key: "course_id", value: ["implant-dentistry-2026"] });
   assert.deepEqual(filter.filters[1].filters[2], { type: "eq", key: "source_visibility", value: "private_ai_only" });
 });

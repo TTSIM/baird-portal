@@ -65,7 +65,7 @@ export default async function handler(request: Request, context: Context) {
       });
       if (page.data[0]?.attributes?.module_id !== moduleId) throw new Error("Search verification failed");
     }
-    await report(`${result.total} materials indexed · ${result.uploaded} uploaded · Search verified for ${modules.size} modules.`, "ready");
+    await report(`${result.total} materials indexed · ${result.uploaded} uploaded · Search verified for ${modules.size} sections.`, "ready");
   } catch (error) {
     console.error("Course sync failed", stage, error instanceof OpenAI.APIError ?
       { status: error.status, code: error.code, request: error.requestID } : (error as Error)?.name);

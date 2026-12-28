@@ -1,0 +1,14 @@
+.study-tools { display: grid; gap: 16px; margin-top: 30px; }
+.study-tools input {
+  width: 100%; border-radius: var(--baird-radius-sm); background: var(--baird-surface);
+  padding: 15px 18px; font: inherit; color: var(--baird-ink); border: 1px solid var(--baird-line-strong);
+}
+.study-tools input:focus-visible { outline: 2px solid var(--baird-blue); outline-offset: 2px; }
+.study-tools .resource-link { align-items: center; padding: 18px; background: var(--baird-surface); gap: 16px; }
+.study-tools .resource-label { font-size: 1rem; }
+.study-tools h2 { font-size: 1.12rem; margin: 8px 0 0; color: var(--baird-ink); }
+.study-tools .study-resume { border-left: 4px solid var(--baird-blue); }
+.study-progress { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--baird-blue); font-size: .8rem; font-weight: 600; }
+.study-progress progress { width: 6rem; height: .5rem; accent-color: var(--baird-blue); }
+.day-card { scroll-margin-top: 115px; }
+@media (max-width: 580px) { .study-tools .resource-link { grid-template-columns: 1fr; gap: 6px; } }

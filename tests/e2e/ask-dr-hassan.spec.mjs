@@ -271,7 +271,7 @@ test("keeps the composer usable on a mobile viewport", async ({ page }) => {
 
 test("persists the learner theme between portal, profile, and Ask Dr Hassan", async ({ page }) => {
   await page.goto("/baird_implant_portal.html");
-  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.getByRole("button", { name: "Use dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
   await page.goto("/profile-setup.html");
@@ -279,7 +279,7 @@ test("persists the learner theme between portal, profile, and Ask Dr Hassan", as
 
   await page.goto("/ask-dr-hassan.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.getByRole("button", { name: "Light mode" }).click();
+  await page.getByRole("button", { name: "Use light theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 

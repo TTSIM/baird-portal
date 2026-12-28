@@ -245,7 +245,96 @@ function renderCourseFaculty(course) {
   return section;
 }
 
+function studyTools(course, modules, list) {
+  const tools = element("section", "study-tools");
+  const resume = element("div");
+  resume.hidden = true;
+  tools.append(resume);
+  if (course.revision) tools.append(element("h2", "", "Revision and Mock Exams"), resourceLink(course.revision));
+  const search = element("input");
+  search.type = "search";
+  search.placeholder = "Search lectures and " + course.contentLabels.plural.toLowerCase();
+  search.setAttribute("aria-label", search.placeholder);
+  const result = element("span", "resource-summary");
+  result.setAttribute("role", "status");
+  result.hidden = true;
+  tools.append(search, result);
+
+  const entries = [];
+  const previous = new Set();
+  modules.forEach((module, index) => {
+    const section = list.children[index];
+    (module.days || []).forEach((day, dayIndex) => {
+      const item = section.querySelectorAll(".day-card")[dayIndex];
+      item.id = module.id + "-day-" + (dayIndex + 1);
+      if (location.hash === "#" + item.id) {
+        section.open = item.open = true;
+        requestAnimationFrame(() => item.scrollIntoView());
+      }
+      day.lectures.forEach((lecture, i) => {
+        const card = item.querySelectorAll(".lecture-card")[i];
+        const source = lecture.materials?.find(resource => resource.type === "Lecture");
+        if (source) entries.push({ section, item, card, source,
+          title: [module.title, day.title, lecture.title, source.label].join(" ").toLowerCase() });
+      });
+    });
+  });
+  search.addEventListener("input", () => {
+    const query = search.value.trim().toLowerCase();
+    const panels = list.querySelectorAll("details");
+    if (query && result.hidden) panels.forEach(panel => { if (panel.open) previous.add(panel); });
+    let matches = 0;
+    for (const node of list.querySelectorAll(".curriculum-item,.day-card,.lecture-card")) node.hidden = !!query;
+    for (const { section, item, card, title } of entries) {
+      if (!title.includes(query)) continue;
+      matches++;
+      section.hidden = item.hidden = card.hidden = false;
+      if (query) section.open = item.open = true;
+    }
+    if (!query) {
+      panels.forEach(panel => { panel.open = previous.has(panel); });
+      previous.clear();
+    }
+    result.hidden = !query;
+    result.textContent = matches ? matches + (matches === 1 ? " lecture" : " lectures") : "No matching lectures in your available materials.";
+  });
+
+  async function refresh() {
+    try {
+      const response = await fetch("/api/progress", { cache: "no-store" });
+      if (!response.ok) return;
+      const { account, state: history, allowed } = await response.json();
+      if (account !== state.user.id || !tools.isConnected) return;
+      let latest = 0;
+      resume.hidden = true;
+      for (const { card, source } of entries) {
+        card.querySelector(".study-progress")?.remove();
+        const saved = history?.[source.file];
+        if (!saved || !allowed.includes(source.file)) continue;
+        const meter = element("progress");
+        meter.max = saved.n;
+        meter.value = saved.seen.length;
+        meter.setAttribute("aria-label", "Slides viewed");
+        const progress = element("span", "study-progress", meter.value + " of " + saved.n + " slides viewed");
+        progress.prepend(meter);
+        card.querySelector(".resource-text").append(progress);
+        if (saved.when <= latest) continue;
+        latest = saved.when;
+        const link = resourceLink({ ...source, type: "Continue learning", summary: "Resume at slide " + (saved.at + 1) + " of " + saved.n });
+        link.classList.add("study-resume");
+        resume.replaceChildren(link);
+        resume.hidden = false;
+      }
+    } catch { /* Navigation stays available while offline. */ }
+  }
+  state.refreshStudy = refresh;
+  refresh();
+  return tools;
+}
+window.addEventListener("focus", () => state.refreshStudy?.());
+
 function renderCourseDetail(course) {
+  state.refreshStudy = null;
   const root = byId("course-detail");
   root.replaceChildren();
 
@@ -306,7 +395,7 @@ function renderCourseDetail(course) {
   const modules = state.portal.modules.filter((module) => module.courseId === course.id);
   list.append(...modules.map((module, index) => renderCurriculumItem(module, index, course)));
   curriculum.append(heading, list);
-  root.append(curriculum, renderCourseFaculty(course));
+  root.append(studyTools(course, modules, list), curriculum, renderCourseFaculty(course));
 }
 
 function openCourse(courseId, historyMode = "push") {

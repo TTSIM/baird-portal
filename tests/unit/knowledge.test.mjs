@@ -21,8 +21,9 @@ test("discovers and validates every current lecture and quiz", async () => {
   const result = await buildKnowledgeRecords(root);
   assert.equal(result.courseCount, COURSE_MATERIAL_COUNT);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.records.filter((record) => record.type === "Lecture").length, 63);
-  assert.equal(result.records.filter((record) => record.type === "Quiz").length, 60);
+  assert.equal(result.records.filter((record) => record.type === "Lecture").length, 60);
+  assert.equal(result.records.filter((record) => record.type === "Quiz").length, 57);
+  assert.equal(result.records.filter(record => record.type === "Mock exam").length, 1);
 });
 
 test("extracts visible lectures, alternate quiz arrays, and iframe quiz banks", async () => {
@@ -30,7 +31,8 @@ test("extracts visible lectures, alternate quiz arrays, and iframe quiz banks", 
   const byPath = new Map(result.records.map((record) => [record.relativePath, record.buffer.toString("utf8")]));
 
   assert.match(byPath.get("materials/lectures/lecture_1_foundations_history_bone_biology.html"), /Per-Ingvar Brånemark/);
-  assert.match(byPath.get("materials/module3-day1/quiz-1.html"), /Correct answer:/);
+  assert.equal(byPath.has("materials/module3-day1/quiz-1.html"), false);
+  assert.equal(byPath.get("materials/implant-revision.html").match(/Correct answer: (True|False)/g)?.length, 100);
   assert.match(byPath.get("materials/module4-day1/quiz-1-evidence-critical-appraisal.html"), /current AI when appraising/i);
   assert.match(byPath.get("materials/quizzes/module2_day2_quiz1.html"), /Correct answer:/);
   for (const [file, text] of byPath) {
