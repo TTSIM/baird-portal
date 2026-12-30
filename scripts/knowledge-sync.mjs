@@ -25,9 +25,10 @@ const paths = new Set();
 const hashes = new Set();
 for (const row of teaching) {
   const module = catalog.modules.find(m => m.id === row.moduleId && m.courseId === row.courseId);
-  const lecture = module?.days?.[row.day - 1]?.lectures[row.lecture - 1];
   const video = row.file?.endsWith(".mp4");
-  if (!lecture || !row.label || !row.summary || !row.type ||
+  if (!module || !row.label || !row.summary || !row.searchTopic ||
+      !["Slides", "Reading", "Video", "Guide", "Template"].includes(row.type) ||
+      video !== (row.type === "Video") ||
       !/^materials\/teaching\/[a-z0-9-]+\.(pdf|mp4)$/.test(row.file) ||
       ![row.hash, row.textHash].every(hash => /^[a-f0-9]{64}$/.test(hash)) ||
       !Number.isSafeInteger(row.bytes) || row.bytes < 1 ||

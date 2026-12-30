@@ -56,13 +56,6 @@ function resourceLink(resource) {
   const text = element("span", "resource-text");
   text.append(element("span", "resource-label", resource.label));
   if (resource.summary) text.append(element("span", "resource-summary", resource.summary));
-  if (resource.bytes) {
-    const size = resource.bytes < 1000000 ? Math.ceil(resource.bytes / 1000) + " KB" : (resource.bytes / 1000000).toFixed(1) + " MB";
-    const length = resource.duration ? Math.ceil(resource.duration / 60) + " min" :
-      resource.pages + (resource.pages === 1 ? " page" : " pages");
-    const origin = resource.older ? "Further reading · October 2025 · " : "";
-    text.append(element("span", "resource-summary", origin + (resource.duration ? "MP4" : "PDF") + " · " + length + " · " + size));
-  }
   link.append(type, text);
   return link;
 }
@@ -72,18 +65,7 @@ function renderLecture(lecture) {
   card.append(element("h5", "", lecture.title), element("p", "", lecture.copy));
   if (lecture.materials?.length) {
     const resources = element("div", "resource-list");
-    const extra = lecture.materials.filter(resource => resource.bytes);
-    const fold = extra.length > 3;
-    for (const resource of lecture.materials) {
-      if (!fold || !resource.bytes) resources.append(resourceLink(resource));
-    }
-    if (fold) {
-      const group = element("details", "teaching-group");
-      const links = element("div", "resource-list");
-      for (const resource of extra) links.append(resourceLink(resource));
-      group.append(element("summary", "", "Teaching materials (" + extra.length + ")"), links);
-      resources.append(group);
-    }
+    for (const resource of lecture.materials) resources.append(resourceLink(resource));
     card.append(resources);
   }
   return card;
@@ -99,6 +81,63 @@ function renderDay(day) {
   for (const lecture of day.lectures || []) lectures.append(renderLecture(lecture));
   details.append(summary, lectures);
   return details;
+}
+
+const materialCategories = [
+  ["Slides", "Lecture slides"],
+  ["Reading", "Reading material"],
+  ["Guide", "Guides and handouts"],
+  ["Template", "Forms and templates"],
+  ["Video", "Videos"]
+];
+
+function fileCount(n) {
+  return n + (n === 1 ? " file" : " files");
+}
+
+function supplementaryLink(resource) {
+  const link = element("a", "supplement-link");
+  link.href = resource.file;
+  link.target = "_blank";
+  link.rel = "noopener";
+  const copy = element("span", "resource-text");
+  copy.append(element("span", "resource-label", resource.label),
+    element("span", "resource-summary", resource.summary));
+  if (resource.older) copy.append(element("span", "supplement-cohort", "Previous cohort · October 2025"));
+
+  const size = resource.bytes < 1000000 ? Math.ceil(resource.bytes / 1000) + " KB" : (resource.bytes / 1000000).toFixed(1) + " MB";
+  const length = resource.duration ? Math.floor(resource.duration / 60) + ":" + String(resource.duration % 60).padStart(2, "0") :
+    resource.pages + (resource.pages === 1 ? " page" : " pages");
+  const format = resource.duration ? "MP4" : "PDF";
+  link.append(copy, element("span", "supplement-meta", [format, length, size].join(" · ")));
+  return link;
+}
+
+function supplementarySection(module) {
+  const library = element("section", "supplements");
+  library.id = module.id + "-materials";
+  const header = element("div", "supplements-header");
+  const heading = element("h4", "", "Supplementary materials");
+  heading.id = library.id + "-title";
+  library.setAttribute("aria-labelledby", heading.id);
+  header.append(heading, element("span", "supplements-total", fileCount(module.supplementaryMaterials.length)));
+  library.append(header);
+  for (const [type, label] of materialCategories) {
+    const files = module.supplementaryMaterials.filter(file => file.type === type);
+    if (!files.length) continue;
+    files.sort((a, b) => Number(a.older) - Number(b.older) ||
+      a.label.localeCompare(b.label, "en-GB", { numeric: true }));
+    const group = element("details", "supplement-group");
+    group.dataset.type = type;
+    const summary = element("summary");
+    const icon = element("span", "supplement-icon");
+    icon.setAttribute("aria-hidden", "true");
+    summary.append(icon, element("span", "supplement-heading", label),
+      element("span", "supplement-count", fileCount(files.length)));
+    group.append(summary, ...files.map(supplementaryLink));
+    library.append(group);
+  }
+  return library;
 }
 
 function renderCurriculumItem(module, index, course) {
@@ -131,7 +170,8 @@ function renderCurriculumItem(module, index, course) {
   const days = element("div", "day-list");
   for (const day of module.days || []) days.append(renderDay(day));
   if (days.childElementCount) content.append(days);
-  else content.append(element("p", "curriculum-item__topics", "Materials for this item will appear here when they are available."));
+  if (module.supplementaryMaterials?.length) content.append(supplementarySection(module));
+  if (!content.childElementCount) content.append(element("p", "curriculum-item__topics", "Materials for this item will appear here when they are available."));
   details.append(summary, content);
   return details;
 }
@@ -279,9 +319,26 @@ function studyTools(course, modules, list) {
   tools.append(search, result);
 
   const entries = [];
+  const libraries = [];
   const previous = new Set();
   modules.forEach((module, index) => {
     const section = list.children[index];
+    const library = section.querySelector(".supplements");
+    if (library) {
+      const groups = Array.from(library.querySelectorAll(".supplement-group"), group => {
+        const heading = group.querySelector(".supplement-heading").textContent;
+        const links = Array.from(group.querySelectorAll(".supplement-link"), link => {
+          const fields = Array.from(link.querySelectorAll(".resource-text > span, .supplement-meta"), node => node.textContent);
+          return { link, title: [module.title, heading, ...fields].join(" ").toLowerCase() };
+        });
+        return { group, links, count: group.querySelector(".supplement-count") };
+      });
+      libraries.push({ section, library, groups, total: library.querySelector(".supplements-total") });
+      if (location.hash === "#" + library.id) {
+        section.open = true;
+        requestAnimationFrame(() => library.scrollIntoView());
+      }
+    }
     (module.days || []).forEach((day, dayIndex) => {
       const item = section.querySelectorAll(".day-card")[dayIndex];
       item.id = module.id + "-day-" + (dayIndex + 1);
@@ -302,24 +359,45 @@ function studyTools(course, modules, list) {
     const query = search.value.trim().toLowerCase();
     const panels = list.querySelectorAll("details");
     if (query && result.hidden) panels.forEach(panel => { if (panel.open) previous.add(panel); });
-    let matches = 0;
+    let lectures = 0;
+    let files = 0;
     for (const node of list.querySelectorAll(".curriculum-item,.day-card,.lecture-card")) node.hidden = !!query;
+    for (const { section, library, groups, total } of libraries) {
+      let visible = 0;
+      for (const { group, links, count } of groups) {
+        let matches = 0;
+        for (const { link, title } of links) {
+          link.hidden = !title.includes(query);
+          if (!link.hidden) matches++;
+        }
+        group.hidden = !matches;
+        count.textContent = fileCount(matches);
+        if (query && matches) group.open = true;
+        visible += matches;
+      }
+      total.textContent = fileCount(visible);
+      library.hidden = !visible;
+      if (query && visible) {
+        section.hidden = false;
+        section.open = true;
+      }
+      files += visible;
+    }
     for (const { section, item, card, title } of entries) {
       if (!title.includes(query)) continue;
-      matches++;
+      lectures++;
       section.hidden = item.hidden = card.hidden = false;
-      if (query) {
-        section.open = item.open = true;
-        const group = card.querySelector(".teaching-group");
-        if (group) group.open = true;
-      }
+      if (query) section.open = item.open = true;
     }
     if (!query) {
       panels.forEach(panel => { panel.open = previous.has(panel); });
       previous.clear();
     }
     result.hidden = !query;
-    result.textContent = matches ? matches + (matches === 1 ? " lecture" : " lectures") : "No matching lectures in your available materials.";
+    const counts = [];
+    if (lectures) counts.push(lectures + (lectures === 1 ? " lecture" : " lectures"));
+    if (files) counts.push(fileCount(files));
+    result.textContent = counts.join(" · ") || "No matching lectures or materials.";
   });
 
   async function refresh() {

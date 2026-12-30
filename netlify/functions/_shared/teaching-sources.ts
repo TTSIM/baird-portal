@@ -15,13 +15,12 @@ export async function teachingSources(
   for (let i = 0; i < resources.length; i += 8) {
     const batch = await Promise.all(resources.slice(i, i + 8).map(async row => {
       const module = courseCatalog.modules.find(m => m.id === row.moduleId && m.courseId === row.courseId);
-      const lecture = module?.days?.[row.day - 1]?.lectures[row.lecture - 1];
-      if (!module || !lecture) throw new Error("Invalid teaching placement");
+      if (!module) throw new Error("Invalid teaching placement");
       const text = await read("text/" + row.textHash);
       if (!text || digest(text) !== row.textHash) throw new Error("Missing or changed teaching text");
       const title = row.label + (row.older ? " · October 2025" : "");
       const type = row.duration ? "Video transcript" : row.type;
-      const buffer = Buffer.from([title, module.title, lecture.title, type, row.summary, "", text].join("\n"));
+      const buffer = Buffer.from([title, module.title, row.searchTopic, type, row.summary, "", text].join("\n"));
       return {
         filename: row.file.split("/").pop() + ".txt", buffer,
         attributes: {

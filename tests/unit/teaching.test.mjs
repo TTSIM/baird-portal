@@ -23,21 +23,30 @@ test("teaching manifest has unique private resources and real curriculum positio
     assert.ok(row.bytes > 0 && (row.duration > 0) !== (row.pages > 0));
     assert.equal(Boolean(row.duration), row.file.endsWith(".mp4"));
     const module = courseCatalog.modules.find(m => m.id === row.moduleId);
-    const lecture = module.days[row.day - 1].lectures[row.lecture - 1];
-    assert.ok(lecture.title);
-    assert.ok(!lecture.materials?.some(r => r.file === row.file));
+    assert.equal(module.courseId, row.courseId);
+    assert.ok(!("day" in row) && !("lecture" in row));
     assert.deepEqual(resolveKnowledgeAccess(row.file), { courseId: row.courseId, moduleId: row.moduleId });
     await assert.rejects(readFile(row.file), { code: "ENOENT" });
   }
   await assert.rejects(teachingSources(async () => "changed"), /Missing or changed/);
 });
 
+test("all supplementary files are module-level, with unmodified day activities", () => {
+  const view = buildPortalView(delegate([...new Set(files.map(file => file.moduleId))]));
+  for (const module of view.modules) {
+    assert.deepEqual(module.days, module.locked ? undefined : courseCatalog.modules.find(m => m.id === module.id).days);
+    const materials = module.supplementaryMaterials || [];
+    assert.deepEqual(materials.map(row => row.file), files.filter(row => row.moduleId === module.id).map(row => row.file));
+    assert.ok(materials.every(row => !("day" in row || "lecture" in row || "searchTopic" in row)));
+  }
+});
+
 test("only granted modules expose attachments and revocation applies on the next view", () => {
   const row = get("denture-consultation.pdf");
   const user = delegate(["implant-module-1", row.moduleId]);
   const before = buildPortalView(user);
-  const lecture = before.modules.find(m => m.id === row.moduleId).days[1].lectures[0];
-  const entry = lecture.materials.find(r => r.file === row.file);
+  const module = before.modules.find(m => m.id === row.moduleId);
+  const entry = module.supplementaryMaterials.find(r => r.file === row.file);
   assert.equal(entry.label, "Denture consultation");
   assert.ok(!("hash" in entry) && !("textHash" in entry));
   assert.equal(userCanAccessModule(user, row.moduleId), true);

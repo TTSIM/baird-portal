@@ -161,20 +161,13 @@ export function userCanAccessModule(user: UserRecord, moduleId: string): boolean
     : user.grants.includes(moduleId));
 }
 
-// Keep the activity catalogue separate so a PDF can never become a quiz attempt.
+// Return only delegate-facing fields. Supplementary files never become study activities.
 function withTeaching(module: CourseModule) {
-  const attachments = teaching.filter(row => row.moduleId === module.id);
-  if (!attachments.length) return module;
-  const days = module.days?.map((day, d) => ({
-    ...day,
-    lectures: day.lectures.map((lecture, l) => {
-      const resources = attachments.filter(row => row.day === d + 1 && row.lecture === l + 1)
-        .map(({ file, type, label, summary, bytes, older, pages, duration }) =>
-          ({ file, type, label, summary, bytes, older, pages, duration }));
-      return resources.length ? { ...lecture, materials: [...lecture.materials || [], ...resources] } : lecture;
-    })
-  }));
-  return { ...module, days };
+  const supplementaryMaterials = teaching
+    .filter(row => row.moduleId === module.id && row.courseId === module.courseId)
+    .map(({ file, type, label, summary, bytes, older, pages, duration }) =>
+      ({ file, type, label, summary, bytes, older, pages, duration }));
+  return supplementaryMaterials.length ? { ...module, supplementaryMaterials } : module;
 }
 
 export function buildPortalView(user: UserRecord) {

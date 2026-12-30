@@ -67,7 +67,7 @@ RUN_LIVE_DR_HASSAN=1 DR_HASSAN_BASE_URL="https://your-site.netlify.app" npm run 
 
 ## Teaching documents and recordings
 
-The interactive library still has its own completeness check. The portal adds the resources in `data/teaching-materials.json` separately. Each entry points to a one-based day and lecture within the specified module. The entry contains metadata and hashes. Keep the original documents, videos, transcripts and share URLs outside the repository and publish directory.
+The interactive library still has its own completeness check. The portal adds the resources in `data/teaching-materials.json` separately. Each entry belongs to one module. Its type determines which supplementary list displays it. The searchTopic field preserves context for Ask Dr Hassan and does not control placement. The entry contains metadata and hashes. Keep the original documents, videos, transcripts and share URLs outside the repository and publish directory.
 
 The site uses the private `baird-teaching` Netlify Blobs store. One PDF or H.264 MP4 is split into 3 MiB blocks under `v1/<sha256>/<zero-based block number>`. Signed-in range and full-file requests go through the same module permission check. Each resource also has a UTF-8 text file under `text/<sha256>`. Use `[Page 1]` before the text of each non-empty page and `[Time 12s]` at the start of each spoken segment. Keep times relative to the published video.
 

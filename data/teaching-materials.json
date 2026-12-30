@@ -2,8 +2,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Foundations, History and Bone Biology",
     "type": "Slides",
     "label": "Introduction to implant dentistry",
     "summary": "Course introduction and the principles behind implant treatment.",
@@ -18,8 +17,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Foundations, History and Bone Biology",
     "type": "Slides",
     "label": "The evolution of dental implants",
     "summary": "Crawford Bain’s overview of implant development and design.",
@@ -34,8 +32,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Foundations, History and Bone Biology",
     "type": "Reading",
     "label": "An introduction to dental implants",
     "summary": "Richard Palmer’s introduction to implant dentistry.",
@@ -50,8 +47,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Foundations, History and Bone Biology",
     "type": "Reading",
     "label": "Teeth and implants",
     "summary": "Compare the tissues and structures supporting teeth and implants.",
@@ -66,8 +62,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Foundations, History and Bone Biology",
     "type": "Reading",
     "label": "Rationale for dental implants",
     "summary": "Part 1 of the British Dental Journal series on implant treatment planning.",
@@ -82,8 +77,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Surgical Principles and Biomechanics",
     "type": "Reading",
     "label": "Tactile sensibility of teeth and implants",
     "summary": "A comparison of sensory feedback from natural teeth and implants.",
@@ -98,8 +92,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Restoration, Complications and Clinical Excellence",
     "type": "Reading",
     "label": "Pink aesthetics in implant dentistry",
     "summary": "A three-dimensional approach to assessing soft tissue aesthetics.",
@@ -114,8 +107,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Restoration, Complications and Clinical Excellence",
     "type": "Reading",
     "label": "Head, heart and hands in dental practice",
     "summary": "Hassan Maghaireh’s reflections on clinical practice and professional development.",
@@ -130,8 +122,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Mastering Partial Dentures",
     "type": "Slides",
     "label": "Thirteen tips for partial dentures",
     "summary": "Kasim Butt’s guide to planning and designing partial dentures.",
@@ -146,8 +137,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Resin Bonded Bridges",
     "type": "Slides",
     "label": "Resin bonded bridges",
     "summary": "Kasim Butt’s delegate slides on techniques for success.",
@@ -162,8 +152,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Resin Bonded Bridges",
     "type": "Reading",
     "label": "Resin bonded bridge techniques",
     "summary": "The 2011 paper on design, preparation and cementation.",
@@ -178,8 +167,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Resin Bonded Bridges",
     "type": "Reading",
     "label": "Survival of resin-retained bridges",
     "summary": "A clinical study of 771 bridges and factors associated with survival.",
@@ -194,8 +182,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Implant Size and Position",
     "type": "Slides",
     "label": "Planning implant position",
     "summary": "How prosthetic requirements guide three-dimensional positioning.",
@@ -210,8 +197,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Implant Size and Position",
     "type": "Slides",
     "label": "Implant size matters",
     "summary": "Additional teaching on implant dimensions and selection.",
@@ -226,8 +212,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 3,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Instruments and Surgical Motor",
     "type": "Slides",
     "label": "Implant instrumentation and the MegaGen kit",
     "summary": "Victoria Ivancheva’s guide to the surgical instruments and implant system.",
@@ -242,8 +227,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 3,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Drilling Sequence and Implant Placement",
     "type": "Slides",
     "label": "Suturing techniques",
     "summary": "Illustrated teaching on instruments, knot tying and closure.",
@@ -258,8 +242,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 3,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Drilling Sequence and Implant Placement",
     "type": "Reading",
     "label": "Dental suturing for soft tissue management",
     "summary": "Suture materials, technique and wound closure.",
@@ -274,8 +257,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-1",
-    "day": 3,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Instruments and Surgical Motor",
     "type": "Slides",
     "label": "Oral surgery instruments and suturing",
     "summary": "Additional illustrated examples of surgical instruments and handling.",
@@ -290,8 +272,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Patient Selection and Treatment Planning Foundations",
     "type": "Slides",
     "label": "Treatment planning for implants",
     "summary": "Crawford Bain’s lecture on assessment and planning.",
@@ -306,8 +287,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Patient Selection and Treatment Planning Foundations",
     "type": "Slides",
     "label": "Workflow in implant dentistry",
     "summary": "The sequence of assessment, planning and treatment.",
@@ -322,8 +302,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Patient Selection and Treatment Planning Foundations",
     "type": "Reading",
     "label": "Expectations of dental implant treatment",
     "summary": "A qualitative study of patient motivations and expectations.",
@@ -338,8 +317,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Patient Selection and Treatment Planning Foundations",
     "type": "Reading",
     "label": "Long-term satisfaction with implants",
     "summary": "Patient perceptions, expectations and satisfaction after treatment.",
@@ -354,8 +332,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Patient Selection and Treatment Planning Foundations",
     "type": "Reading",
     "label": "Root canal treatment and periapical health",
     "summary": "Part 1 of Ng and colleagues’ study of outcomes after endodontic treatment.",
@@ -370,8 +347,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Patient Selection and Treatment Planning Foundations",
     "type": "Reading",
     "label": "Tooth survival after root canal treatment",
     "summary": "Part 2 of the study of outcomes after endodontic treatment.",
@@ -386,8 +362,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · PECOFA Stabilisation Framework",
     "type": "Slides",
     "label": "Patient selection and stabilisation",
     "summary": "Sarra Jawad’s lecture on the stabilisation phase before implant therapy.",
@@ -402,8 +377,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · PECOFA Stabilisation Framework",
     "type": "Guide",
     "label": "Healthy gums in primary care",
     "summary": "Greater Manchester guidance on periodontal assessment and management.",
@@ -418,8 +392,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Slides",
     "label": "Identifying and managing high-risk implant patients",
     "summary": "Crawford Bain’s teaching on risk assessment and case selection.",
@@ -434,8 +407,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "E-cigarettes and dental implants",
     "summary": "The 2024 meta-analysis of vaping and implant outcomes.",
@@ -450,8 +422,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "Alcohol and osseointegration",
     "summary": "An experimental study of titanium implants in rabbits.",
@@ -466,8 +437,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "Dental implants and systemic disease",
     "summary": "A review of systemic conditions in implant patients.",
@@ -482,8 +452,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "Smoking and implant outcomes",
     "summary": "A 2021 evidence summary on smoking and dental implants.",
@@ -498,8 +467,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "Bisphosphonates and dental surgery",
     "summary": "Background paper on oral and intravenous bisphosphonate therapy.",
@@ -514,8 +482,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "Planning implants in posterior quadrants",
     "summary": "Part 2 of the British Dental Journal series.",
@@ -530,8 +497,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Whole-Case Planning and High-Risk Patients",
     "type": "Reading",
     "label": "Planning implants in the aesthetic zone",
     "summary": "Part 3 of the British Dental Journal series.",
@@ -546,8 +512,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Coercion, Practical Consent and Refusing Treatment",
     "type": "Template",
     "label": "Implant consent form",
     "summary": "Example wording for a consent discussion and written record.",
@@ -562,8 +527,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Coercion, Practical Consent and Refusing Treatment",
     "type": "Template",
     "label": "Implant treatment plan",
     "summary": "A sample letter explaining proposed treatment to a patient.",
@@ -578,8 +542,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 3,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · CBCT Fundamentals: Training, Scope and Physics",
     "type": "Guide",
     "label": "CBCT Level 1 handout",
     "summary": "Lee Feinberg’s course notes on cone beam computed tomography.",
@@ -594,8 +557,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 3,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Dose, Risk, Justification and Guidelines",
     "type": "Slides",
     "label": "X-rays in implant dentistry",
     "summary": "A summary of dental radiography, CBCT and justification.",
@@ -610,8 +572,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 3,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · CBCT Anatomy and Clinical Cases",
     "type": "Video",
     "label": "Mandibular anatomy",
     "summary": "Anatomical landmarks of the mandible and their appearance on imaging.",
@@ -626,8 +587,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-2",
-    "day": 3,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · CBCT Anatomy and Clinical Cases",
     "type": "Video",
     "label": "Maxillary anatomy",
     "summary": "Anatomy of the maxilla and neighbouring structures on imaging.",
@@ -642,8 +602,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-3",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Flap Design and Surgical Decision-Making",
     "type": "Slides",
     "label": "Flap design and soft tissue management",
     "summary": "Hassan Maghaireh’s illustrated lecture on surgical access and peri-implant soft tissues.",
@@ -658,8 +617,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-3",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Flap Design and Surgical Decision-Making",
     "type": "Reading",
     "label": "Flapless implant dentistry",
     "summary": "An evidence-based discussion of flapless surgery.",
@@ -674,8 +632,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-3",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · GBR Principles, Materials and Membranes",
     "type": "Slides",
     "label": "Guided bone regeneration",
     "summary": "Hassan Maghaireh’s lecture on GBR, graft materials and membranes.",
@@ -690,8 +647,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-3",
-    "day": 3,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · GBR and Socket Grafting",
     "type": "Slides",
     "label": "Ridge preservation",
     "summary": "Extraction sockets, ridge changes and grafting techniques.",
@@ -706,8 +662,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Evidence-Based Implant Dentistry",
     "type": "Slides",
     "label": "Evidence-based dentistry and antibiotic prophylaxis",
     "summary": "Marco Esposito’s introduction to appraising the evidence for prophylaxis.",
@@ -722,8 +677,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Evidence-Based Implant Dentistry",
     "type": "Slides",
     "label": "Antibiotics in implant dentistry",
     "summary": "A shorter presentation on antibiotic evidence and implant surgery.",
@@ -738,8 +692,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Evidence-Based Implant Dentistry",
     "type": "Reading",
     "label": "Different types of dental implants",
     "summary": "Cochrane review of implant types by Marco Esposito and colleagues.",
@@ -754,8 +707,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Peri-Implant Disease: Diagnosis and Management",
     "type": "Slides",
     "label": "Diagnosis of periodontitis",
     "summary": "Marco Esposito’s lecture on recognising and classifying periodontal disease.",
@@ -770,8 +722,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Peri-Implant Disease: Diagnosis and Management",
     "type": "Slides",
     "label": "Implant maintenance",
     "summary": "Crawford Bain’s presentation on follow-up and maintenance.",
@@ -786,8 +737,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Peri-Implant Disease: Diagnosis and Management",
     "type": "Slides",
     "label": "Implants and gum disease",
     "summary": "Additional teaching on periodontal disease and implant care.",
@@ -802,8 +752,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Short Implants, Augmentation and Peri-Implant Health",
     "type": "Slides",
     "label": "Alternatives to sinus lift",
     "summary": "Marco Esposito’s comparison of treatment options in the posterior maxilla.",
@@ -818,8 +767,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Timing of Implant Placement and the ITI Classification",
     "type": "Slides",
     "label": "Immediate implant placement",
     "summary": "Hassan Maghaireh’s lecture notes on timing and immediate placement.",
@@ -834,8 +782,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Timing of Implant Placement and the ITI Classification",
     "type": "Reading",
     "label": "Immediate implants and surgical steps",
     "summary": "Part 5 of the British Dental Journal series on treatment planning.",
@@ -850,8 +797,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 3,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Implant Dentistry Photography Basics",
     "type": "Slides",
     "label": "Digital clinical photography",
     "summary": "Core principles, camera use and clinical applications.",
@@ -866,8 +812,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 3,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Implant Dentistry Photography Basics",
     "type": "Reading",
     "label": "Dental photography",
     "summary": "An introductory article on clinical photographic technique.",
@@ -882,8 +827,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 3,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Implant Dentistry Photography Basics",
     "type": "Guide",
     "label": "Recommended camera equipment",
     "summary": "Camera bodies and accessories listed for the photography workshop.",
@@ -898,8 +842,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 3,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Photography for Planning and Communication",
     "type": "Slides",
     "label": "Advanced digital dental photography",
     "summary": "Simone Vaccari’s examples of technique, lighting and composition.",
@@ -914,8 +857,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 3,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Documentation and Portfolio Standards",
     "type": "Template",
     "label": "Consent to dental photography",
     "summary": "Example consent form for clinical photographs.",
@@ -930,8 +872,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-5",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Treatment Planning and Case Readiness",
     "type": "Reading",
     "label": "Surgical guides for implant placement",
     "summary": "Part 4 of the British Dental Journal series on treatment planning.",
@@ -946,8 +887,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-5",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Treatment Planning and Case Readiness",
     "type": "Template",
     "label": "Clinical attachment record",
     "summary": "Blank form for documenting the clinical attachment session.",
@@ -962,8 +902,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-5",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Treatment Planning and Case Readiness",
     "type": "Template",
     "label": "Implant review of competence progression",
     "summary": "Record mentor feedback and progress through supervised training.",
@@ -978,8 +917,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-5",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Surgical Protocol and Placement Day",
     "type": "Template",
     "label": "Implant placements audit",
     "summary": "A self-audit form for reviewing placement records.",
@@ -994,8 +932,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Force, Parafunction and the Articulatory System",
     "type": "Guide",
     "label": "Occlusion in daily practice · Part III",
     "summary": "Signs of bruxism, tooth wear and parafunction.",
@@ -1010,8 +947,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Managing Force: Management and Occlusion",
     "type": "Guide",
     "label": "Occlusion in daily practice · Part IV",
     "summary": "A problem-based discussion of repeated restoration fractures.",
@@ -1026,8 +962,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Occlusal Foundations and Records",
     "type": "Slides",
     "label": "Static occlusion and centric relation",
     "summary": "Occlusal examination, static contacts and centric relation.",
@@ -1042,8 +977,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Occlusal Foundations and Records",
     "type": "Guide",
     "label": "Occlusion in daily practice · Part I",
     "summary": "Ziad Al-Ani’s problem-based introduction to occlusion.",
@@ -1058,8 +992,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Dynamic Occlusion, Centric Relation and Jaw Records",
     "type": "Slides",
     "label": "Dynamic occlusion",
     "summary": "Assessing contacts and guidance during movement.",
@@ -1074,8 +1007,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Dynamic Occlusion, Centric Relation and Jaw Records",
     "type": "Guide",
     "label": "Occlusion in daily practice · Part II",
     "summary": "Jaw relationships and recording the occlusion.",
@@ -1090,8 +1022,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Stabilisation Splints and Implant Occlusion",
     "type": "Video",
     "label": "Occlusion in implant dentistry",
     "summary": "Implant loading, cusp inclines, occlusal contacts and shimstock checks.",
@@ -1106,8 +1037,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Stabilisation Splints and Implant Occlusion",
     "type": "Guide",
     "label": "Occlusion in daily practice · Part V",
     "summary": "Advanced restorative dentistry and occlusal planning.",
@@ -1122,8 +1052,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 3,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Shaping the Transitional Zone",
     "type": "Slides",
     "label": "Prosthetic soft tissue sculpturing",
     "summary": "Shaping the transitional zone and emergence profile.",
@@ -1138,8 +1067,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-6",
-    "day": 3,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Implant Impressions",
     "type": "Slides",
     "label": "Implant impressions",
     "summary": "Clinical impression techniques and transfer of implant position.",
@@ -1154,8 +1082,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-7",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · The Edentulous Patient: Consultation and Planning",
     "type": "Template",
     "label": "Denture consultation",
     "summary": "A structured history, examination and planning form for the edentulous patient.",
@@ -1170,8 +1097,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-7",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · The Edentulous Patient: Consultation and Planning",
     "type": "Template",
     "label": "Pre-treatment denture questionnaire",
     "summary": "Questions for patients about their current dentures and expectations.",
@@ -1186,8 +1112,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-7",
-    "day": 2,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · The Edentulous Patient: Consultation and Planning",
     "type": "Guide",
     "label": "Complete denture complexity index",
     "summary": "A guide to assessing case complexity before treatment.",
@@ -1202,8 +1127,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-7",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Complete and Immediate Dentures",
     "type": "Guide",
     "label": "Denture care instructions",
     "summary": "Kasim Butt’s patient handout on looking after dentures.",
@@ -1218,8 +1142,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-7",
-    "day": 2,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Implant Overdentures",
     "type": "Slides",
     "label": "The dark art of implant overdentures",
     "summary": "Kasim Butt’s delegate slides on complete dentures and implant overdentures.",
@@ -1234,8 +1157,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · Reading the Tissues: Assessment and Surgical Foundations",
     "type": "Slides",
     "label": "Soft tissue management",
     "summary": "Domniki Chatzopoulou’s teaching on periodontal and peri-implant soft tissues.",
@@ -1250,8 +1172,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Moving and Adding Tissue: Flaps, Grafts and Biomaterials",
     "type": "Guide",
     "label": "Advanced soft tissue handling",
     "summary": "Leeds 2026 handouts on managing tissues around teeth and implants.",
@@ -1266,8 +1187,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Moving and Adding Tissue: Flaps, Grafts and Biomaterials",
     "type": "Slides",
     "label": "Mucoderm and soft tissue augmentation",
     "summary": "Additional material on collagen matrices in soft tissue procedures.",
@@ -1282,8 +1202,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 1,
-    "lecture": 3,
+    "searchTopic": "Lecture 3 · Harvest, Build, Close: Palatal Grafts and Complications",
     "type": "Guide",
     "label": "Free gingival grafts and wound healing",
     "summary": "A short illustrated handout on healing and grafting.",
@@ -1298,8 +1217,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Full-Arch Planning, FP Classes and Maintenance",
     "type": "Slides",
     "label": "Full-arch rehabilitation",
     "summary": "Decision-making for full-arch restorative treatment.",
@@ -1314,8 +1232,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Full-Arch Planning, FP Classes and Maintenance",
     "type": "Reading",
     "label": "Planning for the edentulous maxilla",
     "summary": "Part 6 of the British Dental Journal series on implant treatment planning.",
@@ -1330,8 +1247,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-8",
-    "day": 1,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Moving and Adding Tissue: Flaps, Grafts and Biomaterials",
     "type": "Guide",
     "label": "Soft tissue workshop exercises",
     "summary": "Practical exercises on incisions, the Palacci technique and soft tissue management.",
@@ -1346,8 +1262,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-4",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · Clinical Decision-Making, Grafting and Loading",
     "type": "Slides",
     "label": "Principles of successful implant dentistry",
     "summary": "Additional clinical examples of implant timing, angulation and restorative planning.",
@@ -1362,8 +1277,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-7",
-    "day": 1,
-    "lecture": 1,
+    "searchTopic": "Lecture 1 · From Surgery to the Final Crown",
     "type": "Slides",
     "label": "Restorative principles",
     "summary": "The Leeds 2026 lecture on restoring implants and planning the definitive restoration.",
@@ -1378,8 +1292,7 @@
   {
     "courseId": "implant-dentistry-2026",
     "moduleId": "implant-module-3",
-    "day": 2,
-    "lecture": 2,
+    "searchTopic": "Lecture 2 · GBR Principles, Materials and Membranes",
     "type": "Video",
     "label": "GBR membrane stabilisation workshop",
     "summary": "A hands-on demonstration of flap preparation, membrane fixation and graft placement on a training specimen.",
