@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import OpenAI from "openai";
 import {
   buildKnowledgeRecords,
@@ -18,6 +18,28 @@ console.log(formatKnowledgeSummary(result));
 if (result.courseCount !== COURSE_MATERIAL_COUNT) {
   result.errors.push(`expected ${COURSE_MATERIAL_COUNT} course materials but discovered ${result.courseCount}`);
 }
+
+const teaching = JSON.parse(await readFile(path.join(rootDirectory, "data/teaching-materials.json"), "utf8"));
+const catalog = JSON.parse(await readFile(path.join(rootDirectory, "data/course-catalog.json"), "utf8"));
+const paths = new Set();
+const hashes = new Set();
+for (const row of teaching) {
+  const module = catalog.modules.find(m => m.id === row.moduleId && m.courseId === row.courseId);
+  const lecture = module?.days?.[row.day - 1]?.lectures[row.lecture - 1];
+  const video = row.file?.endsWith(".mp4");
+  if (!lecture || !row.label || !row.summary || !row.type ||
+      !/^materials\/teaching\/[a-z0-9-]+\.(pdf|mp4)$/.test(row.file) ||
+      ![row.hash, row.textHash].every(hash => /^[a-f0-9]{64}$/.test(hash)) ||
+      !Number.isSafeInteger(row.bytes) || row.bytes < 1 ||
+      !(video ? row.duration > 0 && row.pages === 0 : row.pages > 0 && row.duration === 0) ||
+      paths.has(row.file) || hashes.has(row.hash)) {
+    result.errors.push("Invalid or duplicate teaching material " + row.file);
+  }
+  paths.add(row.file);
+  hashes.add(row.hash);
+}
+if (!teaching.length) result.errors.push("Missing teaching manifest");
+console.log("Private teaching resources:", teaching.length);
 
 if (result.errors.length) {
   console.error("\nKnowledge validation failed:");
@@ -41,5 +63,11 @@ if (process.argv.includes("--pack")) {
   const { syncLibrary } = await import("../netlify/functions/_shared/sync-library.ts");
   const { OPENAI_API_KEY: apiKey, OPENAI_VECTOR_STORE_ID: store } = process.env;
   if (!apiKey || !store) throw new Error("OPENAI_API_KEY and OPENAI_VECTOR_STORE_ID are required.");
-  console.log(await syncLibrary(new OpenAI({ apiKey }), store, result.records, console.log, true));
+  const { teachingSources } = await import("../netlify/functions/_shared/teaching-sources.ts");
+  const { getStore } = await import("@netlify/blobs");
+  const { NETLIFY_SITE_ID: siteID, NETLIFY_AUTH_TOKEN: token } = process.env;
+  if (!siteID || !token) throw new Error("Netlify credentials are required for private teaching sources.");
+  const blobs = getStore({ name: "baird-teaching", siteID, token });
+  const records = [...result.records, ...await teachingSources(key => blobs.get(key, { type: "text" }))];
+  console.log(await syncLibrary(new OpenAI({ apiKey }), store, records, console.log, true));
 }

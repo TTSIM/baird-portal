@@ -4,6 +4,7 @@ import OpenAI from "openai";
 import { readJob, saveJob, type CourseJob } from "./_shared/course-job.js";
 import { resolveKnowledgeAccess } from "./_shared/course-catalog.js";
 import { env } from "./_shared/env.js";
+import { teachingSources } from "./_shared/teaching-sources.js";
 import { syncLibrary, type Source } from "./_shared/sync-library.js";
 
 function failureMessage(error: unknown) {
@@ -44,13 +45,16 @@ export default async function handler(request: Request, context: Context) {
     stage = "reading packaged sources";
     const packed: (Omit<Source, "buffer"> & {text: string})[] =
       JSON.parse(await readFile("generated/course-library.json", "utf8"));
-    const sources = packed.map(({ text, filename, attributes }) => {
+    const sources: Source[] = packed.map(({ text, filename, attributes }) => {
       const access = resolveKnowledgeAccess(attributes.source_path);
       if (!text || !access || access.moduleId !== attributes.module_id || access.courseId !== attributes.course_id) {
         throw new Error("Course assignment mismatch");
       }
       return { filename, attributes, buffer: Buffer.from(text) };
     });
+    await report("Checking teaching documents and transcripts…");
+    const attachments = await teachingSources();
+    sources.push(...attachments);
     const client = new OpenAI({ apiKey, maxRetries: 1, timeout: 45000 });
     const result = await syncLibrary(client, store, sources, async message => {
       stage = message;
@@ -64,6 +68,19 @@ export default async function handler(request: Request, context: Context) {
         query, max_num_results: 1, filters: { type: "eq", key: "module_id", value: moduleId }
       });
       if (page.data[0]?.attributes?.module_id !== moduleId) throw new Error("Search verification failed");
+    }
+    for (const [suffix, query] of [["denture-consultation.pdf", "What concerns are recorded at a denture consultation?"],
+      ["occlusion-in-implant-dentistry.mp4", "How does the lecturer check occlusal contacts with shimstock?"]]) {
+      const reference = attachments.find(s => s.attributes.source_path.endsWith("/" + suffix));
+      if (!reference) throw new Error("Missing verification source");
+      const page = await client.vectorStores.search(store, {
+        query, max_num_results: 1, filters: { type: "eq", key: "source_path", value: reference.attributes.source_path }
+      });
+      const hit = page.data[0];
+      if (hit?.attributes?.source_href !== reference.attributes.source_href ||
+          !hit.content.some(item => /\[(?:Page \d+|Time \d+s)\]/.test(item.text))) {
+        throw new Error("Teaching search verification failed");
+      }
     }
     await report(`${result.total} materials indexed · ${result.uploaded} uploaded · Search verified for ${modules.size} sections.`, "ready");
   } catch (error) {

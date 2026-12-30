@@ -1,5 +1,7 @@
 import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/edge-functions";
+import { serveTeaching } from "./lib/teaching.ts";
+import teaching from "../../data/teaching-materials.json" with { type: "json" };
 import revision from "../../data/revision.json" with { type: "json" };
 import rawCatalog from "../../data/course-catalog.json" with { type: "json" };
 
@@ -27,6 +29,8 @@ type MaterialAccess = { courseId: string; moduleId: string };
 const materialAccess = new Map<string, MaterialAccess>();
 const materialPrefixes: Array<{ prefix: string; access: MaterialAccess }> = [];
 
+const teachingFiles = new Map(teaching.map(entry => ["/" + entry.file, entry]));
+for (const [path, entry] of teachingFiles) materialAccess.set(path, entry);
 materialAccess.set("/" + revision.file, revision);
 for (const module of rawCatalog.modules) {
   for (const file of ("knowledgeFiles" in module ? module.knowledgeFiles as string[] : [])) {
@@ -183,6 +187,11 @@ export default async function portalAuth(request: Request, _context: Context) {
       : user.grants.includes(access.moduleId);
     if (!isStaffRole(user.role) && !allowed) {
       return denied("This module has not been unlocked for your account.", 403);
+    }
+    const entry = teachingFiles.get(path);
+    if (entry) {
+      const store = getStore("baird-teaching");
+      return serveTeaching(request, entry, key => store.get(key, { type: "arrayBuffer" }));
     }
   }
 }

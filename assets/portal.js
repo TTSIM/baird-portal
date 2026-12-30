@@ -56,6 +56,13 @@ function resourceLink(resource) {
   const text = element("span", "resource-text");
   text.append(element("span", "resource-label", resource.label));
   if (resource.summary) text.append(element("span", "resource-summary", resource.summary));
+  if (resource.bytes) {
+    const size = resource.bytes < 1000000 ? Math.ceil(resource.bytes / 1000) + " KB" : (resource.bytes / 1000000).toFixed(1) + " MB";
+    const length = resource.duration ? Math.ceil(resource.duration / 60) + " min" :
+      resource.pages + (resource.pages === 1 ? " page" : " pages");
+    const origin = resource.older ? "Further reading · October 2025 · " : "";
+    text.append(element("span", "resource-summary", origin + (resource.duration ? "MP4" : "PDF") + " · " + length + " · " + size));
+  }
   link.append(type, text);
   return link;
 }
@@ -65,7 +72,18 @@ function renderLecture(lecture) {
   card.append(element("h5", "", lecture.title), element("p", "", lecture.copy));
   if (lecture.materials?.length) {
     const resources = element("div", "resource-list");
-    for (const resource of lecture.materials) resources.append(resourceLink(resource));
+    const extra = lecture.materials.filter(resource => resource.bytes);
+    const fold = extra.length > 3;
+    for (const resource of lecture.materials) {
+      if (!fold || !resource.bytes) resources.append(resourceLink(resource));
+    }
+    if (fold) {
+      const group = element("details", "teaching-group");
+      const links = element("div", "resource-list");
+      for (const resource of extra) links.append(resourceLink(resource));
+      group.append(element("summary", "", "Teaching materials (" + extra.length + ")"), links);
+      resources.append(group);
+    }
     card.append(resources);
   }
   return card;
@@ -253,7 +271,7 @@ function studyTools(course, modules, list) {
   if (course.revision) tools.append(element("h2", "", "Revision and Mock Exams"), resourceLink(course.revision));
   const search = element("input");
   search.type = "search";
-  search.placeholder = "Search lectures and " + course.contentLabels.plural.toLowerCase();
+  search.placeholder = "Search " + course.contentLabels.plural.toLowerCase() + ", lectures and materials";
   search.setAttribute("aria-label", search.placeholder);
   const result = element("span", "resource-summary");
   result.setAttribute("role", "status");
@@ -274,8 +292,9 @@ function studyTools(course, modules, list) {
       day.lectures.forEach((lecture, i) => {
         const card = item.querySelectorAll(".lecture-card")[i];
         const source = lecture.materials?.find(resource => resource.type === "Lecture");
-        if (source) entries.push({ section, item, card, source,
-          title: [module.title, day.title, lecture.title, source.label].join(" ").toLowerCase() });
+        if (lecture.materials?.length) entries.push({ section, item, card, source,
+          title: [module.title, day.title, lecture.title,
+            ...lecture.materials.flatMap(resource => [resource.label, resource.summary])].join(" ").toLowerCase() });
       });
     });
   });
@@ -289,7 +308,11 @@ function studyTools(course, modules, list) {
       if (!title.includes(query)) continue;
       matches++;
       section.hidden = item.hidden = card.hidden = false;
-      if (query) section.open = item.open = true;
+      if (query) {
+        section.open = item.open = true;
+        const group = card.querySelector(".teaching-group");
+        if (group) group.open = true;
+      }
     }
     if (!query) {
       panels.forEach(panel => { panel.open = previous.has(panel); });
@@ -309,6 +332,7 @@ function studyTools(course, modules, list) {
       resume.hidden = true;
       for (const { card, source } of entries) {
         card.querySelector(".study-progress")?.remove();
+        if (!source) continue;
         const saved = history?.[source.file];
         if (!saved || !allowed.includes(source.file)) continue;
         const meter = element("progress");

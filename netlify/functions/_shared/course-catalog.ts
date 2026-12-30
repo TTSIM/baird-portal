@@ -1,3 +1,4 @@
+import teaching from "../../../data/teaching-materials.json" with { type: "json" };
 import revision from "../../../data/revision.json" with { type: "json" };
 import rawCatalog from "../../../data/course-catalog.json" with { type: "json" };
 import type { UserRecord } from "./models.js";
@@ -106,6 +107,9 @@ for (const member of courseCatalog.faculty) {
 
 type MaterialAccess = { courseId: string; moduleId: string };
 const materialAccess = new Map<string, MaterialAccess>();
+for (const { file, courseId, moduleId } of teaching) {
+  materialAccess.set("/" + file, { courseId, moduleId });
+}
 materialAccess.set("/" + revision.file, { courseId: revision.courseId, moduleId: revision.moduleId });
 const materialPrefixes: Array<{ prefix: string; access: MaterialAccess }> = [];
 
@@ -157,6 +161,22 @@ export function userCanAccessModule(user: UserRecord, moduleId: string): boolean
     : user.grants.includes(moduleId));
 }
 
+// Keep the activity catalogue separate so a PDF can never become a quiz attempt.
+function withTeaching(module: CourseModule) {
+  const attachments = teaching.filter(row => row.moduleId === module.id);
+  if (!attachments.length) return module;
+  const days = module.days?.map((day, d) => ({
+    ...day,
+    lectures: day.lectures.map((lecture, l) => {
+      const resources = attachments.filter(row => row.day === d + 1 && row.lecture === l + 1)
+        .map(({ file, type, label, summary, bytes, older, pages, duration }) =>
+          ({ file, type, label, summary, bytes, older, pages, duration }));
+      return resources.length ? { ...lecture, materials: [...lecture.materials || [], ...resources] } : lecture;
+    })
+  }));
+  return { ...module, days };
+}
+
 export function buildPortalView(user: UserRecord) {
   const fullAccess = hasFullCourseAccess(user.role);
   const granted = new Set(fullAccess ? [...allModuleIds] : user.grants);
@@ -168,7 +188,7 @@ export function buildPortalView(user: UserRecord) {
   const modules = courseCatalog.modules
     .filter((module) => enrolledCourseIds.has(module.courseId))
     .map((module) => {
-    if (granted.has(module.id)) return { ...module, locked: false };
+    if (granted.has(module.id)) return { ...withTeaching(module), locked: false };
     return {
       id: module.id,
       courseId: module.courseId,
@@ -204,7 +224,7 @@ export function buildPortalView(user: UserRecord) {
       enrolledCourses: enrolledCourseIds.size,
       availableItems: granted.size,
       faculty: courseCatalog.faculty.length,
-      materials: materialCount + Number(enrolledCourseIds.has(revision.courseId)),
+      materials: materialCount + teaching.filter(row => granted.has(row.moduleId)).length + Number(enrolledCourseIds.has(revision.courseId)),
       yearsRunning: courseCatalog.academy.yearsRunning
     }
   };

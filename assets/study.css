@@ -12,3 +12,21 @@
 .study-progress progress { width: 6rem; height: .5rem; accent-color: var(--baird-blue); }
 .day-card { scroll-margin-top: 115px; }
 @media (max-width: 580px) { .study-tools .resource-link { grid-template-columns: 1fr; gap: 6px; } }
+.lecture-card .teaching-group > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  color: var(--baird-blue);
+  background: var(--baird-surface);
+  border-radius: var(--baird-radius-sm);
+  font-size: .84rem;
+  font-weight: 700;
+}
+.teaching-group > summary::after { content: "+"; }
+.teaching-group[open] > summary::after { content: "−"; }
+.teaching-group .resource-list { margin-top: 8px; }
+.lecture-card .resource-text { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+  .lecture-card .resource-link { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}

@@ -1,3 +1,4 @@
+import teaching from "../../../data/teaching-materials.json" with { type: "json" };
 import type { Response as OpenAIResponse } from "openai/resources/responses/responses";
 
 export const MAX_TURNS = 12;
@@ -82,6 +83,25 @@ function cleanExcerpt(value: unknown): string {
   return clean.length > 240 ? `${clean.slice(0, 237).trimEnd()}…` : clean;
 }
 
+function locatedSource(href: string | null, excerpt?: string) {
+  const resource = teaching.find(r => "/" + r.file === href);
+  if (!resource || !excerpt) return { href, location: "" };
+  const video = resource.duration > 0;
+  const markers = video ? /\[Time (\d+)s\]/g : /\[Page (\d+)\]/g;
+  const offsets = [...excerpt.matchAll(markers)].map(match => Number(match[1]));
+  if (!offsets.length || offsets.some((value, index) =>
+    value < (video ? 0 : 1) || value > (video ? resource.duration : resource.pages) ||
+    index > 0 && value < offsets[index - 1])) return { href, location: "" };
+  const start = offsets[0], end = offsets[offsets.length - 1];
+  const format = (value: number) => video ?
+    Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0") : String(value);
+  const range = format(start) + (end > start ? "–" + format(end) : "");
+  return {
+    href: href + (video ? "#t=" : "#page=") + start,
+    location: " · " + (video ? "" : start === end ? "p. " : "pp. ") + range
+  };
+}
+
 export function collectCitations(response: OpenAIResponse): Citation[] {
   const results = new Map<string, {
     attributes?: Record<string, string | number | boolean> | null;
@@ -93,7 +113,7 @@ export function collectCitations(response: OpenAIResponse): Citation[] {
   for (const item of response.output) {
     if (item.type === "file_search_call") {
       for (const result of item.results || []) {
-        if (result.file_id) results.set(result.file_id, result);
+        if (result.file_id && !results.has(result.file_id)) results.set(result.file_id, result);
       }
     }
 
@@ -113,7 +133,7 @@ export function collectCitations(response: OpenAIResponse): Citation[] {
     const result = results.get(fileId);
     const attributes = result?.attributes || {};
     const isPrivate = attributes.source_visibility === "private_ai_only";
-    const href = safeLocalHref(attributes.source_href);
+    const { href, location } = locatedSource(safeLocalHref(attributes.source_href), result?.text);
     const key = isPrivate ? `private:${fileId}` : href;
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -121,7 +141,7 @@ export function collectCitations(response: OpenAIResponse): Citation[] {
     citations.push({
       label: isPrivate
         ? "Additional BAIRD course reference"
-        : typeof attributes.source_title === "string" ? attributes.source_title : result?.filename || "BAIRD source",
+        : typeof attributes.source_title === "string" ? attributes.source_title + location : result?.filename || "BAIRD source",
       ...(href && !isPrivate ? { href } : {}),
       type: isPrivate ? "Private course reference" : typeof attributes.source_type === "string" ? attributes.source_type : "Course material",
       excerpt: isPrivate ? "" : cleanExcerpt(result?.text),
